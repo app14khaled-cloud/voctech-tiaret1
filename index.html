@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام تسيير التكوين المهني والمساعد الإداري الذكي V2</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root { --primary: #0f766e; --bg: #f1f5f9; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .nav-item.active { background-color: #0f766e; color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-area { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  </style>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body class="min-h-screen">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">تأكيد الإجراء</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium hover:bg-slate-50">إلغاء</button>
+        <button id="confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="app-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900"></h3>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN (Unit 15) -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-slate-900 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-700 text-white flex items-center justify-center text-2xl font-bold shadow-lg">ت م</div>
+        <h1 class="text-xl font-bold text-slate-900">نظام تسيير التكوين المهني</h1>
+        <p class="text-xs text-slate-500">المساعد الإداري الذكي — ولاية تيارت (14) • الإصدار 2.0</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="مثال: admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+        <div id="login-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800 transition">تسجيل الدخول</button>
+      </form>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-600 text-center space-y-1">
+        <div class="font-bold text-slate-700">بيانات الدخول الافتراضية للمدير:</div>
+        <div>اسم المستخدم: <code class="bg-white px-1.5 py-0.5 rounded border font-mono">admin</code> &nbsp;|&nbsp; كلمة المرور: <code class="bg-white px-1.5 py-0.5 rounded border font-mono">123456</code></div>
+        <div class="text-[11px] text-slate-400">يمكنك تغييرها وإضافة مستخدمين آخرين من تبويب الأمان بعد الدخول.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="hidden min-h-screen flex-col md:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="no-print hidden md:flex md:flex-col md:w-64 bg-slate-900 text-slate-100 shrink-0 min-h-screen sticky top-0 h-screen">
+      <div class="p-4 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center font-bold text-white shrink-0">ت م</div>
+          <div class="min-w-0">
+            <h1 data-i18n="appTitle" class="text-sm font-bold truncate">المساعد الإداري الذكي</h1>
+            <p id="sidebar-user-badge" class="text-[11px] text-teal-300 truncate"></p>
+          </div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 p-2.5 space-y-0.5 overflow-y-auto text-sm">
+        <button type="button" data-tab="dashboard" class="nav-item active w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800"><span data-i18n="navDashboard">1. لوحة التحكم</span></button>
+        <button type="button" data-tab="institutions" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navInstitutions">2. المؤسسات والروابط</span></button>
+        <button type="button" data-tab="staff" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navStaff">3. الأساتذة والعمال</span></button>
+        <button type="button" data-tab="hours" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navHours">4. الحجم الساعي</span></button>
+        <button type="button" data-tab="archive" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navArchive">5. الأرشيف والمراسلات</span></button>
+        <button type="button" data-tab="ocr" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navOcr">6. الماسح الضوئي OCR</span></button>
+        <button type="button" data-tab="math" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navMath">7. التحليل الرياضي والإحصائي</span></button>
+        <button type="button" data-tab="batch" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navBatch">8. تحليل الملفات الجماعي</span></button>
+        <button type="button" data-tab="assistant" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navAssistant">9. المساعد الذكي والصوتي</span></button>
+        <button type="button" data-tab="reports" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navReports">10. التقرير الشامل</span></button>
+        <button type="button" data-tab="pdftools" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navPdf">11. أدوات PDF والصور</span></button>
+        <button type="button" data-tab="notes" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navNotes">12. دفتر الملاحظات</span></button>
+        <button type="button" data-tab="settings" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium hover:bg-slate-800 text-slate-300"><span data-i18n="navSettings">13. الأمان والنسخ الاحتياطي</span></button>
+      </nav>
+
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>اللغة</span>
+          <select id="lang-select" class="bg-slate-800 text-slate-100 rounded-lg px-2 py-1 text-xs border border-slate-700">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <button type="button" onclick="logout()" class="w-full py-1.5 rounded-xl bg-slate-800 hover:bg-rose-700 text-xs font-medium text-slate-200 transition">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="no-print md:hidden bg-slate-900 text-white px-3 py-2.5 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center font-bold text-xs shrink-0">ت م</div>
+        <div class="min-w-0">
+          <div class="font-bold text-xs truncate">المساعد الإداري الذكي</div>
+          <div id="mobile-user-badge" class="text-[10px] text-teal-300 truncate"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <select id="lang-select-mobile" class="bg-slate-800 text-slate-100 rounded-lg px-1.5 py-1 text-[11px] border border-slate-700">
+          <option value="ar">AR</option>
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+        <button type="button" onclick="openMobileMenu()" class="px-2.5 py-1 rounded-lg bg-teal-700 text-xs font-bold">القائمة</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-4 md:p-6 pb-20 md:pb-8 max-w-7xl w-full mx-auto">
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900">لوحة التحكم المركزية — ولاية تيارت (14)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">تم إدراج المؤسسات الـ 36 الحقيقية لولاية تيارت من ملف الإكسل الخاص بك (الأساتذة والأرشيف نظيفة بدون أسماء وهمية).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-write-only onclick="seedTiaret36()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium hover:bg-slate-900">+ توليد هيكل 36 مؤسسة (تيارت)</button>
+            <button type="button" data-write-only onclick="openInstitutionModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium hover:bg-teal-800">+ مؤسسة جديدة</button>
+            <button type="button" data-write-only onclick="openStaffModal()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50">+ أستاذ/عامل</button>
+          </div>
+        </div>
+
+        <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="dashboard-alerts" class="space-y-2"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <h3 class="font-bold text-slate-800 text-sm mb-3">الحجم الساعي (المطلوب مقابل المنجز)</h3>
+            <div class="relative h-64 w-full"><canvas id="hours-chart"></canvas></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+            <h3 class="font-bold text-slate-800 text-sm mb-3">آخر العمليات والأحداث</h3>
+            <div id="dashboard-recent" class="space-y-2 text-xs flex-1 overflow-y-auto max-h-64"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: INSTITUTIONS (1 & 4) -->
+      <section id="tab-institutions" class="tab-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">تسيير المؤسسات والروابط الخاصة (الوحدة 1 و 4)</h2>
+            <p class="text-xs text-slate-500">إدارة المؤسسات التكوينية عبر 58 ولاية (الافتراضي: 14 تيارت) وتوليد روابط Token خاصة لكل مدير مؤسسة.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-write-only onclick="seedTiaret36()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium">+ هيكل 36 مؤسسة فارغة</button>
+            <button type="button" data-write-only onclick="openInstitutionModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium">+ إضافة مؤسسة</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-col sm:flex-row gap-2">
+          <input id="inst-search" type="text" placeholder="ابحث باسم المؤسسة أو الرمز أو المدير..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="inst-wilaya-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="">كل الولايات (58)</option></select>
+        </div>
+        <div id="institutions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- TAB: STAFF (2) -->
+      <section id="tab-staff" class="tab-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">الأساتذة والعمال (الوحدة 2)</h2>
+            <p class="text-xs text-slate-500">إضافة، نقل بين المؤسسات، كشف الأسماء المكررة تلقائياً، استيراد وتصدير CSV/Excel.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label data-write-only class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium cursor-pointer hover:bg-slate-50">
+              استيراد CSV
+              <input type="file" accept=".csv" class="hidden" onchange="importStaffCSV(event)" />
+            </label>
+            <button type="button" onclick="exportStaffCSV()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium hover:bg-slate-50">تصدير Excel/CSV</button>
+            <button type="button" data-write-only onclick="openStaffModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium">+ إضافة موظف</button>
+          </div>
+        </div>
+        <div id="duplicate-warning" class="hidden"></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-col sm:flex-row gap-2">
+          <input id="staff-search" type="text" placeholder="بحث بالاسم، الرتبة، التخصص..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="staff-inst-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="">كل المؤسسات</option></select>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-sm text-right min-w-[650px]">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs">
+              <tr><th class="p-3">الاسم الكامل</th><th class="p-3">الرتبة</th><th class="p-3">التخصص</th><th class="p-3">المؤسسة</th><th class="p-3">الساعات</th><th class="p-3 text-center">إجراءات</th></tr>
+            </thead>
+            <tbody id="staff-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: HOURS (3) -->
+      <section id="tab-hours" class="tab-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">مسير الحجم الساعي (الوحدة 3)</h2>
+            <p class="text-xs text-slate-500">مقارنة الساعات المطلوبة والمنجزة وكشف الفائض والنقص تلقائياً.</p>
+          </div>
+          <select id="hours-inst-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white self-start"><option value="">كل المؤسسات</option></select>
+        </div>
+        <div id="hours-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-sm text-right min-w-[650px]">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs">
+              <tr><th class="p-3">الأستاذ</th><th class="p-3">المؤسسة</th><th class="p-3">التخصص</th><th class="p-3 text-center">المطلوب</th><th class="p-3 text-center">المنجز</th><th class="p-3 text-center">الفرق</th><th class="p-3 text-center">الحالة</th></tr>
+            </thead>
+            <tbody id="hours-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: ARCHIVE & LETTERS (5 & 7) -->
+      <section id="tab-archive" class="tab-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">الأرشيف الذكي والمراسلات (الوحدة 5 و 7)</h2>
+            <p class="text-xs text-slate-500">أرشفة وبحث ذكي بالتلميح، وإنشاء مراسلات رسمية وحفظها بصيغة Word أو PDF.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-write-only onclick="openLetterGenerator()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium">إنشاء مراسلة رسمية</button>
+            <button type="button" data-write-only onclick="openArchiveModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium">+ أرشفة وثيقة</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-col sm:flex-row gap-2">
+          <input id="archive-search" type="text" placeholder="بحث ذكي بالرقم، التاريخ، الموضوع، أو كلمة دلالية..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="archive-type-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="">كل التصنيفات</option><option value="صادر">صادر</option><option value="وارد">وارد</option><option value="قرار">قرار</option><option value="محضر">محضر</option><option value="تقرير">تقرير</option>
+          </select>
+        </div>
+        <div id="archive-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB: OCR (6) -->
+      <section id="tab-ocr" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">الماسح الضوئي الذكي OCR (الوحدة 6)</h2>
+          <p class="text-xs text-slate-500">التقط صورة وثيقة أو ارفعها لاستخراج النص والرقم والتاريخ تلقائياً (يدعم الربط الاختياري بمفتاح Gemini API من تبويب الإعدادات).</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <label class="block text-xs font-bold text-slate-700">رفع صورة أو التقاط بالكاميرا</label>
+            <input id="ocr-file-input" type="file" accept="image/*" capture="environment" onchange="handleOcrFile(event)" class="block w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-teal-700 file:text-white file:text-xs file:font-semibold" />
+            <div id="ocr-preview-box" class="bg-slate-50 border border-dashed border-slate-300 rounded-xl min-h-[160px] flex items-center justify-center p-2 text-xs text-slate-400">معاينة الوثيقة ستظهر هنا</div>
+            <button type="button" onclick="runOcrExtraction()" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800">استخراج النص والبيانات (OCR)</button>
+            <p id="ocr-status" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <label class="block text-xs font-bold text-slate-700">النص المستخرج (يمكنك اللصق أو التعديل يدوياً)</label>
+            <textarea id="ocr-text-output" rows="7" placeholder="الصق نص الوثيقة أو استخرجه بالزر المجاور..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed"></textarea>
+            <button type="button" onclick="parseAndSendOcrToArchive()" class="w-full py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900">تحليل الرقم والتاريخ وحفظ في الأرشيف</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MATH & STATISTICS (8) -->
+      <section id="tab-math" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">التحليل الرياضي والإحصائي المتقدم (الوحدة 8)</h2>
+          <p class="text-xs text-slate-500">حاسبة علمية، حل معادلة خطية، وتحليل إحصائي وتنبؤ بالاحتياجات انطلاقاً من بياناتك الفعلية.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-bold text-sm text-slate-800">حاسبة رياضية</h3>
+            <div class="flex gap-2">
+              <input id="math-expr" type="text" placeholder="مثال: (18*12 + 24*4) / 16" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" dir="ltr" />
+              <button type="button" onclick="solveMathExpr()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">حساب</button>
+            </div>
+            <div id="math-result" class="text-sm font-bold text-teal-800 bg-teal-50 rounded-xl p-3">النتيجة: —</div>
+
+            <hr class="border-slate-100" />
+            <h3 class="font-bold text-sm text-slate-800">حل معادلة من الدرجة الأولى (ax + b = c)</h3>
+            <div class="grid grid-cols-3 gap-2" dir="ltr">
+              <input id="eq-a" type="number" step="any" placeholder="a" class="px-2.5 py-2 rounded-xl border border-slate-300 text-sm text-center" />
+              <input id="eq-b" type="number" step="any" placeholder="b" class="px-2.5 py-2 rounded-xl border border-slate-300 text-sm text-center" />
+              <input id="eq-c" type="number" step="any" placeholder="c" class="px-2.5 py-2 rounded-xl border border-slate-300 text-sm text-center" />
+            </div>
+            <button type="button" onclick="solveLinearEq()" class="w-full py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">حل المعادلة</button>
+            <div id="eq-result" class="text-xs font-bold text-slate-700 bg-slate-50 rounded-xl p-2.5"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-bold text-sm text-slate-800">المؤشرات الإحصائية للحجم الساعي</h3>
+            <div id="stats-grid" class="grid grid-cols-2 gap-2.5 text-center"></div>
+            <div class="relative h-52 w-full"><canvas id="stats-chart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BATCH ANALYSIS (9) -->
+      <section id="tab-batch" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">تحليل الملفات الجماعي (الوحدة 9)</h2>
+          <p class="text-xs text-slate-500">ارفع عشرات الملفات (CSV / TXT) دفعة واحدة لتجميع الأسماء، كشف التكرار بين الملفات، وتصدير جدول موحد.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <input id="batch-files-input" type="file" multiple accept=".csv,.txt,.json" onchange="analyzeBatchFiles(event)" class="block w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-teal-700 file:text-white file:text-xs file:font-semibold" />
+          <div id="batch-summary" class="text-xs text-slate-500">اختر ملفاً أو عدة ملفات لبدء التحليل المجمع...</div>
+          <div id="batch-results" class="space-y-2 max-h-80 overflow-y-auto"></div>
+          <button id="batch-export-btn" type="button" onclick="exportBatchResultCSV()" class="hidden px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">تصدير النتائج المجمعة CSV</button>
+        </div>
+      </section>
+
+      <!-- TAB: SMART & VOICE ASSISTANT (10) -->
+      <section id="tab-assistant" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">المساعد الذكي المركزي والصوتي (الوحدة 10)</h2>
+          <p class="text-xs text-slate-500">اسأل عن بياناتك كتابة أو صوتاً (مثال: "كم عدد المؤسسات؟"، "من لديه نقص ساعات؟"، "ملخص الأرشيف").</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col gap-3 h-[440px]">
+          <div id="assistant-chat" class="flex-1 overflow-y-auto space-y-2.5 p-2 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="bg-teal-700 text-white text-xs p-3 rounded-2xl rounded-tr-sm max-w-[85%]">مرحباً بك! أنا مساعدك الإداري الذكي. اكتب أو تحدث بأمرك باللغة العربية أو الفرنسية أو الإنجليزية.</div>
+          </div>
+          <form id="assistant-form" class="flex gap-2">
+            <button type="button" onclick="startVoiceInput('assistant-input')" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0" title="أمر صوتي">🎤</button>
+            <input id="assistant-input" type="text" placeholder="اكتب سؤالك أو أمرك الإداري هنا..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold shrink-0">إرسال</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: COMPREHENSIVE REPORT (11) -->
+      <section id="tab-reports" class="tab-panel space-y-4">
+        <div class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">التقرير الشامل للمؤسسة (الوحدة 11)</h2>
+            <p class="text-xs text-slate-500">يجمع تلقائياً المراسلات، الأساتذة، الحجم الساعي، والملاحظات لشهر محدد مع التصدير إلى Word أو PDF.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="downloadReportDoc()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">تنزيل Word (.doc)</button>
+            <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">طباعة / PDF</button>
+          </div>
+        </div>
+        <div class="no-print bg-white rounded-2xl border border-slate-200 p-3 flex flex-col sm:flex-row gap-2">
+          <select id="report-inst-select" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          <input id="report-month-input" type="month" value="2026-12" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+          <button type="button" onclick="renderComprehensiveReport()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">توليد التقرير</button>
+        </div>
+        <div id="comprehensive-report-output" class="print-area bg-white rounded-2xl border border-slate-200 p-6 space-y-4"></div>
+      </section>
+
+      <!-- TAB: PDF & IMAGE TOOLS (12) -->
+      <section id="tab-pdftools" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">مركز أدوات PDF والصور (الوحدة 12)</h2>
+          <p class="text-xs text-slate-500">حوّل عدة صور من هاتفك إلى ملف PDF واحد منظم بحجم الورق والاتجاه الذي تختاره.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="pdf-images-input" type="file" multiple accept="image/*" onchange="previewPdfImages(event)" class="sm:col-span-1 text-xs file:ml-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-teal-700 file:text-white file:text-xs file:font-semibold" />
+            <select id="pdf-paper-size" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="a4">حجم الورق: A4</option><option value="a5">حجم الورق: A5</option><option value="a3">حجم الورق: A3</option>
+            </select>
+            <select id="pdf-orientation" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="p">اتجاه: عمودي (Portrait)</option><option value="l">اتجاه: أفقي (Landscape)</option>
+            </select>
+          </div>
+          <div id="pdf-images-preview" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+          <button type="button" onclick="generatePdfFromImages()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800">إنشاء وتحميل ملف PDF</button>
+        </div>
+      </section>
+
+      <!-- TAB: SMART NOTES (13) -->
+      <section id="tab-notes" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">دفتر الملاحظات الذكي (الوحدة 13)</h2>
+          <p class="text-xs text-slate-500">ملاحظات ومهام مكتوبة أو صوتية مرتبطة بالمؤسسات.</p>
+        </div>
+        <form id="note-form" class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="note-title" type="text" required placeholder="عنوان الملاحظة..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select id="note-inst" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="">عامة</option></select>
+          </div>
+          <div class="flex gap-2">
+            <textarea id="note-body" rows="2" placeholder="تفاصيل المتابعة..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            <button type="button" onclick="startVoiceInput('note-body')" class="px-3 rounded-xl bg-slate-800 text-white text-sm" title="إملاء صوتي">🎤</button>
+          </div>
+          <div class="flex justify-between items-center">
+            <input id="note-due" type="date" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">+ حفظ الملاحظة</button>
+          </div>
+        </form>
+        <div id="notes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- TAB: SECURITY, USERS, BACKUP & API (14, 15, 16) -->
+      <section id="tab-settings" class="tab-panel space-y-4">
+        <div>
+          <h2 class="text-xl font-bold">إدارة المستخدمين، الأمان، والنسخ الاحتياطي (الوحدة 14 و 15)</h2>
+          <p class="text-xs text-slate-500">تغيير كلمة المرور، إضافة حسابات بصلاحيات، سجل الدخول والتعديلات (Logs)، والربط الاختياري بـ Gemini API.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Users Management -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-bold text-sm text-slate-800">حسابات المستخدمين والصلاحيات</h3>
+            <div id="users-list" class="space-y-2 text-xs"></div>
+            <form id="add-user-form" class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <input id="new-user-name" type="text" required placeholder="اسم المستخدم" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs" />
+                <input id="new-user-pass" type="password" required placeholder="كلمة المرور" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs" />
+                <select id="new-user-role" class="px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  <option value="admin">مدير</option><option value="staff">موظف</option><option value="readonly">اطلاع فقط</option>
+                </select>
+              </div>
+              <button type="submit" data-admin-only class="w-full py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">+ إضافة / تحديث مستخدم</button>
+            </form>
+          </div>
+
+          <!-- Backup & API -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-bold text-sm text-slate-800">النسخ الاحتياطي وإعدادات الترويسة</h3>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-600">عنوان المديرية / الجهة (يظهر في المراسلات)</label>
+              <input id="org-header-input" type="text" placeholder="مديرية التكوين والتعليم المهنيين لولاية تيارت" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              <label class="block text-xs font-semibold text-slate-600">مفتاح Gemini API (اختياري للـ OCR والمساعد المتقدم)</label>
+              <input id="api-key-input" type="password" placeholder="AIza..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" dir="ltr" />
+              <label class="block text-xs font-semibold text-slate-600">عنوان خادم Termux المحلي (اختياري)</label>
+              <input id="server-url-input" type="text" placeholder="http://127.0.0.1:5000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" dir="ltr" />
+              <button type="button" onclick="savePreferences()" class="px-4 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">حفظ الإعدادات</button>
+            </div>
+            <hr class="border-slate-100" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">تصدير نسخة JSON</button>
+              <label data-admin-only class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                استعادة JSON
+                <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+              </label>
+              <button type="button" data-admin-only onclick="confirmClearAllData()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">مسح جميع البيانات</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logs -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+          <h3 class="font-bold text-sm text-slate-800">سجل الدخول والتعديلات (Logs)</h3>
+          <div id="logs-list" class="max-h-52 overflow-y-auto space-y-1.5 text-xs"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'voctech_tiaret_v3_real';
+    const TIARET_36_REAL = [{"id": "tiaret-1400", "code": "1400", "name": "مديرية التكوين والتعليم المهنيين تيارت", "nature": "مديرية التكوين و التعليم المهنيين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق الفريقو تيارت", "phone": "046222761", "fax": "042119975", "email": "dfep.tiaret@gmail.com", "area": 3705, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-1400", "permission": "edit"}, {"id": "tiaret-1409", "code": "1409", "name": "المعهد الوطني المتخصص في التكوين المهني تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق فرندة تيارت", "phone": "046219128", "fax": "046254822", "email": "insfp149@gmail.com", "area": 26964, "capTheory": 650, "capCurrent": 53, "boarding": "", "director": "", "specialties": "", "token": "TOK-1409", "permission": "edit"}, {"id": "tiaret-1426", "code": "1426", "name": "المعهد الوطني المتخصص في التكوين المهني السوقر", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "السوقر", "address": "حي رزاق الناصر بالسوقر", "phone": "040787891", "fax": "040787171", "email": "insfpsougueur@gmail.com", "area": 20000, "capTheory": 300, "capCurrent": 117, "boarding": "", "director": "", "specialties": "", "token": "TOK-1426", "permission": "edit"}, {"id": "tiaret-1412", "code": "1412", "name": "المعهد الوطني المتخصص في التكوين المهني", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي الإخوة قيطون، طريق الجزائر العاصمة تيارت", "phone": "046214277", "fax": "046214277", "email": "cfpatiaret4@gmail.com", "area": 11220, "capTheory": 300, "capCurrent": 318, "boarding": "", "director": "", "specialties": "", "token": "TOK-1412", "permission": "edit"}, {"id": "tiaret-1423", "code": "1423", "name": "المعهد الوطني المتخصص في التكوين المهني فرندة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العناصر طريق تيارت فرندة ولاية تيارت", "phone": "046302183", "fax": "046302183", "email": "insfpfrenda@gmail.com", "area": 16851, "capTheory": 300, "capCurrent": 268, "boarding": "", "director": "", "specialties": "", "token": "TOK-1423", "permission": "edit"}, {"id": "tiaret-1422", "code": "1422", "name": "المعهد الوطني المتخصص في التكوين المهني قصر الشلالة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الرشايقة قصر الشلالة ولاية تيارت", "phone": "", "fax": "", "email": "insfpkchellala@gmail.com", "area": 27059, "capTheory": 500, "capCurrent": 389, "boarding": "", "director": "", "specialties": "", "token": "TOK-1422", "permission": "edit"}, {"id": "tiaret-1421", "code": "1421", "name": "المعهد الوطني المتخصص في التكوين المهني حي السانية تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق السوقر السينيا تيارت", "phone": "046258012", "fax": "046258013", "email": "insfpzianebelkacem@gmail.com", "area": 21228.95, "capTheory": 500, "capCurrent": 376, "boarding": "", "director": "", "specialties": "", "token": "TOK-1421", "permission": "edit"}, {"id": "tiaret-1424", "code": "1424", "name": "مركز التكوين المهني و التمهين مدروسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدروسة", "address": "الطريق الوطني رقم 14 طريق فرندة مدروسة", "phone": "046325151", "fax": "046325153", "email": "cfpamedroussa@gmail.com", "area": 20000, "capTheory": 250, "capCurrent": 34, "boarding": "", "director": "", "specialties": "", "token": "TOK-1424", "permission": "edit"}, {"id": "tiaret-1417", "code": "1417", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الذهب", "address": "حي الافراح طريق أفلو عين الذهب", "phone": "046296139", "fax": "046296139", "email": "cfpaaindheb@gmail.com", "area": 13500, "capTheory": 200, "capCurrent": 91, "boarding": "", "director": "", "specialties": "", "token": "TOK-1417", "permission": "edit"}, {"id": "tiaret-1418", "code": "1418", "name": "مركز التكوين المهني والتمهين واد ليلي", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "وادي ليلي", "address": "شارع الاستقلال وادي ليلي", "phone": "046354129", "fax": "046354129", "email": "cfpaouedlili18@gmail.com", "area": 10615, "capTheory": 200, "capCurrent": 350, "boarding": "", "director": "", "specialties": "", "token": "TOK-1418", "permission": "edit"}, {"id": "tiaret-1419", "code": "1419", "name": "مركز التكوين المهني و التمهين سيدي حسني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "سيدي الحسني", "address": "حي 40 سكن سيدي الحسني", "phone": "046345130", "fax": "046345230", "email": "cfpasidihosni@gmail.com", "area": 15000, "capTheory": 300, "capCurrent": 33, "boarding": "", "director": "", "specialties": "", "token": "TOK-1419", "permission": "edit"}, {"id": "tiaret-1420", "code": "1420", "name": "مركز التكوين المهني و التمهين عين الحديد", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الحديد", "address": "حي طاهر شاوش محمد عين الحديد", "phone": "046300619", "fax": "", "email": "cfpaainhedid@gmail.com", "area": 21088.42, "capTheory": 300, "capCurrent": 173, "boarding": "", "director": "", "specialties": "", "token": "TOK-1420", "permission": "edit"}, {"id": "tiaret-1405", "code": "1405", "name": "مركز التكوين المهني و التمهين تيارت2", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي المنظر الجميل تيارت", "phone": "046243223", "fax": "046243279", "email": "cfpatiaret2@gmail.com", "area": 26944, "capTheory": 550, "capCurrent": 424, "boarding": "", "director": "", "specialties": "", "token": "TOK-1405", "permission": "edit"}, {"id": "tiaret-1425", "code": "1425", "name": "مركز التكوين المهني و التمهين توسنينة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "توسنينة", "address": "شارع المجاهد يماني عيسى بتوسنينة", "phone": "046282080", "fax": "046282080", "email": "cfpatousnina2020@gmail.com", "area": 5106, "capTheory": 250, "capCurrent": 3, "boarding": "", "director": "", "specialties": "", "token": "TOK-1425", "permission": "edit"}, {"id": "tiaret-1427", "code": "1427", "name": "مركز التكوين المهني و التمهين زمالة الأمير عبد القادر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "زمالة لأمير عبد القادر", "address": "شارع 01 نوفمر زمالة الامير عبد القادر", "phone": "046366777", "fax": "", "email": "cfpazmalet.aek@gmail.com", "area": 1000, "capTheory": 200, "capCurrent": 147, "boarding": "", "director": "", "specialties": "", "token": "TOK-1427", "permission": "edit"}, {"id": "tiaret-1428", "code": "1428", "name": "مركز التكوين المهني و التمهين مشرع الصفا", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مشرع الصفا", "address": "حي 05 جويلية شارع الشهيد سوداني أمحمد مشرع الصفا", "phone": "046317476", "fax": "", "email": "cfpamechraasfa@gmail.com", "area": 570.09, "capTheory": 200, "capCurrent": 90, "boarding": "", "director": "", "specialties": "", "token": "TOK-1428", "permission": "edit"}, {"id": "tiaret-1429", "code": "1429", "name": "مركز التكوين المهني و التمهين تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي كارمان تيارت", "phone": "046248231", "fax": "", "email": "cfpakarman@gmail.com", "area": 9908.34, "capTheory": 250, "capCurrent": 320, "boarding": "", "director": "", "specialties": "", "token": "TOK-1429", "permission": "edit"}, {"id": "tiaret-1415", "code": "1415", "name": "مركز التكوين المهني و التمهين حمادية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "الحمادية", "address": "طريق بوقارة حمادية", "phone": "046385171", "fax": "046385171", "email": "cfpahamadia15@gmail.com", "area": 7950, "capTheory": 200, "capCurrent": 42, "boarding": "", "director": "", "specialties": "", "token": "TOK-1415", "permission": "edit"}, {"id": "tiaret-1401", "code": "1401", "name": "مركز التكوين المهني و التمهين تيارت 1", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "نهج حمداني عدة تيارت", "phone": "046219129", "fax": "046219129", "email": "cfpatiaret1@gmail.com", "area": 26935, "capTheory": 550, "capCurrent": 335, "boarding": "", "director": "", "specialties": "", "token": "TOK-1401", "permission": "edit"}, {"id": "tiaret-1406", "code": "1406", "name": "مركز التكوين المهني و التمهين إناث تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 330 سكن تيارت", "phone": "046210191", "fax": "046210803", "email": "cfpatiaretfeminin@gmail.com", "area": 29098, "capTheory": 300, "capCurrent": 156, "boarding": "", "director": "", "specialties": "", "token": "TOK-1406", "permission": "edit"}, {"id": "tiaret-1411", "code": "1411", "name": "مركز التكوين المهني و التمهين الدحموني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "دحموني", "address": "وسط المدينة الدحموني", "phone": "046241431", "fax": "046241445", "email": "cfpadahmouni62@gmail.com", "area": 3540, "capTheory": 250, "capCurrent": 244, "boarding": "", "director": "", "specialties": "", "token": "TOK-1411", "permission": "edit"}, {"id": "tiaret-1408", "code": "1408", "name": "مركز التكوين المهني و التمهين رحوية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "رحوية", "address": "شارع بوختاش بوزيان رحوية", "phone": "046359319", "fax": "046359323", "email": "cfparahouia08@gmail.com", "area": 20346, "capTheory": 350, "capCurrent": 257, "boarding": "", "director": "", "specialties": "", "token": "TOK-1408", "permission": "edit"}, {"id": "tiaret-1407", "code": "1407", "name": "مركز التكوين المهني و التمهين مهدية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "طريق الناظورة مهدية", "phone": "046389539", "fax": "046389537", "email": "cfpamahdia07@gmail.com", "area": 16350, "capTheory": 300, "capCurrent": 307, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407", "permission": "edit"}, {"id": "tiaret-1403", "code": "1403", "name": "مركز التكوين المهني و التمهين السوقر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق عين بوشقيف ص ب 307 السوقر", "phone": "046297338", "fax": "046297005", "email": "cfpasougueur1@gmail.com", "area": 34280, "capTheory": 450, "capCurrent": 242, "boarding": "", "director": "", "specialties": "", "token": "TOK-1403", "permission": "edit"}, {"id": "tiaret-1402", "code": "1402", "name": "مركز التكوين المهني و التمهين قصر الشلالة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الجزائر العاصمة قصر الشلالة", "phone": "046364558", "fax": "046364788", "email": "cfpakchellala2@gmail.com", "area": 24285, "capTheory": 300, "capCurrent": 210, "boarding": "", "director": "", "specialties": "", "token": "TOK-1402", "permission": "edit"}, {"id": "tiaret-1404", "code": "1404", "name": "مركز التكوين المهني و التمهين فرندة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العباس و الحسين فرندة", "phone": "046306080", "fax": "046306076", "email": "cfpamezianemoh.frenda@gmail.com", "area": 22874, "capTheory": 450, "capCurrent": 228, "boarding": "", "director": "", "specialties": "", "token": "TOK-1404", "permission": "edit"}, {"id": "tiaret-1410", "code": "1410", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين كرمس", "address": "شارع عيساوي أحمد عين كرمس", "phone": "046290127", "fax": "046290128", "email": "cfpaainkermes@gmail.com", "area": 20095, "capTheory": 200, "capCurrent": 146, "boarding": "", "director": "", "specialties": "", "token": "TOK-1410", "permission": "edit"}, {"id": "tiaret-1413", "code": "1413", "name": "مركز التكوين المهني و التمهين السوقر 02", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق الفايجة سوقر", "phone": "040760355", "fax": "040760355", "email": "cfpasougueur2@gmail.com", "area": 13503.76, "capTheory": 300, "capCurrent": 229, "boarding": "", "director": "", "specialties": "", "token": "TOK-1413", "permission": "edit"}, {"id": "tiaret-1414", "code": "1414", "name": "مركز التكوين المهني و التمهين مدريسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدريسة", "address": "حي الرئيس هواري بومدين طريق السوقر مدريسة", "phone": "044877171", "fax": "", "email": "cfpamedrissa@gmail.com", "area": 10492, "capTheory": 300, "capCurrent": 122, "boarding": "", "director": "", "specialties": "", "token": "TOK-1414", "permission": "edit"}, {"id": "tiaret-1416", "code": "1416", "name": "مركز التكوين المهني و التمهين تخمارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تخمرت", "address": "حي سعدوني الهاشمي تخمارت", "phone": "046313196", "fax": "046313196", "email": "cfpatakhemaret@gmail.com", "area": 1473, "capTheory": 300, "capCurrent": 137, "boarding": "", "director": "", "specialties": "", "token": "TOK-1416", "permission": "edit"}, {"id": "tiaret-1407A1", "code": "1407A1", "name": "ملحقة مركز التكوين المهني و التمهين مهدية", "nature": "ملحقة مركز التكوين المهني والتمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "بلدية مهدية", "phone": "", "fax": "", "email": "cfpamahdia07@gmail.com", "area": 2924, "capTheory": 150, "capCurrent": 70, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407A1", "permission": "edit"}, {"id": "tiaret-PN102", "code": "PN102", "name": "مؤسسة التكوين المهني الخاصة الشروق", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع روسو رقم 21 تيارت", "phone": "0551454543", "fax": "", "email": "ecolechorouk14@gmail.com", "area": 157, "capTheory": 20, "capCurrent": 62, "boarding": "", "director": "", "specialties": "", "token": "TOK-PN102", "permission": "edit"}, {"id": "tiaret-PLNGJ", "code": "PLNGJ", "name": "مؤسسة التكوين المهني الخاصة ميكرو الفتح", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع العبادي محمد تيارت", "phone": "0799838983", "fax": "046205618", "email": "eurl.micro.elfeth@gmail.com", "area": 250, "capTheory": 20, "capCurrent": 31, "boarding": "", "director": "", "specialties": "", "token": "TOK-PLNGJ", "permission": "edit"}, {"id": "tiaret-PNSFF", "code": "PNSFF", "name": "مؤسسة التكوين المهني الخاصة تاقدمت", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 285 سكن رقم 387 تيارت", "phone": "0552207170", "fax": "", "email": "tagdemt.inf@gmail.com", "area": 310, "capTheory": 50, "capCurrent": 9, "boarding": "", "director": "", "specialties": "", "token": "TOK-PNSFF", "permission": "edit"}, {"id": "tiaret-POF7A", "code": "POF7A", "name": "مؤسسة التكوين المهني الخاصة إبن رستم", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي المنظر الجميل طريق عين قاسمة", "phone": "0797582509", "fax": "", "email": "abdelkari.dahou@yahoo.fr", "area": 0, "capTheory": 50, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-POF7A", "permission": "edit"}, {"id": "tiaret-14604", "code": "14604", "name": "المؤسسة الخاصة للتكوين المهني مجد العلوم", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "", "phone": "", "fax": "", "email": "", "area": 0, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-14604", "permission": "edit"}];
+
+    const WILAYAS_58 = [
+      '01 أدرار','02 الشلف','03 الأغواط','04 أم البواقي','05 باتنة','06 بجاية','07 بسكرة','08 بشار','09 البليدة','10 البويرة',
+      '11 تمنراست','12 تبسة','13 تلمسان','14 تيارت','15 تيزي وزو','16 الجزائر','17 الجلفة','18 جيجل','19 سطيف','20 سعيدة',
+      '21 سكيكدة','22 سيدي بلعباس','23 عنابة','24 قالمة','25 قسنطينة','26 المدية','27 مستغانم','28 المسيلة','29 معسكر','30 ورقلة',
+      '31 وهران','32 البيض','33 إليزي','34 برج بوعريريج','35 بومرداس','36 الطارف','37 تندوف','38 تيسمسيلت','39 الوادي','40 خنشلة',
+      '41 سوق أهراس','42 تيبازة','43 ميلة','44 عين الدفلى','45 النعامة','46 عين تموشنت','47 غرداية','48 غليزان','49 تيميمون','50 برج باجي مختار',
+      '51 أولاد جلال','52 بني عباس','53 إن صالح','54 إن قزام','55 تقرت','56 جانت','57 المغير','58 المنيعة'
+    ];
+
+    const I18N = {
+      ar: { dir: 'rtl', appTitle: 'المساعد الإداري الذكي' },
+      fr: { dir: 'ltr', appTitle: 'Assistant Administratif' },
+      en: { dir: 'ltr', appTitle: 'Smart Admin Assistant' }
+    };
+
+    function getCleanDefaultState() {
+      return {
+        users: [
+          { username: 'admin', password: '123456', role: 'admin', active: true }
+        ],
+        settings: {
+          orgHeader: 'مديرية التكوين والتعليم المهنيين لولاية تيارت',
+          apiKey: '',
+          serverUrl: 'http://127.0.0.1:5000'
+        },
+        institutions: JSON.parse(JSON.stringify(TIARET_36_REAL)),
+        staff: [],
+        archive: [],
+        notes: [],
+        logs: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length) return parsed;
+        }
+      } catch (e) {}
+      return getCleanDefaultState();
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let hoursChartInstance = null;
+    let statsChartInstance = null;
+    let ocrImageDataUrl = null;
+    let ocrImageMime = 'image/jpeg';
+    let pdfSelectedImages = [];
+    let batchMergedRows = [];
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function addLog(action) {
+      const who = currentUser ? currentUser.username : 'system';
+      state.logs.unshift({ time: new Date().toLocaleString('ar-DZ'), user: who, action });
+      if (state.logs.length > 80) state.logs.pop();
+      saveState();
+    }
+
+    function uid(p) { return p + '-' + Math.random().toString(36).slice(2, 8); }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function getInstName(id) {
+      const x = state.institutions.find(i => i.id === id);
+      return x ? x.name : 'غير محدد';
+    }
+    function isReadOnly() { return currentUser && currentUser.role === 'readonly'; }
+    function isAdmin() { return currentUser && currentUser.role === 'admin'; }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'error' ? 'bg-rose-600' : type === 'warning' ? 'bg-amber-600' : 'bg-teal-700';
+      el.className = `${cls} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    let confirmCb = null;
+    function openConfirm(title, msg, cb) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = msg;
+      confirmCb = cb;
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    document.getElementById('confirm-cancel').onclick = () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.remove('flex');
+      confirmCb = null;
+    };
+    document.getElementById('confirm-ok').onclick = () => {
+      if (confirmCb) confirmCb();
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.remove('flex');
+      confirmCb = null;
+    };
+
+    function openModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.getElementById('modal-close').onclick = closeModal;
+
+    function openMobileMenu() {
+      const items = [
+        ['dashboard','1. لوحة التحكم'], ['institutions','2. المؤسسات والروابط'], ['staff','3. الأساتذة والعمال'],
+        ['hours','4. الحجم الساعي'], ['archive','5. الأرشيف والمراسلات'], ['ocr','6. الماسح الضوئي OCR'],
+        ['math','7. التحليل الرياضي'], ['batch','8. تحليل الملفات الجماعي'], ['assistant','9. المساعد الذكي والصوتي'],
+        ['reports','10. التقرير الشامل'], ['pdftools','11. أدوات PDF والصور'], ['notes','12. دفتر الملاحظات'],
+        ['settings','13. الأمان والنسخ الاحتياطي']
+      ];
+      openModal('قائمة الوحدات', `
+        <div class="grid grid-cols-1 gap-1.5">
+          ${items.map(([id, label]) => `<button type="button" onclick="switchTab('${id}');closeModal();" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 hover:text-teal-800 text-sm font-medium">${label}</button>`).join('')}
+          <button type="button" onclick="closeModal();logout();" class="w-full text-center px-3.5 py-2.5 mt-2 rounded-xl bg-rose-50 text-rose-700 text-sm font-bold">تسجيل الخروج</button>
+        </div>
+      `);
+    }
+
+    // AUTH (Unit 15)
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const user = state.users.find(x => x.username === u && x.password === p && x.active !== false);
+      const err = document.getElementById('login-error');
+      if (!user) {
+        err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      currentUser = user;
+      addLog('تسجيل الدخول بنجاح');
+      document.getElementById('login-screen').classList.add('hidden');
+      const shell = document.getElementById('app-shell');
+      shell.classList.remove('hidden'); shell.classList.add('flex');
+      const roleLabel = user.role === 'admin' ? 'مدير النظام' : user.role === 'staff' ? 'موظف' : 'اطلاع فقط';
+      document.getElementById('sidebar-user-badge').textContent = `${user.username} (${roleLabel})`;
+      document.getElementById('mobile-user-badge').textContent = `${user.username} • ${roleLabel}`;
+      applyRoleVisibility();
+      renderAll();
+    });
+
+    function logout() {
+      addLog('تسجيل الخروج');
+      currentUser = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+    }
+
+    function applyRoleVisibility() {
+      document.querySelectorAll('[data-write-only]').forEach(el => {
+        el.style.display = isReadOnly() ? 'none' : '';
+      });
+      document.querySelectorAll('[data-admin-only]').forEach(el => {
+        el.style.display = isAdmin() ? '' : 'none';
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const t = document.getElementById('tab-' + tab);
+      if (t) t.classList.add('active');
+      document.querySelectorAll('#sidebar-nav .nav-item').forEach(btn => {
+        const a = btn.dataset.tab === tab;
+        btn.classList.toggle('active', a);
+        btn.classList.toggle('text-slate-300', !a);
+      });
+      renderAll();
+    }
+    document.querySelectorAll('#sidebar-nav .nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function applyLanguage(lang) {
+      const d = I18N[lang] || I18N.ar;
+      document.documentElement.dir = d.dir;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
+      });
+      document.getElementById('lang-select').value = lang;
+      document.getElementById('lang-select-mobile').value = lang;
+    }
+    document.getElementById('lang-select').onchange = e => applyLanguage(e.target.value);
+    document.getElementById('lang-select-mobile').onchange = e => applyLanguage(e.target.value);
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ الرابط'); }
+      catch (e) { showToast('تعذر النسخ', 'warning'); }
+      ta.remove();
+    }
+
+    function populateSelectors() {
+      const wf = document.getElementById('inst-wilaya-filter');
+      if (wf.options.length <= 1) {
+        WILAYAS_58.forEach(w => {
+          const o = document.createElement('option'); o.value = w; o.textContent = w; wf.appendChild(o);
+        });
+      }
+      ['staff-inst-filter','hours-inst-filter','report-inst-select','note-inst'].forEach(id => {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = id === 'report-inst-select' ? '' : `<option value="">${id === 'note-inst' ? 'عامة' : 'كل المؤسسات'}</option>`;
+        state.institutions.forEach(i => {
+          const o = document.createElement('option'); o.value = i.id; o.textContent = `${i.name} (${i.code})`; sel.appendChild(o);
+        });
+        if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+      });
+    }
+
+    function seedTiaret36() {
+      if (isReadOnly()) return;
+      openConfirm('استعادة المؤسسات الـ 36 الحقيقية لولاية تيارت', 'سيتم استرجاع بيانات المؤسسات الـ 36 الحقيقية المستوردة من ملف إكسل ولاية تيارت.', () => {
+        let added = 0;
+        TIARET_36_REAL.forEach(item => {
+          if (!state.institutions.some(i => i.code === item.code)) {
+            state.institutions.push(JSON.parse(JSON.stringify(item)));
+            added++;
+          }
+        });
+        addLog(`إضافة/استعادة ${added} مؤسسة حقيقية لولاية تيارت`);
+        saveState(); renderAll(); showToast(`تمت إضافة ${added} مؤسسة حقيقية لولاية تيارت`);
+      });
+    }
+
+    function detectDuplicateStaff() {
+      const counts = {};
+      state.staff.forEach(s => {
+        const k = (s.name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        if (k) counts[k] = (counts[k] || 0) + 1;
+      });
+      return Object.entries(counts).filter(([, c]) => c > 1).map(([name, count]) => ({ name, count }));
+    }
+
+    function renderDashboard() {
+      const req = state.staff.reduce((a, s) => a + Number(s.requiredHours || 0), 0);
+      const comp = state.staff.reduce((a, s) => a + Number(s.completedHours || 0), 0);
+      const diff = comp - req;
+      const dups = detectDuplicateStaff();
+
+      document.getElementById('kpi-grid').innerHTML = [
+        ['المؤسسات المسجلة', state.institutions.length, 'ولاية تيارت / 58 ولاية', 'text-teal-700'],
+        ['الأساتذة والعمال', state.staff.length, dups.length ? `${dups.length} مكرر` : 'بدون تكرار', 'text-slate-900'],
+        ['الحجم الساعي', `${comp}/${req}`, diff >= 0 ? `فائض +${diff} س` : `نقص ${diff} س`, diff >= 0 ? 'text-emerald-700' : 'text-rose-700'],
+        ['الأرشيف والملاحظات', state.archive.length, `${state.notes.filter(n => !n.done).length} مهام متابعة`, 'text-indigo-700']
+      ].map(([l,v,s,c]) => `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="text-xs text-slate-500">${l}</div><div class="text-2xl font-bold ${c} mt-1">${v}</div><div class="text-[11px] text-slate-500 mt-1">${s}</div></div>`).join('');
+
+      const alerts = [];
+      if (dups.length) alerts.push(`<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-2 text-xs">تنبيه تكرار أسماء: ${escapeHtml(dups.map(d => d.name).join('، '))}</div>`);
+      document.getElementById('dashboard-alerts').innerHTML = alerts.join('');
+
+      const ctx = document.getElementById('hours-chart');
+      if (ctx && typeof Chart !== 'undefined') {
+        const subset = state.institutions.slice(0, 12);
+        const labels = subset.length ? subset.map(i => i.code) : ['لا توجد بيانات'];
+        const reqData = subset.length ? subset.map(i => state.staff.filter(s => s.instId === i.id).reduce((a,s) => a + Number(s.requiredHours||0), 0)) : [0];
+        const compData = subset.length ? subset.map(i => state.staff.filter(s => s.instId === i.id).reduce((a,s) => a + Number(s.completedHours||0), 0)) : [0];
+        if (hoursChartInstance) hoursChartInstance.destroy();
+        hoursChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets: [
+            { label: 'المطلوب', data: reqData, backgroundColor: '#94a3b8', borderRadius: 5 },
+            { label: 'المنجز', data: compData, backgroundColor: '#0f766e', borderRadius: 5 }
+          ]},
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      document.getElementById('dashboard-recent').innerHTML = state.logs.slice(0, 8).map(l => `
+        <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-semibold text-slate-800">${escapeHtml(l.action)}</div>
+          <div class="text-[10px] text-slate-400">${escapeHtml(l.user)} • ${escapeHtml(l.time)}</div>
+        </div>
+      `).join('') || '<div class="text-slate-400">لا توجد عمليات مسجلة بعد.</div>';
+    }
+
+    function renderInstitutions() {
+      const q = (document.getElementById('inst-search').value || '').trim().toLowerCase();
+      const wf = document.getElementById('inst-wilaya-filter').value;
+      const list = state.institutions.filter(i => (!q || [i.name,i.code,i.director,i.wilaya,i.specialties].join(' ').toLowerCase().includes(q)) && (!wf || i.wilaya === wf));
+      document.getElementById('institutions-list').innerHTML = list.length ? list.map(inst => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-sm">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <span class="text-[11px] font-mono bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(inst.code)}</span>
+              <span class="text-[11px] mr-1 px-2 py-0.5 rounded-full ${inst.permission === 'edit' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${inst.permission === 'edit' ? 'تعديل' : 'قراءة فقط'}</span>
+              <h3 class="font-bold text-slate-900 mt-1 text-sm">${escapeHtml(inst.name)}</h3>
+              <p class="text-xs text-slate-500">${escapeHtml(inst.commune ? inst.commune + ' — ' : '')}${escapeHtml(inst.wilaya)} • ${escapeHtml(inst.nature || 'مؤسسة تكوينية')}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${inst.phone ? '📞 ' + escapeHtml(inst.phone) + ' &nbsp;' : ''}${inst.email ? '✉️ ' + escapeHtml(inst.email) : ''}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${inst.capTheory ? 'السعة النظرية: ' + escapeHtml(inst.capTheory) + ' &nbsp;|&nbsp; الحالية: ' + escapeHtml(inst.capCurrent || 0) : ''}${inst.area ? ' &nbsp;|&nbsp; المساحة: ' + escapeHtml(inst.area) + ' م²' : ''}</p>
+            </div>
+            ${isReadOnly() ? '' : `<div class="flex gap-1"><button type="button" onclick="openInstitutionModal('${inst.id}')" class="px-2 py-1 text-xs border rounded-lg">تعديل</button><button type="button" onclick="deleteInstitution('${inst.id}')" class="px-2 py-1 text-xs text-rose-600 border border-rose-200 rounded-lg">حذف</button></div>`}
+          </div>
+          <div class="flex justify-between text-xs pt-1 border-t border-slate-100">
+            <span class="text-slate-500">${state.staff.filter(s => s.instId === inst.id).length} أساتذة</span>
+            <button type="button" onclick="copyTextFallback('https://local-termux.server/portal?token=${inst.token}')" class="text-teal-700 font-semibold">نسخ رابط المؤسسة</button>
+          </div>
+        </div>
+      `).join('') : '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">لا توجد مؤسسات بعد. اضغط "+ هيكل 36 مؤسسة فارغة" أو "+ إضافة مؤسسة".</div>';
+    }
+
+    function openInstitutionModal(id = null) {
+      if (isReadOnly()) return;
+      const inst = id ? state.institutions.find(i => i.id === id) : null;
+      const opts = WILAYAS_58.map(w => `<option value="${w}" ${(inst ? inst.wilaya : '14 تيارت') === w ? 'selected' : ''}>${w}</option>`).join('');
+      openModal(inst ? 'تعديل مؤسسة' : 'إضافة مؤسسة جديدة', `
+        <form id="inst-form" class="space-y-3">
+          <input name="name" required placeholder="اسم المؤسسة" value="${escapeHtml(inst?.name || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input name="code" required placeholder="الرمز CFPA-14-01" value="${escapeHtml(inst?.code || 'CFPA-14-')}" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select name="wilaya" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${opts}</select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input name="director" placeholder="اسم المدير" value="${escapeHtml(inst?.director || '')}" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select name="permission" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="edit" ${inst?.permission !== 'read' ? 'selected' : ''}>تعديل</option>
+              <option value="read" ${inst?.permission === 'read' ? 'selected' : ''}>قراءة فقط</option>
+            </select>
+          </div>
+          <textarea name="specialties" rows="2" placeholder="التخصصات المتاحة..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(inst?.specialties || '')}</textarea>
+          <button type="submit" class="w-full py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">حفظ</button>
+        </form>
+      `);
+      document.getElementById('inst-form').onsubmit = e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (inst) {
+          Object.assign(inst, { name: fd.get('name').trim(), code: fd.get('code').trim(), wilaya: fd.get('wilaya'), director: fd.get('director').trim(), permission: fd.get('permission'), specialties: fd.get('specialties').trim() });
+          addLog(`تعديل مؤسسة: ${inst.name}`);
+        } else {
+          state.institutions.push({ id: uid('inst'), name: fd.get('name').trim(), code: fd.get('code').trim(), wilaya: fd.get('wilaya'), director: fd.get('director').trim(), permission: fd.get('permission'), specialties: fd.get('specialties').trim(), token: 'TOK-' + Math.random().toString(36).slice(2,8).toUpperCase() });
+          addLog(`إضافة مؤسسة: ${fd.get('name').trim()}`);
+        }
+        saveState(); closeModal(); renderAll(); showToast('تم الحفظ');
+      };
+    }
+
+    function deleteInstitution(id) {
+      openConfirm('حذف مؤسسة', 'تأكيد حذف هذه المؤسسة؟', () => {
+        const inst = state.institutions.find(i => i.id === id);
+        state.institutions = state.institutions.filter(i => i.id !== id);
+        addLog(`حذف مؤسسة: ${inst ? inst.name : id}`);
+        saveState(); renderAll();
+      });
+    }
+
+    function renderStaff() {
+      const q = (document.getElementById('staff-search').value || '').trim().toLowerCase();
+      const fi = document.getElementById('staff-inst-filter').value;
+      const dups = new Set(detectDuplicateStaff().map(d => d.name));
+      const warn = document.getElementById('duplicate-warning');
+      if (dups.size) { warn.className = 'bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 text-xs'; warn.textContent = `أسماء مكررة مكتشفة: ${Array.from(dups).join('، ')}`; }
+      else warn.className = 'hidden';
+
+      const list = state.staff.filter(s => (!q || [s.name,s.role,s.specialty].join(' ').toLowerCase().includes(q)) && (!fi || s.instId === fi));
+      document.getElementById('staff-table-body').innerHTML = list.length ? list.map(s => {
+        const dup = dups.has((s.name||'').trim().replace(/\s+/g,' ').toLowerCase());
+        return `<tr class="${dup ? 'bg-amber-50/70' : ''}">
+          <td class="p-3 font-medium">${escapeHtml(s.name)} ${dup ? '<span class="text-[10px] bg-amber-200 px-1.5 py-0.5 rounded">مكرر</span>' : ''}</td>
+          <td class="p-3 text-xs text-slate-600">${escapeHtml(s.role)}</td>
+          <td class="p-3 text-xs text-slate-600">${escapeHtml(s.specialty)}</td>
+          <td class="p-3 text-xs text-slate-600">${escapeHtml(getInstName(s.instId))}</td>
+          <td class="p-3 font-mono text-xs">${s.completedHours}/${s.requiredHours}</td>
+          <td class="p-3 text-center whitespace-nowrap">${isReadOnly() ? '—' : `<button type="button" onclick="openStaffModal('${s.id}')" class="px-2 py-1 text-xs border rounded-lg">تعديل</button> <button type="button" onclick="deleteStaff('${s.id}')" class="px-2 py-1 text-xs text-rose-600">حذف</button>`}</td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="6" class="p-6 text-center text-slate-400 text-sm">قاعدة الأساتذة فارغة. اضغط "+ إضافة موظف" أو "استيراد CSV".</td></tr>';
+    }
+
+    function openStaffModal(id = null) {
+      if (isReadOnly()) return;
+      const s = id ? state.staff.find(x => x.id === id) : null;
+      const opts = state.institutions.map(i => `<option value="${i.id}" ${s?.instId === i.id ? 'selected' : ''}>${escapeHtml(i.name)}</option>`).join('');
+      openModal(s ? 'تعديل موظف' : 'إضافة أستاذ / عامل', `
+        <form id="staff-form" class="space-y-3">
+          <input name="name" required placeholder="الاسم الكامل" value="${escapeHtml(s?.name || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input name="role" required placeholder="الرتبة" value="${escapeHtml(s?.role || 'أستاذ متخصص')}" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input name="specialty" required placeholder="التخصص" value="${escapeHtml(s?.specialty || '')}" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <select name="instId" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="">بدون مؤسسة</option>${opts}</select>
+          <div class="grid grid-cols-2 gap-2">
+            <input name="requiredHours" type="number" min="0" value="${s?.requiredHours ?? 18}" placeholder="الساعات المطلوبة" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input name="completedHours" type="number" min="0" value="${s?.completedHours ?? 0}" placeholder="الساعات المنجزة" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">حفظ</button>
+        </form>
+      `);
+      document.getElementById('staff-form').onsubmit = e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const obj = { name: fd.get('name').trim(), role: fd.get('role').trim(), specialty: fd.get('specialty').trim(), instId: fd.get('instId'), requiredHours: Number(fd.get('requiredHours'))||0, completedHours: Number(fd.get('completedHours'))||0 };
+        if (s) { Object.assign(s, obj); addLog(`تعديل موظف: ${obj.name}`); }
+        else { state.staff.push({ id: uid('st'), ...obj }); addLog(`إضافة موظف: ${obj.name}`); }
+        saveState(); closeModal(); renderAll(); showToast('تم الحفظ');
+      };
+    }
+
+    function deleteStaff(id) {
+      openConfirm('حذف موظف', 'تأكيد حذف هذا السجل؟', () => {
+        state.staff = state.staff.filter(s => s.id !== id);
+        addLog('حذف موظف'); saveState(); renderAll();
+      });
+    }
+
+    function exportStaffCSV() {
+      const rows = [['الاسم','الرتبة','التخصص','المؤسسة','المطلوب','المنجز'], ...state.staff.map(s => [s.name, s.role, s.specialty, getInstName(s.instId), s.requiredHours, s.completedHours])];
+      downloadBlob('\uFEFF' + rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'), 'الأساتذة_والعمال.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function importStaffCSV(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const lines = String(r.result).replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+        let added = 0;
+        lines.slice(1).forEach(line => {
+          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+          if (cols[0]) {
+            state.staff.push({ id: uid('st'), name: cols[0], role: cols[1] || 'أستاذ', specialty: cols[2] || '', instId: '', requiredHours: Number(cols[4]) || 18, completedHours: Number(cols[5]) || 0 });
+            added++;
+          }
+        });
+        addLog(`استيراد ${added} موظف من CSV`);
+        saveState(); renderAll(); showToast(`تم استيراد ${added} سجل`);
+      };
+      r.readAsText(file);
+    }
+
+    function updateCompletedHours(id, val) {
+      const s = state.staff.find(x => x.id === id); if (!s) return;
+      s.completedHours = Math.max(0, Number(val) || 0);
+      addLog(`تحديث ساعات الأستاذ: ${s.name}`); saveState(); renderAll();
+    }
+
+    function renderHours() {
+      const fi = document.getElementById('hours-inst-filter').value;
+      const list = state.staff.filter(s => !fi || s.instId === fi);
+      const req = list.reduce((a,s) => a + Number(s.requiredHours||0), 0);
+      const comp = list.reduce((a,s) => a + Number(s.completedHours||0), 0);
+      const diff = comp - req;
+      document.getElementById('hours-summary-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border p-4"><div class="text-xs text-slate-500">المطلوب</div><div class="text-2xl font-bold">${req} س</div></div>
+        <div class="bg-white rounded-2xl border p-4"><div class="text-xs text-slate-500">المنجز</div><div class="text-2xl font-bold text-teal-700">${comp} س</div></div>
+        <div class="bg-white rounded-2xl border p-4"><div class="text-xs text-slate-500">الصافي</div><div class="text-2xl font-bold ${diff>=0?'text-emerald-700':'text-rose-700'}">${diff>0?'+':''}${diff} س</div></div>`;
+      document.getElementById('hours-table-body').innerHTML = list.map(s => {
+        const d = Number(s.completedHours) - Number(s.requiredHours);
+        return `<tr>
+          <td class="p-3 font-medium">${escapeHtml(s.name)}</td><td class="p-3 text-xs">${escapeHtml(getInstName(s.instId))}</td><td class="p-3 text-xs">${escapeHtml(s.specialty)}</td>
+          <td class="p-3 text-center font-mono">${s.requiredHours}</td>
+          <td class="p-3 text-center"><input type="number" min="0" value="${s.completedHours}" ${isReadOnly()?'disabled':''} onchange="updateCompletedHours('${s.id}', this.value)" class="w-16 px-1 py-1 border rounded-lg text-center text-xs font-mono" /></td>
+          <td class="p-3 text-center font-mono font-bold ${d<0?'text-rose-700':d>0?'text-amber-700':'text-emerald-700'}">${d>0?'+':''}${d}</td>
+          <td class="p-3 text-center text-xs">${d>0?'فائض':d<0?'نقص':'متوازن'}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد بيانات ساعات بعد.</td></tr>';
+    }
+
+    function renderArchive() {
+      const q = (document.getElementById('archive-search').value || '').trim().toLowerCase();
+      const tf = document.getElementById('archive-type-filter').value;
+      const list = state.archive.filter(a => (!q || [a.number,a.date,a.subject,a.notes,a.type].join(' ').toLowerCase().includes(q)) && (!tf || a.type === tf));
+      document.getElementById('archive-list').innerHTML = list.length ? list.map(a => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-500"><span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 font-bold ml-1">${escapeHtml(a.type)}</span> رقم: ${escapeHtml(a.number)} • ${escapeHtml(a.date)} • ${escapeHtml(getInstName(a.instId))}</div>
+            <h4 class="font-bold text-sm mt-1">${escapeHtml(a.subject)}</h4>
+            <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(a.notes)}</p>
+          </div>
+          ${isReadOnly() ? '' : `<button type="button" onclick="deleteArchive('${a.id}')" class="text-xs text-rose-600 self-start">حذف</button>`}
+        </div>
+      `).join('') : '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">الأرشيف فارغ حالياً.</div>';
+    }
+
+    function openArchiveModal(prefill = {}) {
+      const opts = state.institutions.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
+      openModal('أرشفة وثيقة', `
+        <form id="arch-form" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <input name="number" required value="${escapeHtml(prefill.number || '2026/')}" placeholder="رقم الوثيقة" class="px-3 py-2 rounded-xl border text-sm" />
+            <select name="type" class="px-3 py-2 rounded-xl border text-sm bg-white"><option>صادر</option><option>وارد</option><option>قرار</option><option>محضر</option><option>تقرير</option></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input name="date" type="date" required value="${escapeHtml(prefill.date || new Date().toISOString().slice(0,10))}" class="px-3 py-2 rounded-xl border text-sm" />
+            <select name="instId" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="">عام</option>${opts}</select>
+          </div>
+          <input name="subject" required value="${escapeHtml(prefill.subject || '')}" placeholder="الموضوع" class="w-full px-3 py-2 rounded-xl border text-sm" />
+          <textarea name="notes" rows="2" placeholder="ملخص / كلمات مفتاحية" class="w-full px-3 py-2 rounded-xl border text-sm">${escapeHtml(prefill.notes || '')}</textarea>
+          <button type="submit" class="w-full py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">حفظ في الأرشيف</button>
+        </form>
+      `);
+      document.getElementById('arch-form').onsubmit = e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.archive.unshift({ id: uid('ar'), number: fd.get('number').trim(), type: fd.get('type'), date: fd.get('date'), instId: fd.get('instId'), subject: fd.get('subject').trim(), notes: fd.get('notes').trim() });
+        addLog(`أرشفة وثيقة: ${fd.get('number')}`); saveState(); closeModal(); renderAll(); showToast('تمت الأرشفة');
+      };
+    }
+
+    function deleteArchive(id) {
+      openConfirm('حذف وثيقة', 'حذف هذه الوثيقة من الأرشيف؟', () => {
+        state.archive = state.archive.filter(a => a.id !== id);
+        addLog('حذف وثيقة'); saveState(); renderAll();
+      });
+    }
+
+    function openLetterGenerator() {
+      const opts = state.institutions.map(i => `<option value="${i.id}">${escapeHtml(i.name)}</option>`).join('');
+      openModal('مولّد المراسلات الرسمية', `
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="lg-inst" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="">عام</option>${opts}</select>
+            <input id="lg-ref" value="2026/" class="px-3 py-2 rounded-xl border text-sm" placeholder="الرقم" />
+          </div>
+          <input id="lg-subj" placeholder="الموضوع" class="w-full px-3 py-2 rounded-xl border text-sm" />
+          <textarea id="lg-body" rows="7" class="w-full px-3 py-2 rounded-xl border text-sm leading-relaxed">الجمهورية الجزائرية الديمقراطية الشعبية
+وزارة التكوين والتعليم المهنيين
+${escapeHtml(state.settings.orgHeader)}
+
+الموضوع: 
+
+يشرفني أن أراسلكم بخصوص...
+
+تقبلوا فائق الاحترام والتقدير.</textarea>
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="downloadBlob('\uFEFF'+document.getElementById('lg-body').value,'مراسلة_رسمية.doc','application/msword')" class="px-3 py-2 rounded-xl border text-xs font-bold">تنزيل Word</button>
+            <button type="button" onclick="saveLetterToArchive()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">حفظ في الأرشيف</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveLetterToArchive() {
+      state.archive.unshift({ id: uid('ar'), number: document.getElementById('lg-ref').value.trim(), type: 'صادر', date: new Date().toISOString().slice(0,10), instId: document.getElementById('lg-inst').value, subject: document.getElementById('lg-subj').value.trim() || 'مراسلة رسمية', notes: document.getElementById('lg-body').value.slice(0,200) });
+      addLog('إنشاء وحفظ مراسلة رسمية'); saveState(); closeModal(); renderAll(); showToast('تم الحفظ في الأرشيف');
+    }
+
+    // OCR (Unit 6)
+    function handleOcrFile(e) {
+      const file = e.target.files[0]; if (!file) return;
+      ocrImageMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = () => {
+        ocrImageDataUrl = reader.result;
+        document.getElementById('ocr-preview-box').innerHTML = `<img src="${ocrImageDataUrl}" class="max-h-56 rounded-lg object-contain" alt="معاينة الوثيقة" />`;
+        document.getElementById('ocr-status').textContent = 'الصورة جاهزة. اضغط استخراج النص.';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runOcrExtraction() {
+      const status = document.getElementById('ocr-status');
+      if (!ocrImageDataUrl) { showToast('اختر صورة أولاً', 'warning'); return; }
+      const key = (state.settings.apiKey || '').trim();
+      if (!key) {
+        status.textContent = 'للقراءة التلقائية من الصورة، أضف مفتاح Gemini API في تبويب الأمان والإعدادات (أو الصق النص يدوياً في المربع المقابل).';
+        showToast('أضف مفتاح Gemini API في الإعدادات لتفعيل OCR التلقائي', 'warning');
+        return;
+      }
+      status.textContent = 'جارٍ قراءة النص من الوثيقة...';
+      try {
+        const b64 = ocrImageDataUrl.split(',')[1];
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Extract all Arabic, French, and English text verbatim from this document image.' }, { inline_data: { mime_type: ocrImageMime, data: b64 } }] }] })
+        });
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        document.getElementById('ocr-text-output').value = txt;
+        status.textContent = txt ? 'تم استخراج النص بنجاح!' : 'لم يتم العثور على نص واضح.';
+      } catch (err) {
+        status.textContent = 'تعذر الاتصال بخدمة OCR. تحقق من الإنترنت ومفتاح API.';
+      }
+    }
+
+    function parseAndSendOcrToArchive() {
+      const txt = document.getElementById('ocr-text-output').value.trim();
+      if (!txt) { showToast('النص فارغ', 'warning'); return; }
+      const dateMatch = txt.match(/\b(20\d{2}[-/]\d{1,2}[-/]\d{1,2})\b/);
+      const numMatch = txt.match(/(?:رقم|N°|No)[:\s]*([0-9\/\-]+)/i);
+      openArchiveModal({ number: numMatch ? numMatch[1] : '2026/', date: dateMatch ? dateMatch[1].replace(/\//g,'-') : new Date().toISOString().slice(0,10), subject: txt.split('\n')[0].slice(0,80), notes: txt.slice(0,220) });
+    }
+
+    // MATH & STATS (Unit 8)
+    function solveMathExpr() {
+      const raw = document.getElementById('math-expr').value.trim();
+      const out = document.getElementById('math-result');
+      if (!raw || !/^[0-9+\-*/().\s^%]+$/.test(raw)) {
+        out.textContent = 'أدخل عملية رياضية صالحة (أرقام و + - * / ^ فقط).';
+        return;
+      }
+      try {
+        const val = Function('"use strict";return (' + raw.replace(/\^/g,'**') + ')')();
+        out.textContent = `النتيجة: ${Number.isFinite(val) ? Number(val.toFixed(6)) : 'غير معرف'}`;
+      } catch (e) { out.textContent = 'صيغة غير صحيحة.'; }
+    }
+    function solveLinearEq() {
+      const a = Number(document.getElementById('eq-a').value);
+      const b = Number(document.getElementById('eq-b').value);
+      const c = Number(document.getElementById('eq-c').value);
+      const out = document.getElementById('eq-result');
+      if (!a) { out.textContent = 'قيمة a يجب أن لا تساوي الصفر.'; return; }
+      out.textContent = `الحل: x = ${Number(((c - b) / a).toFixed(6))}`;
+    }
+    function renderMathStats() {
+      const hrs = state.staff.map(s => Number(s.completedHours || 0));
+      const n = hrs.length;
+      const mean = n ? hrs.reduce((a,b)=>a+b,0)/n : 0;
+      const variance = n ? hrs.reduce((a,b)=>a+(b-mean)**2,0)/n : 0;
+      const std = Math.sqrt(variance);
+      const def = state.staff.reduce((a,s) => a + Math.max(0, Number(s.requiredHours||0)-Number(s.completedHours||0)), 0);
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50"><div class="text-[11px] text-slate-500">المتوسط</div><div class="font-bold text-teal-700">${mean.toFixed(1)} س</div></div>
+        <div class="p-3 rounded-xl bg-slate-50"><div class="text-[11px] text-slate-500">الانحراف المعياري</div><div class="font-bold">${std.toFixed(1)}</div></div>
+        <div class="p-3 rounded-xl bg-slate-50"><div class="text-[11px] text-slate-500">إجمالي النقص</div><div class="font-bold text-rose-700">${def} س</div></div>
+        <div class="p-3 rounded-xl bg-slate-50"><div class="text-[11px] text-slate-500">أستاذ إضافي مقترح</div><div class="font-bold text-slate-800">${Math.ceil(def/18)}</div></div>`;
+
+      const ctx = document.getElementById('stats-chart');
+      if (ctx && typeof Chart !== 'undefined') {
+        const specMap = {};
+        state.staff.forEach(s => { const sp = s.specialty || 'غير محدد'; specMap[sp] = (specMap[sp] || 0) + Number(s.completedHours||0); });
+        const keys = Object.keys(specMap);
+        if (statsChartInstance) statsChartInstance.destroy();
+        statsChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: { labels: keys.length ? keys : ['فارغ'], datasets: [{ data: keys.length ? Object.values(specMap) : [1], backgroundColor: ['#0f766e','#0284c7','#f59e0b','#6366f1','#ef4444','#64748b'] }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+      }
+    }
+
+    // BATCH ANALYSIS (Unit 9)
+    async function analyzeBatchFiles(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      batchMergedRows = [];
+      const seen = {};
+      for (const f of files) {
+        const txt = await f.text();
+        txt.replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+          const name = line.split(',')[0].replace(/^"|"$/g,'').trim();
+          if (!name) return;
+          batchMergedRows.push({ file: f.name, line: name });
+          seen[name] = (seen[name] || 0) + 1;
+        });
+      }
+      const dups = Object.entries(seen).filter(([,c]) => c > 1);
+      document.getElementById('batch-summary').innerHTML = `تم تحليل <strong>${files.length}</strong> ملف • إجمالي السطور: <strong>${batchMergedRows.length}</strong> • التكرارات المكتشفة: <strong>${dups.length}</strong>`;
+      document.getElementById('batch-results').innerHTML = dups.slice(0, 40).map(([k,c]) => `<div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-xs flex justify-between"><span>${escapeHtml(k)}</span><strong>تكرر ${c} مرات</strong></div>`).join('') || '<div class="text-xs text-emerald-700">لا توجد تكرارات عبر الملفات المرفوعة.</div>';
+      document.getElementById('batch-export-btn').classList.remove('hidden');
+    }
+    function exportBatchResultCSV() {
+      const rows = [['المصدر','المحتوى'], ...batchMergedRows.map(r => [r.file, r.line])];
+      downloadBlob('\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), 'نتائج_التحليل_الجماعي.csv', 'text/csv;charset=utf-8;');
+    }
+
+    // ASSISTANT & VOICE (Unit 10)
+    function startVoiceInput(targetInputId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('ميزة الإدخال الصوتي غير مدعومة في هذا المتصفح/العارض.', 'warning'); return; }
+      const rec = new SR();
+      rec.lang = document.documentElement.lang === 'fr' ? 'fr-FR' : document.documentElement.lang === 'en' ? 'en-US' : 'ar-DZ';
+      rec.onresult = ev => { document.getElementById(targetInputId).value = ev.results[0][0].transcript; showToast('تم التقاط الصوت'); };
+      rec.onerror = () => showToast('تعذر التقاط الصوت', 'warning');
+      rec.start();
+      showToast('تحدث الآن...');
+    }
+
+    function speakText(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ar-SA';
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('assistant-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('assistant-input');
+      const q = input.value.trim(); if (!q) return;
+      input.value = '';
+      appendChat('user', q);
+      const reply = await buildAssistantReply(q);
+      appendChat('bot', reply);
+    };
+
+    function appendChat(who, text) {
+      const box = document.getElementById('assistant-chat');
+      const div = document.createElement('div');
+      if (who === 'user') {
+        div.className = 'bg-white border border-slate-200 text-slate-900 text-xs p-2.5 rounded-2xl max-w-[85%] mr-auto';
+        div.textContent = text;
+      } else {
+        div.className = 'bg-teal-700 text-white text-xs p-3 rounded-2xl max-w-[85%] flex flex-col gap-1.5';
+        div.innerHTML = `<div>${escapeHtml(text)}</div><button type="button" class="self-end text-[10px] underline opacity-90" onclick="speakText(${JSON.stringify(text)})">🔊 قراءة صوتية</button>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function buildAssistantReply(q) {
+      const ql = q.toLowerCase();
+      if (ql.includes('مؤسس') || ql.includes('inst')) return `عدد المؤسسات المسجلة حالياً هو ${state.institutions.length} مؤسسة.`;
+      if (ql.includes('نقص') || ql.includes('ساع')) {
+        const def = state.staff.filter(s => Number(s.completedHours) < Number(s.requiredHours));
+        return def.length ? `يوجد ${def.length} أساتذة لديهم نقص في الحجم الساعي: ${def.map(s=>s.name).join('، ')}.` : 'لا يوجد نقص في الحجم الساعي حالياً.';
+      }
+      if (ql.includes('مكرر') || ql.includes('تكرار')) {
+        const dups = detectDuplicateStaff();
+        return dups.length ? `الأسماء المكررة المكتشفة: ${dups.map(d=>d.name).join('، ')}.` : 'لا توجد أسماء مكررة في قاعدة البيانات.';
+      }
+      if (ql.includes('أرشيف') || ql.includes('مراسل')) return `عدد الوثائق المؤرشفة حالياً: ${state.archive.length} وثيقة.`;
+      const key = (state.settings.apiKey || '').trim();
+      if (key) {
+        try {
+          const ctx = `المؤسسات:${state.institutions.length}، الأساتذة:${state.staff.length}، الأرشيف:${state.archive.length}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `أجب بإيجاز كمساعد إداري جزائري للتكوين المهني. حالة البيانات: (${ctx}). السؤال: ${q}` }] }] })
+          });
+          const data = await res.json();
+          const t = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (t) return t;
+        } catch (err) {}
+      }
+      return `ملخص سريع: ${state.institutions.length} مؤسسة، ${state.staff.length} أستاذ/عامل، ${state.archive.length} وثيقة مؤرشفة، و${state.notes.filter(n=>!n.done).length} مهام قيد المتابعة.`;
+    }
+
+    // COMPREHENSIVE REPORT (Unit 11)
+    function renderComprehensiveReport() {
+      const instId = document.getElementById('report-inst-select').value;
+      const month = document.getElementById('report-month-input').value;
+      const out = document.getElementById('comprehensive-report-output');
+      const inst = state.institutions.find(i => i.id === instId);
+      if (!inst) { out.innerHTML = '<div class="text-sm text-slate-400">أضف مؤسسة أولاً لتوليد التقرير الشامل.</div>'; return; }
+      const staff = state.staff.filter(s => s.instId === inst.id);
+      const docs = state.archive.filter(a => a.instId === inst.id && (!month || (a.date||'').startsWith(month)));
+      const notes = state.notes.filter(n => n.instId === inst.id);
+      out.innerHTML = `
+        <div class="border-b pb-3"><div class="text-xs text-teal-700 font-bold">${escapeHtml(state.settings.orgHeader)}</div><h3 class="text-lg font-bold mt-1">التقرير الشامل: ${escapeHtml(inst.name)}</h3><div class="text-xs text-slate-500">الفترة: ${escapeHtml(month)} • الرمز: ${escapeHtml(inst.code)}</div></div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="p-2.5 bg-slate-50 rounded-xl">الأساتذة: <strong>${staff.length}</strong></div><div class="p-2.5 bg-slate-50 rounded-xl">المراسلات: <strong>${docs.length}</strong></div><div class="p-2.5 bg-slate-50 rounded-xl">الملاحظات: <strong>${notes.length}</strong></div></div>
+        <div class="text-xs space-y-1"><div class="font-bold">وضعية الأساتذة:</div>${staff.map(s=>`<div>- ${escapeHtml(s.name)} (${escapeHtml(s.specialty)}): ${s.completedHours}/${s.requiredHours} س</div>`).join('') || '<div class="text-slate-400">لا يوجد.</div>'}</div>
+        <div class="text-xs space-y-1"><div class="font-bold">المراسلات والوثائق:</div>${docs.map(d=>`<div>- [${escapeHtml(d.type)} ${escapeHtml(d.number)}] ${escapeHtml(d.subject)} (${escapeHtml(d.date)})</div>`).join('') || '<div class="text-slate-400">لا توجد.</div>'}</div>`;
+    }
+    function downloadReportDoc() {
+      const html = document.getElementById('comprehensive-report-output').innerHTML;
+      downloadBlob(`<html dir="rtl" lang="ar"><meta charset="utf-8"><body>${html}</body></html>`, 'تقرير_شامل.doc', 'application/msword');
+    }
+
+    // PDF TOOLS (Unit 12)
+    function previewPdfImages(e) {
+      pdfSelectedImages = [];
+      const files = Array.from(e.target.files || []);
+      const box = document.getElementById('pdf-images-preview');
+      box.innerHTML = '';
+      files.forEach(f => {
+        const r = new FileReader();
+        r.onload = () => {
+          pdfSelectedImages.push(r.result);
+          const img = document.createElement('img');
+          img.src = r.result;
+          img.className = 'w-full h-24 object-cover rounded-xl border border-slate-200';
+          box.appendChild(img);
+        };
+        r.readAsDataURL(f);
+      });
+    }
+    function generatePdfFromImages() {
+      if (!pdfSelectedImages.length) { showToast('اختر صورة واحدة على الأقل', 'warning'); return; }
+      if (!window.jspdf || !window.jspdf.jsPDF) { showToast('مكتبة PDF قيد التحميل، حاول مجدداً', 'warning'); return; }
+      const size = document.getElementById('pdf-paper-size').value;
+      const orient = document.getElementById('pdf-orientation').value;
+      const doc = new window.jspdf.jsPDF({ orientation: orient, unit: 'mm', format: size });
+      const w = doc.internal.pageSize.getWidth();
+      const h = doc.internal.pageSize.getHeight();
+      pdfSelectedImages.forEach((src, idx) => {
+        if (idx > 0) doc.addPage();
+        doc.addImage(src, 'JPEG', 10, 10, w - 20, h - 20, undefined, 'FAST');
+      });
+      doc.save('وثيقة_مدمجة.pdf');
+      addLog(`تحويل ${pdfSelectedImages.length} صور إلى PDF`);
+      showToast('تم إنشاء وتنزيل ملف PDF');
+    }
+
+    // NOTES (Unit 13)
+    document.getElementById('note-form').onsubmit = e => {
+      e.preventDefault();
+      state.notes.unshift({ id: uid('nt'), title: document.getElementById('note-title').value.trim(), body: document.getElementById('note-body').value.trim(), instId: document.getElementById('note-inst').value, due: document.getElementById('note-due').value, done: false });
+      e.target.reset(); addLog('إضافة ملاحظة'); saveState(); renderAll(); showToast('تم الحفظ');
+    };
+    function toggleNote(id) { const n = state.notes.find(x=>x.id===id); if(n){ n.done=!n.done; saveState(); renderAll(); } }
+    function deleteNote(id) { state.notes = state.notes.filter(x=>x.id!==id); saveState(); renderAll(); }
+    function renderNotes() {
+      document.getElementById('notes-list').innerHTML = state.notes.length ? state.notes.map(n => `
+        <div class="bg-white rounded-2xl border p-4 space-y-1.5">
+          <div class="flex justify-between"><label class="flex items-center gap-2 text-sm font-bold"><input type="checkbox" ${n.done?'checked':''} onchange="toggleNote('${n.id}')" /> <span class="${n.done?'line-through text-slate-400':''}">${escapeHtml(n.title)}</span></label><button type="button" onclick="deleteNote('${n.id}')" class="text-xs text-rose-600">حذف</button></div>
+          <p class="text-xs text-slate-600">${escapeHtml(n.body)}</p>
+          <div class="text-[11px] text-slate-400 flex justify-between"><span>${n.instId ? escapeHtml(getInstName(n.instId)) : 'عامة'}</span><span>${escapeHtml(n.due||'')}</span></div>
+        </div>
+      `).join('') : '<div class="col-span-full bg-white rounded-2xl border p-8 text-center text-slate-400 text-sm">دفتر الملاحظات فارغ.</div>';
+    }
+
+    // USERS & SETTINGS (Units 14 & 15)
+    function renderSettings() {
+      document.getElementById('org-header-input').value = state.settings.orgHeader || '';
+      document.getElementById('api-key-input').value = state.settings.apiKey || '';
+      document.getElementById('server-url-input').value = state.settings.serverUrl || '';
+      document.getElementById('users-list').innerHTML = state.users.map(u => `
+        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <span><strong>${escapeHtml(u.username)}</strong> (${u.role === 'admin' ? 'مدير' : u.role === 'staff' ? 'موظف' : 'اطلاع فقط'})</span>
+          ${isAdmin() && u.username !== 'admin' ? `<button type="button" onclick="deleteUser('${escapeHtml(u.username)}')" class="text-rose-600 font-bold">حذف</button>` : ''}
+        </div>
+      `).join('');
+      document.getElementById('logs-list').innerHTML = state.logs.map(l => `<div class="p-1.5 border-b border-slate-100 flex justify-between gap-2"><span>${escapeHtml(l.action)} (${escapeHtml(l.user)})</span><span class="text-slate-400 shrink-0">${escapeHtml(l.time)}</span></div>`).join('') || '<div class="text-slate-400">لا توجد سجلات.</div>';
+    }
+
+    document.getElementById('add-user-form').onsubmit = e => {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      const u = document.getElementById('new-user-name').value.trim();
+      const p = document.getElementById('new-user-pass').value;
+      const r = document.getElementById('new-user-role').value;
+      const existing = state.users.find(x => x.username === u);
+      if (existing) { existing.password = p; existing.role = r; addLog(`تحديث كلمة مرور/صلاحية المستخدم: ${u}`); }
+      else { state.users.push({ username: u, password: p, role: r, active: true }); addLog(`إضافة مستخدم: ${u}`); }
+      e.target.reset(); saveState(); renderSettings(); showToast('تم حفظ بيانات المستخدم');
+    };
+    function deleteUser(u) { state.users = state.users.filter(x => x.username !== u); addLog(`حذف مستخدم: ${u}`); saveState(); renderSettings(); }
+    function savePreferences() {
+      state.settings.orgHeader = document.getElementById('org-header-input').value.trim();
+      state.settings.apiKey = document.getElementById('api-key-input').value.trim();
+      state.settings.serverUrl = document.getElementById('server-url-input').value.trim();
+      addLog('تحديث الإعدادات العامة'); saveState(); showToast('تم حفظ الإعدادات');
+    }
+    function exportBackupJSON() { downloadBlob(JSON.stringify(state, null, 2), 'voctech_backup_' + new Date().toISOString().slice(0,10) + '.json', 'application/json'); }
+    function importBackupJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (!Array.isArray(d.institutions)) throw new Error();
+          state = d; saveState(); renderAll(); showToast('تمت الاستعادة بنجاح');
+        } catch (err) { showToast('ملف غير صالح', 'error'); }
+      };
+      r.readAsText(f);
+    }
+    function confirmClearAllData() {
+      openConfirm('مسح جميع البيانات', 'سيتم حذف المؤسسات والأساتذة والأرشيف والملاحظات مع الإبقاء على حساب المدير فقط.', () => {
+        state.institutions = []; state.staff = []; state.archive = []; state.notes = [];
+        addLog('مسح جميع البيانات'); saveState(); renderAll(); showToast('تم مسح البيانات', 'warning');
+      });
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function renderAll() {
+      populateSelectors();
+      renderDashboard();
+      renderInstitutions();
+      renderStaff();
+      renderHours();
+      renderArchive();
+      renderMathStats();
+      renderComprehensiveReport();
+      renderNotes();
+      renderSettings();
+    }
+
+    ['inst-search','inst-wilaya-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderInstitutions));
+    ['staff-search','staff-inst-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderStaff));
+    document.getElementById('hours-inst-filter').addEventListener('change', renderHours);
+    ['archive-search','archive-type-filter'].forEach(id => document.getElementById(id).addEventListener('input', renderArchive));
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+  </script>
+</body>
+</html>
