@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام تسيير التكوين المهني والمساعد الإداري الذكي - تيارت</title>
+  <title>نظام تسيير التكوين المهني - تيارت (V7)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root { --primary: #0f766e; --bg: #f1f5f9; }
@@ -33,6 +37,43 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    body { font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    .login-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.22), transparent 42%),
+        linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #042f2e 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #115e59 60%, #0f766e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.22), transparent 45%);
+      pointer-events: none;
+    }
+    .quick-card { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .quick-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(15, 118, 110, 0.22); border-color: #14b8a6; }
+    html.dark-mode body { background-color: #0b1120; color: #e2e8f0; }
+    html.dark-mode .bg-white { background-color: #1e293b !important; color: #e2e8f0; }
+    html.dark-mode .bg-slate-50 { background-color: #0f172a !important; }
+    html.dark-mode .border-slate-200, html.dark-mode .border-slate-100, html.dark-mode .border-slate-300 { border-color: #334155 !important; }
+    html.dark-mode .text-slate-900, html.dark-mode .text-slate-800, html.dark-mode .text-slate-700 { color: #f1f5f9 !important; }
+    html.dark-mode .text-slate-600, html.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    html.dark-mode input, html.dark-mode select, html.dark-mode textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
+    html.dark-mode .glass-card { background: rgba(15, 23, 42, 0.92) !important; border: 1px solid rgba(148, 163, 184, 0.2); }
+    html.dark-mode thead { background-color: #0f172a !important; }
+    html.dark-mode tr:hover td { background-color: rgba(15, 118, 110, 0.12); }
   </style>
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="manifest.json" />
@@ -69,35 +110,43 @@
     </div>
   </div>
 
-  <!-- LOGIN SCREEN (Unit 15) -->
-  <div id="login-screen" class="fixed inset-0 z-50 bg-slate-900 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5">
+  <!-- LOGIN SCREEN (Unit 15 - Firebase Auth Secured) -->
+  <div id="login-screen" class="fixed inset-0 z-50 login-bg flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl shadow-2xl border border-white/20 max-w-md w-full p-6 sm:p-8 space-y-5">
       <div class="text-center space-y-2">
-        <img src="icon-192.png" alt="شعار النظام" class="w-20 h-20 mx-auto rounded-2xl shadow-lg object-cover" />
-        <h1 data-i18n="loginTitle" class="text-xl font-bold text-slate-900">نظام تسيير التكوين المهني</h1>
-        <p class="text-xs text-slate-500">المساعد الإداري الذكي — ولاية تيارت (14) • الإصدار 2.0</p>
+        <div class="relative inline-block">
+          <img src="icon-192.png" alt="شعار النظام" class="w-20 h-20 mx-auto rounded-2xl shadow-xl object-cover ring-4 ring-teal-500/25" />
+          <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold">✓</span>
+        </div>
+        <h1 data-i18n="loginTitle" class="text-2xl font-extrabold text-slate-900 tracking-tight">نظام تسيير التكوين المهني</h1>
+        <p class="text-xs text-slate-500">المساعد الإداري الذكي — ولاية تيارت (14) • نسخة سحابية مؤمّنة</p>
       </div>
 
       <form id="login-form" class="space-y-4">
         <div>
-          <label data-i18n="lblUsername" class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم</label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="مثال: admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني للمدير</label>
+          <input id="login-username" type="email" required autocomplete="email" placeholder="example@gmail.com" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600" />
         </div>
         <div>
-          <label data-i18n="lblPassword" class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <div class="flex items-center justify-between mb-1">
+            <label data-i18n="lblPassword" class="block text-xs font-bold text-slate-700">كلمة المرور</label>
+            <button type="button" onclick="resetPasswordFirebase()" class="text-[11px] text-teal-700 hover:underline font-semibold">نسيت كلمة المرور؟</button>
+          </div>
+          <div class="relative">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" dir="ltr" class="w-full px-3.5 py-2.5 pl-10 rounded-xl border border-slate-300 text-sm text-left focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <button type="button" onclick="toggleLoginPassword()" title="إظهار/إخفاء كلمة المرور" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm">👁</button>
+          </div>
         </div>
         <div id="login-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800 transition" data-i18n="btnLogin">تسجيل الدخول</button>
+        <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800 active:scale-[0.99] transition shadow-lg shadow-teal-900/20" data-i18n="btnLogin">تسجيل الدخول الآمن</button>
         <button id="biometric-login-btn" type="button" onclick="loginWithBiometric()" class="hidden w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition flex items-center justify-center gap-2">
-          <span data-i18n="btnBioLogin">الدخول بواسطة البصمة</span>
+          <span>🔒</span><span data-i18n="btnBioLogin">الدخول السريع ببصمة الهاتف</span>
         </button>
       </form>
 
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-600 text-center space-y-1">
-        <div class="font-bold text-slate-700">بيانات الدخول الافتراضية للمدير:</div>
-        <div>اسم المستخدم: <code class="bg-white px-1.5 py-0.5 rounded border font-mono">admin</code> &nbsp;|&nbsp; كلمة المرور: <code class="bg-white px-1.5 py-0.5 rounded border font-mono">123456</code></div>
-        <div class="text-[11px] text-slate-400">يمكنك تغييرها وإضافة مستخدمين آخرين من تبويب الأمان بعد الدخول.</div>
+      <div class="flex items-center justify-center gap-2 text-[11px] text-slate-500 pt-1 border-t border-slate-200/70">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>محمي بمصادقة Google Firebase المشفّرة</span>
       </div>
     </div>
   </div>
@@ -194,6 +243,7 @@
             <option value="en">English</option>
           </select>
         </div>
+        <button type="button" onclick="toggleDarkMode()" class="w-full py-1.5 mb-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-teal-200 transition">🌙 تبديل الوضع الليلي / النهاري</button>
         <button type="button" onclick="logout()" class="w-full py-1.5 rounded-xl bg-slate-800 hover:bg-rose-700 text-xs font-medium text-slate-200 transition" data-i18n="btnLogout">تسجيل الخروج</button>
       </div>
     </aside>
@@ -213,6 +263,7 @@
           <option value="ar">AR</option>
           <option value="en">EN</option>
         </select>
+        <button type="button" onclick="toggleDarkMode()" title="الوضع الليلي" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">🌙</button>
         <button type="button" onclick="openMobileMenu()" class="px-2.5 py-1 rounded-lg bg-teal-700 text-xs font-bold" data-i18n="btnMenu">القائمة</button>
       </div>
     </header>
@@ -222,16 +273,69 @@
 
       <!-- TAB: DASHBOARD -->
       <section id="tab-dashboard" class="tab-panel active space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900" data-i18n="hDashboard">لوحة التحكم المركزية — ولاية تيارت (14)</h2>
-            <p class="text-xs sm:text-sm text-slate-500">تم إدراج المؤسسات الـ 36 الحقيقية لولاية تيارت من ملف الإكسل الخاص بك (الأساتذة والأرشيف نظيفة بدون أسماء وهمية).</p>
+        <!-- Executive Welcome Hero Banner -->
+        <div class="hero-banner text-white rounded-3xl p-5 md:p-6 shadow-xl">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur">ولاية تيارت (14)</span>
+                <span id="hero-live-date" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200"></span>
+                <span id="hero-live-clock" class="px-2.5 py-0.5 rounded-full bg-white/10 font-mono" dir="ltr"></span>
+              </div>
+              <h2 id="hero-greeting" class="text-2xl md:text-3xl font-extrabold tracking-tight">مرحباً بك في نظام تسيير التكوين المهني</h2>
+              <p class="text-xs sm:text-sm text-teal-100/90 max-w-2xl">لوحة قيادة موحّدة تضم 36 مؤسسة تكوينية حقيقية لولاية تيارت مع مزامنة سحابية فورية وروابط خاصة للمديرين.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 shrink-0">
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-2.5 text-center">
+                <div class="text-[10px] text-teal-100">السعة النظرية</div>
+                <div id="hero-cap-theory" class="text-lg font-extrabold font-mono">0</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-2.5 text-center">
+                <div class="text-[10px] text-teal-100">نسبة الشغل</div>
+                <div id="hero-occupancy" class="text-lg font-extrabold font-mono text-emerald-300">0%</div>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-write-only onclick="seedTiaret36()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium hover:bg-slate-900">+ توليد هيكل 36 مؤسسة (تيارت)</button>
-            <button type="button" data-write-only onclick="openInstitutionModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium hover:bg-teal-800">+ مؤسسة جديدة</button>
-            <button type="button" data-write-only onclick="openStaffModal()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50">+ أستاذ/عامل</button>
+
+          <!-- Global Instant Search -->
+          <div class="relative z-20 mt-4">
+            <input id="global-quick-search" type="text" oninput="runGlobalSearch(this.value)" placeholder="بحث فوري في المؤسسات الـ 36، الأساتذة، الأرشيف، والملاحظات..." class="w-full px-4 py-2.5 rounded-2xl bg-white text-slate-900 text-xs sm:text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-300" />
+            <div id="global-search-results" class="hidden absolute top-full right-0 left-0 mt-1.5 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 max-h-64 overflow-y-auto z-40 divide-y divide-slate-100"></div>
           </div>
+        </div>
+
+        <!-- 1-Click Quick Actions -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <button type="button" data-write-only onclick="openStaffModal()" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">👨‍🏫</div>
+            <div class="text-xs font-bold text-slate-800">+ إضافة أستاذ</div>
+            <div class="text-[10px] text-slate-400">تسجيل سريع</div>
+          </button>
+          <button type="button" data-write-only onclick="openArchiveModal()" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">📁</div>
+            <div class="text-xs font-bold text-slate-800">+ أرشفة وثيقة</div>
+            <div class="text-[10px] text-slate-400">صادر / وارد</div>
+          </button>
+          <button type="button" onclick="switchTab('ocr')" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">📷</div>
+            <div class="text-xs font-bold text-slate-800">ماسح OCR</div>
+            <div class="text-[10px] text-slate-400">استخراج نص</div>
+          </button>
+          <button type="button" onclick="switchTab('assistant')" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">🎙️</div>
+            <div class="text-xs font-bold text-slate-800">المساعد الذكي</div>
+            <div class="text-[10px] text-slate-400">صوت ونص</div>
+          </button>
+          <button type="button" onclick="switchTab('reports')" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">📊</div>
+            <div class="text-xs font-bold text-slate-800">التقرير الشامل</div>
+            <div class="text-[10px] text-slate-400">جاهز للطباعة</div>
+          </button>
+          <button type="button" onclick="switchTab('settings')" class="quick-card bg-white border border-slate-200 rounded-2xl p-3 text-right space-y-1 shadow-sm">
+            <div class="text-lg">🛡️</div>
+            <div class="text-xs font-bold text-slate-800">الأمان والسحابة</div>
+            <div class="text-[10px] text-slate-400">البصمة والنسخ</div>
+          </button>
         </div>
 
         <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -845,28 +949,79 @@
     }
 
     // AUTH (Unit 15)
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const u = document.getElementById('login-username').value.trim();
-      const p = document.getElementById('login-password').value;
-      const user = state.users.find(x => x.username === u && x.password === p && x.active !== false);
-      const err = document.getElementById('login-error');
-      if (!user) {
-        err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
-        err.classList.remove('hidden');
-        return;
-      }
-      err.classList.add('hidden');
-      currentUser = user;
-      addLog('تسجيل الدخول بنجاح');
+    function enterAppAsUser(userObj) {
+      currentUser = userObj;
       document.getElementById('login-screen').classList.add('hidden');
       const shell = document.getElementById('app-shell');
       shell.classList.remove('hidden'); shell.classList.add('flex');
-      const roleLabel = user.role === 'admin' ? 'مدير النظام' : user.role === 'staff' ? 'موظف' : 'اطلاع فقط';
-      document.getElementById('sidebar-user-badge').textContent = `${user.username} (${roleLabel})`;
-      document.getElementById('mobile-user-badge').textContent = `${user.username} • ${roleLabel}`;
+      const roleLabel = userObj.role === 'admin' ? 'مدير النظام' : userObj.role === 'staff' ? 'موظف' : 'اطلاع فقط';
+      document.getElementById('sidebar-user-badge').textContent = `${userObj.username} (${roleLabel})`;
+      document.getElementById('mobile-user-badge').textContent = `${userObj.username} • ${roleLabel}`;
       applyRoleVisibility();
       renderAll();
+      updateHeroDashboard();
+    }
+
+    function toggleLoginPassword() {
+      const inp = document.getElementById('login-password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function resetPasswordFirebase() {
+      const email = document.getElementById('login-username').value.trim();
+      const err = document.getElementById('login-error');
+      if (!email) {
+        err.textContent = 'اكتب بريدك الإلكتروني أولاً ثم اضغط "نسيت كلمة المرور؟".';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        showToast('تعذر الاتصال بخدمة المصادقة (تحقق من الإنترنت).', 'error');
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        await firebase.auth().sendPasswordResetEmail(email);
+        err.classList.add('hidden');
+        showToast('تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.');
+      } catch (ex) {
+        err.textContent = 'تعذر إرسال الرابط — تأكد من صحة البريد الإلكتروني وأنه مسجّل في Firebase.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const err = document.getElementById('login-error');
+      const btn = document.getElementById('login-submit-btn');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'جارٍ التحقق...';
+      try {
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
+          const userEmail = cred.user.email || email;
+          try { localStorage.setItem('voctech_last_email', userEmail); } catch (_) {}
+          enterAppAsUser({ username: userEmail, role: 'admin', active: true, uid: cred.user.uid });
+          addLog(`تسجيل دخول آمن (Firebase): ${userEmail}`);
+        } else {
+          throw { code: 'offline' };
+        }
+      } catch (ex) {
+        let msg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+        if (ex && ex.code === 'auth/operation-not-allowed') msg = 'فعّل طريقة الدخول Email/Password داخل Firebase Authentication أولاً.';
+        else if (ex && ex.code === 'auth/too-many-requests') msg = 'محاولات كثيرة جداً — انتظر قليلاً ثم أعد المحاولة.';
+        else if (ex && ex.code === 'auth/network-request-failed') msg = 'لا يوجد اتصال بالإنترنت — تحقق من الشبكة.';
+        else if (ex && ex.code === 'offline') msg = 'خدمة المصادقة السحابية غير متاحة حالياً (تحقق من الإنترنت).';
+        err.textContent = msg;
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تسجيل الدخول الآمن';
+      }
     });
 
     
@@ -908,7 +1063,7 @@
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge,
-            rp: { name: 'نظام تسيير التكوين المهني' },
+            rp: { name: 'نظام تسيير التكوين المهني - تيارت', id: location.hostname },
             user: { id: userId, name: currentUser.username, displayName: currentUser.username },
             pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
             authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
@@ -920,7 +1075,7 @@
         updateBiometricUI();
         showToast('تم تفعيل الدخول بالبصمة بنجاح');
       } catch (err) {
-        showToast('تم إلغاء تفعيل البصمة أو أن الجهاز لا يدعمها.', 'warning');
+        showToast('تعذر تفعيل البصمة: ' + (err && err.name === 'NotAllowedError' ? 'تم الإلغاء أو لا يوجد قفل شاشة مفعّل.' : (err && err.message ? err.message : 'الجهاز أو المتصفح لا يدعمها.')), 'warning');
       }
     }
     function disableBiometric() {
@@ -943,18 +1098,8 @@
             timeout: 60000
           }
         });
-        const user = state.users.find(x => x.username === info.username && x.active !== false);
-        if (!user) { showToast('الحساب المرتبط بالبصمة غير موجود.', 'error'); return; }
-        currentUser = user;
-        addLog('تسجيل الدخول بواسطة البصمة');
-        document.getElementById('login-screen').classList.add('hidden');
-        const shell = document.getElementById('app-shell');
-        shell.classList.remove('hidden'); shell.classList.add('flex');
-        const roleLabel = user.role === 'admin' ? 'مدير النظام' : user.role === 'staff' ? 'موظف' : 'اطلاع فقط';
-        document.getElementById('sidebar-user-badge').textContent = `${user.username} (${roleLabel})`;
-        document.getElementById('mobile-user-badge').textContent = `${user.username} • ${roleLabel}`;
-        applyRoleVisibility();
-        renderAll();
+        enterAppAsUser({ username: info.username, role: 'admin', active: true });
+        addLog('الدخول السريع بواسطة البصمة');
       } catch (err) {
         showToast('فشل التحقق من البصمة أو تم الإلغاء.', 'warning');
       }
@@ -962,6 +1107,7 @@
 
     function logout() {
       addLog('تسجيل الخروج');
+      try { if (typeof firebase !== 'undefined' && firebase.auth && firebase.apps.length) firebase.auth().signOut(); } catch (_) {}
       currentUser = null;
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('flex');
@@ -2161,6 +2307,111 @@ ${escapeHtml(state.settings.orgHeader)}
       } else {
         initFirebaseSync();
       }
+    })();
+
+
+    // ==================== V7 EXECUTIVE POLISH ====================
+    function toggleDarkMode() {
+      const on = document.documentElement.classList.toggle('dark-mode');
+      try { localStorage.setItem('voctech_dark_mode', on ? '1' : '0'); } catch (_) {}
+    }
+    try { if (localStorage.getItem('voctech_dark_mode') === '1') document.documentElement.classList.add('dark-mode'); } catch (_) {}
+
+    function updateHeroDashboard() {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'صباح الخير 👋 — جاهز لإدارة يومك' : h < 18 ? 'طاب يومك 👋 — لوحة القيادة الموحّدة' : 'مساء الخير 👋 — متابعة سريعة لمؤسساتك';
+      const gEl = document.getElementById('hero-greeting');
+      if (gEl) gEl.textContent = greet;
+      const dEl = document.getElementById('hero-live-date');
+      if (dEl) dEl.textContent = new Date().toLocaleDateString('ar-DZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const cEl = document.getElementById('hero-live-clock');
+      if (cEl) cEl.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      const capT = state.institutions.reduce((a, i) => a + Number(i.capTheory || 0), 0);
+      const capC = state.institutions.reduce((a, i) => a + Number(i.capCurrent || 0), 0);
+      const tEl = document.getElementById('hero-cap-theory');
+      const oEl = document.getElementById('hero-occupancy');
+      if (tEl) tEl.textContent = capT.toLocaleString('en-US');
+      if (oEl) oEl.textContent = capT > 0 ? Math.round((capC / capT) * 100) + '%' : '0%';
+    }
+    setInterval(() => {
+      const cEl = document.getElementById('hero-live-clock');
+      if (cEl) cEl.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }, 15000);
+
+    function runGlobalSearch(rawQ) {
+      const box = document.getElementById('global-search-results');
+      if (!box) return;
+      const q = String(rawQ || '').trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const results = [];
+      state.institutions.forEach(i => {
+        if ([i.name, i.code, i.commune, i.email, i.phone].join(' ').toLowerCase().includes(q)) {
+          results.push({ type: 'مؤسسة', title: i.name, sub: `${i.code} • ${i.commune || i.wilaya}`, tab: 'institutions' });
+        }
+      });
+      state.staff.forEach(s => {
+        if ([s.name, s.role, s.specialty].join(' ').toLowerCase().includes(q)) {
+          results.push({ type: 'أستاذ', title: s.name, sub: `${s.role || ''} • ${getInstName(s.instId)}`, tab: 'staff' });
+        }
+      });
+      state.archive.forEach(a => {
+        if ([a.subject, a.number, a.notes, a.type].join(' ').toLowerCase().includes(q)) {
+          results.push({ type: 'أرشيف', title: a.subject || a.number, sub: `${a.type || ''} • ${a.date || ''}`, tab: 'archive' });
+        }
+      });
+      state.notes.forEach(n => {
+        if ([n.title, n.body].join(' ').toLowerCase().includes(q)) {
+          results.push({ type: 'ملاحظة', title: n.title || 'ملاحظة', sub: (n.body || '').slice(0, 60), tab: 'notes' });
+        }
+      });
+      if (!results.length) {
+        box.innerHTML = '<div class="p-3 text-xs text-slate-400 text-center">لا توجد نتائج مطابقة.</div>';
+      } else {
+        box.innerHTML = results.slice(0, 10).map(r => `
+          <button type="button" onclick="switchTab('${r.tab}'); document.getElementById('global-search-results').classList.add('hidden');" class="w-full text-right px-3.5 py-2.5 hover:bg-teal-50 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(r.title)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(r.sub)}</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold shrink-0">${escapeHtml(r.type)}</span>
+          </button>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const box = document.getElementById('global-search-results');
+      const inp = document.getElementById('global-quick-search');
+      if (box && inp && !box.contains(e.target) && e.target !== inp) box.classList.add('hidden');
+    });
+
+    const _origRenderAllV7 = renderAll;
+    renderAll = function() {
+      _origRenderAllV7();
+      updateHeroDashboard();
+    };
+
+    (function bootFirebaseAuth() {
+      try {
+        const last = localStorage.getItem('voctech_last_email');
+        if (last) {
+          const uInp = document.getElementById('login-username');
+          if (uInp && !uInp.value) uInp.value = last;
+        }
+      } catch (_) {}
+      window.addEventListener('load', () => {
+        try {
+          if (!portalToken && typeof firebase !== 'undefined' && firebase.auth) {
+            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+            firebase.auth().onAuthStateChanged((fbUser) => {
+              if (fbUser && !currentUser && !portalToken) {
+                enterAppAsUser({ username: fbUser.email || 'admin', role: 'admin', active: true, uid: fbUser.uid });
+              }
+            });
+          }
+        } catch (_) {}
+      });
     })();
 
   </script>
