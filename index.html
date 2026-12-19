@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام تسيير التكوين المهني والمساعد الإداري الذكي V2</title>
+  <title>نظام تسيير التكوين المهني والمساعد الإداري الذكي - تيارت</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
   <style>
     :root { --primary: #0f766e; --bg: #f1f5f9; }
@@ -101,6 +103,58 @@
   </div>
 
   <!-- APP SHELL -->
+
+  <!-- Dedicated Institution Portal Screen (?portal=TOK-xxxx) -->
+  <div id="portal-screen" class="hidden min-h-screen bg-slate-100 p-4 md:p-6">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="icon-192.png" alt="شعار النظام" class="w-12 h-12 rounded-xl object-cover shrink-0 shadow" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="portal-inst-code" class="text-[11px] font-mono bg-slate-800 text-teal-300 px-2 py-0.5 rounded"></span>
+              <span id="portal-inst-perm" class="text-[11px] px-2 py-0.5 rounded-full font-bold"></span>
+              <span id="portal-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">جارٍ الاتصال بالسحابة...</span>
+            </div>
+            <h1 id="portal-inst-name" class="text-base md:text-lg font-bold mt-1 truncate">بوابة المؤسسة</h1>
+            <p id="portal-inst-meta" class="text-xs text-slate-300 truncate"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="portal-add-staff-btn" type="button" onclick="openPortalStaffModal()" class="hidden px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">+ إضافة أستاذ</button>
+          <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">طباعة</button>
+          <a href="./" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">الدخول للإدارة</a>
+        </div>
+      </div>
+
+      <div id="portal-error-box" class="hidden bg-white rounded-2xl border border-rose-200 p-8 text-center space-y-3">
+        <div class="text-lg font-bold text-rose-700">رابط المؤسسة غير صالح أو منتهي</div>
+        <p class="text-xs text-slate-500">تأكد من نسخ الرابط كاملاً من لوحة الإدارة، أو تأكد من اتصال الإنترنت لمزامنة البيانات من السحابة.</p>
+        <a href="./" class="inline-block px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">العودة للنظام الرئيسي</a>
+      </div>
+
+      <div id="portal-content" class="hidden space-y-4">
+        <div id="portal-summary-cards" class="grid grid-cols-3 gap-3"></div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs">
+              <tr>
+                <th class="p-3 text-right">الاسم الكامل</th>
+                <th class="p-3 text-right">الرتبة</th>
+                <th class="p-3 text-right">التخصص</th>
+                <th class="p-3 text-center">المطلوب</th>
+                <th class="p-3 text-center">المنجز</th>
+                <th class="p-3 text-center">الفارق</th>
+                <th class="p-3 text-center">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="portal-staff-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="app-shell" class="hidden min-h-screen flex-col md:flex-row">
 
     <!-- Desktop Sidebar -->
@@ -111,6 +165,7 @@
           <div class="min-w-0">
             <h1 data-i18n="appTitle" class="text-sm font-bold truncate">المساعد الإداري الذكي</h1>
             <p id="sidebar-user-badge" class="text-[11px] text-teal-300 truncate"></p>
+            <div id="cloud-sync-badge-desktop" class="mt-1 text-[10px] text-slate-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500 inline-block"></span><span>محلي (جارٍ الاتصال...)</span></div>
           </div>
         </div>
       </div>
@@ -150,6 +205,7 @@
         <div class="min-w-0">
           <div data-i18n="appTitle" class="font-bold text-xs truncate">المساعد الإداري الذكي</div>
           <div id="mobile-user-badge" class="text-[10px] text-teal-300 truncate"></div>
+          <div id="cloud-sync-badge-mobile" class="text-[9px] text-slate-400 truncate">● محلي</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -501,6 +557,17 @@
                 <button type="button" onclick="disableBiometric()" class="px-3 py-1.5 rounded-xl border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-50">إلغاء البصمة</button>
               </div>
             </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-700">المزامنة السحابية (Firebase Firestore)</div>
+                <span id="settings-cloud-pill" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">جارٍ التحقق...</span>
+              </div>
+              <div class="text-[11px] text-slate-500">المشروع: <span class="font-mono font-semibold text-slate-700">voctech-tiaret</span> — تتم المزامنة تلقائياً بين الهاتف والحاسوب وروابط المؤسسات.</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="forcePushCloud()" class="px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800">رفع البيانات للسحابة الآن</button>
+                <button type="button" onclick="forcePullCloud()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50">سحب أحدث نسخة</button>
+              </div>
+            </div>
           </div>
 
           <!-- Backup & API -->
@@ -694,8 +761,9 @@
     let pdfSelectedImages = [];
     let batchMergedRows = [];
 
-    function saveState() {
+    function saveState(skipCloud = false) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!skipCloud && typeof scheduleCloudPush === 'function') scheduleCloudPush();
     }
 
     function addLog(action) {
@@ -1070,7 +1138,7 @@
           </div>
           <div class="flex justify-between text-xs pt-1 border-t border-slate-100">
             <span class="text-slate-500">${state.staff.filter(s => s.instId === inst.id).length} أساتذة</span>
-            <button type="button" onclick="copyTextFallback('https://local-termux.server/portal?token=${inst.token}')" class="text-teal-700 font-semibold">نسخ رابط المؤسسة</button>
+            <button type="button" onclick="copyTextFallback(getPortalUrl(inst.token))" class="text-teal-700 font-semibold">نسخ رابط المؤسسة</button>
           </div>
         </div>
       `).join('') : '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">لا توجد مؤسسات بعد. اضغط "+ هيكل 36 مؤسسة فارغة" أو "+ إضافة مؤسسة".</div>';
@@ -1824,6 +1892,277 @@ ${escapeHtml(state.settings.orgHeader)}
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
     }
+
+    // ==================== FIREBASE FIRESTORE SYNC & INSTITUTION PORTAL (V6) ====================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ",
+      authDomain: "voctech-tiaret.firebaseapp.com",
+      projectId: "voctech-tiaret",
+      storageBucket: "voctech-tiaret.firebasestorage.app",
+      messagingSenderId: "385803274204",
+      appId: "1:385803274204:web:aceb8f38799cbb1696f119",
+      measurementId: "G-MSDTTNVPQT"
+    };
+
+    let fbDb = null;
+    let fbUnsub = null;
+    let cloudPushTimer = null;
+    let lastRemoteUpdatedAt = 0;
+    let portalToken = null;
+    let portalInstId = null;
+
+    function getPortalUrl(token) {
+      const base = (location.protocol.startsWith('http'))
+        ? (location.origin + location.pathname)
+        : 'https://app14khaled-cloud.github.io/voctech-tiaret1/';
+      return `${base}?portal=${encodeURIComponent(token)}`;
+    }
+
+    function setCloudStatus(mode, label) {
+      const desktop = document.getElementById('cloud-sync-badge-desktop');
+      const mobile = document.getElementById('cloud-sync-badge-mobile');
+      const pill = document.getElementById('settings-cloud-pill');
+      const pBadge = document.getElementById('portal-sync-badge');
+      const dotCls = mode === 'ok' ? 'bg-emerald-400' : mode === 'sync' ? 'bg-amber-400' : mode === 'err' ? 'bg-rose-400' : 'bg-slate-500';
+      const txtCls = mode === 'ok' ? 'text-emerald-300' : mode === 'sync' ? 'text-amber-300' : mode === 'err' ? 'text-rose-300' : 'text-slate-400';
+      const pillCls = mode === 'ok' ? 'bg-emerald-50 text-emerald-700' : mode === 'sync' ? 'bg-amber-50 text-amber-700' : mode === 'err' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600';
+      if (desktop) desktop.innerHTML = `<span class="w-2 h-2 rounded-full ${dotCls} inline-block"></span><span class="${txtCls}">${escapeHtml(label)}</span>`;
+      if (mobile) { mobile.textContent = `● ${label}`; mobile.className = `text-[9px] truncate ${txtCls}`; }
+      if (pill) { pill.textContent = label; pill.className = `text-[10px] px-2 py-0.5 rounded-full font-bold ${pillCls}`; }
+      if (pBadge) { pBadge.textContent = label; pBadge.className = `text-[10px] px-2 py-0.5 rounded-full bg-slate-800 ${txtCls}`; }
+    }
+
+    function sanitizeStateForCloud(st) {
+      const copy = JSON.parse(JSON.stringify(st));
+      if (copy.settings) delete copy.settings.apiKey; // keep Gemini API key strictly local to device
+      copy._updatedAt = Date.now();
+      return copy;
+    }
+
+    function applyCloudData(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      const localApiKey = (state.settings && state.settings.apiKey) ? state.settings.apiKey : '';
+      if (Array.isArray(remote.users) && remote.users.length) state.users = remote.users;
+      if (remote.settings && typeof remote.settings === 'object') {
+        state.settings = Object.assign({}, state.settings, remote.settings, { apiKey: localApiKey });
+      }
+      if (Array.isArray(remote.institutions)) state.institutions = remote.institutions;
+      if (Array.isArray(remote.staff)) state.staff = remote.staff;
+      if (Array.isArray(remote.archive)) state.archive = remote.archive;
+      if (Array.isArray(remote.notes)) state.notes = remote.notes;
+      if (Array.isArray(remote.logs)) state.logs = remote.logs;
+      lastRemoteUpdatedAt = Number(remote._updatedAt || 0);
+      saveState(true);
+      if (portalToken) renderPortalScreen();
+      else if (currentUser) renderAll();
+    }
+
+    function scheduleCloudPush() {
+      if (!fbDb) return;
+      clearTimeout(cloudPushTimer);
+      setCloudStatus('sync', 'جارٍ المزامنة...');
+      cloudPushTimer = setTimeout(() => { pushStateToCloud(false); }, 600);
+    }
+
+    async function pushStateToCloud(manual = false) {
+      if (!fbDb) {
+        if (manual) showToast('السحابة غير متاحة حالياً', 'warning');
+        return;
+      }
+      try {
+        setCloudStatus('sync', 'جارٍ الحفظ...');
+        const payload = sanitizeStateForCloud(state);
+        lastRemoteUpdatedAt = payload._updatedAt;
+        await fbDb.collection('voctech_app').doc('tiaret_main').set(payload);
+        setCloudStatus('ok', 'متصل بالسحابة');
+        if (manual) showToast('تم رفع البيانات إلى Firebase بنجاح');
+      } catch (err) {
+        const msg = (err && err.code === 'permission-denied') ? 'قواعد الأمان مغلقة' : 'تعذر الاتصال بالسحابة';
+        setCloudStatus('err', msg);
+        if (manual) showToast(msg + ' — تحقق من تبويب القواعد في Firebase', 'error');
+      }
+    }
+
+    function forcePushCloud() { pushStateToCloud(true); }
+
+    async function forcePullCloud() {
+      if (!fbDb) { showToast('السحابة غير متاحة حالياً', 'warning'); return; }
+      try {
+        setCloudStatus('sync', 'جارٍ السحب...');
+        const snap = await fbDb.collection('voctech_app').doc('tiaret_main').get();
+        if (snap.exists) {
+          applyCloudData(snap.data());
+          setCloudStatus('ok', 'متصل بالسحابة');
+          showToast('تم تحديث البيانات من السحابة');
+        } else {
+          setCloudStatus('ok', 'متصل (قاعدة فارغة)');
+          showToast('قاعدة البيانات السحابية فارغة حالياً — اضغط رفع البيانات', 'warning');
+        }
+      } catch (err) {
+        const msg = (err && err.code === 'permission-denied') ? 'قواعد الأمان مغلقة' : 'تعذر الاتصال بالسحابة';
+        setCloudStatus('err', msg);
+        showToast(msg, 'error');
+      }
+    }
+
+    function initFirebaseSync() {
+      if (typeof firebase === 'undefined' || !firebase.firestore) {
+        setCloudStatus('off', 'محلي (بدون إنترنت)');
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        fbDb = firebase.firestore();
+        const docRef = fbDb.collection('voctech_app').doc('tiaret_main');
+        setCloudStatus('sync', 'جارٍ الاتصال...');
+        fbUnsub = docRef.onSnapshot((snap) => {
+          if (snap.exists) {
+            const data = snap.data();
+            if (Number(data._updatedAt || 0) !== lastRemoteUpdatedAt) {
+              applyCloudData(data);
+            }
+            setCloudStatus('ok', 'متصل بالسحابة');
+          } else {
+            setCloudStatus('ok', 'متصل (جارٍ التهيئة)');
+            if (!portalToken) pushStateToCloud(false);
+            else renderPortalScreen();
+          }
+        }, (err) => {
+          const msg = (err && err.code === 'permission-denied') ? 'قواعد الأمان مغلقة' : 'غير متصل بالسحابة';
+          setCloudStatus('err', msg);
+          if (portalToken) renderPortalScreen();
+        });
+      } catch (e) {
+        setCloudStatus('err', 'خطأ في التهيئة');
+      }
+    }
+
+    // ---- Institution Portal Mode (?portal=TOK-xxxx) ----
+    function renderPortalScreen() {
+      const loginEl = document.getElementById('login-screen');
+      const shellEl = document.getElementById('app-shell');
+      const portalEl = document.getElementById('portal-screen');
+      if (loginEl) loginEl.classList.add('hidden');
+      if (shellEl) { shellEl.classList.add('hidden'); shellEl.classList.remove('flex'); }
+      if (portalEl) portalEl.classList.remove('hidden');
+
+      const inst = state.institutions.find(i => i.token === portalToken);
+      const errBox = document.getElementById('portal-error-box');
+      const contentBox = document.getElementById('portal-content');
+      const addBtn = document.getElementById('portal-add-staff-btn');
+
+      if (!inst) {
+        errBox.classList.remove('hidden');
+        contentBox.classList.add('hidden');
+        addBtn.classList.add('hidden');
+        return;
+      }
+
+      portalInstId = inst.id;
+      errBox.classList.add('hidden');
+      contentBox.classList.remove('hidden');
+      const canEdit = inst.permission === 'edit';
+      addBtn.classList.toggle('hidden', !canEdit);
+
+      document.getElementById('portal-inst-code').textContent = inst.code || '';
+      document.getElementById('portal-inst-name').textContent = inst.name || '';
+      document.getElementById('portal-inst-meta').textContent = `${inst.commune ? inst.commune + ' — ' : ''}${inst.wilaya || ''} • ${inst.nature || 'مؤسسة تكوينية'}`;
+      const permEl = document.getElementById('portal-inst-perm');
+      permEl.textContent = canEdit ? 'صلاحية تعديل' : 'قراءة فقط';
+      permEl.className = `text-[11px] px-2 py-0.5 rounded-full font-bold ${canEdit ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'}`;
+
+      const list = state.staff.filter(s => s.instId === inst.id);
+      const req = list.reduce((a, s) => a + Number(s.requiredHours || 0), 0);
+      const comp = list.reduce((a, s) => a + Number(s.completedHours || 0), 0);
+      const diff = comp - req;
+
+      document.getElementById('portal-summary-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 md:p-4"><div class="text-xs text-slate-500">عدد الأساتذة</div><div class="text-xl md:text-2xl font-bold">${list.length}</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 md:p-4"><div class="text-xs text-slate-500">الساعات المنجزة</div><div class="text-xl md:text-2xl font-bold text-teal-700">${comp} س</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 md:p-4"><div class="text-xs text-slate-500">الصافي</div><div class="text-xl md:text-2xl font-bold ${diff>=0?'text-emerald-700':'text-rose-700'}">${diff>0?'+':''}${diff} س</div></div>`;
+
+      document.getElementById('portal-staff-body').innerHTML = list.length ? list.map(s => {
+        const d = Number(s.completedHours || 0) - Number(s.requiredHours || 0);
+        return `<tr>
+          <td class="p-3 font-medium">${escapeHtml(s.name)}</td>
+          <td class="p-3 text-xs">${escapeHtml(s.role || '')}</td>
+          <td class="p-3 text-xs">${escapeHtml(s.specialty || '')}</td>
+          <td class="p-3 text-center font-mono">${s.requiredHours || 0}</td>
+          <td class="p-3 text-center">${canEdit
+            ? `<input type="number" min="0" value="${s.completedHours || 0}" onchange="portalUpdateHours('${s.id}', this.value)" class="w-16 px-1 py-1 border border-slate-300 rounded-lg text-center text-xs font-mono" />`
+            : `<span class="font-mono">${s.completedHours || 0}</span>`}</td>
+          <td class="p-3 text-center font-mono font-bold ${d<0?'text-rose-700':d>0?'text-amber-700':'text-emerald-700'}">${d>0?'+':''}${d}</td>
+          <td class="p-3 text-center text-xs">${d>0?'فائض':d<0?'نقص':'متوازن'}</td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7" class="p-8 text-center text-slate-400 text-sm">لا يوجد أساتذة مسجلون لهذه المؤسسة بعد.</td></tr>';
+    }
+
+    function portalUpdateHours(staffId, val) {
+      const s = state.staff.find(x => x.id === staffId && x.instId === portalInstId);
+      if (!s) return;
+      s.completedHours = Math.max(0, Number(val) || 0);
+      state.logs.unshift({ time: new Date().toLocaleString('ar-DZ'), user: `portal:${portalToken}`, action: `تحديث ساعات (${s.name}) إلى ${s.completedHours} س` });
+      if (state.logs.length > 80) state.logs.pop();
+      saveState();
+      renderPortalScreen();
+      showToast('تم حفظ الساعات ومزامنتها');
+    }
+
+    function openPortalStaffModal() {
+      if (!portalInstId) return;
+      openModal('إضافة أستاذ للمؤسسة', `
+        <form id="portal-staff-form" class="space-y-3">
+          <input name="name" required placeholder="الاسم الكامل" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input name="role" required placeholder="الرتبة" value="أستاذ متخصص" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input name="specialty" required placeholder="التخصص" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input name="requiredHours" type="number" min="0" value="18" placeholder="الساعات المطلوبة" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input name="completedHours" type="number" min="0" value="0" placeholder="الساعات المنجزة" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">حفظ وإرسال للإدارة</button>
+        </form>
+      `);
+      document.getElementById('portal-staff-form').onsubmit = e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const obj = {
+          id: uid('st'),
+          name: fd.get('name').trim(),
+          role: fd.get('role').trim(),
+          specialty: fd.get('specialty').trim(),
+          instId: portalInstId,
+          requiredHours: Number(fd.get('requiredHours')) || 0,
+          completedHours: Number(fd.get('completedHours')) || 0
+        };
+        state.staff.push(obj);
+        state.logs.unshift({ time: new Date().toLocaleString('ar-DZ'), user: `portal:${portalToken}`, action: `إضافة أستاذ من البوابة: ${obj.name}` });
+        if (state.logs.length > 80) state.logs.pop();
+        saveState();
+        closeModal();
+        renderPortalScreen();
+        showToast('تمت الإضافة والمزامنة مع الإدارة');
+      };
+    }
+
+    // Boot: detect ?portal=TOKEN & start Firebase sync
+    (function bootCloudAndPortal() {
+      try {
+        const params = new URLSearchParams(location.search);
+        const tok = params.get('portal');
+        if (tok) {
+          portalToken = tok.trim();
+          renderPortalScreen();
+        }
+      } catch (e) {}
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFirebaseSync);
+      } else {
+        initFirebaseSync();
+      }
+    })();
+
   </script>
 </body>
 </html>
