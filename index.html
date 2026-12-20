@@ -3,40 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VOCTECH V81 PRO — غرفة التحكم</title>
+  <title>VOCTECH V90 FERRARI — غرفة التحكم</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./v81-control-room.css" />
+  <link rel="stylesheet" href="./v90-ferrari.css" />
+  <link rel="stylesheet" href="./voice/voice-engine.css" />
 </head>
 <body>
-  <header>
-    <div><strong>VOCTECH V81 PRO</strong> — متابعة البرامج والمؤطرين</div>
-    <span id="versionTag">v8.1.0-PRO</span>
+  <header class="topbar">
+    <div class="brand">
+      <strong>VOCTECH V90</strong>
+      <span class="badge-pro">FERRARI EDITION</span>
+    </div>
+    <div>مُرقّى من V77 • سقف 40 سا/أسبوع</div>
   </header>
-  <main>
-    <section class="cards">
-      <div class="card"><div>عدد السجلات</div><div class="val" id="kpiCount">0</div></div>
-      <div class="card"><div>مجموع الساعات</div><div class="val" id="kpiTotalHours">0</div></div>
-      <div class="card"><div>تجاوز سقف 40 سا</div><div class="val" id="kpiOver">0</div></div>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="kpi"><div class="label">إجمالي السجلات</div><div class="val" id="kpiCount">0</div></div>
+      <div class="kpi"><div class="label">مجموع الساعات</div><div class="val" id="kpiHours">0</div></div>
+      <div class="kpi"><div class="label">تجاوز سقف 40 سا</div><div class="val" id="kpiOver">0</div></div>
+      <div class="kpi"><div class="label">المتوسط الأسبوعي</div><div class="val" id="kpiAvg">0.0</div></div>
     </section>
-    <section class="toolbar">
-      <input id="searchInput" placeholder="بحث بالمؤسسة أو المؤطر..." />
-      <input id="instInput" placeholder="المؤسسة" />
-      <input id="deptInput" placeholder="المصلحة" />
-      <input id="nameInput" placeholder="المؤطر" />
-      <input id="hoursInput" type="number" placeholder="الساعات" style="width:100px" />
-      <input id="linkInput" placeholder="رابط التبرير" />
-      <button onclick="addRecord()">إضافة</button>
-      <button onclick="exportJson()">تصدير JSON</button>
+
+    <section class="panel">
+      <form id="recordForm" class="grid-form">
+        <input id="fInst" placeholder="المؤسسة / المركز" required />
+        <select id="fDept">
+          <option value="تكوين حضوري">تكوين حضوري</option>
+          <option value="التمهين">التمهين</option>
+          <option value="الرقمنة">الرقمنة</option>
+        </select>
+        <input id="fTrainer" placeholder="اسم المؤطر / الموظف" required />
+        <input id="fHours" type="number" min="0" max="120" placeholder="الساعات الأسبوعية" required />
+        <input id="fProof" placeholder="رابط المحضر / التبرير" />
+        <button type="submit" class="primary">إضافة سجل</button>
+      </form>
     </section>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th><th>المؤسسة</th><th>المصلحة</th><th>المؤطر</th><th>الساعات</th><th>الحالة</th><th>التبرير</th>
-        </tr>
-      </thead>
-      <tbody id="rowsBody"></tbody>
-    </table>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="searchBox" placeholder="بحث سريع..." />
+          <select id="deptFilter">
+            <option value="ALL">كل المصالح</option>
+            <option value="تكوين حضوري">تكوين حضوري</option>
+            <option value="التمهين">التمهين</option>
+            <option value="الرقمنة">الرقمنة</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label class="secondary" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;">
+            استيراد CSV <input id="csvInput" type="file" accept=".csv" hidden />
+          </label>
+          <button class="secondary" onclick="exportCSV()">تصدير CSV</button>
+          <button class="secondary" onclick="exportJSON()">تصدير JSON</button>
+          <button class="primary" onclick="window.print()">طباعة محضر</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>المؤسسة</th><th>المصلحة</th><th>المؤطر</th><th>الساعات</th><th>الحالة</th><th>التبرير</th><th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
-  <script src="./v81-control-room.js"></script>
+
+  <script src="./v90-ferrari.js"></script>
+  <script src="./voice/voice-engine.js"></script>
 </body>
 </html>

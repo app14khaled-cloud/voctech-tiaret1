@@ -1,15 +1,17 @@
 {
-  "version": "8.1.0-PRO",
+  "edition": "VOCTECH-V90-FERRARI",
+  "upgraded_from": "VOCTECH-V77",
+  "weekly_hours_cap": 40,
   "sources": [
     {
-      "id": "joradp_voc",
-      "name": "الجريدة الرسمية الجزائرية - التكوين المهني",
+      "id": "joradp_main",
+      "name": "الجريدة الرسمية للجمهورية الجزائرية",
       "url": "https://www.joradp.dz/"
     },
     {
-      "id": "weekly_cap",
-      "name": "سقف الساعات الأسبوعية للمؤطرين",
-      "max_hours": 40
+      "id": "voc_rules",
+      "name": "التنظيم البيداغوجي والتمهين",
+      "cap_hours": 40
     }
   ]
 }

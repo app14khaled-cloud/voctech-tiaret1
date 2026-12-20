@@ -1,0 +1,67 @@
+{
+  "version": "90.1.0-VOICE-PRO",
+  "weekly_hours_cap": 40,
+  "supported_modes": [
+    "offline-rule-engine",
+    "web-speech-api",
+    "hybrid-confirmation"
+  ],
+  "normalization_rules": [
+    {
+      "pattern": "محضر|pv|proces|بفي|ورقة التسليم",
+      "canonical_intent": "proof_link",
+      "label": "المحضر / التبرير"
+    },
+    {
+      "pattern": "سوايع|ساعات|heures|طوطال|لونساج",
+      "canonical_intent": "hours",
+      "label": "الساعات الأسبوعية"
+    },
+    {
+      "pattern": "مؤسسة|مركز|ecole|إيكول|معهد",
+      "canonical_intent": "inst",
+      "label": "المؤسسة / المركز"
+    },
+    {
+      "pattern": "مكون|أستاذ|مؤطر|formateur|prof",
+      "canonical_intent": "trainer",
+      "label": "المؤطر / الموظف"
+    },
+    {
+      "pattern": "تمهين|apprenti|apprenticeship",
+      "canonical_intent": "dept_apprenticeship",
+      "label": "التمهين"
+    },
+    {
+      "pattern": "حضوري|presentiel|تكوين",
+      "canonical_intent": "dept_presential",
+      "label": "تكوين حضوري"
+    },
+    {
+      "pattern": "رقمنة|منصة|compte|platform",
+      "canonical_intent": "dept_digital",
+      "label": "الرقمنة"
+    }
+  ],
+  "phonetic_aliases": {
+    "بوخاتمي": [
+      "بوخاتمي",
+      "بوخاتميّ",
+      "بواختمي"
+    ],
+    "ورتيلاني": [
+      "ورتيلاني",
+      "ورتلاني"
+    ],
+    "الشلف": [
+      "الشلف",
+      "شلف",
+      "chlef"
+    ],
+    "التمهين": [
+      "التمهين",
+      "تمهين",
+      "apprentissage"
+    ]
+  }
+}
