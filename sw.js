@@ -1,60 +1,25 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v77';
-const ASSETS = [
-  './', './index.html', './v77-control-room.js', './v77-control-room.css',
-  './login-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png',
-  './maskable-512.png', './screenshot-desktop.png', './screenshot-mobile.png'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  );
+const CACHE_NAME = 'voctech-tiaret-v81-6';
+const ASSETS = ['./', './index.html', './manifest.json', './v81-control-room.css', './v81-control-room.js', './icon-192.png', './icon-512.png', './maskable-512.png'];
+self.addEventListener('install', (e) => {
+  // إضافة كل ملف على حدة حتى لا يفشل التخزين كله بسبب ملف واحد
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))));
+  self.skipWaiting();
 });
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  self.clients.claim();
 });
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Navigation requests prefer the current network version, with an offline shell fallback.
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(async () => {
-        return (await caches.match(request)) || (await caches.match('./index.html'));
-      })
-    );
+self.addEventListener('fetch', (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return; // لا نعترض Webhook ولا الطلبات الخارجية
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('./index.html', { ignoreSearch: true })));
     return;
   }
-
-  // Static same-origin files use stale-while-revalidate for fast repeat visits.
-  event.respondWith(
-    caches.match(request).then(cached => {
-      const update = fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || update;
-    })
-  );
+  // stale-while-revalidate: سريع دون أن تبقى النسخة قديمة
+  e.respondWith(caches.open(CACHE_NAME).then(async (c) => {
+    const hit = await c.match(req);
+    const net = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
+    return hit || net;
+  }));
 });
