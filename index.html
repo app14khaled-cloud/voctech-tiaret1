@@ -9456,8 +9456,8 @@ volumes:
       const capC = insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0);
       const occ = capT > 0 ? Math.round((capC / capT) * 100) : 0;
       const staffMsg = staff.length > 0
-        ? `والموظفين عندنا ${staff.length} مسجلين، منهم ${activeCount} راهم خدامين.`
-        : `وليستة الخدامة راهي واجدة، وقت ما تبغي دخل فيشيات الإكسل.`;
+        ? `ولدينا ${staff.length} موظفاً مسجلاً، منهم ${activeCount} في حالة خدمة.`
+        : `وقائمة الموظفين جاهزة لاستيراد ملفات Excel وقتما تشاء.`;
       return `مرحباً خالد، كيف حالك؟ أنا معك الآن. نحن على دورة ${act.label}، لدينا ${insts.length} مؤسسة ونسبة الاستغلال ${occ} بالمئة. ${staffMsg} أخبرني بما تريد أن أنجزه لك.`;
     }
 
@@ -9469,7 +9469,7 @@ volumes:
       const mic = document.getElementById('voice-emp-mic');
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        voiceEmpSay('اسمحلي خالد، المتصفح هذا ما يخدمش بالصوت. افتحو في Chrome ولا استعمل الأزرار.', false);
+        voiceEmpSay('عذراً خالد، هذا المتصفح لا يدعم الإدخال الصوتي. افتح التطبيق في Chrome أو استخدم الكتابة.', false);
         return;
       }
       if (_veListening && _veRec) {
@@ -12471,6 +12471,204 @@ ${digest}`;
     // Silently auto-sync on app boot (only downloads new ./laws_db.json if published)
     setTimeout(() => { v55AutoSyncLawsFromRepo(true); }, 2800);
 
+    // =========================================================================
+    // V56: CRYSTAL-CLEAR ARABIC TTS ENGINE (FIXES GARBLED ANDROID CHROME VOICE)
+    // - Prioritizes clean MSA Arabic voices (ar-SA / ar-EG / Google Arabic / ar-XA)
+    // - Strips emojis, symbols, markdown, URLs before speaking
+    // - Splits long replies into short sentence chunks to avoid Android TTS glitches
+    // - Adds 1-tap Voice Picker & Speed Tester saved locally on Khaled's phone
+    // =========================================================================
+    const V56_TTS_CFG_KEY = 'voctech_v56_tts_cfg';
+    let _v56Voices = [];
+    let _v56QueueToken = 0;
+
+    function _v56LoadTtsCfg() {
+      try {
+        return Object.assign({ voiceURI: '', rate: 0.88, pitch: 1.0 }, JSON.parse(localStorage.getItem(V56_TTS_CFG_KEY) || '{}'));
+      } catch (e) { return { voiceURI: '', rate: 0.88, pitch: 1.0 }; }
+    }
+    function _v56SaveTtsCfg(cfg) {
+      try { localStorage.setItem(V56_TTS_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    function _v56RefreshVoices() {
+      try {
+        if (!('speechSynthesis' in window)) return [];
+        const v = window.speechSynthesis.getVoices() || [];
+        if (v.length) _v56Voices = v;
+        return _v56Voices;
+      } catch (e) { return []; }
+    }
+    if ('speechSynthesis' in window) {
+      _v56RefreshVoices();
+      window.speechSynthesis.onvoiceschanged = _v56RefreshVoices;
+    }
+
+    function _v56GetArabicVoices() {
+      const all = _v56RefreshVoices();
+      return all.filter(v => /^ar/i.test(v.lang) || /arab|العربية/i.test(v.name || ''));
+    }
+
+    function pickCrystalArabicVoice() {
+      const cfg = _v56LoadTtsCfg();
+      const all = _v56RefreshVoices();
+      if (cfg.voiceURI) {
+        const chosen = all.find(v => v.voiceURI === cfg.voiceURI);
+        if (chosen) return chosen;
+      }
+      const ar = _v56GetArabicVoices();
+      if (!ar.length) return null;
+      // Score voices for clearest Modern Standard Arabic (avoid broken ar-DZ fallbacks)
+      const score = (v) => {
+        let s = 0;
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        if (/google/.test(name)) s += 10;
+        if (/neural|natural|enhanced|wavenet|microsoft/.test(name)) s += 8;
+        if (lang === 'ar-sa' || lang === 'ar-xa' || lang === 'ar') s += 7;
+        else if (lang === 'ar-eg' || lang === 'ar-ae' || lang === 'ar-jo') s += 6;
+        else if (lang.startsWith('ar-') && lang !== 'ar-dz') s += 4;
+        else if (lang === 'ar-dz') s += 1;
+        return s;
+      };
+      return [...ar].sort((a, b) => score(b) - score(a))[0] || ar[0];
+    }
+
+    function cleanTextForArabicSpeech(raw) {
+      let t = String(raw || '');
+      // Remove URLs
+      t = t.replace(/https?:\/\/\S+/g, ' ');
+      // Remove emojis & pictographs & variation selectors
+      t = t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ');
+      // Remove markdown & noisy punctuation
+      t = t.replace(/[*#_`~|<>\[\]{}«»"'•▪▸►✓✕×÷=+\\]+/g, ' ');
+      // Make abbreviations & symbols pronounceable in clear Arabic
+      t = t.replace(/\bRNFC\b/gi, 'آر إن إف سي');
+      t = t.replace(/\bINSFP\b/gi, 'المعهد الوطني المتخصص');
+      t = t.replace(/\bCFPA\b/gi, 'مركز التكوين المهني');
+      t = t.replace(/\bPDF\b/gi, 'بي دي إف');
+      t = t.replace(/\bCSV\b/gi, 'سي إس في');
+      t = t.replace(/\bExcel\b/gi, 'إكسل');
+      t = t.replace(/%/g, ' بالمئة ');
+      t = t.replace(/(\d{1,3})\s*-\s*(\d{1,3})/g, '$1 شرطة $2');
+      t = t.replace(/\s{2,}/g, ' ').trim();
+      return t;
+    }
+
+    function splitSpeechChunks(cleanText, maxLen = 140) {
+      const parts = cleanText.split(/(?<=[.؟!،؛:\n])\s+/).filter(Boolean);
+      const chunks = [];
+      let cur = '';
+      for (const p of parts) {
+        if ((cur + ' ' + p).trim().length <= maxLen) {
+          cur = (cur ? cur + ' ' : '') + p;
+        } else {
+          if (cur) chunks.push(cur);
+          if (p.length <= maxLen) {
+            cur = p;
+          } else {
+            for (let i = 0; i < p.length; i += maxLen) {
+              chunks.push(p.slice(i, i + maxLen));
+            }
+            cur = '';
+          }
+        }
+      }
+      if (cur) chunks.push(cur);
+      return chunks;
+    }
+
+    // Override voiceEmpSay with rock-solid, crystal-clear queued Arabic TTS
+    voiceEmpSay = function(text, thenListen) {
+      const display = String(text || '').trim();
+      const el = document.getElementById('voice-emp-text');
+      if (el) { el.textContent = display; el.title = display; }
+
+      if (!('speechSynthesis' in window)) return;
+      const clean = cleanTextForArabicSpeech(display);
+      if (!clean) return;
+
+      const myToken = ++_v56QueueToken;
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      const cfg = _v56LoadTtsCfg();
+      const voice = pickCrystalArabicVoice();
+      const chunks = splitSpeechChunks(clean, 140);
+
+      let idx = 0;
+      const speakNext = () => {
+        if (myToken !== _v56QueueToken) return;
+        if (idx >= chunks.length) {
+          if ((thenListen || _veAutoLoop) && !_veDismissed) {
+            setTimeout(() => { if (!_veListening) toggleVoiceEmployeeListen(); }, 450);
+          }
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(chunks[idx++]);
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang || 'ar-SA';
+        } else {
+          u.lang = 'ar-SA';
+        }
+        u.rate = Math.max(0.7, Math.min(1.25, Number(cfg.rate) || 0.88));
+        u.pitch = Math.max(0.85, Math.min(1.15, Number(cfg.pitch) || 1.0));
+        u.volume = 1.0;
+        u.onend = () => setTimeout(speakNext, 90);
+        u.onerror = () => setTimeout(speakNext, 90);
+        try { window.speechSynthesis.speak(u); } catch (e) {}
+      };
+      // Tiny delay after cancel() prevents Android Chrome silent/garbled race condition
+      setTimeout(speakNext, 120);
+    };
+
+    function openV56VoiceSettingsModal() {
+      const cfg = _v56LoadTtsCfg();
+      const arVoices = _v56GetArabicVoices();
+      const allVoices = _v56RefreshVoices();
+      const list = arVoices.length ? arVoices : allVoices;
+      const active = pickCrystalArabicVoice();
+
+      let m = document.getElementById('v56-tts-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v56-tts-modal';
+        m.setAttribute('dir', 'rtl');
+        m.className = 'fixed inset-0 z-[10020] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4';
+        document.body.appendChild(m);
+      }
+      m.classList.remove('hidden');
+      m.innerHTML = `
+        <div class="w-full max-w-md rounded-2xl bg-slate-950 border border-sky-400/50 p-4 text-slate-100 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-extrabold text-amber-300">🔊 إعدادات وضوح الصوت العربي</div>
+            <button type="button" onclick="document.getElementById('v56-tts-modal').classList.add('hidden')" class="px-2 py-0.5 rounded bg-white/10 text-white text-xs">✕</button>
+          </div>
+          <div class="text-[11px] text-slate-300 leading-5">
+            ${arVoices.length
+              ? `تم العثور على <b>${arVoices.length}</b> صوت عربي في جهازك. اختر الأوضح لك:`
+              : `⚠️ <b>لم يتم العثور على حزمة صوت عربي مثبّتة في هذا الجهاز!</b> لهذا السبب كان الصوت غير مفهوم. لحلها نهائياً: افتح إعدادات الهاتف ← <b>اللغة والإدخال / تحويل النص إلى كلام (Google TTS)</b> ← ثبّت <b>اللغة العربية</b>.`}
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-slate-400 mb-1">الصوت المختار:</label>
+            <select id="v56-voice-sel" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white">
+              <option value="">تلقائي (أفضل صوت عربي فصحى)</option>
+              ${list.map(v => `<option value="${_v46Esc(v.voiceURI)}" ${(cfg.voiceURI===v.voiceURI || (!cfg.voiceURI && active && active.voiceURI===v.voiceURI))?'selected':''}>${_v46Esc(v.name)} (${_v46Esc(v.lang)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-slate-400 mb-1">سرعة القراءة: <span id="v56-rate-lbl" class="text-amber-300 font-bold">${cfg.rate}</span></label>
+            <input id="v56-rate-rng" type="range" min="0.72" max="1.15" step="0.02" value="${cfg.rate}" oninput="document.getElementById('v56-rate-lbl').textContent=this.value" class="w-full accent-amber-400">
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="const c={voiceURI:document.getElementById('v56-voice-sel').value,rate:parseFloat(document.getElementById('v56-rate-rng').value)||0.88,pitch:1.0};_v56SaveTtsCfg(c);voiceEmpSay('مرحباً خالد، هذا اختبار للصوت العربي الفصيح. هل الصوت واضح ومفهوم الآن؟',false);" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">🧪 حفظ واختبار الصوت</button>
+            <button type="button" onclick="if(window.speechSynthesis)speechSynthesis.cancel();" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">⏹ إيقاف</button>
+          </div>
+        </div>`;
+    }
+
   </script>
 
   <!-- V26: Ambient Director Floating Orb (Strictly hidden in ?portal= mode and on login screen) -->
@@ -12508,6 +12706,7 @@ ${digest}`;
         <div class="flex items-center justify-between gap-1">
           <span class="text-[11px] font-extrabold text-amber-300">مساعدك الإداري الصوتي</span>
           <div class="flex items-center gap-1">
+            <button type="button" onclick="openV56VoiceSettingsModal()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40" title="إعدادات وضوح الصوت العربي">⚙️</button>
             <button type="button" onclick="speakDirectorGreeting(true)" class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40" title="إعادة التقرير الصوتي">🔊</button>
             <button type="button" id="voice-emp-auto-btn" onclick="toggleVoiceEmpLoop()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600" title="المحادثة المستمرة">↺ تلقائي</button>
             <button type="button" onclick="hideVoiceEmpDockTemporarily()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">✕</button>
