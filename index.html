@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>Admin Intelligence OS — ولاية تيارت (V19)</title>
+  <title>ADMIN INTELLIGENCE OS — ولاية تيارت (V22)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -179,6 +179,87 @@
       left: 14px;
       z-index: 45;
       box-shadow: 0 10px 25px -8px rgba(16, 185, 129, 0.55);
+    }
+
+  
+    /* =====================================================================
+       V22: Sci-Fi Neon Blue Command Center OS (Inspired by 1000017203 / 1000017204)
+       ===================================================================== */
+    @keyframes cyberPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(0, 212, 255, 0.35), 0 0 38px rgba(37, 99, 235, 0.2), inset 0 0 14px rgba(0, 212, 255, 0.16); }
+      50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.65), 0 0 60px rgba(56, 189, 248, 0.35), inset 0 0 22px rgba(0, 212, 255, 0.28); }
+    }
+    @keyframes scanLine {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 0.35; }
+      100% { transform: translateY(350%); opacity: 0; }
+    }
+    body.cyber-mode {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 212, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.14), transparent 48%),
+        linear-gradient(160deg, #020817 0%, #041028 48%, #020617 100%) !important;
+      background-attachment: fixed !important;
+      color: #e0f2fe !important;
+    }
+    body.cyber-mode .bg-white.rounded-2xl.border,
+    body.cyber-mode .bg-white.rounded-3xl.border {
+      background: rgba(4, 18, 44, 0.78) !important;
+      border-color: rgba(56, 189, 248, 0.32) !important;
+      box-shadow: 0 0 22px -10px rgba(0, 212, 255, 0.35), inset 0 1px 0 rgba(125, 211, 252, 0.15) !important;
+      color: #e0f2fe !important;
+    }
+    body.cyber-mode .text-slate-900,
+    body.cyber-mode .text-slate-800 { color: #f0f9ff !important; }
+    body.cyber-mode .text-slate-600,
+    body.cyber-mode .text-slate-500 { color: #93c5fd !important; }
+    .cyber-deck {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 212, 255, 0.22), transparent 55%),
+        linear-gradient(145deg, #020b24 0%, #06214f 48%, #041533 100%);
+      border: 1px solid rgba(0, 212, 255, 0.48);
+      box-shadow: 0 0 36px -8px rgba(0, 212, 255, 0.42), inset 0 0 28px rgba(0, 212, 255, 0.12);
+    }
+    .cyber-deck::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .cyber-deck::after {
+      content: "";
+      position: absolute; left: 0; right: 0; height: 22%;
+      background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.16), transparent);
+      animation: scanLine 6.5s linear infinite;
+      pointer-events: none;
+    }
+    .cyber-core-orb {
+      animation: cyberPulse 3s ease-in-out infinite;
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #0284c7 48%, #082f49 100%);
+      border: 2px solid rgba(125, 211, 252, 0.9);
+      transition: transform 0.2s ease;
+    }
+    .cyber-core-orb:hover { transform: scale(1.06); }
+    .cyber-tile {
+      background: linear-gradient(160deg, rgba(7, 32, 74, 0.88), rgba(3, 15, 38, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 0 14px -8px rgba(0, 212, 255, 0.55);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cyber-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.95);
+      box-shadow: 0 0 22px -6px rgba(0, 212, 255, 0.85);
+    }
+    .cyber-ticker {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.28), rgba(16, 185, 129, 0.24), rgba(59, 130, 246, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
   </style>
@@ -427,6 +508,111 @@
               <button type="button" onclick="openVoiceSecretaryModal(document.getElementById('global-quick-search').value)" title="السكرتير الشخصي" class="px-2.5 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold shrink-0">اسأل</button>
             </div>
             <div id="global-search-results" class="hidden absolute top-full right-0 left-0 mt-1.5 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 max-h-64 overflow-y-auto z-40 divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- V22: Sci-Fi ADMIN INTELLIGENCE OS Command Deck (1000017203 / 1000017204 inspired) -->
+        <div class="cyber-deck rounded-3xl p-4 sm:p-5 text-sky-50 space-y-4">
+          <!-- Top Executive HUD Bar -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-400/25">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center text-lg shadow-lg border border-sky-200/60">🧠</div>
+              <div>
+                <div class="text-sm sm:text-base font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-l from-cyan-200 via-sky-300 to-emerald-200">
+                  ADMIN INTELLIGENCE OS • ولاية تيارت
+                </div>
+                <div class="text-[10px] text-sky-200/85">أفكّر .. أبحث .. أحلّل .. أتوقّع .. أنفّذ بإذنك</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="px-3 py-1 rounded-xl bg-black/40 border border-cyan-400/40 text-center">
+                <div id="cyber-live-clock" dir="ltr" class="text-xs sm:text-sm font-mono font-extrabold text-cyan-300">--:--:--</div>
+                <div id="cyber-live-date" class="text-[9px] text-sky-200/80">--</div>
+              </div>
+              <button type="button" onclick="toggleCyberMode()" id="btn-cyber-toggle" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/50 text-[10px] font-bold text-cyan-100">
+                ⚡ وضع نيون
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Core Orb + Live Alerts Panel -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-3 items-center">
+            <!-- Left: Live Sector Alerts -->
+            <div class="rounded-2xl bg-black/35 border border-sky-400/30 p-3 space-y-1.5 text-[11px]">
+              <div class="font-bold text-amber-300 flex items-center justify-between">
+                <span>⚠️ أهم التنبيهات الحية</span>
+                <span class="text-[10px] text-sky-300">تحديث تلقائي</span>
+              </div>
+              <div id="cyber-alerts-list" class="space-y-1 text-sky-100/95">
+                <div>• جارٍ فحص وضع ولاية تيارت...</div>
+              </div>
+            </div>
+
+            <!-- Center: Glowing Brain Orb -->
+            <div class="flex flex-col items-center justify-center py-2">
+              <button type="button" onclick="openFourBrainsHub()" class="cyber-core-orb w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center text-white text-center p-2 cursor-pointer">
+                <span class="text-2xl sm:text-3xl leading-none">🧠</span>
+                <span class="text-[10px] sm:text-xs font-extrabold mt-1 leading-tight">قلب النظام</span>
+                <span class="text-[9px] text-cyan-100/90 leading-tight">العقل الإداري</span>
+              </button>
+            </div>
+
+            <!-- Right: Quick Time-Machine & Voice Commands -->
+            <div class="rounded-2xl bg-black/35 border border-sky-400/30 p-3 space-y-2 text-[11px]">
+              <div class="font-bold text-cyan-200">⏳ آلة الزمن الإدارية والأوامر</div>
+              <div class="flex gap-1.5">
+                <input id="cyber-tm-date" type="date" value="2024-01-01" class="flex-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-sky-400/40 text-sky-100 text-[11px] font-mono" />
+                <button type="button" onclick="openCyberTimeMachine()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px]">استعراض</button>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="openVoiceSecretaryModal('')" class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-[10px] hover:bg-sky-500/35">🎤 أمر صوتي</button>
+                <button type="button" onclick="runFourBrains('إعداد الحصيلة السنوية للقطاع'); switchTab('inspector');" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[10px] hover:bg-emerald-500/35">📋 حصيلة سنوية</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Glowing Cyber Action Tiles -->
+          <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center">
+            <button type="button" onclick="openSmartLetterModal()" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">✉️</div>
+              <div class="text-[10px] font-bold text-sky-100">مصنع الوثائق</div>
+            </button>
+            <button type="button" onclick="switchTab('inspector'); runRegressionEngine();" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">📐</div>
+              <div class="text-[10px] font-bold text-sky-100">مختبر الإحصاء</div>
+            </button>
+            <button type="button" onclick="switchTab('inspector'); runScenarioSim();" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">🔮</div>
+              <div class="text-[10px] font-bold text-sky-100">محرك المحاكاة</div>
+            </button>
+            <button type="button" onclick="switchTab('institutions')" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">🗺️</div>
+              <div class="text-[10px] font-bold text-sky-100">الخريطة الذكية</div>
+            </button>
+            <button type="button" onclick="switchTab('archive')" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">🗄️</div>
+              <div class="text-[10px] font-bold text-sky-100">الأرشيف الذكي</div>
+            </button>
+            <button type="button" onclick="switchTab('inspector'); runInstScoringEngine();" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">🏆</div>
+              <div class="text-[10px] font-bold text-sky-100">تقييم المؤسسات</div>
+            </button>
+            <button type="button" onclick="switchTab('settings')" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">🛡️</div>
+              <div class="text-[10px] font-bold text-sky-100">درع الأمان</div>
+            </button>
+            <button type="button" onclick="openMultiFileAnalyzerModal()" class="cyber-tile rounded-2xl p-2.5 space-y-1">
+              <div class="text-lg">📚</div>
+              <div class="text-[10px] font-bold text-sky-100">محلل Excel</div>
+            </button>
+          </div>
+
+          <!-- Bottom Status Ticker -->
+          <div class="relative z-10 cyber-ticker rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-cyan-100">
+            <span>🟢 عمل دون إنترنت مفعّل</span>
+            <span>🔒 تشفير AES-GCM + PIN SHA-256</span>
+            <span>☁️ مزامنة Firebase السحابية</span>
+            <span>🏫 36 مؤسسة حقيقية بولاية تيارت</span>
           </div>
         </div>
 
@@ -808,6 +994,46 @@
           <!-- Interconnected 4-Brain Output Stream -->
           <div id="b4-output" class="hidden space-y-2.5 max-h-[32rem] overflow-y-auto pr-0.5"></div>
         </div>
+
+        <!-- V20: 5-Lab Unified Smart Engines (Single Central Database) -->
+        <div class="bg-white rounded-3xl border border-indigo-200 p-4 sm:p-5 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🧪 المختبرات الخمسة والمحركات الذكية المترابطة</h3>
+              <p class="text-xs text-slate-500">تعمل كلها على <b>قاعدة بيانات مركزية واحدة</b> دون تكرار: تقييم المؤسسات، توزيع الأساتذة، كشف الشذوذ الإحصائي، توقع التأخر، وتدقيق التقارير قبل الطباعة.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-bold">5 مختبرات موحّدة</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+            <button type="button" onclick="runInstScoringEngine()" class="p-2.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-200 hover:border-indigo-400 text-right space-y-0.5">
+              <div class="font-bold text-indigo-900">🏆 01. تقييم المؤسسات</div>
+              <div class="text-[10px] text-slate-500">نقطة 0–100 قابلة للتفسير</div>
+            </button>
+            <button type="button" onclick="runResourceAllocEngine()" class="p-2.5 rounded-2xl bg-gradient-to-br from-teal-50 to-white border border-teal-200 hover:border-teal-400 text-right space-y-0.5">
+              <div class="font-bold text-teal-900">⚖️ 02. توزيع الموارد</div>
+              <div class="text-[10px] text-slate-500">أولوية توزيع الأساتذة</div>
+            </button>
+            <button type="button" onclick="runAnomalyEngine()" class="p-2.5 rounded-2xl bg-gradient-to-br from-rose-50 to-white border border-rose-200 hover:border-rose-400 text-right space-y-0.5">
+              <div class="font-bold text-rose-900">📉 03. كشف الشذوذ</div>
+              <div class="text-[10px] text-slate-500">تحليل إحصائي Z-Score</div>
+            </button>
+            <button type="button" onclick="runDelayPredictorEngine()" class="p-2.5 rounded-2xl bg-gradient-to-br from-amber-50 to-white border border-amber-200 hover:border-amber-400 text-right space-y-0.5">
+              <div class="font-bold text-amber-900">⏳ 04. توقع التأخر</div>
+              <div class="text-[10px] text-slate-500">مراسلات قبل الأجل بـ48س</div>
+            </button>
+            <button type="button" onclick="openReportAuditModal()" class="p-2.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 hover:border-emerald-400 text-right space-y-0.5">
+              <div class="font-bold text-emerald-900">✅ 05. تدقيق التقارير</div>
+              <div class="text-[10px] text-slate-500">فحص قبل الطباعة</div>
+            </button>
+            <button type="button" onclick="runRegressionEngine()" class="p-2.5 rounded-2xl bg-gradient-to-br from-cyan-50 to-white border border-cyan-200 hover:border-cyan-400 text-right space-y-0.5">
+              <div class="font-bold text-cyan-900">📐 06. الانحدار والارتباط</div>
+              <div class="text-[10px] text-slate-500">تحليل إحصائي r و R²</div>
+            </button>
+          </div>
+
+          <div id="v20-engine-output" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2 max-h-80 overflow-y-auto"></div>
+        </div>
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-xl font-bold" data-i18n="hInspector">مركز المفتش الذكي والاجتماعات والتحليل الاستراتيجي</h2>
@@ -1173,6 +1399,28 @@
             <button type="button" onclick="sendSnapshotToN8n()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold">⚡ إرسال لـ n8n</button>
             <button type="button" onclick="downloadDockerCompose()" class="px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold">⬇️ تنزيل docker-compose.yml</button>
           </div>
+          <details class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs">
+            <summary class="font-bold text-indigo-900 cursor-pointer">➕ ربط أدوات المختبرات الإضافية (Dify، Flowise، OpenSearch، GeoServer، Wazuh، Grafana، Prometheus، Neo4j، NocoDB، Appsmith، Budibase، Baserow، Jupyter)</summary>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-2.5">
+              <label class="space-y-0.5"><span class="font-bold">Dify (وكلاء الذكاء)</span><input id="int-dify" type="url" dir="ltr" placeholder="http://localhost:3001" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Flowise (مسارات AI)</span><input id="int-flowise" type="url" dir="ltr" placeholder="http://localhost:3002" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">OpenSearch (بحث سريع)</span><input id="int-opensearch" type="url" dir="ltr" placeholder="http://localhost:9200" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Neo4j (شبكة العلاقات)</span><input id="int-neo4j" type="url" dir="ltr" placeholder="http://localhost:7474" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">GeoServer (خرائط)</span><input id="int-geoserver" type="url" dir="ltr" placeholder="http://localhost:8085/geoserver" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Wazuh (حماية وسجلات)</span><input id="int-wazuh" type="url" dir="ltr" placeholder="https://localhost:443" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Grafana (مراقبة الأداء)</span><input id="int-grafana" type="url" dir="ltr" placeholder="http://localhost:3003" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Prometheus (مؤشرات)</span><input id="int-prometheus" type="url" dir="ltr" placeholder="http://localhost:9090" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">NocoDB / Baserow</span><input id="int-nocodb" type="url" dir="ltr" placeholder="http://localhost:8089" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Appsmith / Budibase</span><input id="int-appsmith" type="url" dir="ltr" placeholder="http://localhost:8090" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Jupyter (Python/R)</span><input id="int-jupyter" type="url" dir="ltr" placeholder="http://localhost:8888" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Langflow (تدفقات AI)</span><input id="int-langflow" type="url" dir="ltr" placeholder="http://localhost:7860" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">LlamaIndex (أرشيف RAG)</span><input id="int-llamaindex" type="url" dir="ltr" placeholder="http://localhost:8001" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Haystack (بحث بالإحالات)</span><input id="int-haystack" type="url" dir="ltr" placeholder="http://localhost:8002" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">KNIME (تحليل ملفات)</span><input id="int-knime" type="url" dir="ltr" placeholder="http://localhost:8091" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">RStudio (إحصاء متقدم)</span><input id="int-rstudio" type="url" dir="ltr" placeholder="http://localhost:8787" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+              <label class="space-y-0.5"><span class="font-bold">Apache Spark (بيانات ضخمة)</span><input id="int-spark" type="url" dir="ltr" placeholder="http://localhost:8081" class="w-full px-2 py-1 rounded border font-mono text-[11px] bg-white"/></label>
+            </div>
+          </details>
           <div id="integrations-status" class="hidden p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950"></div>
           <div id="integrations-launcher" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
@@ -4841,7 +5089,24 @@ ${escapeHtml(state.settings.orgHeader)}
       { key: 'ollama', label: 'Ollama', icon: '🤖' },
       { key: 'openrefine', label: 'OpenRefine', icon: '🧹' },
       { key: 'qdrant', label: 'Qdrant', icon: '🧠' },
-      { key: 'onlyoffice', label: 'ONLYOFFICE', icon: '📝' }
+      { key: 'onlyoffice', label: 'ONLYOFFICE', icon: '📝' },
+      { key: 'dify', label: 'Dify', icon: '🤖' },
+      { key: 'flowise', label: 'Flowise', icon: '🕸️' },
+      { key: 'opensearch', label: 'OpenSearch', icon: '🔎' },
+      { key: 'neo4j', label: 'Neo4j', icon: '🧬' },
+      { key: 'geoserver', label: 'GeoServer', icon: '🗺️' },
+      { key: 'wazuh', label: 'Wazuh', icon: '🛡️' },
+      { key: 'grafana', label: 'Grafana', icon: '📉' },
+      { key: 'prometheus', label: 'Prometheus', icon: '📡' },
+      { key: 'nocodb', label: 'NocoDB', icon: '🗂️' },
+      { key: 'appsmith', label: 'Appsmith', icon: '🧩' },
+      { key: 'jupyter', label: 'Jupyter', icon: '📓' },
+      { key: 'langflow', label: 'Langflow', icon: '🔁' },
+      { key: 'llamaindex', label: 'LlamaIndex', icon: '📚' },
+      { key: 'haystack', label: 'Haystack', icon: '🔍' },
+      { key: 'knime', label: 'KNIME', icon: '⚗️' },
+      { key: 'rstudio', label: 'RStudio', icon: '📐' },
+      { key: 'spark', label: 'Spark', icon: '⚡' }
     ];
 
     function loadIntegrationsConfig() {
@@ -5227,6 +5492,248 @@ volumes:
         refreshSecurityFortressUI();
         resetFortressIdleTimer();
       }, 300);
+    });
+
+  
+    // =========================================================================
+    // V20: 5-Lab Unified Smart Engines (Explainable Scoring, Allocation, Z-Score Anomaly, SLA Risk, Audit)
+    // =========================================================================
+    function showV20Out(htmlContent) {
+      const box = document.getElementById('v20-engine-output');
+      if (!box) return;
+      box.innerHTML = htmlContent;
+      box.classList.remove('hidden');
+    }
+
+    function runInstScoringEngine() {
+      const insts = state.institutions || [];
+      const staff = state.staff || [];
+      const scored = insts.map(i => {
+        const cap = Number(i.capacity || 0);
+        const tr = Number(i.trainees || 0);
+        const occ = cap > 0 ? tr / cap : 0;
+        const stCount = staff.filter(s => s.instId === i.id).length;
+        let pts = 0;
+        const reasons = [];
+        if (cap > 0 && occ >= 0.4 && occ <= 1.0) { pts += 40; reasons.push('إشغال متوازن (+40)'); }
+        else if (occ > 1.0) { pts += 20; reasons.push('تجاوز طاقة (+20)'); }
+        else if (cap > 0) { pts += 25; reasons.push('إشغال منخفض (+25)'); }
+        if ((i.director || '').trim()) { pts += 20; reasons.push('مدير مسجل (+20)'); }
+        if ((i.phone || '').trim()) { pts += 15; reasons.push('هاتف مسجل (+15)'); }
+        if (stCount > 0) { pts += 25; reasons.push(`أساتذة مسجلون (${stCount}) (+25)`); }
+        return { inst: i, score: pts, occPct: Math.round(occ * 100), reasons: reasons.join(' • ') || 'بيانات غير مكتملة' };
+      }).sort((a, b) => b.score - a.score);
+
+      const avg = scored.length ? Math.round(scored.reduce((s, x) => s + x.score, 0) / scored.length) : 0;
+      showV20Out(`
+        <div class="font-bold text-indigo-950">🏆 نتائج محرك تقييم المؤسسات الـ ${scored.length} (متوسط النقطة: ${avg}/100):</div>
+        <div class="text-[10px] text-slate-500">المعايير: إشغال متوازن (40)، مدير مسجل (20)، هاتف مسجل (15)، أساتذة مسجلون (25).</div>
+        <div class="space-y-1.5 mt-1">${scored.slice(0, 12).map((x, idx) =>
+          `<div class="p-2 rounded-xl bg-white border flex flex-wrap justify-between gap-2">
+            <span><b>${idx + 1}. ${escapeHtml(x.inst.code)} — ${escapeHtml(x.inst.name)}</b><br><span class="text-[10px] text-slate-500">${escapeHtml(x.reasons)}</span></span>
+            <span class="px-2 py-0.5 rounded-lg h-fit font-bold ${x.score>=75?'bg-emerald-100 text-emerald-800':(x.score>=50?'bg-amber-100 text-amber-800':'bg-rose-100 text-rose-800')}">${x.score}/100</span>
+          </div>`).join('')}</div>
+      `);
+    }
+
+    function runResourceAllocEngine() {
+      const ratio = 25;
+      const staff = state.staff || [];
+      const rows = (state.institutions || []).map(i => {
+        const tr = Number(i.trainees || 0);
+        const need = tr > 0 ? Math.ceil(tr / ratio) : 0;
+        const have = staff.filter(s => s.instId === i.id).length;
+        const gap = need - have;
+        return { inst: i, tr, need, have, gap };
+      }).sort((a, b) => b.gap - a.gap);
+
+      const totalNeed = rows.reduce((s, x) => s + x.need, 0);
+      const totalHave = rows.reduce((s, x) => s + x.have, 0);
+      showV20Out(`
+        <div class="font-bold text-teal-950">⚖️ محرك توزيع الأساتذة (المعيار: ${ratio} متربص/أستاذ) — الإجمالي المطلوب: ${totalNeed} | المسجّل حاليًا: ${totalHave}</div>
+        <div class="space-y-1 mt-1">${rows.slice(0, 12).map(r =>
+          `<div class="p-2 rounded-xl bg-white border flex flex-wrap justify-between gap-2">
+            <span><b>${escapeHtml(r.inst.name)}</b> (${r.tr} متربص)</span>
+            <span class="text-[11px]">مطلوب: <b>${r.need}</b> | مسجل: <b>${r.have}</b> | <b class="${r.gap>0?'text-rose-700':'text-emerald-700'}">${r.gap>0?'احتياج +'+r.gap:'متوازن/فائض'}</b></span>
+          </div>`).join('')}</div>
+      `);
+    }
+
+    function runAnomalyEngine() {
+      const insts = state.institutions || [];
+      const caps = insts.map(i => Number(i.capacity || 0)).filter(v => v > 0);
+      const trs = insts.map(i => Number(i.trainees || 0));
+      const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      const std = (arr, m) => arr.length ? Math.sqrt(arr.reduce((s, v) => s + (v - m) ** 2, 0) / arr.length) : 0;
+
+      const cMean = mean(caps), cStd = std(caps, cMean);
+      const tMean = mean(trs), tStd = std(trs, tMean);
+      const flags = [];
+      insts.forEach(i => {
+        const cap = Number(i.capacity || 0), tr = Number(i.trainees || 0);
+        if (cap > 0 && cStd > 0 && Math.abs((cap - cMean) / cStd) >= 1.8) {
+          flags.push(`طاقة استيعاب غير معتادة: <b>${escapeHtml(i.name)}</b> (${cap} مقعد، المتوسط ${Math.round(cMean)})`);
+        }
+        if (tStd > 0 && Math.abs((tr - tMean) / tStd) >= 1.8) {
+          flags.push(`عدد متربصين متطرف: <b>${escapeHtml(i.name)}</b> (${tr} متربص، المتوسط ${Math.round(tMean)})`);
+        }
+        if (cap > 0 && tr > cap) {
+          flags.push(`تجاوز الطاقة النظرية: <b>${escapeHtml(i.name)}</b> (${tr}/${cap} — ${Math.round((tr/cap)*100)}%)`);
+        }
+      });
+
+      showV20Out(`
+        <div class="font-bold text-rose-900">📉 محرك كشف الشذوذ الإحصائي (متوسط الطاقة: ${Math.round(cMean)} | متوسط المتربصين: ${Math.round(tMean)})</div>
+        ${flags.length
+          ? `<ul class="list-disc pr-5 space-y-1 text-slate-800">${flags.map(f => `<li>${f}</li>`).join('')}</ul>`
+          : `<div class="p-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">لا توجد قيم شاذة أو تجاوزات غير معتادة حاليًا.</div>`}
+      `);
+    }
+
+    function runDelayPredictorEngine() {
+      ensureCorrState();
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const in48h = new Date(now.getTime() + 2 * 86400000).toISOString().slice(0, 10);
+      const late = state.corrTracker.filter(x => x.stage < 7 && x.dueDate && x.dueDate < today);
+      const risk = state.corrTracker.filter(x => x.stage < 7 && x.dueDate && x.dueDate >= today && x.dueDate <= in48h);
+      showV20Out(`
+        <div class="font-bold text-amber-950">⏳ محرك توقع التأخر (SLA خلال 48 ساعة)</div>
+        <div>🔴 متأخرة فعليًا: <b>${late.length}</b> | 🟠 معرّضة للتأخر خلال 48 ساعة: <b>${risk.length}</b></div>
+        ${[...late.map(x => ({x, tag:'متأخرة'})), ...risk.map(x => ({x, tag:'خطر 48س'}))].map(({x, tag}) =>
+          `<div class="p-2 rounded-xl bg-white border flex justify-between"><span>${escapeHtml(x.subject)} (${escapeHtml(x.dueDate)})</span><span class="font-bold text-[10px] ${tag==='متأخرة'?'text-rose-700':'text-amber-700'}">${tag}</span></div>`
+        ).join('') || `<div class="text-emerald-700">ممتاز! لا توجد مراسلات متأخرة أو معرّضة للتأخر خلال 48 ساعة.</div>`}
+      `);
+    }
+
+    function openReportAuditModal() {
+      openModal('✅ محرك تدقيق التقارير قبل الطباعة', `
+        <div class="space-y-3 text-xs">
+          <p class="text-slate-500">ألصق مسودة أي تقرير أو مراسلة لفحصها قبل الطباعة: كشف النصوص الناقصة (TBD / XXX / ...)، غياب التاريخ، أو الأرقام المرجعية غير المكتملة.</p>
+          <textarea id="aud-input" rows="6" placeholder="ألصق نص التقرير هنا..." class="w-full p-2.5 rounded-xl border border-slate-300"></textarea>
+          <button type="button" onclick="runReportAudit()" class="w-full py-2 rounded-xl bg-emerald-700 text-white font-bold">فحص التقرير الآن</button>
+          <div id="aud-output" class="hidden p-3 rounded-xl border space-y-1"></div>
+        </div>
+      `);
+    }
+
+    function runReportAudit() {
+      const txt = (document.getElementById('aud-input')?.value || '').trim();
+      const out = document.getElementById('aud-output');
+      if (!txt || !out) return;
+      const warnings = [];
+      if (/\[.*?\]|TBD|XXX|\.\.\.|غير محدد/i.test(txt)) warnings.push('يحتوي على عبارات فارغة أو مؤقتة مثل [...] أو TBD أو ...');
+      if (!/\b20\d{2}\b/.test(txt)) warnings.push('لا يوجد أي تاريخ أو سنة واضحة (مثل 2026) داخل النص.');
+      if (!/\d+/.test(txt)) warnings.push('لا يحتوي على أي أرقام أو مراجع إحصائية.');
+      if (txt.length < 80) warnings.push('النص قصير جدًا لتقرير رسمي (أقل من 80 حرفًا).');
+      const nums = txt.match(/\b\d+\b/g) || [];
+      out.className = 'p-3 rounded-xl border text-xs space-y-1 ' + (warnings.length ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-emerald-50 border-emerald-200 text-emerald-900');
+      out.innerHTML = warnings.length
+        ? `<div class="font-bold">⚠️ ملاحظات قبل الطباعة (${warnings.length}):</div><ul class="list-disc pr-5">${warnings.map(w => `<li>${w}</li>`).join('')}</ul><div class="text-[10px] text-slate-600">الأرقام المرصودة: ${nums.slice(0,12).join('، ') || '—'}</div>`
+        : `<div class="font-bold">✅ التقرير سليم وجاهز للطباعة! (عدد الأرقام والمراجع المرصودة: ${nums.length})</div>`;
+      out.classList.remove('hidden');
+    }
+
+  
+    // V21: Linear Regression & Pearson Correlation Engine (Capacity vs Trainees across Tiaret)
+    function runRegressionEngine() {
+      const pts = (state.institutions || [])
+        .map(i => ({ name: i.name, x: Number(i.capacity || 0), y: Number(i.trainees || 0) }))
+        .filter(p => p.x > 0);
+      const n = pts.length;
+      if (n < 2) {
+        showV20Out('<div class="text-rose-700">لا توجد بيانات كافية لحساب الانحدار والارتباط.</div>');
+        return;
+      }
+      const sumX = pts.reduce((s, p) => s + p.x, 0);
+      const sumY = pts.reduce((s, p) => s + p.y, 0);
+      const meanX = sumX / n, meanY = sumY / n;
+      let num = 0, denX = 0, denY = 0;
+      pts.forEach(p => {
+        const dx = p.x - meanX, dy = p.y - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+      });
+      const r = (denX > 0 && denY > 0) ? (num / Math.sqrt(denX * denY)) : 0;
+      const r2 = r * r;
+      const slope = denX > 0 ? num / denX : 0;
+      const intercept = meanY - slope * meanX;
+      const strength = Math.abs(r) >= 0.7 ? 'قوية' : (Math.abs(r) >= 0.4 ? 'متوسطة' : 'ضعيفة');
+      showV20Out(`
+        <div class="font-bold text-cyan-950">📐 نتيجة تحليل الانحدار والارتباط (الطاقة النظرية مقابل المتربصين في ${n} مؤسسة بتيارت)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mt-1">
+          <div class="p-2 rounded-xl bg-white border"><div class="font-bold text-cyan-800">${r.toFixed(3)}</div><div class="text-[10px] text-slate-500">معامل الارتباط r</div></div>
+          <div class="p-2 rounded-xl bg-white border"><div class="font-bold text-indigo-800">${(r2 * 100).toFixed(1)}%</div><div class="text-[10px] text-slate-500">معامل التحديد R²</div></div>
+          <div class="p-2 rounded-xl bg-white border"><div class="font-bold text-teal-800">${slope.toFixed(3)}</div><div class="text-[10px] text-slate-500">ميل الانحدار (β₁)</div></div>
+          <div class="p-2 rounded-xl bg-white border"><div class="font-bold text-slate-800">${intercept.toFixed(1)}</div><div class="text-[10px] text-slate-500">الثابت (β₀)</div></div>
+        </div>
+        <div class="text-[11px] text-slate-700 mt-1">المعادلة التقديرية: <code dir="ltr" class="bg-white px-1.5 py-0.5 rounded border">Trainees = ${slope.toFixed(2)} × Capacity + (${intercept.toFixed(1)})</code> — قوة العلاقة: <b>${strength}</b>.</div>
+      `);
+    }
+
+  
+    // =========================================================================
+    // V22: Sci-Fi ADMIN INTELLIGENCE OS HUD (Clock, Alerts, Neon Mode, Time Machine)
+    // =========================================================================
+    const CYBER_KEY = 'voctech_cyber_mode_v22';
+
+    function applyCyberMode(on) {
+      document.body.classList.toggle('cyber-mode', !!on);
+      if (on) document.body.classList.add('dark');
+      const btn = document.getElementById('btn-cyber-toggle');
+      if (btn) btn.textContent = on ? '☀️ الوضع العادي' : '⚡ وضع نيون';
+      localStorage.setItem(CYBER_KEY, on ? '1' : '0');
+    }
+
+    function toggleCyberMode() {
+      applyCyberMode(!document.body.classList.contains('cyber-mode'));
+    }
+
+    function updateCyberClock() {
+      const c = document.getElementById('cyber-live-clock');
+      const d = document.getElementById('cyber-live-date');
+      const now = new Date();
+      if (c) c.textContent = now.toTimeString().slice(0, 8);
+      if (d) d.textContent = now.toLocaleDateString('ar-DZ', { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+
+    function updateCyberAlerts() {
+      const box = document.getElementById('cyber-alerts-list');
+      if (!box) return;
+      const m = computeFourBrainMetrics();
+      const lines = [
+        `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${m.noStaff.length} مؤسسة بدون أساتذة مسجلين</span></div>`,
+        `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${m.overdueCorr.length?'bg-rose-500':'bg-emerald-400'}"></span><span>${m.overdueCorr.length} مراسلة متأخرة عن الأجل</span></div>`,
+        `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span><span>${m.pendingSign.length} ملف بانتظار الإمضاء والتأشير</span></div>`,
+        `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span><span>نسبة إشغال القطاع: <b>${m.occPct}%</b> (${m.totalTr.toLocaleString()}/${m.totalCap.toLocaleString()})</span></div>`
+      ];
+      box.innerHTML = lines.join('');
+    }
+
+    function openCyberTimeMachine() {
+      const fromDate = document.getElementById('cyber-tm-date')?.value || '2024-01-01';
+      switchTab('inspector');
+      const dEl = document.getElementById('tl-from-date');
+      if (dEl) dEl.value = fromDate;
+      populateTimelineInstSelect();
+      showToast(`⏳ تم ضبط آلة الزمن منذ ${fromDate} — اختر المؤسسة واضغط توليد`);
+    }
+
+    const _origRenderAllV22 = renderAll;
+    renderAll = function() {
+      _origRenderAllV22();
+      updateCyberAlerts();
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCyberClock();
+      setInterval(updateCyberClock, 1000);
+      const saved = localStorage.getItem(CYBER_KEY);
+      if (saved === null || saved === '1') {
+        applyCyberMode(true);
+      }
+      setTimeout(updateCyberAlerts, 350);
     });
 
   </script>
