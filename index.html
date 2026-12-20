@@ -572,7 +572,7 @@
 
   
     /* =====================================================================
-       V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("سيدي المدير" Voice Assistant)
+       V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("خالد" Voice Assistant)
        ===================================================================== */
     #voice-emp-dock {
       position: fixed;
@@ -910,7 +910,7 @@
               <span>📥</span><span>استيراد قوائم الموظفين (Excel)</span>
             </button>
             <button type="button" onclick="showVoiceEmpAndGreet()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-rose-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-100/80">
-              <span>🎙️</span><span>تحدّث مع مساعدك (سيدي المدير)</span>
+              <span>🎙️</span><span>احكي معايا (خالد • دارجة)</span>
             </button>
             <button type="button" onclick="openAmbientDirectorHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-500 via-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-300/60">
               <span>🌌</span><span>المدير المحيط (12 قدرة)</span>
@@ -7275,9 +7275,9 @@ volumes:
       const missingPhones = insts.filter(i => !i.phone && i.code !== '1400').length;
       const top = [...insts].filter(i => i.capTheory > 0).sort((a,b) => (b.capCurrent/b.capTheory)-(a.capCurrent/a.capTheory))[0];
       if (lang === 'darija') {
-        return `صباح الخير سيدي المدير، هذا الموجز الإداري الصباحي لولاية تيارت. اليوم عندنا ${insts.length} مؤسسة حقيقية في النظام، الطاقة النظرية ${totalCap} مقعد ونسبة الشغل راهي ${occ} بالمية. ${top ? `أكثر مؤسسة فيها ضغط هي ${top.name} بنسبة ${Math.round(top.capCurrent/top.capTheory*100)} بالمية.` : ''} كاين ${alerts.length} تنبيه استباقي محتاج مراجعتك، ومنهم ${missingPhones} مؤسسة مازال ما تسجلش هاتفها. عدد الأساتذة المسجلين حالياً هو ${(state.staff||[]).length}. نتمنى لك نهار موفق في خدمة القطاع.`;
+        return `صباح الخير خالد، هاوليك الموجز الصباحي تاع تيارت. اليوم عندنا ${insts.length} مؤسسة حقيقية في النظام، الطاقة النظرية ${totalCap} مقعد ونسبة الشغل راهي ${occ} بالمية. ${top ? `أكثر مؤسسة فيها ضغط هي ${top.name} بنسبة ${Math.round(top.capCurrent/top.capTheory*100)} بالمية.` : ''} كاين ${alerts.length} تنبيه استباقي محتاج مراجعتك، ومنهم ${missingPhones} مؤسسة مازال ما تسجلش هاتفها. عدد الأساتذة المسجلين حالياً هو ${(state.staff||[]).length}. نتمنى لك نهار موفق في خدمة القطاع.`;
       }
-      return `صباح الخير سيدي المدير. إليك الموجز الإداري اليومي لقطاع التكوين والتعليم المهنيين بولاية تيارت: يضم النظام ${insts.length} مؤسسة بطاقة نظرية قدرها ${totalCap} مقعداً ونسبة شغل إجمالية ${occ} بالمئة. ${top ? `أعلى نسبة شغل مسجلة في ${top.name} بـ ${Math.round(top.capCurrent/top.capTheory*100)} بالمئة.` : ''} تم رصد ${alerts.length} تنبيهاً استباقياً و${missingPhones} مؤسسة دون رقم هاتف مسجل، مع ${(state.staff||[]).length} أستاذاً في القاعدة. طاب يومكم.`;
+      return `صباح الخير خالد. إليك الموجز الإداري اليومي لقطاع التكوين والتعليم المهنيين بولاية تيارت: يضم النظام ${insts.length} مؤسسة بطاقة نظرية قدرها ${totalCap} مقعداً ونسبة شغل إجمالية ${occ} بالمئة. ${top ? `أعلى نسبة شغل مسجلة في ${top.name} بـ ${Math.round(top.capCurrent/top.capTheory*100)} بالمئة.` : ''} تم رصد ${alerts.length} تنبيهاً استباقياً و${missingPhones} مؤسسة دون رقم هاتف مسجل، مع ${(state.staff||[]).length} أستاذاً في القاعدة. طاب يومكم.`;
     }
     function openDailyPodcastModal() {
       trackAmbientUsage('podcast', 'فتح البودكاست الإداري اليومي');
@@ -9273,7 +9273,7 @@ volumes:
 
   
     // =========================================================================
-    // V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("سيدي المدير")
+    // V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("خالد")
     // Speaks to the user respectfully like a loyal employee reporting to the Director
     // =========================================================================
     let _veRec = null;
@@ -9351,9 +9351,9 @@ volumes:
       const capC = insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0);
       const occ = capT > 0 ? Math.round((capC / capT) * 100) : 0;
       const staffMsg = staff.length > 0
-        ? `وعندنا ${staff.length} موظفاً وأستاذاً مسجلاً، منهم ${activeCount} قيد الخدمة.`
-        : `وقاعدة الموظفين جاهزة لاستيراد ملفات الإكسل متى أمرت.`;
-      return `مرحباً سيدي المدير، أنا مساعدك الإداري وتحت أمرك. نعمل حالياً على دورة ${act.label}، لدينا ${insts.length} مؤسسة بنسبة شغل ${occ} بالمئة. ${staffMsg} بماذا تأمرني الآن؟`;
+        ? `وعندنا ${staff.length} موظف وأستاذ مسجلين، منهم ${activeCount} راهم يخدمو.`
+        : `وليستة الموظفين راهي واجدة باه تدخّل ملفات الإكسل وقت ما تحب.`;
+      return `أهلا خالد، واش راك؟ راني هنا تحت أمرك. دوكا رانا نخدمو على دورة ${act.label}، عندنا ${insts.length} مؤسسة ونسبة الشغل راهي ${occ} بالمية. ${staffMsg} واش تحب نديرلك دوكا؟`;
     }
 
     function speakDirectorGreeting(force) {
@@ -9364,7 +9364,7 @@ volumes:
       const mic = document.getElementById('voice-emp-mic');
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        voiceEmpSay('عذراً سيدي المدير، متصفح هذا الهاتف لا يدعم التقاط الصوت. يمكنك الضغط على أزرار الشاشة أو استخدام Chrome.', false);
+        voiceEmpSay('اسمحلي خالد، المتصفح هذا ما يخدمش بالصوت. افتحو في Chrome ولا استعمل الأزرار.', false);
         return;
       }
       if (_veListening && _veRec) {
@@ -9379,7 +9379,7 @@ volumes:
       _veListening = true;
       if (mic) mic.classList.add('listening');
       const el = document.getElementById('voice-emp-text');
-      if (el) el.textContent = '🎙️ أستمع إليك سيدي المدير…';
+      if (el) el.textContent = '🎙️ راني نسمع فيك خالد… تفضل';
 
       _veRec.onresult = (e) => {
         const spoken = (e.results[0][0].transcript || '').trim();
@@ -9390,7 +9390,7 @@ volumes:
       _veRec.onerror = () => {
         _veListening = false;
         if (mic) mic.classList.remove('listening');
-        voiceEmpSay('عذراً سيدي المدير، لم أسمعك بوضوح. اضغط الميكروفون وأعد الأمر.', false);
+        voiceEmpSay('اسمحلي خالد، ما سمعتكش مليح. عاود اضغط الميكروفون وقولي.', false);
       };
       _veRec.onend = () => {
         _veListening = false;
@@ -9413,10 +9413,10 @@ volumes:
           return hay.includes(q);
         });
         if (hits.length === 0) {
-          voiceEmpSay(`حاضر سيدي المدير، بحثت في جميع السجلات المستوردة ولم أجد أي شخص يطابق "${searchMatch[1]}".`, false);
+          voiceEmpSay(`خالد، حوّست في كامل الليستات اللي دخلناهم وما لقيت حتى واحد باسم "${searchMatch[1]}".`, false);
         } else {
           const h = hits[0];
-          voiceEmpSay(`تم العثور على ${hits.length} نتيجة سيدي المدير. الأولى: ${h.name}، في ${h.institution}، الوضعية: ${h.adminStatus || 'غير محددة'}، الاختصاص: ${h.specialty || 'غير محدد'}.`, false);
+          voiceEmpSay(`لقيتلك ${hits.length} نتيجة خالد. الأول: ${h.name}، يخدم في ${h.institution}، وضعيتو: ${h.adminStatus || 'مازال ما تحددتش'}، والاختصاص: ${h.specialty || 'مازال ما تسجلش'}.`, false);
         }
         return;
       }
@@ -9430,47 +9430,47 @@ volumes:
         const males = st.filter(s => s.gender === 'ذكر').length;
         const females = st.filter(s => s.gender === 'أنثى').length;
         const active = st.filter(s => String(s.adminStatus || '').includes('قيد الخدمة')).length;
-        voiceEmpSay(`سيدي المدير، إجمالي المسجلين حالياً ${st.length} موظفاً وأستاذاً. منهم ${males} ذكور و${females} إناث، و${active} قيد الخدمة.`, false);
+        voiceEmpSay(`خالد، عندنا دوكا ${st.length} موظف وأستاذ. منهم ${males} رجال و${females} نسا، و${active} راهم يخدمو قيد الخدمة.`, false);
         return;
       }
       if (/دورة|الدورات|العروض/.test(lower)) {
         if (typeof openSessionOffersHub === 'function') openSessionOffersHub('offers');
-        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك الآن شاشة الدورات وعروض التكوين.', false); return;
+        voiceEmpSay('صحا خالد، راني فتحتلك دوكا شاشة الدورات والعروض.', false); return;
       }
       if (/مصفوفة|مكرر|منح|أجور|اجور|ساعات/.test(lower)) {
         if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('matrix');
-        voiceEmpSay('تحت أمرك سيدي المدير، المصفوفة الشاملة ورادار المكررين مفتوحة الآن.', false); return;
+        voiceEmpSay('حاضر خالد، المصفوفة الشاملة وكشف المكررين راهي قدامك.', false); return;
       }
       if (/توأم رقمي|محاكاة|ميزانية/.test(lower)) {
         if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('command');
-        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك التوأم الرقمي للمديرية.', false); return;
+        voiceEmpSay('صحا خالد، راني فتحتلك التوأم الرقمي تاع المديرية.', false); return;
       }
       if (/سيادة|صلاحيات|كلمة مرور|مصالح/.test(lower)) {
         if (typeof openSovereignOrgControl === 'function') openSovereignOrgControl('1400');
-        voiceEmpSay('أمرك سيدي المدير، شاشة السيادة والمصالح أمامك الآن.', false); return;
+        voiceEmpSay('حاضر خالد، شاشة السيادة والمصالح راهي محلولة قدامك.', false); return;
       }
       if (/ملف شامل|تيارت/.test(lower)) {
         if (typeof openTiaretCompleteAtlas === 'function') openTiaretCompleteAtlas();
-        voiceEmpSay('حاضر سيدي المدير، هذا هو الملف الشامل لقطاع تيارت.', false); return;
+        voiceEmpSay('صحا خالد، هذا هو الملف الشامل تاع قطاع تيارت.', false); return;
       }
       if (/rnfc|مرجع/.test(lower)) {
         if (typeof openRnfcHub === 'function') openRnfcHub();
-        voiceEmpSay('تمّ سيدي المدير، فتحتُ لك المرجع الوطني للتكوينات والكفاءات.', false); return;
+        voiceEmpSay('صحا خالد، راني فتحتلك المرجع الوطني RNFC.', false); return;
       }
       if (/استيراد|اكسل|إكسل/.test(lower)) {
         if (typeof openBulkStaffExcelImporter === 'function') openBulkStaffExcelImporter();
-        voiceEmpSay('حاضر سيدي المدير، يمكنك الآن تحديد ملفات الإكسل لاستيرادها فوراً.', false); return;
+        voiceEmpSay('صحا خالد، خيّر ملفات الإكسل دوكا باه ندخّلهم كامل.', false); return;
       }
       if (/بودكاست/.test(lower)) {
         if (typeof openDailyPodcastModal === 'function') { openDailyPodcastModal(); setTimeout(playDailyPodcast, 250); }
-        voiceEmpSay('حاضر سيدي المدير، سأشغل لك البودكاست الإداري الآن.', false); return;
+        voiceEmpSay('حاضر خالد، راني نشغلك البودكاست دوكا.', false); return;
       }
       if (/اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
-        voiceEmpSay('تحت أمرك دائماً سيدي المدير، يومك موفق.', false); return;
+        voiceEmpSay('بلا مزية خالد، راني ديما هنا، نهارك زين.', false); return;
       }
 
       // 3. Fallback: acknowledge respectfully
-      voiceEmpSay(`فهمت طلبك سيدي المدير: "${cmd}". يمكنك أن تقول: اعطني تقرير اليوم، أو ابحث عن اسم، أو افتح الدورات، أو افتح المصفوفة.`, false);
+      voiceEmpSay(`فهمتك خالد كي قلت "${cmd}". قولي مثلا: وش كاين اليوم، ولا حوّس على فلان، ولا افتح الدورات، ولا افتح المصفوفة.`, false);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -9501,7 +9501,7 @@ volumes:
             if (typeof generateTwinLetter === 'function') generateTwinLetter();
           }, 120);
         }
-        voiceEmpSay(`حاضر سيدي المدير، كتبتُ لك مسودة رسمية حول "${topic}" وعرضتها أمامك للموافقة فقط.`, false);
+        voiceEmpSay(`صحا خالد، راني كتبتلك مسودة رسمية على "${topic}"، شوفها وإذا عجبتك وافق عليها.`, false);
         return;
       }
 
@@ -9511,7 +9511,7 @@ volumes:
         if (!Array.isArray(state.notes)) state.notes = [];
         state.notes.unshift({ id:'NOTE-'+Date.now().toString(36), title:'أمر صوتي من المدير', body:text, text, date:new Date().toLocaleString('ar-DZ') });
         saveState();
-        voiceEmpSay(`تمّ سيدي المدير، سجّلتُ الملاحظة في ذاكرة النظام: "${text}".`, false);
+        voiceEmpSay(`صايي خالد، راني قيدتلك الملاحظة عندي: "${text}".`, false);
         return;
       }
 
@@ -9524,58 +9524,58 @@ volumes:
         se.activeSessionId = id;
         saveState();
         if (typeof syncHeroSessionLabel === 'function') syncHeroSessionLabel();
-        voiceEmpSay(`حاضر سيدي المدير، أنشأتُ وفعلتُ دورة "${label}" الآن.`, false);
+        voiceEmpSay(`صحا خالد، درتلك دورة "${label}" وفعلتها دوكا.`, false);
         return;
       }
 
       // B. Extra direct module launchers
       if (/مكرر|مكررين|صرف مزدوج/.test(lower)) {
         if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('repeaters');
-        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك رادار كشف المكررين والصرف المزدوج.', false); return;
+        voiceEmpSay('حاضر خالد، راني فتحتلك رادار المكررين.', false); return;
       }
       if (/تصدير|حمل التقرير|حمّل التقرير|تقرير تلقائي/.test(lower)) {
         if (typeof generateTwinAutoReport === 'function') generateTwinAutoReport();
-        voiceEmpSay('تمّ سيدي المدير، جهّزتُ وحمّلتُ لك التقرير الإداري التلقائي.', false); return;
+        voiceEmpSay('صايي خالد، راني وجدتلك وحملتلك التقرير.', false); return;
       }
       if (/كاميرا|صور|وثيقة|عين ذكية/.test(lower)) {
         if (typeof openDocumentVisionModal === 'function') openDocumentVisionModal();
-        voiceEmpSay('تحت أمرك سيدي المدير، العين الذكية جاهزة لتصوير الوثيقة.', false); return;
+        voiceEmpSay('حاضر خالد، الكاميرا واجدة باه تصور الوثيقة.', false); return;
       }
       if (/صفر|وضع صفري/.test(lower)) {
         if (typeof openZeroUIMode === 'function') openZeroUIMode();
-        voiceEmpSay('حاضر سيدي المدير، فعّلتُ الوضع الصفري.', false); return;
+        voiceEmpSay('صحا خالد، راني شغلتلك الوضع الصفري.', false); return;
       }
       if (/وكيل|سرب|تفاوض/.test(lower)) {
         if (typeof openSwarmModal === 'function') openSwarmModal();
-        voiceEmpSay('تمّ سيدي المدير، سرب الوكلاء الـ 36 يعرض مقترحاته الآن.', false); return;
+        voiceEmpSay('صايي خالد، الوكلاء الـ 36 راهم يعرضو الاقتراحات.', false); return;
       }
       if (/إنذار|انذار|خطر|أزمة|ازمة/.test(lower)) {
         if (typeof openAnticipatoryModal === 'function') openAnticipatoryModal();
-        voiceEmpSay('حاضر سيدي المدير، فتحتُ محرك الإنذار المبكر لفحص المخاطر.', false); return;
+        voiceEmpSay('صحا خالد، راني فتحتلك الإنذار المبكر.', false); return;
       }
       if (/قانون|منشور|مرسوم/.test(lower)) {
         if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('legal');
-        voiceEmpSay('أمرك سيدي المدير، المكتبة القانونية مفتوحة الآن.', false); return;
+        voiceEmpSay('حاضر خالد، المكتبة القانونية محلولة قدامك.', false); return;
       }
       if (/الكونية|بيداغوج|كل الوحدات/.test(lower)) {
         if (typeof openUltraPedagoFinDeck === 'function') openUltraPedagoFinDeck('all');
-        voiceEmpSay('تحت أمرك سيدي المدير، فتحتُ الواجهة الكونية ذات الـ 36 وحدة.', false); return;
+        voiceEmpSay('صحا خالد، الواجهة الكونية تاع 36 وحدة راهي محلولة.', false); return;
       }
       if (/محيط|قدرات/.test(lower)) {
         if (typeof openAmbientDirectorHub === 'function') openAmbientDirectorHub();
-        voiceEmpSay('حاضر سيدي المدير، مركز المدير المحيط أمامك.', false); return;
+        voiceEmpSay('حاضر خالد، مركز المدير المحيط قدامك.', false); return;
       }
       if (/ذاكرة|تاريخ مؤسسة/.test(lower)) {
         if (typeof openExocortexModal === 'function') openExocortexModal();
-        voiceEmpSay('حاضر سيدي المدير، فتحتُ الذاكرة الحية للقطاع.', false); return;
+        voiceEmpSay('صحا خالد، راني فتحتلك الذاكرة الحية.', false); return;
       }
       if (/احاكي|محاكي|ماذا لو|سيناريو/.test(lower)) {
         if (typeof openCounterfactualModal === 'function') openCounterfactualModal();
-        voiceEmpSay('تحت أمرك سيدي المدير، محاكي القرار جاهز.', false); return;
+        voiceEmpSay('حاضر خالد، محاكي القرار واجد.', false); return;
       }
       if (/اقفل|قفل|أمن/.test(lower)) {
         if (typeof lockFortressOverlay === 'function') lockFortressOverlay();
-        voiceEmpSay('حاضر سيدي المدير، تم قفل النظام فوراً.', false); return;
+        voiceEmpSay('صايي خالد، راني قفلت التطبيق.', false); return;
       }
 
       // C. Check known search / briefing / basic commands from V39 first
@@ -9589,26 +9589,129 @@ volumes:
       const localKey = (state.settings && state.settings.apiKey) || localStorage.getItem('gemini_api_key') || '';
       if (localKey) {
         const el = document.getElementById('voice-emp-text');
-        if (el) el.textContent = '⏳ أفكر وأنّفذ أمرك سيدي المدير…';
+        if (el) el.textContent = '⏳ راني نخمم ونخدمهالك خالد…';
         try {
           const instCount = (state.institutions || []).length;
           const staffCount = (state.staff || []).length;
           const actLabel = (typeof getActiveSessionObj === 'function') ? getActiveSessionObj().label : 'سبتمبر 2026';
-          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل تحت إمرة مدير التكوين والتعليم المهنيين بولاية تيارت (الجزائر). خاطبه دائماً باحترام بـ "سيدي المدير"، وأجب باختصار واضح مناسب للقراءة الصوتية (2-4 جمل). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
+          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل عند خالد (مسؤول بقطاع التكوين المهني بولاية تيارت في الجزائر). خاطبه دائماً باسمه "خالد" وتكلّم معه بالدارجة الجزائرية المحترمة والطبيعية (مختصرة ومناسبة للقراءة الصوتية في 2 إلى 4 جمل). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nأمر المدير: ' + cmd }] }] })
           });
           const data = await resp.json();
-          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || 'حاضر سيدي المدير، لم يصلني رد واضح من المحرك.';
+          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || 'اسمحلي خالد، ما وصلنيش رد واضح دوكا، عاود جرب.';
           voiceEmpSay(reply.replace(/[*#]/g, '').trim(), false);
           return;
         } catch (e) {}
       }
 
       // E. Graceful offline fallback
-      voiceEmpSay(`تحت أمرك سيدي المدير. لتنفيذ الطلبات المفتوحة بالذكاء الاصطناعي أضف مفتاح Gemini API المحلي في الإعدادات. حالياً يمكنك أمري فوراً بـ: اكتب مراسلة عن...، أضف ملاحظة...، ابحث عن...، افتح أي شاشة، أو صدّر التقرير.`, false);
+      voiceEmpSay(`خالد، باه نجاوبك على كل شي بالذكاء الاصطناعي زيدلي مفتاح Gemini API في الإعدادات على تيليفونك. ودوكا تقدر تقولي: اكتب مراسلة على...، قيد ملاحظة...، حوّس على...، افتح أي شاشة، ولا خرجلي التقرير.`, false);
+    };
+
+  
+    // =========================================================================
+    // V42: HUMAN-LIKE NATURAL VOICE + INSTANT MESSAGE/LETTER WRITER
+    // =========================================================================
+    function pickNaturalArabicVoice() {
+      try {
+        const voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+        return (
+          voices.find(v => /ar-DZ/i.test(v.lang)) ||
+          voices.find(v => /ar/i.test(v.lang) && /natural|google|microsoft|neural/i.test(v.name)) ||
+          voices.find(v => /ar/i.test(v.lang)) ||
+          null
+        );
+      } catch (e) { return null; }
+    }
+
+    // Override voiceEmpSay for warmer, human-like cadence & voice selection
+    voiceEmpSay = function(text, thenListen) {
+      const el = document.getElementById('voice-emp-text');
+      if (el) { el.textContent = text; el.title = text; }
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const v = pickNaturalArabicVoice();
+          if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'ar-DZ'; }
+          u.rate = 0.96;
+          u.pitch = 1.03;
+          u.onend = () => {
+            if ((thenListen || _veAutoLoop) && !_veDismissed) {
+              setTimeout(() => { if (!_veListening) toggleVoiceEmployeeListen(); }, 400);
+            }
+          };
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    };
+
+    // Instant Letter / WhatsApp Message Writer Modal
+    async function writeHumanMessageNow(topicRaw) {
+      const topic = (topicRaw || '').trim() || 'متابعة العمل';
+      const today = new Date().toLocaleDateString('ar-DZ');
+      const localKey = (state.settings && state.settings.apiKey) || localStorage.getItem('gemini_api_key') || '';
+      let draft = '';
+
+      if (localKey) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `اكتب رسالة عربية واضحة ومحترمة وجاهزة للإرسال (إن كانت إدارية فاكتبها بصيغة رسمية جزائرية، وإن كانت شخصية/عملية فاكتبها بصيغة طبيعية ومباشرة) بناءً على طلب خالد التالي:\n"${topic}"\nأعطني نص الرسالة فقط بدون مقدمات.`
+                }]
+              }]
+            })
+          });
+          const data = await resp.json();
+          draft = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || '';
+        } catch (e) {}
+      }
+
+      if (!draft) {
+        draft = `السلام عليكم ورحمة الله،\n\nبخصوص: ${topic}\n\nنرجو منكم الاطلاع والمتابعة واتخاذ اللازم في أقرب وقت ممكن. شكراً لتعاونكم الدائم.\n\nتيارت في: ${today}\nمع أطيب التحيات،\nخالد`;
+      }
+
+      openModal('✍️ الرسالة واجدة يا خالد', `
+        <div class="space-y-3 text-right text-xs" dir="rtl">
+          <textarea id="v42-msg-box" rows="10" class="w-full rounded-2xl bg-slate-950 text-slate-100 border border-amber-400/50 p-3 leading-6 text-xs">${escH(draft.trim())}</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('v42-msg-box').value);showToast('تم نسخ الرسالة يا خالد')" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white font-bold">📋 نسخ</button>
+            <button type="button" onclick="window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('v42-msg-box').value),'_blank')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold">💬 إرسال واتساب</button>
+            <button type="button" onclick="saveV42MsgToArchive()" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold">💾 حفظ في الأرشيف</button>
+            <button type="button" onclick="voiceEmpSay(document.getElementById('v42-msg-box').value,false)" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold">🔊 اقرأها لي</button>
+          </div>
+        </div>
+      `);
+      voiceEmpSay('هاهي الرسالة واجدة قدامك خالد، تقدر تنسخها ولا تبعثها في واتساب مباشرة.', false);
+    }
+
+    function saveV42MsgToArchive() {
+      const box = document.getElementById('v42-msg-box');
+      if (!box) return;
+      if (!Array.isArray(state.archive)) state.archive = [];
+      const ref = 'MSG-' + Date.now().toString(36).toUpperCase();
+      state.archive.unshift({ id: ref, ref, title: 'رسالة مكتوبة صوتياً', type: 'رسالة', date: new Date().toISOString().slice(0,10), body: box.value });
+      saveState();
+      showToast('تم حفظ الرسالة في الأرشيف برقم ' + ref);
+    }
+
+    // Intercept message-writing requests before V40/V39 handlers
+    const _origHandleVoiceV41 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(cmdRaw) {
+      const cmd = (cmdRaw || '').trim();
+      const msgMatch = cmd.match(/(?:اكتب|أكتب|اكتبلي|ابعث|جهّز|جهز|حضّر|حضر|صيغ)\s*(?:لي\s*)?(?:رسالة|ميساج|مراسلة|إرسالية|ارسالية|بريد|ايميل|إيميل)\s*(.*)/i);
+      if (msgMatch) {
+        await writeHumanMessageNow(msgMatch[1] || cmd);
+        return;
+      }
+      return _origHandleVoiceV41(cmd);
     };
 
   </script>
@@ -9640,7 +9743,7 @@ volumes:
   </div>
 
 
-  <!-- V39: Voice-First Executive Employee Dock ("سيدي المدير") -->
+  <!-- V39: Voice-First Executive Employee Dock ("خالد") -->
   <div id="voice-emp-dock" dir="rtl" class="hidden">
     <div class="flex items-center gap-2.5">
       <button id="voice-emp-mic" type="button" onclick="toggleVoiceEmployeeListen()" title="تحدث مع مساعدك الإداري">🎙️</button>
@@ -9653,7 +9756,7 @@ volumes:
             <button type="button" onclick="hideVoiceEmpDockTemporarily()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">✕</button>
           </div>
         </div>
-        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">تحت أمرك سيدي المدير — اضغط الميكروفون وتكلّم…</div>
+        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">أهلا خالد — راني واجد، اضغط الميكروفون وقولي واش تحب…</div>
         <div class="flex items-center gap-1 mt-1.5">
           <input id="voice-emp-cmd-inp" type="text" placeholder="أو اكتب أي أمر ينفذه فوراً…" class="flex-1 min-w-0 rounded-full bg-slate-950/90 border border-sky-400/35 px-2.5 py-1 text-[10.5px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter'){handleVoiceEmployeeCommand(this.value);this.value='';}">
           <button type="button" onclick="const i=document.getElementById('voice-emp-cmd-inp');if(i&&i.value.trim()){handleVoiceEmployeeCommand(i.value);i.value='';}" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">نفّذ</button>
