@@ -615,7 +615,92 @@
       50% { box-shadow: 0 0 32px rgba(244, 63, 94, 1); transform: scale(1.08); }
     }
 
-  </style>
+  
+    /* =====================================================================
+       V43: CLEAN ROYAL COMMAND BENTO DECK (Decluttered + Breathing Room)
+       ===================================================================== */
+    .v43-bento-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .v43-bento-wrap { grid-template-columns: 1fr; }
+    }
+    .v43-pillar {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.90), rgba(9, 13, 28, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 30px -14px rgba(0,0,0,0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .v43-pillar-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .v43-cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v43-cmd-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: right;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .v43-cmd-btn:hover {
+      transform: translateX(-2px);
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    .v43-cmd-sub {
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .v43-arrow { color: #38bdf8; font-size: 12px; }
+
+  
+    /* V46: Autonomous AI Agent (4 Human Organs) */
+    #agent-hub-modal { backdrop-filter: blur(10px); }
+    .v46-organ-tab {
+      padding: 8px 12px; border-radius: 12px; font-size: 11.5px; font-weight: 800;
+      background: rgba(15,23,42,0.75); border: 1px solid rgba(56,189,248,0.28);
+      color: #cbd5e1; transition: all .18s ease; cursor: pointer; white-space: nowrap;
+    }
+    .v46-organ-tab.active {
+      background: linear-gradient(135deg, rgba(251,191,36,0.24), rgba(14,165,233,0.28));
+      border-color: rgba(251,191,36,0.75); color: #fde68a;
+      box-shadow: 0 0 18px rgba(251,191,36,0.22);
+    }
+    .v46-card {
+      background: rgba(15,23,42,0.78); border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 16px; padding: 12px;
+    }
+    .v46-step-ok { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.08); }
+    .v46-step-wait { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
+    .v46-step-err { border-color: rgba(244,63,94,0.55); background: rgba(244,63,94,0.08); }
+</style>
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -896,43 +981,63 @@
           </div>
 
           <!-- V17: 1-Tap 4-Brain Command Center Launch -->
-          <div class="relative z-10 mt-3 flex flex-wrap gap-2">
-            <button type="button" onclick="openFourBrainsHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-indigo-500 via-teal-500 to-emerald-500 text-white text-xs font-bold shadow-lg hover:opacity-95 flex items-center gap-1.5">
-              <span>🧠</span><span>مركز القيادة الذكي (العقول الأربعة)</span>
-            </button>
-            <button type="button" onclick="openTiaretCompleteAtlas()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-400 via-yellow-300 to-cyan-400 text-slate-950 text-xs font-extrabold shadow-xl hover:opacity-95 flex items-center gap-1.5 border border-white/70">
-              <span>🏛️</span><span>الملف الشامل لقطاع تيارت (14)</span>
-            </button>
-            <button type="button" onclick="openRnfcHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-emerald-400 via-teal-400 to-sky-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-emerald-100/80">
-              <span>📘</span><span>RNFC المرجع الوطني</span>
-            </button>
-            <button type="button" onclick="openBulkStaffExcelImporter()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-lime-400 via-emerald-400 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-lime-100/80">
-              <span>📥</span><span>استيراد قوائم الموظفين (Excel)</span>
-            </button>
-            <button type="button" onclick="showVoiceEmpAndGreet()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-rose-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-100/80">
-              <span>🎙️</span><span>احكي معايا (خالد • دارجة)</span>
-            </button>
-            <button type="button" onclick="openAmbientDirectorHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-500 via-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-300/60">
-              <span>🌌</span><span>المدير المحيط (12 قدرة)</span>
-            </button>
-            <button type="button" onclick="openSovereignOrgControl()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-600 via-yellow-500 to-amber-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-yellow-200/80">
-              <span>👑</span><span>السيادة والصلاحيات والمصالح</span>
-            </button>
-            <button type="button" onclick="openDirectorateDigitalTwin()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-cyan-600 via-blue-600 to-emerald-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-cyan-300/60">
-              <span>🌐</span><span>التوأم الرقمي للمديرية (9 محاور + 5 محركات)</span>
-            </button>
-            <button type="button" onclick="openUltraPedagoFinDeck()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-fuchsia-600 via-cyan-500 to-amber-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-yellow-200/80">
-              <span>⚡</span><span>الواجهة الخارقة (بيداغوجيا + مالية)</span>
-            </button>
-            <button type="button" onclick="openSessionOffersHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-500 to-cyan-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-emerald-200/80">
-              <span>🗓️</span><span>الدورات والعروض (<span id="hero-active-session-lbl">سبتمبر 2026</span>)</span>
-            </button>
-            <button type="button" onclick="openNeuralMatrixHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-rose-500 via-amber-400 to-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-200/90">
-              <span>🧬</span><span>المصفوفة الشاملة (مواد • ساعات • أجور • منح • مكررين)</span>
-            </button>
-            <button type="button" onclick="openFourBrainsHub('إعداد الحصيلة السنوية للقطاع')" class="px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-bold">
-              📋 الحصيلة السنوية تلقائيًا
-            </button>
+          <div class="relative z-10 v43-bento-wrap">
+            <!-- Pillar 1: Sector & Sessions -->
+            <div class="v43-pillar">
+              <div class="v43-pillar-title"><span>🏛️</span><span>القطاع والدورات</span></div>
+              <div class="v43-cmd-list">
+                <button type="button" onclick="openTiaretCompleteAtlas()" class="v43-cmd-btn">
+                  <div><div>الملف الشامل لتيارت (14)</div><div class="v43-cmd-sub">35 مؤسسة • الإحصائيات • الشهادات</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openSessionOffersHub('offers')" class="v43-cmd-btn">
+                  <div><div>الدورات والعروض (<span id="hero-active-session-lbl">سبتمبر 2026</span>)</div><div class="v43-cmd-sub">العروض • القبول • إنشاء الفروع</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openLegalEncyclopediaHub('all')" class="v43-cmd-btn">
+                  <div><div>📚 المرجع الشامل للتكوين المهني</div><div class="v43-cmd-sub">الورتلاني • الجرائد الرسمية • RNFC • منصات الوزارة</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pillar 2: Pedagogy, Finance & Matrix -->
+            <div class="v43-pillar">
+              <div class="v43-pillar-title"><span>🧬</span><span>التسيير والمالية</span></div>
+              <div class="v43-cmd-list">
+                <button type="button" onclick="openNeuralMatrixHub('matrix')" class="v43-cmd-btn">
+                  <div><div>المصفوفة الشاملة</div><div class="v43-cmd-sub">مواد • ساعات • أجور • منح • مكررين</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openUltraPedagoFinDeck('all')" class="v43-cmd-btn">
+                  <div><div>الواجهة الكونية (36 وحدة)</div><div class="v43-cmd-sub">بيداغوجيا • ميزانية • بشري • ممتلكات</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openDirectorateDigitalTwin('command')" class="v43-cmd-btn">
+                  <div><div>التوأم الرقمي للمديرية</div><div class="v43-cmd-sub">9 محاور • 5 محركات • محاكاة</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pillar 3: Sovereignty, Voice & Data -->
+            <div class="v43-pillar">
+              <div class="v43-pillar-title"><span>👑</span><span>التحكم والذكاء الصوتي</span></div>
+              <div class="v43-cmd-list">
+                <button type="button" onclick="openSovereignOrgControl('1400')" class="v43-cmd-btn">
+                  <div><div>السيادة والصلاحيات والمصالح</div><div class="v43-cmd-sub">هياكل المديرية والمعاهد والمراكز</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openBulkStaffExcelImporter()" class="v43-cmd-btn">
+                  <div><div>استيراد قوائم الموظفين (Excel)</div><div class="v43-cmd-sub">الـ 31 مؤسسة • كشف التكرار تلقائياً</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+                <button type="button" onclick="openAutonomousAgentHub('brain')" class="v43-cmd-btn">
+                  <div><div>🤖 الوكيل الذكي المستقل (4 أعضاء)</div><div class="v43-cmd-sub">حواس • دماغ وذاكرة • تنفيذ • مبادرة</div></div>
+                  <span class="v43-arrow">←</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Auto Daily Morning Briefing -->
@@ -1938,7 +2043,7 @@
 
   <script>
     const STORAGE_KEY = 'voctech_tiaret_v3_real';
-    const TIARET_36_REAL = [{"id": "tiaret-1400", "code": "1400", "name": "مديرية التكوين والتعليم المهنيين تيارت", "nature": "مديرية التكوين و التعليم المهنيين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق الفريقو تيارت", "phone": "046222761", "fax": "042119975", "email": "dfep.tiaret@gmail.com", "area": 3705, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-1400", "permission": "edit"}, {"id": "tiaret-1409", "code": "1409", "name": "المعهد الوطني المتخصص في التكوين المهني تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق فرندة تيارت", "phone": "046219128", "fax": "046254822", "email": "insfp149@gmail.com", "area": 26964, "capTheory": 650, "capCurrent": 53, "boarding": "", "director": "", "specialties": "", "token": "TOK-1409", "permission": "edit"}, {"id": "tiaret-1426", "code": "1426", "name": "المعهد الوطني المتخصص في التكوين المهني السوقر", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "السوقر", "address": "حي رزاق الناصر بالسوقر", "phone": "040787891", "fax": "040787171", "email": "insfpsougueur@gmail.com", "area": 20000, "capTheory": 300, "capCurrent": 117, "boarding": "", "director": "", "specialties": "", "token": "TOK-1426", "permission": "edit"}, {"id": "tiaret-1412", "code": "1412", "name": "المعهد الوطني المتخصص في التكوين المهني", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي الإخوة قيطون، طريق الجزائر العاصمة تيارت", "phone": "046214277", "fax": "046214277", "email": "cfpatiaret4@gmail.com", "area": 11220, "capTheory": 300, "capCurrent": 318, "boarding": "", "director": "", "specialties": "", "token": "TOK-1412", "permission": "edit"}, {"id": "tiaret-1423", "code": "1423", "name": "المعهد الوطني المتخصص في التكوين المهني فرندة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العناصر طريق تيارت فرندة ولاية تيارت", "phone": "046302183", "fax": "046302183", "email": "insfpfrenda@gmail.com", "area": 16851, "capTheory": 300, "capCurrent": 268, "boarding": "", "director": "", "specialties": "", "token": "TOK-1423", "permission": "edit"}, {"id": "tiaret-1422", "code": "1422", "name": "المعهد الوطني المتخصص في التكوين المهني قصر الشلالة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الرشايقة قصر الشلالة ولاية تيارت", "phone": "", "fax": "", "email": "insfpkchellala@gmail.com", "area": 27059, "capTheory": 500, "capCurrent": 389, "boarding": "", "director": "", "specialties": "", "token": "TOK-1422", "permission": "edit"}, {"id": "tiaret-1421", "code": "1421", "name": "المعهد الوطني المتخصص في التكوين المهني حي السانية تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق السوقر السينيا تيارت", "phone": "046258012", "fax": "046258013", "email": "insfpzianebelkacem@gmail.com", "area": 21228.95, "capTheory": 500, "capCurrent": 376, "boarding": "", "director": "", "specialties": "", "token": "TOK-1421", "permission": "edit"}, {"id": "tiaret-1424", "code": "1424", "name": "مركز التكوين المهني و التمهين مدروسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدروسة", "address": "الطريق الوطني رقم 14 طريق فرندة مدروسة", "phone": "046325151", "fax": "046325153", "email": "cfpamedroussa@gmail.com", "area": 20000, "capTheory": 250, "capCurrent": 34, "boarding": "", "director": "", "specialties": "", "token": "TOK-1424", "permission": "edit"}, {"id": "tiaret-1417", "code": "1417", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الذهب", "address": "حي الافراح طريق أفلو عين الذهب", "phone": "046296139", "fax": "046296139", "email": "cfpaaindheb@gmail.com", "area": 13500, "capTheory": 200, "capCurrent": 91, "boarding": "", "director": "", "specialties": "", "token": "TOK-1417", "permission": "edit"}, {"id": "tiaret-1418", "code": "1418", "name": "مركز التكوين المهني والتمهين واد ليلي", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "وادي ليلي", "address": "شارع الاستقلال وادي ليلي", "phone": "046354129", "fax": "046354129", "email": "cfpaouedlili18@gmail.com", "area": 10615, "capTheory": 200, "capCurrent": 350, "boarding": "", "director": "", "specialties": "", "token": "TOK-1418", "permission": "edit"}, {"id": "tiaret-1419", "code": "1419", "name": "مركز التكوين المهني و التمهين سيدي حسني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "سيدي الحسني", "address": "حي 40 سكن سيدي الحسني", "phone": "046345130", "fax": "046345230", "email": "cfpasidihosni@gmail.com", "area": 15000, "capTheory": 300, "capCurrent": 33, "boarding": "", "director": "", "specialties": "", "token": "TOK-1419", "permission": "edit"}, {"id": "tiaret-1420", "code": "1420", "name": "مركز التكوين المهني و التمهين عين الحديد", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الحديد", "address": "حي طاهر شاوش محمد عين الحديد", "phone": "046300619", "fax": "", "email": "cfpaainhedid@gmail.com", "area": 21088.42, "capTheory": 300, "capCurrent": 173, "boarding": "", "director": "", "specialties": "", "token": "TOK-1420", "permission": "edit"}, {"id": "tiaret-1405", "code": "1405", "name": "مركز التكوين المهني و التمهين تيارت2", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي المنظر الجميل تيارت", "phone": "046243223", "fax": "046243279", "email": "cfpatiaret2@gmail.com", "area": 26944, "capTheory": 550, "capCurrent": 424, "boarding": "", "director": "", "specialties": "", "token": "TOK-1405", "permission": "edit"}, {"id": "tiaret-1425", "code": "1425", "name": "مركز التكوين المهني و التمهين توسنينة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "توسنينة", "address": "شارع المجاهد يماني عيسى بتوسنينة", "phone": "046282080", "fax": "046282080", "email": "cfpatousnina2020@gmail.com", "area": 5106, "capTheory": 250, "capCurrent": 3, "boarding": "", "director": "", "specialties": "", "token": "TOK-1425", "permission": "edit"}, {"id": "tiaret-1427", "code": "1427", "name": "مركز التكوين المهني و التمهين زمالة الأمير عبد القادر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "زمالة لأمير عبد القادر", "address": "شارع 01 نوفمر زمالة الامير عبد القادر", "phone": "046366777", "fax": "", "email": "cfpazmalet.aek@gmail.com", "area": 1000, "capTheory": 200, "capCurrent": 147, "boarding": "", "director": "", "specialties": "", "token": "TOK-1427", "permission": "edit"}, {"id": "tiaret-1428", "code": "1428", "name": "مركز التكوين المهني و التمهين مشرع الصفا", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مشرع الصفا", "address": "حي 05 جويلية شارع الشهيد سوداني أمحمد مشرع الصفا", "phone": "046317476", "fax": "", "email": "cfpamechraasfa@gmail.com", "area": 570.09, "capTheory": 200, "capCurrent": 90, "boarding": "", "director": "", "specialties": "", "token": "TOK-1428", "permission": "edit"}, {"id": "tiaret-1429", "code": "1429", "name": "مركز التكوين المهني و التمهين تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي كارمان تيارت", "phone": "046248231", "fax": "", "email": "cfpakarman@gmail.com", "area": 9908.34, "capTheory": 250, "capCurrent": 320, "boarding": "", "director": "", "specialties": "", "token": "TOK-1429", "permission": "edit"}, {"id": "tiaret-1415", "code": "1415", "name": "مركز التكوين المهني و التمهين حمادية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "الحمادية", "address": "طريق بوقارة حمادية", "phone": "046385171", "fax": "046385171", "email": "cfpahamadia15@gmail.com", "area": 7950, "capTheory": 200, "capCurrent": 42, "boarding": "", "director": "", "specialties": "", "token": "TOK-1415", "permission": "edit"}, {"id": "tiaret-1401", "code": "1401", "name": "مركز التكوين المهني و التمهين تيارت 1", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "نهج حمداني عدة تيارت", "phone": "046219129", "fax": "046219129", "email": "cfpatiaret1@gmail.com", "area": 26935, "capTheory": 550, "capCurrent": 335, "boarding": "", "director": "", "specialties": "", "token": "TOK-1401", "permission": "edit"}, {"id": "tiaret-1406", "code": "1406", "name": "مركز التكوين المهني و التمهين إناث تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 330 سكن تيارت", "phone": "046210191", "fax": "046210803", "email": "cfpatiaretfeminin@gmail.com", "area": 29098, "capTheory": 300, "capCurrent": 156, "boarding": "", "director": "", "specialties": "", "token": "TOK-1406", "permission": "edit"}, {"id": "tiaret-1411", "code": "1411", "name": "مركز التكوين المهني و التمهين الدحموني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "دحموني", "address": "وسط المدينة الدحموني", "phone": "046241431", "fax": "046241445", "email": "cfpadahmouni62@gmail.com", "area": 3540, "capTheory": 250, "capCurrent": 244, "boarding": "", "director": "", "specialties": "", "token": "TOK-1411", "permission": "edit"}, {"id": "tiaret-1408", "code": "1408", "name": "مركز التكوين المهني و التمهين رحوية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "رحوية", "address": "شارع بوختاش بوزيان رحوية", "phone": "046359319", "fax": "046359323", "email": "cfparahouia08@gmail.com", "area": 20346, "capTheory": 350, "capCurrent": 257, "boarding": "", "director": "", "specialties": "", "token": "TOK-1408", "permission": "edit"}, {"id": "tiaret-1407", "code": "1407", "name": "مركز التكوين المهني و التمهين مهدية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "طريق الناظورة مهدية", "phone": "046389539", "fax": "046389537", "email": "cfpamahdia07@gmail.com", "area": 16350, "capTheory": 300, "capCurrent": 307, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407", "permission": "edit"}, {"id": "tiaret-1403", "code": "1403", "name": "مركز التكوين المهني و التمهين السوقر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق عين بوشقيف ص ب 307 السوقر", "phone": "046297338", "fax": "046297005", "email": "cfpasougueur1@gmail.com", "area": 34280, "capTheory": 450, "capCurrent": 242, "boarding": "", "director": "", "specialties": "", "token": "TOK-1403", "permission": "edit"}, {"id": "tiaret-1402", "code": "1402", "name": "مركز التكوين المهني و التمهين قصر الشلالة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الجزائر العاصمة قصر الشلالة", "phone": "046364558", "fax": "046364788", "email": "cfpakchellala2@gmail.com", "area": 24285, "capTheory": 300, "capCurrent": 210, "boarding": "", "director": "", "specialties": "", "token": "TOK-1402", "permission": "edit"}, {"id": "tiaret-1404", "code": "1404", "name": "مركز التكوين المهني و التمهين فرندة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العباس و الحسين فرندة", "phone": "046306080", "fax": "046306076", "email": "cfpamezianemoh.frenda@gmail.com", "area": 22874, "capTheory": 450, "capCurrent": 228, "boarding": "", "director": "", "specialties": "", "token": "TOK-1404", "permission": "edit"}, {"id": "tiaret-1410", "code": "1410", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين كرمس", "address": "شارع عيساوي أحمد عين كرمس", "phone": "046290127", "fax": "046290128", "email": "cfpaainkermes@gmail.com", "area": 20095, "capTheory": 200, "capCurrent": 146, "boarding": "", "director": "", "specialties": "", "token": "TOK-1410", "permission": "edit"}, {"id": "tiaret-1413", "code": "1413", "name": "مركز التكوين المهني و التمهين السوقر 02", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق الفايجة سوقر", "phone": "040760355", "fax": "040760355", "email": "cfpasougueur2@gmail.com", "area": 13503.76, "capTheory": 300, "capCurrent": 229, "boarding": "", "director": "", "specialties": "", "token": "TOK-1413", "permission": "edit"}, {"id": "tiaret-1414", "code": "1414", "name": "مركز التكوين المهني و التمهين مدريسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدريسة", "address": "حي الرئيس هواري بومدين طريق السوقر مدريسة", "phone": "044877171", "fax": "", "email": "cfpamedrissa@gmail.com", "area": 10492, "capTheory": 300, "capCurrent": 122, "boarding": "", "director": "", "specialties": "", "token": "TOK-1414", "permission": "edit"}, {"id": "tiaret-1416", "code": "1416", "name": "مركز التكوين المهني و التمهين تخمارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تخمرت", "address": "حي سعدوني الهاشمي تخمارت", "phone": "046313196", "fax": "046313196", "email": "cfpatakhemaret@gmail.com", "area": 1473, "capTheory": 300, "capCurrent": 137, "boarding": "", "director": "", "specialties": "", "token": "TOK-1416", "permission": "edit"}, {"id": "tiaret-1407A1", "code": "1407A1", "name": "ملحقة مركز التكوين المهني و التمهين مهدية", "nature": "ملحقة مركز التكوين المهني والتمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "بلدية مهدية", "phone": "", "fax": "", "email": "cfpamahdia07@gmail.com", "area": 2924, "capTheory": 150, "capCurrent": 70, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407A1", "permission": "edit"}, {"id": "tiaret-PN102", "code": "PN102", "name": "مؤسسة التكوين المهني الخاصة الشروق", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع روسو رقم 21 تيارت", "phone": "0551454543", "fax": "", "email": "ecolechorouk14@gmail.com", "area": 157, "capTheory": 20, "capCurrent": 62, "boarding": "", "director": "", "specialties": "", "token": "TOK-PN102", "permission": "edit"}, {"id": "tiaret-PLNGJ", "code": "PLNGJ", "name": "مؤسسة التكوين المهني الخاصة ميكرو الفتح", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع العبادي محمد تيارت", "phone": "0799838983", "fax": "046205618", "email": "eurl.micro.elfeth@gmail.com", "area": 250, "capTheory": 20, "capCurrent": 31, "boarding": "", "director": "", "specialties": "", "token": "TOK-PLNGJ", "permission": "edit"}, {"id": "tiaret-PNSFF", "code": "PNSFF", "name": "مؤسسة التكوين المهني الخاصة تاقدمت", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 285 سكن رقم 387 تيارت", "phone": "0552207170", "fax": "", "email": "tagdemt.inf@gmail.com", "area": 310, "capTheory": 50, "capCurrent": 9, "boarding": "", "director": "", "specialties": "", "token": "TOK-PNSFF", "permission": "edit"}, {"id": "tiaret-POF7A", "code": "POF7A", "name": "مؤسسة التكوين المهني الخاصة إبن رستم", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي المنظر الجميل طريق عين قاسمة", "phone": "0797582509", "fax": "", "email": "abdelkari.dahou@yahoo.fr", "area": 0, "capTheory": 50, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-POF7A", "permission": "edit"}, {"id": "tiaret-14604", "code": "14604", "name": "المؤسسة الخاصة للتكوين المهني مجد العلوم", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "", "phone": "", "fax": "", "email": "", "area": 0, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-14604", "permission": "edit"}];
+    const TIARET_36_REAL = [{"id": "tiaret-1400", "code": "1400", "name": "مديرية التكوين والتعليم المهنيين تيارت", "nature": "مديرية التكوين و التعليم المهنيين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق الفريقو تيارت", "phone": "046222761", "fax": "042119975", "email": "dfep.tiaret@gmail.com", "area": 3705, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-1400", "permission": "edit"}, {"id": "tiaret-1409", "code": "1409", "name": "المعهد الوطني المتخصص في التكوين المهني تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق فرندة تيارت", "phone": "046219128", "fax": "046254822", "email": "insfp149@gmail.com", "area": 26964, "capTheory": 650, "capCurrent": 53, "boarding": "", "director": "", "specialties": "", "token": "TOK-1409", "permission": "edit"}, {"id": "tiaret-1426", "code": "1426", "name": "المعهد الوطني المتخصص في التكوين المهني السوقر", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "السوقر", "address": "حي رزاق الناصر بالسوقر", "phone": "040787891", "fax": "040787171", "email": "insfpsougueur@gmail.com", "area": 20000, "capTheory": 300, "capCurrent": 117, "boarding": "", "director": "", "specialties": "", "token": "TOK-1426", "permission": "edit"}, {"id": "tiaret-1412", "code": "1412", "name": "المعهد الوطني المتخصص في التكوين المهني", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي الإخوة قيطون، طريق الجزائر العاصمة تيارت", "phone": "046214277", "fax": "046214277", "email": "cfpatiaret4@gmail.com", "area": 11220, "capTheory": 300, "capCurrent": 318, "boarding": "", "director": "", "specialties": "", "token": "TOK-1412", "permission": "edit"}, {"id": "tiaret-1423", "code": "1423", "name": "المعهد الوطني المتخصص في التكوين المهني فرندة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العناصر طريق تيارت فرندة ولاية تيارت", "phone": "046302183", "fax": "046302183", "email": "insfpfrenda@gmail.com", "area": 16851, "capTheory": 300, "capCurrent": 268, "boarding": "", "director": "", "specialties": "", "token": "TOK-1423", "permission": "edit"}, {"id": "tiaret-1422", "code": "1422", "name": "المعهد الوطني المتخصص في التكوين المهني قصر الشلالة", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الرشايقة قصر الشلالة ولاية تيارت", "phone": "", "fax": "", "email": "insfpkchellala@gmail.com", "area": 27059, "capTheory": 500, "capCurrent": 389, "boarding": "", "director": "", "specialties": "", "token": "TOK-1422", "permission": "edit"}, {"id": "tiaret-1421", "code": "1421", "name": "المعهد الوطني المتخصص في التكوين المهني حي السانية تيارت", "nature": "معهد وطني متخصص في التكوين المهني", "wilaya": "14 تيارت", "commune": "تيارت", "address": "طريق السوقر السينيا تيارت", "phone": "046258012", "fax": "046258013", "email": "insfpzianebelkacem@gmail.com", "area": 21228.95, "capTheory": 500, "capCurrent": 376, "boarding": "", "director": "", "specialties": "", "token": "TOK-1421", "permission": "edit"}, {"id": "tiaret-1424", "code": "1424", "name": "مركز التكوين المهني و التمهين مدروسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدروسة", "address": "الطريق الوطني رقم 14 طريق فرندة مدروسة", "phone": "046325151", "fax": "046325153", "email": "cfpamedroussa@gmail.com", "area": 20000, "capTheory": 250, "capCurrent": 34, "boarding": "", "director": "", "specialties": "", "token": "TOK-1424", "permission": "edit"}, {"id": "tiaret-1417", "code": "1417", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الذهب", "address": "حي الافراح طريق أفلو عين الذهب", "phone": "046296139", "fax": "046296139", "email": "cfpaaindheb@gmail.com", "area": 13500, "capTheory": 200, "capCurrent": 91, "boarding": "", "director": "", "specialties": "", "token": "TOK-1417", "permission": "edit"}, {"id": "tiaret-1418", "code": "1418", "name": "مركز التكوين المهني والتمهين واد ليلي", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "وادي ليلي", "address": "شارع الاستقلال وادي ليلي", "phone": "046354129", "fax": "046354129", "email": "cfpaouedlili18@gmail.com", "area": 10615, "capTheory": 200, "capCurrent": 350, "boarding": "", "director": "", "specialties": "", "token": "TOK-1418", "permission": "edit"}, {"id": "tiaret-1419", "code": "1419", "name": "مركز التكوين المهني و التمهين سيدي حسني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "سيدي الحسني", "address": "حي 40 سكن سيدي الحسني", "phone": "046345130", "fax": "046345230", "email": "cfpasidihosni@gmail.com", "area": 15000, "capTheory": 300, "capCurrent": 33, "boarding": "", "director": "", "specialties": "", "token": "TOK-1419", "permission": "edit"}, {"id": "tiaret-1420", "code": "1420", "name": "مركز التكوين المهني و التمهين عين الحديد", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين الحديد", "address": "حي طاهر شاوش محمد عين الحديد", "phone": "046300619", "fax": "", "email": "cfpaainhedid@gmail.com", "area": 21088.42, "capTheory": 300, "capCurrent": 173, "boarding": "", "director": "", "specialties": "", "token": "TOK-1420", "permission": "edit"}, {"id": "tiaret-1405", "code": "1405", "name": "مركز التكوين المهني و التمهين تيارت2", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي المنظر الجميل تيارت", "phone": "046243223", "fax": "046243279", "email": "cfpatiaret2@gmail.com", "area": 26944, "capTheory": 550, "capCurrent": 424, "boarding": "", "director": "", "specialties": "", "token": "TOK-1405", "permission": "edit"}, {"id": "tiaret-1425", "code": "1425", "name": "مركز التكوين المهني و التمهين توسنينة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "توسنينة", "address": "شارع المجاهد يماني عيسى بتوسنينة", "phone": "046282080", "fax": "046282080", "email": "cfpatousnina2020@gmail.com", "area": 5106, "capTheory": 250, "capCurrent": 3, "boarding": "", "director": "", "specialties": "", "token": "TOK-1425", "permission": "edit"}, {"id": "tiaret-1427", "code": "1427", "name": "مركز التكوين المهني و التمهين زمالة الأمير عبد القادر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "زمالة لأمير عبد القادر", "address": "شارع 01 نوفمر زمالة الامير عبد القادر", "phone": "046366777", "fax": "", "email": "cfpazmalet.aek@gmail.com", "area": 1000, "capTheory": 200, "capCurrent": 147, "boarding": "", "director": "", "specialties": "", "token": "TOK-1427", "permission": "edit"}, {"id": "tiaret-1428", "code": "1428", "name": "مركز التكوين المهني و التمهين مشرع الصفا", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مشرع الصفا", "address": "حي 05 جويلية شارع الشهيد سوداني أمحمد مشرع الصفا", "phone": "046317476", "fax": "", "email": "cfpamechraasfa@gmail.com", "area": 570.09, "capTheory": 200, "capCurrent": 90, "boarding": "", "director": "", "specialties": "", "token": "TOK-1428", "permission": "edit"}, {"id": "tiaret-1429", "code": "1429", "name": "مركز التكوين المهني و التمهين تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي كارمان تيارت", "phone": "046248231", "fax": "", "email": "cfpakarman@gmail.com", "area": 9908.34, "capTheory": 250, "capCurrent": 320, "boarding": "", "director": "", "specialties": "", "token": "TOK-1429", "permission": "edit"}, {"id": "tiaret-1415", "code": "1415", "name": "مركز التكوين المهني و التمهين حمادية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "الحمادية", "address": "طريق بوقارة حمادية", "phone": "046385171", "fax": "046385171", "email": "cfpahamadia15@gmail.com", "area": 7950, "capTheory": 200, "capCurrent": 42, "boarding": "", "director": "", "specialties": "", "token": "TOK-1415", "permission": "edit"}, {"id": "tiaret-1401", "code": "1401", "name": "مركز التكوين المهني و التمهين تيارت 1", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "نهج حمداني عدة تيارت", "phone": "046219129", "fax": "046219129", "email": "cfpatiaret1@gmail.com", "area": 26935, "capTheory": 550, "capCurrent": 335, "boarding": "", "director": "", "specialties": "", "token": "TOK-1401", "permission": "edit"}, {"id": "tiaret-1406", "code": "1406", "name": "مركز التكوين المهني و التمهين إناث تيارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 330 سكن تيارت", "phone": "046210191", "fax": "046210803", "email": "cfpatiaretfeminin@gmail.com", "area": 29098, "capTheory": 300, "capCurrent": 156, "boarding": "", "director": "", "specialties": "", "token": "TOK-1406", "permission": "edit"}, {"id": "tiaret-1411", "code": "1411", "name": "مركز التكوين المهني و التمهين الدحموني", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "دحموني", "address": "وسط المدينة الدحموني", "phone": "046241431", "fax": "046241445", "email": "cfpadahmouni62@gmail.com", "area": 3540, "capTheory": 250, "capCurrent": 244, "boarding": "", "director": "", "specialties": "", "token": "TOK-1411", "permission": "edit"}, {"id": "tiaret-1408", "code": "1408", "name": "مركز التكوين المهني و التمهين رحوية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "رحوية", "address": "شارع بوختاش بوزيان رحوية", "phone": "046359319", "fax": "046359323", "email": "cfparahouia08@gmail.com", "area": 20346, "capTheory": 350, "capCurrent": 257, "boarding": "", "director": "", "specialties": "", "token": "TOK-1408", "permission": "edit"}, {"id": "tiaret-1407", "code": "1407", "name": "مركز التكوين المهني و التمهين مهدية", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "طريق الناظورة مهدية", "phone": "046389539", "fax": "046389537", "email": "cfpamahdia07@gmail.com", "area": 16350, "capTheory": 300, "capCurrent": 307, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407", "permission": "edit"}, {"id": "tiaret-1403", "code": "1403", "name": "مركز التكوين المهني و التمهين السوقر", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق عين بوشقيف ص ب 307 السوقر", "phone": "046297338", "fax": "046297005", "email": "cfpasougueur1@gmail.com", "area": 34280, "capTheory": 450, "capCurrent": 242, "boarding": "", "director": "", "specialties": "", "token": "TOK-1403", "permission": "edit"}, {"id": "tiaret-1402", "code": "1402", "name": "مركز التكوين المهني و التمهين قصر الشلالة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "قصر الشلالة", "address": "طريق الجزائر العاصمة قصر الشلالة", "phone": "046364558", "fax": "046364788", "email": "cfpakchellala2@gmail.com", "area": 24285, "capTheory": 300, "capCurrent": 210, "boarding": "", "director": "", "specialties": "", "token": "TOK-1402", "permission": "edit"}, {"id": "tiaret-1404", "code": "1404", "name": "مركز التكوين المهني و التمهين فرندة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "فرندة", "address": "حي العباس و الحسين فرندة", "phone": "046306080", "fax": "046306076", "email": "cfpamezianemoh.frenda@gmail.com", "area": 22874, "capTheory": 450, "capCurrent": 228, "boarding": "", "director": "", "specialties": "", "token": "TOK-1404", "permission": "edit"}, {"id": "tiaret-1410", "code": "1410", "name": "مركز التكوين المهني والتمهين", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "عين كرمس", "address": "شارع عيساوي أحمد عين كرمس", "phone": "046290127", "fax": "046290128", "email": "cfpaainkermes@gmail.com", "area": 20095, "capTheory": 200, "capCurrent": 146, "boarding": "", "director": "", "specialties": "", "token": "TOK-1410", "permission": "edit"}, {"id": "tiaret-1413", "code": "1413", "name": "مركز التكوين المهني و التمهين السوقر 02", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "السوقر", "address": "طريق الفايجة سوقر", "phone": "040760355", "fax": "040760355", "email": "cfpasougueur2@gmail.com", "area": 13503.76, "capTheory": 300, "capCurrent": 229, "boarding": "", "director": "", "specialties": "", "token": "TOK-1413", "permission": "edit"}, {"id": "tiaret-1414", "code": "1414", "name": "مركز التكوين المهني و التمهين مدريسة", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "مدريسة", "address": "حي الرئيس هواري بومدين طريق السوقر مدريسة", "phone": "044877171", "fax": "", "email": "cfpamedrissa@gmail.com", "area": 10492, "capTheory": 300, "capCurrent": 122, "boarding": "", "director": "", "specialties": "", "token": "TOK-1414", "permission": "edit"}, {"id": "tiaret-1416", "code": "1416", "name": "مركز التكوين المهني و التمهين تخمارت", "nature": "مركز التكوين المهني و التمهين", "wilaya": "14 تيارت", "commune": "تخمرت", "address": "حي سعدوني الهاشمي تخمارت", "phone": "046313196", "fax": "046313196", "email": "cfpatakhemaret@gmail.com", "area": 1473, "capTheory": 300, "capCurrent": 137, "boarding": "", "director": "", "specialties": "", "token": "TOK-1416", "permission": "edit"}, {"id": "tiaret-1407A1", "code": "1407A1", "name": "ملحقة مركز التكوين المهني و التمهين مهدية", "nature": "ملحقة مركز التكوين المهني والتمهين", "wilaya": "14 تيارت", "commune": "مهدية", "address": "بلدية مهدية", "phone": "", "fax": "", "email": "cfpamahdia07@gmail.com", "area": 2924, "capTheory": 150, "capCurrent": 70, "boarding": "", "director": "", "specialties": "", "token": "TOK-1407A1", "permission": "edit"}, {"id": "tiaret-PN102", "code": "PN102", "name": "مؤسسة التكوين المهني الخاصة الشروق", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع روسو رقم 21 تيارت", "phone": "0551454543", "fax": "", "email": "ecolechorouk14@gmail.com", "area": 157, "capTheory": 20, "capCurrent": 62, "boarding": "", "director": "", "specialties": "", "token": "TOK-PN102", "permission": "edit"}, {"id": "tiaret-PLNGJ", "code": "PLNGJ", "name": "مؤسسة التكوين المهني الخاصة ميكرو الفتح", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "شارع العبادي محمد تيارت", "phone": "0799838983", "fax": "046205618", "email": "eurl.micro.elfeth@gmail.com", "area": 250, "capTheory": 20, "capCurrent": 31, "boarding": "", "director": "", "specialties": "", "token": "TOK-PLNGJ", "permission": "edit"}, {"id": "tiaret-PNSFF", "code": "PNSFF", "name": "مؤسسة التكوين المهني الخاصة تاقدمت", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "حي 285 سكن رقم 387 تيارت", "phone": "0552207170", "fax": "", "email": "tagdemt.inf@gmail.com", "area": 310, "capTheory": 50, "capCurrent": 9, "boarding": "", "director": "", "specialties": "", "token": "TOK-PNSFF", "permission": "edit"}, {"id": "tiaret-14604", "code": "14604", "name": "المؤسسة الخاصة للتكوين المهني مجد العلوم", "nature": "مؤسسة خاصة معتمدة", "wilaya": "14 تيارت", "commune": "تيارت", "address": "", "phone": "", "fax": "", "email": "", "area": 0, "capTheory": 0, "capCurrent": 0, "boarding": "", "director": "", "specialties": "", "token": "TOK-14604", "permission": "edit"}];
 
     const WILAYAS_58 = [
       '01 أدرار','02 الشلف','03 الأغواط','04 أم البواقي','05 باتنة','06 بجاية','07 بسكرة','08 بشار','09 البليدة','10 البويرة',
@@ -7275,7 +7380,7 @@ volumes:
       const missingPhones = insts.filter(i => !i.phone && i.code !== '1400').length;
       const top = [...insts].filter(i => i.capTheory > 0).sort((a,b) => (b.capCurrent/b.capTheory)-(a.capCurrent/a.capTheory))[0];
       if (lang === 'darija') {
-        return `صباح الخير خالد، هاوليك الموجز الصباحي تاع تيارت. اليوم عندنا ${insts.length} مؤسسة حقيقية في النظام، الطاقة النظرية ${totalCap} مقعد ونسبة الشغل راهي ${occ} بالمية. ${top ? `أكثر مؤسسة فيها ضغط هي ${top.name} بنسبة ${Math.round(top.capCurrent/top.capTheory*100)} بالمية.` : ''} كاين ${alerts.length} تنبيه استباقي محتاج مراجعتك، ومنهم ${missingPhones} مؤسسة مازال ما تسجلش هاتفها. عدد الأساتذة المسجلين حالياً هو ${(state.staff||[]).length}. نتمنى لك نهار موفق في خدمة القطاع.`;
+        return `صباح الخير خالد، هاك الموجز تاع تيارت اليوم. اليوم عندنا ${insts.length} مؤسسة حقيقية في النظام، الطاقة النظرية ${totalCap} مقعد ونسبة الشغل راهي ${occ} بالمية. ${top ? `أكثر مؤسسة فيها ضغط هي ${top.name} بنسبة ${Math.round(top.capCurrent/top.capTheory*100)} بالمية.` : ''} كاين ${alerts.length} تنبيه استباقي محتاج مراجعتك، ومنهم ${missingPhones} مؤسسة مازال ما تسجلش هاتفها. عدد الأساتذة المسجلين حالياً هو ${(state.staff||[]).length}. نتمنى لك نهار موفق في خدمة القطاع.`;
       }
       return `صباح الخير خالد. إليك الموجز الإداري اليومي لقطاع التكوين والتعليم المهنيين بولاية تيارت: يضم النظام ${insts.length} مؤسسة بطاقة نظرية قدرها ${totalCap} مقعداً ونسبة شغل إجمالية ${occ} بالمئة. ${top ? `أعلى نسبة شغل مسجلة في ${top.name} بـ ${Math.round(top.capCurrent/top.capTheory*100)} بالمئة.` : ''} تم رصد ${alerts.length} تنبيهاً استباقياً و${missingPhones} مؤسسة دون رقم هاتف مسجل، مع ${(state.staff||[]).length} أستاذاً في القاعدة. طاب يومكم.`;
     }
@@ -9351,9 +9456,9 @@ volumes:
       const capC = insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0);
       const occ = capT > 0 ? Math.round((capC / capT) * 100) : 0;
       const staffMsg = staff.length > 0
-        ? `وعندنا ${staff.length} موظف وأستاذ مسجلين، منهم ${activeCount} راهم يخدمو.`
-        : `وليستة الموظفين راهي واجدة باه تدخّل ملفات الإكسل وقت ما تحب.`;
-      return `أهلا خالد، واش راك؟ راني هنا تحت أمرك. دوكا رانا نخدمو على دورة ${act.label}، عندنا ${insts.length} مؤسسة ونسبة الشغل راهي ${occ} بالمية. ${staffMsg} واش تحب نديرلك دوكا؟`;
+        ? `والموظفين عندنا ${staff.length} مسجلين، منهم ${activeCount} راهم خدامين.`
+        : `وليستة الخدامة راهي واجدة، وقت ما تبغي دخل فيشيات الإكسل.`;
+      return `سلام خالد، واش راك غاية؟ راني هنا معاك. دروك رانا على دورة ${act.label}، عندنا ${insts.length} مؤسسة ونسبة الشغل راهي ${occ} بالمية. ${staffMsg} قولي واش تبغي نديرو دروك؟`;
     }
 
     function speakDirectorGreeting(force) {
@@ -9379,7 +9484,7 @@ volumes:
       _veListening = true;
       if (mic) mic.classList.add('listening');
       const el = document.getElementById('voice-emp-text');
-      if (el) el.textContent = '🎙️ راني نسمع فيك خالد… تفضل';
+      if (el) el.textContent = '🎙️ راني نسمع فيك خالد… هدر';
 
       _veRec.onresult = (e) => {
         const spoken = (e.results[0][0].transcript || '').trim();
@@ -9390,7 +9495,7 @@ volumes:
       _veRec.onerror = () => {
         _veListening = false;
         if (mic) mic.classList.remove('listening');
-        voiceEmpSay('اسمحلي خالد، ما سمعتكش مليح. عاود اضغط الميكروفون وقولي.', false);
+        voiceEmpSay('اسمحلي خالد، ما سمعتكش غاية. عاود عبز الميكرو وقولي.', false);
       };
       _veRec.onend = () => {
         _veListening = false;
@@ -9413,16 +9518,16 @@ volumes:
           return hay.includes(q);
         });
         if (hits.length === 0) {
-          voiceEmpSay(`خالد، حوّست في كامل الليستات اللي دخلناهم وما لقيت حتى واحد باسم "${searchMatch[1]}".`, false);
+          voiceEmpSay(`خالد، حوست عليه في كامل الليستات اللي عندنا وما لقيتوش باسم "${searchMatch[1]}".`, false);
         } else {
           const h = hits[0];
-          voiceEmpSay(`لقيتلك ${hits.length} نتيجة خالد. الأول: ${h.name}، يخدم في ${h.institution}، وضعيتو: ${h.adminStatus || 'مازال ما تحددتش'}، والاختصاص: ${h.specialty || 'مازال ما تسجلش'}.`, false);
+          voiceEmpSay(`لقيتلك ${hits.length} نتيجة يا خالد. اللول هو ${h.name}، يخدم في ${h.institution}، وضعيتو ${h.adminStatus || 'مش محددة'}، واختصاصو ${h.specialty || 'مش مسجل'}.`, false);
         }
         return;
       }
 
       // 2. Navigation / Action commands as a loyal employee
-      if (/تقرير|وضعية|صباح|موجز|أخبار|وش كاين/.test(lower)) {
+      if (/تقرير|وضعية|صباح|موجز|أخبار|واش كاين/.test(lower)) {
         speakDirectorGreeting(true); return;
       }
       if (/كم موظف|عدد الموظفين|شحال من|الاساتذة|الأساتذة/.test(lower)) {
@@ -9430,47 +9535,47 @@ volumes:
         const males = st.filter(s => s.gender === 'ذكر').length;
         const females = st.filter(s => s.gender === 'أنثى').length;
         const active = st.filter(s => String(s.adminStatus || '').includes('قيد الخدمة')).length;
-        voiceEmpSay(`خالد، عندنا دوكا ${st.length} موظف وأستاذ. منهم ${males} رجال و${females} نسا، و${active} راهم يخدمو قيد الخدمة.`, false);
+        voiceEmpSay(`خالد، عندنا دروك ${st.length} خدام وأستاذ، منهم ${males} رجال و${females} نسا، و${active} راهم قيد الخدمة.`, false);
         return;
       }
       if (/دورة|الدورات|العروض/.test(lower)) {
         if (typeof openSessionOffersHub === 'function') openSessionOffersHub('offers');
-        voiceEmpSay('صحا خالد، راني فتحتلك دوكا شاشة الدورات والعروض.', false); return;
+        voiceEmpSay('وايه خالد، هاهي الدورات والعروض محلولة قدامك.', false); return;
       }
       if (/مصفوفة|مكرر|منح|أجور|اجور|ساعات/.test(lower)) {
         if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('matrix');
-        voiceEmpSay('حاضر خالد، المصفوفة الشاملة وكشف المكررين راهي قدامك.', false); return;
+        voiceEmpSay('صايي خالد، هاهي المصفوفة وكشف المكررين.', false); return;
       }
       if (/توأم رقمي|محاكاة|ميزانية/.test(lower)) {
         if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('command');
-        voiceEmpSay('صحا خالد، راني فتحتلك التوأم الرقمي تاع المديرية.', false); return;
+        voiceEmpSay('وايه خالد، التوأم الرقمي راه محلول.', false); return;
       }
       if (/سيادة|صلاحيات|كلمة مرور|مصالح/.test(lower)) {
         if (typeof openSovereignOrgControl === 'function') openSovereignOrgControl('1400');
-        voiceEmpSay('حاضر خالد، شاشة السيادة والمصالح راهي محلولة قدامك.', false); return;
+        voiceEmpSay('صايي خالد، السيادة والمصالح راهي قدامك.', false); return;
       }
       if (/ملف شامل|تيارت/.test(lower)) {
         if (typeof openTiaretCompleteAtlas === 'function') openTiaretCompleteAtlas();
-        voiceEmpSay('صحا خالد، هذا هو الملف الشامل تاع قطاع تيارت.', false); return;
+        voiceEmpSay('هاهوا خالد، الملف الشامل تاع تيارت قدامك.', false); return;
       }
       if (/rnfc|مرجع/.test(lower)) {
         if (typeof openRnfcHub === 'function') openRnfcHub();
-        voiceEmpSay('صحا خالد، راني فتحتلك المرجع الوطني RNFC.', false); return;
+        voiceEmpSay('وايه خالد، هاهوا المرجع الوطني RNFC.', false); return;
       }
       if (/استيراد|اكسل|إكسل/.test(lower)) {
         if (typeof openBulkStaffExcelImporter === 'function') openBulkStaffExcelImporter();
-        voiceEmpSay('صحا خالد، خيّر ملفات الإكسل دوكا باه ندخّلهم كامل.', false); return;
+        voiceEmpSay('صايي خالد، خير فيشيات الإكسل دروك وندخلهم كامل.', false); return;
       }
       if (/بودكاست/.test(lower)) {
         if (typeof openDailyPodcastModal === 'function') { openDailyPodcastModal(); setTimeout(playDailyPodcast, 250); }
-        voiceEmpSay('حاضر خالد، راني نشغلك البودكاست دوكا.', false); return;
+        voiceEmpSay('حاضر خالد، راني نشغلك البودكاست دروك.', false); return;
       }
       if (/اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
-        voiceEmpSay('بلا مزية خالد، راني ديما هنا، نهارك زين.', false); return;
+        voiceEmpSay('الله يعاونك خالد، راني هنا وقت ما تبغي.', false); return;
       }
 
       // 3. Fallback: acknowledge respectfully
-      voiceEmpSay(`فهمتك خالد كي قلت "${cmd}". قولي مثلا: وش كاين اليوم، ولا حوّس على فلان، ولا افتح الدورات، ولا افتح المصفوفة.`, false);
+      voiceEmpSay(`فهمتك خالد كي قلت "${cmd}". قولي مثلا: واش كاين اليوم، حوس على فلان، اكتب رسالة، ولا افتح الدورات.`, false);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -9511,7 +9616,7 @@ volumes:
         if (!Array.isArray(state.notes)) state.notes = [];
         state.notes.unshift({ id:'NOTE-'+Date.now().toString(36), title:'أمر صوتي من المدير', body:text, text, date:new Date().toLocaleString('ar-DZ') });
         saveState();
-        voiceEmpSay(`صايي خالد، راني قيدتلك الملاحظة عندي: "${text}".`, false);
+        voiceEmpSay(`صايي خالد، قيدتهالك عندي: "${text}".`, false);
         return;
       }
 
@@ -9524,7 +9629,7 @@ volumes:
         se.activeSessionId = id;
         saveState();
         if (typeof syncHeroSessionLabel === 'function') syncHeroSessionLabel();
-        voiceEmpSay(`صحا خالد، درتلك دورة "${label}" وفعلتها دوكا.`, false);
+        voiceEmpSay(`صحا خالد، درتلك دورة "${label}" وفعلتها دروك.`, false);
         return;
       }
 
@@ -9580,7 +9685,7 @@ volumes:
 
       // C. Check known search / briefing / basic commands from V39 first
       if (/(?:ابحث عن|دور على|فتش عن|أين|وين|اعطني معلومات عن)\s+(.+)/.test(cmd) ||
-          /تقرير|وضعية|صباح|موجز|أخبار|وش كاين|كم موظف|عدد الموظفين|شحال من|الاساتذة|الأساتذة|دورة|الدورات|العروض|مصفوفة|منح|أجور|اجور|ساعات|توأم رقمي|ميزانية|سيادة|صلاحيات|كلمة مرور|مصالح|ملف شامل|تيارت|rnfc|مرجع|استيراد|اكسل|إكسل|بودكاست|اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
+          /تقرير|وضعية|صباح|موجز|أخبار|واش كاين|كم موظف|عدد الموظفين|شحال من|الاساتذة|الأساتذة|دورة|الدورات|العروض|مصفوفة|منح|أجور|اجور|ساعات|توأم رقمي|ميزانية|سيادة|صلاحيات|كلمة مرور|مصالح|ملف شامل|تيارت|rnfc|مرجع|استيراد|اكسل|إكسل|بودكاست|اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
         _origHandleVoiceV39(cmd);
         return;
       }
@@ -9589,26 +9694,26 @@ volumes:
       const localKey = (state.settings && state.settings.apiKey) || localStorage.getItem('gemini_api_key') || '';
       if (localKey) {
         const el = document.getElementById('voice-emp-text');
-        if (el) el.textContent = '⏳ راني نخمم ونخدمهالك خالد…';
+        if (el) el.textContent = '⏳ اصبر ثانية خالد، راني نوجدلك فيها…';
         try {
           const instCount = (state.institutions || []).length;
           const staffCount = (state.staff || []).length;
           const actLabel = (typeof getActiveSessionObj === 'function') ? getActiveSessionObj().label : 'سبتمبر 2026';
-          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل عند خالد (مسؤول بقطاع التكوين المهني بولاية تيارت في الجزائر). خاطبه دائماً باسمه "خالد" وتكلّم معه بالدارجة الجزائرية المحترمة والطبيعية (مختصرة ومناسبة للقراءة الصوتية في 2 إلى 4 جمل). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
+          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل عند خالد (مسؤول بقطاع التكوين المهني بولاية تيارت في الجزائر). خاطبه دائماً باسمه "خالد" وتكلّم معه بلهجة الغرب الجزائري الطبيعية والنظيفة (تيارت/وهران — مثل: سلام خالد، واش راك غاية، دروك، نبغي/تبغي، صايي، وايه، حوست، ديريكت) بأسلوب أخوي ومحترم ومختصر (2 إلى 4 جمل مناسبة للصوت، بلا خلط ركيك ولا رسميات مبالغ فيها). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nأمر المدير: ' + cmd }] }] })
           });
           const data = await resp.json();
-          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || 'اسمحلي خالد، ما وصلنيش رد واضح دوكا، عاود جرب.';
+          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || 'اسمحلي خالد، ما وصلنيش رد واضح دروك، عاود جرب.';
           voiceEmpSay(reply.replace(/[*#]/g, '').trim(), false);
           return;
         } catch (e) {}
       }
 
       // E. Graceful offline fallback
-      voiceEmpSay(`خالد، باه نجاوبك على كل شي بالذكاء الاصطناعي زيدلي مفتاح Gemini API في الإعدادات على تيليفونك. ودوكا تقدر تقولي: اكتب مراسلة على...، قيد ملاحظة...، حوّس على...، افتح أي شاشة، ولا خرجلي التقرير.`, false);
+      voiceEmpSay(`خالد، باه نجاوبك على كلش بالذكاء الاصطناعي حط مفتاح Gemini API في الإعدادات على تيليفونك. ودروك تقدر تقولي: اكتب رسالة لـ...، قيد ملاحظة...، حوس على...، افتح أي شاشة، ولا خرجلي التقرير.`, false);
     };
 
   
@@ -9689,7 +9794,7 @@ volumes:
           </div>
         </div>
       `);
-      voiceEmpSay('هاهي الرسالة واجدة قدامك خالد، تقدر تنسخها ولا تبعثها في واتساب مباشرة.', false);
+      voiceEmpSay('هاهي الرسالة واجدة خالد، انسخها ولا ابعثها في واتساب ديريكت.', false);
     }
 
     function saveV42MsgToArchive() {
@@ -9712,6 +9817,1511 @@ volumes:
         return;
       }
       return _origHandleVoiceV41(cmd);
+    };
+
+  
+    // V44: Permanently purge مؤسسة التكوين المهني الخاصة إبن رستم (POF7A) even from cached state/Firestore
+    (function purgeRemovedInstitutionsV44() {
+      function strip() {
+        try {
+          if (typeof state !== 'undefined' && state && Array.isArray(state.institutions)) {
+            const before = state.institutions.length;
+            state.institutions = state.institutions.filter(i => {
+              const code = String((i && i.code) || '').toUpperCase();
+              const name = String((i && i.name) || '');
+              return code !== 'POF7A' && !name.includes('إبن رستم') && !name.includes('ابن رستم');
+            });
+            if (state.institutions.length !== before && typeof saveState === 'function') {
+              saveState();
+            }
+          }
+        } catch (e) {}
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        strip();
+        setTimeout(strip, 1200);
+      });
+    })();
+
+  
+    // =========================================================================
+    // V45: DEEP HINT & IMPLICIT INTENT ENGINE (Chief-of-Staff Intelligence)
+    // Understands subtle Western Algerian hints + remembers conversation context
+    // =========================================================================
+    const _v45Memory = {
+      lastInst: null,
+      lastStaff: null,
+      history: [] // last 6 turns
+    };
+
+    function _v45Remember(role, text) {
+      _v45Memory.history.push({ role, text });
+      if (_v45Memory.history.length > 6) _v45Memory.history.shift();
+    }
+
+    function _v45LiveBrief() {
+      const insts = (state.institutions || []).filter(i => (Number(i.capTheory) || 0) > 0);
+      const sorted = [...insts].sort((a,b) => (b.capCurrent/b.capTheory) - (a.capCurrent/a.capTheory));
+      const topHigh = sorted[0];
+      const topLow = sorted[sorted.length - 1];
+      const staff = state.staff || [];
+      const active = staff.filter(s => String(s.adminStatus || '').includes('قيد الخدمة')).length;
+      const mis = staff.filter(s => String(s.adminStatus || '').includes('تحت تصرف')).length;
+      const ret = staff.filter(s => String(s.adminStatus || '').includes('تقاعد')).length;
+      const tr = staff.filter(s => String(s.adminStatus || '').includes('تحويل')).length;
+      const res = staff.filter(s => String(s.adminStatus || '').includes('استقالة')).length;
+      const males = staff.filter(s => s.gender === 'ذكر').length;
+      const females = staff.filter(s => s.gender === 'أنثى').length;
+      return { instCount: (state.institutions||[]).length, topHigh, topLow, staffCount: staff.length, active, mis, ret, tr, res, males, females };
+    }
+
+    const _origHandleV42 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(cmdRaw) {
+      const cmd = (cmdRaw || '').trim();
+      const l = cmd.toLowerCase();
+      if (!cmd) return;
+      _v45Remember('khaled', cmd);
+
+      const b = _v45LiveBrief();
+
+      // 1. Follow-up contextual hint referencing last institution
+      if (_v45Memory.lastInst && /^(شحال|وش|واش|اعطيني|ابعثلهم|كتبلهم|كلمهم|هادي|هذي|معلوماتها|وضعيتها)/.test(l)) {
+        const li = _v45Memory.lastInst;
+        if (/ابعث|كتب|كلم|تذكير|فكرهم/.test(l)) {
+          await writeHumanMessageNow(`تذكير إداري موجه إلى ${li.name}`);
+          return;
+        }
+        const occ = li.capTheory > 0 ? Math.round((li.capCurrent / li.capTheory) * 100) : 0;
+        const cnt = (state.staff || []).filter(s => s.instCode === li.code || s.instId === li.id).length;
+        const ans = `على ${li.name} خالد: نسبة الشغل ${occ} بالمية (${li.capCurrent} من ${li.capTheory})، والخدامة المسجلين فيها ${cnt}. تبغي نكتبلهم رسالة؟`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      // 2. Mention of any specific institution by name or code sets memory silently
+      const matchedInst = (state.institutions || []).find(i =>
+        (i.code && l.includes(String(i.code).toLowerCase())) ||
+        (i.commune && i.commune.length > 3 && l.includes(i.commune.toLowerCase()) && l.length < 32)
+      );
+      if (matchedInst && /كيفاش|وضعية|شحال|واش|خبر|قولي/.test(l)) {
+        _v45Memory.lastInst = matchedInst;
+        const occ = matchedInst.capTheory > 0 ? Math.round((matchedInst.capCurrent / matchedInst.capTheory) * 100) : 0;
+        const cnt = (state.staff || []).filter(s => s.instCode === matchedInst.code || s.instId === matchedInst.id).length;
+        const ans = `خالد، ${matchedInst.name} (رمز ${matchedInst.code}) في بلدية ${matchedInst.commune} راهي بنسبة شغل ${occ} بالمية، ومسجلين فيها ${cnt} خدام وأستاذ. هاتفها: ${matchedInst.phone || 'مش مسجل'}.`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      // 3. Subtle single-word / short hints
+      if (/^(الضغط|الزحمة|الفايض|النقص|الأخطر|الاخطر|المشكل|المشاكل|التوازن)$/.test(l) || /وين راه الضغط|اكثر ضغط|أكثر ضغط|اقل شغل|أقل شغل/.test(l)) {
+        if (b.topHigh && b.topLow) {
+          const hp = Math.round((b.topHigh.capCurrent / b.topHigh.capTheory) * 100);
+          const lp = Math.round((b.topLow.capCurrent / b.topLow.capTheory) * 100);
+          _v45Memory.lastInst = b.topHigh;
+          const ans = `بلا ما تطول عليا خالد، فهمتك: أكثر مؤسسة مزيرة بالضغط هي ${b.topHigh.name} (${hp} بالمية)، واللي فيها وسع وفايض هي ${b.topLow.name} (${lp} بالمية). نقترح عليك نفتحو سرب الوكلاء باه يديرو التوازن.`;
+          _v45Remember('ai', ans);
+          voiceEmpSay(ans, false);
+          return;
+        }
+      }
+
+      if (/^(الغلط|الهدر|الشك|المكرر|التكرار|دوبل)$/.test(l) || /كاين غلط|كاين دوبل|كاين تكرار/.test(l)) {
+        if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('repeaters');
+        const info = (typeof detectMatrixDuplicates === 'function') ? detectMatrixDuplicates() : { dupes: [], wasteDzd: 0 };
+        const ans = info.dupes.length
+          ? `فهمتك خالد، كاين ${info.dupes.length} حالة تكرار ولا مكرر، ومبلغ معرض للهدر قريب ${info.wasteDzd} دينار. هاهوا الرادار قدامك.`
+          : `فهمتك خالد، فتحتلك رادار المكررين. دروك ما كاين حتى تكرار مسجل في المنح.`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      if (/^(الفلوس|الدراهم|البودجي|الخلاصة|الشهرية|الصرف)$/.test(l)) {
+        if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('budget');
+        const m = (typeof computeTwinMetrics === 'function') ? computeTwinMetrics() : { alloc:0, rem:0, payrollTotal:0 };
+        const ans = `وايه خالد، جبتلك طول صفحة الميزانية. المتبقي راه ${m.rem} دينار، والأجور والمنح ${m.payrollTotal} دينار.`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      if (/^(الناس|الخدامة|الموظفين|التقاعد|المحالين|الموضوع|البنات|النساء|النسا|الرجال)$/.test(l) || /شحال من|تحت تصرف|استقال/.test(l)) {
+        if (b.staffCount === 0) {
+          voiceEmpSay('خالد، مازال ما دخلناش فيشيات الإكسل تاع الموظفين، عبز استيراد وندخّلهم كامل في ثانية.', false);
+          return;
+        }
+        const ans = `خالد، عندك ${b.staffCount} خدام وأستاذ (${b.males} رجال و${b.females} نسا): قيد الخدمة ${b.active}، تحت تصرف ${b.mis}، تقاعد ${b.ret}، تحويل ${b.tr}، واستقالة ${b.res}.`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      if (/^(واش لازم|الخلاصة|الزبدة|الأهم|كلش|توصيتك|رايك|رأيك)$/.test(l) || /واش تنصحني|اعطيني رايك|أعطيني رأيك/.test(l)) {
+        const highTxt = b.topHigh ? `أكثر مؤسسة فيها ضغط هي ${b.topHigh.name} (${Math.round(b.topHigh.capCurrent/b.topHigh.capTheory*100)}%)` : 'كلش مستقر';
+        const ans = `شوف خالد، نعطيك الزبدة في سطرين: عندك ${b.instCount} مؤسسة، ${highTxt}، وفي الموظفين عندك ${b.active} خدامين قيد الخدمة و${b.mis} تحت تصرف. نصيحتي ليك اليوم نراجعو المؤسسات اللي فوق 85 بالمية ونثبتو وضعية المكررين.`;
+        _v45Remember('ai', ans);
+        voiceEmpSay(ans, false);
+        return;
+      }
+
+      if (/^(ابعث|رد|جاوبهم|فكرهم|تذكير|ابعت)$/.test(l)) {
+        const target = _v45Memory.lastInst ? _v45Memory.lastInst.name : 'مدراء المؤسسات التكوينية';
+        await writeHumanMessageNow(`تذكير ومتابعة موجهة إلى ${target}`);
+        return;
+      }
+
+      // 4. Smarter context-aware Gemini fallback if local key is saved
+      const localKey = (state.settings && state.settings.apiKey) || localStorage.getItem('gemini_api_key') || '';
+      if (localKey && !/^(افتح|اغلق|اقفل|صدّر|صدر)/.test(l)) {
+        const el = document.getElementById('voice-emp-text');
+        if (el) el.textContent = '⏳ فهمت تلميحك خالد، راني نحلل…';
+        try {
+          const hist = _v45Memory.history.map(h => `${h.role==='khaled'?'خالد':'أنت'}: ${h.text}`).join('\n');
+          const sys = `أنت الذراع الأيمن ومساعد ذكي جداً لخالد في قطاع التكوين المهني بولاية تيارت (الجزائر).
+المطلوب:
+- افهم مقصد خالد حتى من كلمة واحدة أو تلميح خفي.
+- هدر معاه بلهجة الغرب الجزائري النظيفة والطبيعية (تيارت/وهران: سلام خالد، وايه، صايي، دروك، نبغي/تبغي، حوست، ديريكت، غاية) بأسلوب إنسان عادي قريب وذكي.
+- أجب في 2 إلى 4 جمل مركزة ومفيدة ومناسبة للصوت.
+المعطيات الحية:
+- عدد المؤسسات: ${b.instCount}
+- أعلى ضغط: ${b.topHigh ? b.topHigh.name + ' (' + Math.round(b.topHigh.capCurrent/b.topHigh.capTheory*100) + '%)' : 'غير متوفر'}
+- أكثر فائض: ${b.topLow ? b.topLow.name + ' (' + Math.round(b.topLow.capCurrent/b.topLow.capTheory*100) + '%)' : 'غير متوفر'}
+- الموظفون المسجلون: ${b.staffCount} (قيد الخدمة: ${b.active}، تحت تصرف: ${b.mis}، تقاعد: ${b.ret}، تحويل: ${b.tr}، استقالة: ${b.res})
+آخر ما دار بينكما:
+${hist}`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nقول خالد الآن: ' + cmd }] }] })
+          });
+          const data = await resp.json();
+          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || '';
+          if (reply.trim()) {
+            const clean = reply.replace(/[*#]/g, '').trim();
+            _v45Remember('ai', clean);
+            voiceEmpSay(clean, false);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      return _origHandleV42(cmd);
+    };
+
+    // =========================================================================
+    // V46: AUTONOMOUS AI AGENT (4 HUMAN ORGANS: SENSES, BRAIN, HANDS, PERSONA)
+    // =========================================================================
+    const V46_MEM_KEY = 'voctech_v46_agent_memory';
+    const V46_CFG_KEY = 'voctech_v46_agent_config';
+    let _v46ActiveTab = 'brain';
+    let _v46LastPlan = null;
+    let _v46PendingConfirm = null;
+    let _v46LastSenseSummary = '';
+
+    function _v46LoadMem() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(V46_MEM_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function _v46SaveMem(arr) {
+      try { localStorage.setItem(V46_MEM_KEY, JSON.stringify((arr || []).slice(0, 180))); } catch (e) {}
+    }
+    function _v46LogMem(who, topic, text, kind = 'note', instCode = '') {
+      const arr = _v46LoadMem();
+      arr.unshift({
+        id: 'mem_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        ts: new Date().toISOString(),
+        dateLabel: new Date().toLocaleString('ar-DZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        who: String(who || 'خالد').slice(0, 40),
+        topic: String(topic || 'عام').slice(0, 60),
+        text: String(text || '').slice(0, 420),
+        kind,
+        instCode: String(instCode || '')
+      });
+      _v46SaveMem(arr);
+      return arr[0];
+    }
+    function _v46LoadCfg() {
+      try {
+        return Object.assign({
+          webhookUrl: '',
+          sheetsUrl: '',
+          taskerKey: '',
+          preferredTone: 'دارجة الغرب (تيارت/وهران) - مختصر وذكي',
+          frequentGoals: {}
+        }, JSON.parse(localStorage.getItem(V46_CFG_KEY) || '{}'));
+      } catch (e) {
+        return { webhookUrl: '', sheetsUrl: '', taskerKey: '', preferredTone: 'دارجة الغرب (تيارت/وهران)', frequentGoals: {} };
+      }
+    }
+    function _v46SaveCfg(cfg) {
+      try { localStorage.setItem(V46_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+    function _v46Esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function _v46GetLiveStats() {
+      const insts = (typeof state !== 'undefined' && Array.isArray(state.institutions)) ? state.institutions : [];
+      const staff = (typeof state !== 'undefined' && Array.isArray(state.staff)) ? state.staff : [];
+      const withCap = insts.filter(i => Number(i.capTheory) > 0 && Number(i.capCurrent) >= 0);
+      const sortedHigh = [...withCap].sort((a, b) => (b.capCurrent / b.capTheory) - (a.capCurrent / a.capTheory));
+      const sortedLow = [...withCap].sort((a, b) => (a.capCurrent / a.capTheory) - (b.capCurrent / b.capTheory));
+      const overloaded = withCap.filter(i => (i.capCurrent / i.capTheory) > 1.05);
+      const emptyStaffInsts = insts.filter(i => i.type !== 'خاصة' && !staff.some(s => String(s.instCode || s.institutionCode || '') === String(i.code || '')));
+      const retiring = staff.filter(s => /تقاعد|ret/i.test(String(s.status || s.situation || '')));
+      const missingData = insts.filter(i => !i.capTheory || Number(i.capTheory) <= 0);
+      return {
+        insts, staff, overloaded, emptyStaffInsts, retiring, missingData,
+        topHigh: sortedHigh[0] || null,
+        topLow: sortedLow[0] || null,
+        memCount: _v46LoadMem().length
+      };
+    }
+
+    // Honest Human Permission Gate before sensitive actions
+    function v46RequestPermission(opts) {
+      _v46PendingConfirm = opts;
+      let gate = document.getElementById('v46-permission-modal');
+      if (!gate) {
+        gate = document.createElement('div');
+        gate.id = 'v46-permission-modal';
+        gate.className = 'fixed inset-0 z-[10050] bg-black/70 flex items-center justify-center p-4';
+        gate.setAttribute('dir', 'rtl');
+        document.body.appendChild(gate);
+      }
+      gate.classList.remove('hidden');
+      gate.innerHTML = `
+        <div class="max-w-md w-full rounded-2xl bg-slate-900 border-2 border-amber-400/70 p-4 text-slate-100 shadow-2xl">
+          <div class="flex items-center gap-2 text-amber-300 font-extrabold text-sm mb-2">
+            <span>🛡️</span><span>خالد، نستاذنك قبل ما ننفذ</span>
+          </div>
+          <div class="text-xs leading-6 text-slate-200 mb-3">${_v46Esc(opts.title || 'عملية حساسة')}</div>
+          ${opts.preview ? `<div class="rounded-xl bg-slate-950/90 border border-slate-700 p-2.5 text-[11px] text-sky-200 leading-5 mb-3 whitespace-pre-wrap max-h-40 overflow-y-auto">${_v46Esc(opts.preview)}</div>` : ''}
+          <div class="text-[10.5px] text-slate-400 mb-3">هذا الإجراء يحتاج موافقتك الصريحة (${_v46Esc(opts.impact || 'إرسال خارجي أو تعديل')}).</div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="v46ConfirmPending(true)" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">✓ موافق، نفّذ</button>
+            <button type="button" onclick="v46ConfirmPending(false)" class="flex-1 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">✕ ألغِ</button>
+          </div>
+        </div>`;
+      if (typeof voiceEmpSay === 'function') {
+        voiceEmpSay('خالد، نستاذنك برك قبل ما ننفذ: ' + (opts.spoken || opts.title || 'هاد الخطوة') + '. شوف البطاقة ودير موافق ولا ألغِ.', false);
+      }
+    }
+    async function v46ConfirmPending(ok) {
+      const gate = document.getElementById('v46-permission-modal');
+      if (gate) gate.classList.add('hidden');
+      const opts = _v46PendingConfirm;
+      _v46PendingConfirm = null;
+      if (!opts) return;
+      if (!ok) {
+        _v46LogMem('الوكيل', 'إلغاء إجراء', 'خالد ألغى: ' + (opts.title || ''), 'decision');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('صايي خالد، لغيت العملية كيما طلبت.', false);
+        if (document.getElementById('agent-hub-modal') && !document.getElementById('agent-hub-modal').classList.contains('hidden')) {
+          v46RenderTab(_v46ActiveTab);
+        }
+        return;
+      }
+      try {
+        await opts.onConfirm();
+        _v46LogMem('الوكيل', 'تنفيذ معتمد', 'تم تنفيذ: ' + (opts.title || ''), 'decision');
+      } catch (err) {
+        v46ApologizeAndRecover(opts.title || 'العملية', err);
+      }
+    }
+
+    // Human Error Recovery & Apology
+    function v46ApologizeAndRecover(context, err) {
+      const msg = `سمحلي خالد، صرالي مشكل تقني كي حاولت ندير «${context}» (${(err && err.message) ? err.message : 'خطأ غير متوقع'}). راجع الإعدادات ولا جرّب الطريقة البديلة من قسم اليدان.`;
+      _v46LogMem('الوكيل', 'تعثر وتصحيح', msg, 'note');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay(msg, false);
+      const box = document.getElementById('v46-agent-status');
+      if (box) {
+        box.innerHTML = `<div class="v46-card v46-step-err text-[11px] leading-5 text-rose-200">⚠️ ${_v46Esc(msg)}</div>`;
+      }
+    }
+
+    // Proactive Scanner (Human Initiative)
+    function v46BuildProactiveAlerts() {
+      const st = _v46GetLiveStats();
+      const alerts = [];
+      if (st.overloaded.length > 0) {
+        const names = st.overloaded.slice(0, 3).map(i => i.name).join('، ');
+        alerts.push({
+          icon: '🔥',
+          title: `لاحظت ضغط عالي في ${st.overloaded.length} مؤسسة`,
+          detail: `منها: ${names}. تحب نجهّزلك رسالة تنسيق ولا نفتحلك رادار التأطير؟`,
+          btnText: 'جهّز تذكير',
+          action: () => v46DraftReminder(st.overloaded[0])
+        });
+      }
+      if (st.emptyStaffInsts.length > 0 && st.staff.length === 0) {
+        alerts.push({
+          icon: '📥',
+          title: 'قوائم الموظفين مازال ما تدخلوش في هاد المتصفح',
+          detail: 'عندك ملفات Excel واجدة؟ دخّلهم ديريكت من مستورد Excel باش نولي نعطيك إحصائيات الموظفين والتقاعد والتكرار بدقة.',
+          btnText: 'افتح مستورد Excel',
+          action: () => { if (typeof openBulkStaffExcelImporter === 'function') openBulkStaffExcelImporter(); }
+        });
+      } else if (st.emptyStaffInsts.length > 0) {
+        alerts.push({
+          icon: '📋',
+          title: `لاحظت أن ${st.emptyStaffInsts.length} مؤسسة عمومية مازال ما عندهاش قائمة موظفين`,
+          detail: `مثل: ${st.emptyStaffInsts.slice(0, 3).map(i => i.name).join('، ')}. تحب نكتبلك رسالة تذكير نبعثوهالهم؟`,
+          btnText: 'اكتب رسالة تذكير',
+          action: () => v46DraftReminder(st.emptyStaffInsts[0], 'موافاتنا بقائمة الموظفين المحدّثة في أقرب الآجال')
+        });
+      }
+      if (st.retiring.length > 0) {
+        alerts.push({
+          icon: '⏳',
+          title: `عندك ${st.retiring.length} ملف تقاعد مسجل`,
+          detail: 'مليح نراجعو التعويض في التأطير قبل الدخول التكويني الجاي.',
+          btnText: 'تابع التأطير',
+          action: () => v46RunGoal('تابع الموظفين والتقاعد')
+        });
+      }
+      if (st.missingData.length > 0) {
+        alerts.push({
+          icon: '⚠️',
+          title: `${st.missingData.length} مؤسسة ناقصة فيها طاقة الاستيعاب`,
+          detail: `مثل: ${st.missingData.slice(0, 2).map(i => i.name).join('، ')}.`,
+          btnText: 'افتح المصفوفة',
+          action: () => { if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('matrix'); }
+        });
+      }
+      if (alerts.length === 0) {
+        alerts.push({
+          icon: '✅',
+          title: 'الوضعية هادئة حاليا، ما كاين حتى خلل مستعجل',
+          detail: 'تقدر تعطيني أي هدف نتابعهولك: مثل «تابع الحجم الساعي» ولا تقرالي وثيقة بالكاميرا.',
+          btnText: 'تابع الحجم الساعي',
+          action: () => v46RunGoal('تابع الحجم الساعي')
+        });
+      }
+      return alerts;
+    }
+
+    function v46DraftReminder(inst, reason) {
+      const name = (inst && inst.name) ? inst.name : 'مدير المؤسسة';
+      const msg = `سلام عليكم السيد مدير ${name}،\nنتمنى تكونوا بخير. نرجو منكم التكرم ب${reason || 'موافاتنا بوضعية الحجم الساعي والتأطير البيداغوجي المحدّثة'} قبل نهاية الأسبوع حتى نضبطو الجدول الولائي.\nبارك الله فيكم.\nخالد — مديرية التكوين المهني تيارت`;
+      v46RequestPermission({
+        title: `تجهيز رسالة واتساب إلى ${name}`,
+        spoken: `رسالة تذكير لـ ${name}`,
+        preview: msg,
+        impact: 'فتح واتساب لإرسال الرسالة يدوياً أو نسخها',
+        onConfirm: () => {
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+          _v46LogMem('خالد', 'رسالة تذكير', `جهّز تذكير لـ ${name}: ${reason || 'الحجم الساعي والتأطير'}`, 'decision', inst ? inst.code : '');
+        }
+      });
+    }
+
+    // Autonomous Goal Planner (Brain)
+    async function v46RunGoal(goalText) {
+      const goal = String(goalText || '').trim();
+      if (!goal) return;
+      const cfg = _v46LoadCfg();
+      cfg.frequentGoals[goal] = (cfg.frequentGoals[goal] || 0) + 1;
+      _v46SaveCfg(cfg);
+      _v46LogMem('خالد', 'هدف للوكيل', goal, 'event');
+
+      const st = _v46GetLiveStats();
+      const box = document.getElementById('v46-agent-status');
+      if (box) {
+        box.innerHTML = `<div class="v46-card v46-step-wait text-[11px] text-amber-200">🧠 جاري تحليل الهدف والتخطيط التلقائي: «${_v46Esc(goal)}»…</div>`;
+      }
+
+      // Check local Gemini key for true AI planning
+      const localKey = (typeof localStorage !== 'undefined' && (localStorage.getItem('voctech_gemini_key') || localStorage.getItem('gemini_api_key'))) || '';
+      const steps = [];
+      let aiSummary = '';
+
+      if (localKey && /[^\s]/.test(localKey)) {
+        try {
+          const recentMem = _v46LoadMem().slice(0, 6).map(m => `[${m.dateLabel}] ${m.who}: ${m.text}`).join('\n');
+          const prompt = `أنت وكيل ذكي مستقل (Autonomous AI Agent) تخدم مع خالد في مديرية التكوين المهني لولاية تيارت (14).
+الهدف المطلوب: "${goal}"
+المعطيات الحية:
+- عدد المؤسسات: ${st.insts.length} (ضغط عالي: ${st.overloaded.length}، ناقصة طاقة: ${st.missingData.length}، بلا موظفين: ${st.emptyStaffInsts.length})
+- عدد الموظفين المسجلين: ${st.staff.length} (تقاعد: ${st.retiring.length})
+- ملخص آخر حواس/ملفات قرأها الوكيل: ${_v46LastSenseSummary || 'لا يوجد'}
+آخر الذاكرة:
+${recentMem}
+أرجع JSON فقط بلا markdown بهذا الشكل:
+{"summary":"خلاصة بدارجة الغرب الجزائري النظيفة في جملتين مخاطبا خالد","steps":[{"label":"اسم الخطوة","detail":"ماذا ستفعل","kind":"auto|open_matrix|open_staff|open_ultra|draft_reminder"}],"needsPermission":true,"reminderTarget":"اسم مؤسسة إن وجد","reminderReason":"السبب إن وجد"}`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await resp.json();
+          const raw = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || '';
+          const m = raw.match(/\{[\s\S]*\}/);
+          if (m) {
+            const parsed = JSON.parse(m[0]);
+            aiSummary = parsed.summary || '';
+            if (Array.isArray(parsed.steps)) {
+              parsed.steps.forEach(s => steps.push({
+                label: s.label || 'خطوة تنفيذ',
+                detail: s.detail || '',
+                kind: s.kind || 'auto',
+                done: true
+              }));
+            }
+            if (parsed.needsPermission && parsed.reminderReason) {
+              steps.push({
+                label: 'استئذان قبل الإرسال',
+                detail: `جاهز نجهّز رسالة تذكير بخصوص: ${parsed.reminderReason}`,
+                kind: 'permission',
+                target: parsed.reminderTarget || '',
+                reason: parsed.reminderReason,
+                done: false
+              });
+            }
+          }
+        } catch (e) {
+          // Graceful fallback to deterministic autonomous planner
+        }
+      }
+
+      // Built-in intelligent goal decomposition (works offline & without API key!)
+      if (steps.length === 0) {
+        if (/ساع|حجم|بيداغوج|تأطير|ضغط|فايض|مصفوف/.test(goal)) {
+          steps.push({ label: '1) قراءة بيانات التأطير والحجم الساعي', detail: `تم فحص ${st.insts.length} مؤسسة: كاين ${st.overloaded.length} في ضغط عالي و${st.missingData.length} ناقصة معطيات.`, kind: 'auto', done: true });
+          steps.push({ label: '2) كشف الأولويات في المصفوفة الشاملة', detail: st.topHigh ? `أعلى ضغط حاليا: ${st.topHigh.name}` : 'ما كاينش بيانات طاقة كافية بعد.', kind: 'open_matrix', done: true });
+          steps.push({ label: '3) تجهيز تذكير للمؤسسات المعنية (باستئذانك)', detail: 'ما نبعث والو قبل ما توافق يا خالد.', kind: 'permission', target: st.overloaded[0] ? st.overloaded[0].name : '', reason: 'متابعة الحجم الساعي وساعات التدريس الإضافية', done: false });
+          aiSummary = `خالد، كملت قراءة الحجم الساعي والضغط على ${st.insts.length} مؤسسة. كاين ${st.overloaded.length} فيها ضغط، وجهزتلك خطة المتابعة كاملة.`;
+        } else if (/موظف|ناس|خدام|تقاعد|تكرار|بصغير|قائمة|excel/i.test(goal)) {
+          steps.push({ label: '1) فحص قاعدة الموظفين المحلية', detail: `مسجل حاليا ${st.staff.length} موظف (منهم ${st.retiring.length} في حالة تقاعد).`, kind: 'auto', done: true });
+          steps.push({ label: '2) كشف المؤسسات اللي مازال ما بعثتش القوائم', detail: `كاين ${st.emptyStaffInsts.length} مؤسسة عمومية بلا قائمة في المتصفح.`, kind: 'open_staff', done: true });
+          steps.push({ label: '3) اقتراح رسالة تذكير (باستئذانك)', detail: 'تقدر تفتح مستورد Excel أو تجهز تذكير واتساب.', kind: 'permission', target: st.emptyStaffInsts[0] ? st.emptyStaffInsts[0].name : '', reason: 'تحديث قوائم الموظفين والوضعيات الإدارية', done: false });
+          aiSummary = `خالد، شفتلك وضعية الموظفين: عندك ${st.staff.length} مسجلين و${st.emptyStaffInsts.length} مؤسسة عمومية مازال ما دخلتش قائمتها.`;
+        } else {
+          steps.push({ label: '1) تحليل الهدف وحفظه في الذاكرة', detail: `حفظت هدف «${goal}» في ذاكرة الوكيل.`, kind: 'auto', done: true });
+          steps.push({ label: '2) ربط مع المعطيات الحية للولاية', detail: `${st.insts.length} مؤسسة، ${st.staff.length} موظف، ${st.memCount} سجل في الذاكرة.`, kind: 'auto', done: true });
+          steps.push({ label: '3) تجهيز خطوة تنفيذ خارجية أو تذكير', detail: 'تقدر تصدّر حزمة Tasker/Webhook أو تجهّز رسالة.', kind: 'permission', target: '', reason: goal, done: false });
+          aiSummary = `فهمتك خالد! رتبتلك خطة لهدف «${goal}» وخزنتها في الذاكرة. شوف الخطوات التحت وخير واش ننفذو.`;
+        }
+      }
+
+      _v46LastPlan = { goal, aiSummary, steps, ts: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }) };
+      _v46LogMem('الوكيل', 'خطة هدف', `${goal} → ${aiSummary}`, 'event');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay(aiSummary, false);
+      if (document.getElementById('agent-hub-modal') && !document.getElementById('agent-hub-modal').classList.contains('hidden')) {
+        v46RenderTab('brain');
+      } else {
+        openAutonomousAgentHub('brain');
+      }
+    }
+
+    // Senses: Multi-File Reader (Excel / CSV / TXT / JSON / PDF metadata)
+    async function v46HandleFileSense(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const out = document.getElementById('v46-sense-output');
+      if (out) out.innerHTML = `<div class="v46-card v46-step-wait text-[11px] text-amber-200">👁️ جاري قراءة الملف «${_v46Esc(file.name)}»…</div>`;
+      try {
+        let summary = '';
+        const lower = file.name.toLowerCase();
+        if ((lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv')) && typeof XLSX !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
+          const sheetName = wb.SheetNames[0];
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
+          const nonEmpty = rows.filter(r => r && r.some(c => String(c || '').trim() !== ''));
+          const cols = nonEmpty[0] ? nonEmpty[0].slice(0, 8).map(c => String(c || '').trim()).filter(Boolean).join('، ') : 'غير محددة';
+          summary = `📊 ملف جدول: ${file.name}\n• الورقة: ${sheetName} (${nonEmpty.length} سطر عامر)\n• أول الأعمدة: ${cols}\n• يمكنك الآن طلب هدف من الدماغ لتحليله أو حفظه في الذاكرة.`;
+        } else if (lower.endsWith('.pdf')) {
+          summary = `📄 ملف PDF: ${file.name} (${Math.round(file.size / 1024)} KB)\n• تم تسجيل الملف في الحواس. للقراءة النصية الكاملة داخل المتصفح، افتح كاميرا/OCR أو الصق النص المهم من PDF أو استعمل Gemini Vision في الهاتف.`;
+        } else {
+          const txt = await file.text();
+          summary = `📝 ملف نصي: ${file.name}\n• عدد الحروف: ${txt.length}\n• مقتطف:\n${txt.slice(0, 420)}${txt.length > 420 ? '…' : ''}`;
+        }
+        _v46LastSenseSummary = summary;
+        _v46LogMem('الحواس', 'قراءة ملف', summary.slice(0, 260), 'event');
+        if (out) out.innerHTML = `<div class="v46-card v46-step-ok text-[11px] leading-6 text-emerald-100 whitespace-pre-wrap">${_v46Esc(summary)}</div>`;
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('قريت الملف ' + file.name + ' خالد، وخزنت الملخص في ذاكرتي.', false);
+      } catch (err) {
+        v46ApologizeAndRecover('قراءة الملف ' + file.name, err);
+      }
+    }
+
+    // Senses: Message Analyzer (Arabic / French / Darija pasted from WhatsApp/Telegram/Forms)
+    function v46AnalyzeIncomingText(text) {
+      const t = String(text || '').trim();
+      if (!t) return;
+      const out = document.getElementById('v46-sense-output');
+      const insts = (typeof state !== 'undefined' && Array.isArray(state.institutions)) ? state.institutions : [];
+      const hit = insts.find(i => t.includes(i.name) || (i.commune && i.commune.length > 3 && t.includes(i.commune)));
+      const urgent = /عاجل|ضروري|غدا|اليوم|مستعجل|urgent|délai|demain|درك|دروك/i.test(t);
+      const isFr = /[a-zA-Z]{4,}/.test(t) && !/[\u0600-\u06FF]{4,}/.test(t);
+      const detectedLang = isFr ? 'فرنسية' : (/واش|دروك|صايي|راني|نبغي|تاع/.test(t) ? 'دارجة جزائرية' : 'عربية / مختلط');
+      const summary = `👂 تحليل الرسالة:\n• اللغة المفهومة: ${detectedLang}\n• الاستعجال: ${urgent ? '🔴 عاجل' : '🟢 عادي'}\n• المؤسسة المذكورة: ${hit ? hit.name : 'غير محددة في النص'}\n• المقترح: ${hit ? 'ربطها بالمؤسسة وحفظها في الذاكرة + تجهيز رد.' : 'حفظها في الذاكرة أو تحويلها لهدف للوكيل.'}`;
+      _v46LastSenseSummary = summary + '\nالنص: ' + t.slice(0, 200);
+      _v46LogMem(hit ? hit.name : 'رسالة واردة', urgent ? 'رسالة عاجلة' : 'رسالة واردة', t.slice(0, 260), 'event', hit ? hit.code : '');
+      if (out) {
+        out.innerHTML = `<div class="v46-card v46-step-ok text-[11px] leading-6 text-emerald-100 whitespace-pre-wrap">${_v46Esc(summary)}</div>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <button type="button" onclick="v46DraftReminder(${hit ? `{name:'${_v46Esc(hit.name)}',code:'${_v46Esc(hit.code)}'}` : 'null'}, 'الرد على الرسالة الواردة')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">💬 تجهيز رد واتساب</button>
+          <button type="button" onclick="v46RunGoal('تابع: ${t.replace(/['"\\]/g,'').slice(0,60)}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]">🧠 حوّلها لخطة هدف</button>
+        </div>`;
+      }
+      if (typeof voiceEmpSay === 'function') voiceEmpSay(urgent ? 'خالد، هاد الرسالة بانلي عاجلة، سجلتها في الذاكرة ووجدتلك خيارات الرد.' : 'فهمت الرسالة خالد، وخزنتها في الذاكرة.', false);
+    }
+
+    // Hands: External Bridge (Tasker / MacroDroid / Webhook / Google Apps Script)
+    function v46BuildTaskerPayload(actionName, msgText) {
+      return JSON.stringify({
+        source: 'AdminIntelligenceOS_V46',
+        user: 'Khaled',
+        province: 'Tiaret-14',
+        action: actionName || 'SEND_REMINDER',
+        message: msgText || 'رسالة تذكير من مساعد خالد الذكي',
+        timestamp: new Date().toISOString()
+      }, null, 2);
+    }
+    function v46SendWebhookWithPermission() {
+      const cfg = _v46LoadCfg();
+      const targetUrl = (cfg.webhookUrl || cfg.sheetsUrl || '').trim();
+      if (!targetUrl) {
+        v46ApologizeAndRecover('إرسال Webhook خارجي', new Error('مازال ما حطيتش رابط Webhook أو Google Apps Script في الإعدادات'));
+        return;
+      }
+      const payload = v46BuildTaskerPayload('AGENT_SYNC', (_v46LastPlan && _v46LastPlan.aiSummary) || 'تقرير سريع من الوكيل المستقل');
+      v46RequestPermission({
+        title: 'إرسال بيانات إلى Webhook / Google Sheets الخاص بك',
+        spoken: 'إرسال تقرير للرابط الخارجي تاعك',
+        preview: targetUrl + '\n\n' + payload,
+        impact: 'إرسال POST خارجي من متصفحك مباشرة للرابط الذي أدخلته',
+        onConfirm: async () => {
+          const r = await fetch(targetUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (typeof voiceEmpSay === 'function') voiceEmpSay('تم الإرسال بنجاح للرابط الخارجي تاعك يا خالد.', false);
+        }
+      });
+    }
+
+    function openAutonomousAgentHub(tab) {
+      _v46ActiveTab = tab || _v46ActiveTab || 'brain';
+      let modal = document.getElementById('agent-hub-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'agent-hub-modal';
+        modal.className = 'fixed inset-0 z-[9990] bg-slate-950/80 flex items-center justify-center p-2 sm:p-4';
+        modal.setAttribute('dir', 'rtl');
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      v46RenderTab(_v46ActiveTab);
+    }
+    function closeAutonomousAgentHub() {
+      const modal = document.getElementById('agent-hub-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function v46RenderTab(tab) {
+      _v46ActiveTab = tab || 'brain';
+      const modal = document.getElementById('agent-hub-modal');
+      if (!modal) return;
+      const st = _v46GetLiveStats();
+      const mem = _v46LoadMem();
+      const cfg = _v46LoadCfg();
+      const alerts = v46BuildProactiveAlerts();
+
+      let body = '';
+      if (_v46ActiveTab === 'senses') {
+        body = `
+          <div class="space-y-3">
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-sky-300 mb-1.5">👁️ قارئ الملفات والوثائق (Excel / CSV / PDF / Text)</div>
+              <div class="text-[11px] text-slate-300 mb-2">ارفع أي ملف باه يقراه الوكيل، يستخرج الخلاصة، ويخزنها في دماغه.</div>
+              <div class="flex flex-wrap gap-2">
+                <label class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer">
+                  📂 اختر ملف (Excel / PDF / TXT)
+                  <input type="file" accept=".xlsx,.xls,.csv,.txt,.json,.pdf" class="hidden" onchange="v46HandleFileSense(this)">
+                </label>
+                <button type="button" onclick="closeAutonomousAgentHub();if(typeof openDocumentVisionModal==='function')openDocumentVisionModal();" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">📷 تصوير وثيقة (Vision / OCR)</button>
+                <button type="button" onclick="if(typeof toggleVoiceEmployeeListen==='function')toggleVoiceEmployeeListen();" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold">🎙️ اسمعني بالصوت</button>
+              </div>
+            </div>
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-emerald-300 mb-1.5">👂 محلّل الرسائل (واتساب / تيليغرام / Google Forms / فرنسي / عربي / دارجة)</div>
+              <textarea id="v46-msg-inp" rows="3" placeholder="الصق أي رسالة جاتك هنا (مثلاً من واتساب ولا تيليغرام ولا إيميل بالفرنسية أو الدارجة)…" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-[11.5px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"></textarea>
+              <button type="button" onclick="v46AnalyzeIncomingText(document.getElementById('v46-msg-inp').value)" class="mt-2 px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px]">حلّل الرسالة وخزّنها</button>
+            </div>
+            <div id="v46-sense-output"></div>
+          </div>`;
+      } else if (_v46ActiveTab === 'hands') {
+        const payloadPreview = v46BuildTaskerPayload('SEND_REMINDER', (_v46LastPlan && _v46LastPlan.aiSummary) || 'تذكير من وكيل خالد');
+        body = `
+          <div class="space-y-3">
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">⚡ تنفيذ مباشر داخل التطبيق</div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <button type="button" onclick="closeAutonomousAgentHub();if(typeof openNeuralMatrixHub==='function')openNeuralMatrixHub('matrix');" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-200 font-bold text-right">🧬 فتح المصفوفة الشاملة</button>
+                <button type="button" onclick="closeAutonomousAgentHub();if(typeof openBulkStaffExcelImporter==='function')openBulkStaffExcelImporter();" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-200 font-bold text-right">📥 مستورد Excel للموظفين</button>
+                <button type="button" onclick="v46DraftReminder(null,'متابعة الحجم الساعي والوضعيات')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-green-300 font-bold text-right">💬 تجهيز رسالة واتساب</button>
+                <button type="button" onclick="if(navigator.share){navigator.share({title:'تقرير وكيل خالد',text:${JSON.stringify((_v46LastPlan && _v46LastPlan.aiSummary) || 'تقرير سريع من الوكيل المستقل')}}).catch(()=>{});}else{window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent('تقرير من وكيل خالد'),'_blank');}" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-bold text-right">📨 مشاركة / تيليغرام</button>
+              </div>
+            </div>
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-sky-300 mb-1">🔗 جسر الأتمتة الخارجية (Tasker / MacroDroid / Google Apps Script)</div>
+              <div class="text-[10.5px] text-slate-400 mb-2">لأن المتصفح يحمي هاتفك وما يقدرش يتحكم وحدو في تطبيقات أندرويد، هاد الجسر يربط وكيلك بأمان مع Tasker أو Google Sheets (الروابط تتحفظ في تليفونك برك، ما تروحش لـ GitHub).</div>
+              <input id="v46-webhook-inp" type="url" value="${_v46Esc(cfg.webhookUrl || '')}" placeholder="رابط Webhook / Tasker / Google Apps Script Web App" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-[11px] text-white placeholder-slate-500 mb-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="const c=_v46LoadCfg();c.webhookUrl=document.getElementById('v46-webhook-inp').value.trim();_v46SaveCfg(c);if(typeof voiceEmpSay==='function')voiceEmpSay('حفظت الرابط في تليفونك برك يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-bold">💾 حفظ محلي</button>
+                <button type="button" onclick="v46SendWebhookWithPermission()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-extrabold">🚀 إرسال (باستئذانك)</button>
+                <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('v46-payload-pre').textContent);if(typeof voiceEmpSay==='function')voiceEmpSay('نسخت حزمة Tasker يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-slate-700 text-white text-[11px] font-bold">📋 نسخ JSON</button>
+              </div>
+              <pre id="v46-payload-pre" class="mt-2 rounded-xl bg-slate-950 border border-slate-800 p-2 text-[10px] text-sky-200 overflow-x-auto max-h-32" dir="ltr">${_v46Esc(payloadPreview)}</pre>
+            </div>
+          </div>`;
+      } else if (_v46ActiveTab === 'persona') {
+        body = `
+          <div class="space-y-2.5">
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-amber-300 mb-1">🤝 مبادرات الوكيل التلقائية (واش لاحظت دروك؟)</div>
+              <div class="text-[11px] text-slate-300">نراقبلك القطاع بصمت، ونخبرك غير بالحاجة المهمة — وما نحذف وما نبعث والو بلا إذنك.</div>
+            </div>
+            ${alerts.map((a, idx) => `
+              <div class="v46-card flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white">${a.icon} ${_v46Esc(a.title)}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5 leading-5">${_v46Esc(a.detail)}</div>
+                </div>
+                <button type="button" onclick="window._v46AlertsCache[${idx}].action()" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-extrabold">${_v46Esc(a.btnText)}</button>
+              </div>`).join('')}
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-sky-300 mb-1">🌌 أدوات المدير المحيط (12 قدرة إضافية)</div>
+              <button type="button" onclick="closeAutonomousAgentHub();if(typeof openAmbientDirectorHub==='function')openAmbientDirectorHub();" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-bold">فتح المدير المحيط والبودكاست وZero-UI</button>
+            </div>
+          </div>`;
+        window._v46AlertsCache = alerts;
+      } else {
+        // Brain & Memory (default)
+        const planHtml = _v46LastPlan ? `
+          <div class="v46-card border-amber-400/50 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-amber-300">
+              <span>🎯 خطة الهدف: «${_v46Esc(_v46LastPlan.goal)}»</span>
+              <span class="text-[10px] text-slate-400">${_v46Esc(_v46LastPlan.ts)}</span>
+            </div>
+            <div class="text-[11.5px] text-slate-100 leading-6">${_v46Esc(_v46LastPlan.aiSummary)}</div>
+            <div class="space-y-1.5">
+              ${_v46LastPlan.steps.map(s => `
+                <div class="rounded-xl border p-2 text-[11px] ${s.done ? 'v46-step-ok' : 'v46-step-wait'}">
+                  <div class="font-bold text-white flex items-center justify-between gap-2">
+                    <span>${s.done ? '✅' : '🛡️'} ${_v46Esc(s.label)}</span>
+                    ${s.kind === 'open_matrix' ? `<button type="button" onclick="closeAutonomousAgentHub();if(typeof openNeuralMatrixHub==='function')openNeuralMatrixHub('matrix')" class="px-2 py-0.5 rounded bg-sky-500 text-slate-950 font-extrabold text-[10px]">افتح</button>` : ''}
+                    ${s.kind === 'open_staff' ? `<button type="button" onclick="closeAutonomousAgentHub();if(typeof openBulkStaffExcelImporter==='function')openBulkStaffExcelImporter()" class="px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-extrabold text-[10px]">استيراد</button>` : ''}
+                    ${s.kind === 'permission' ? `<button type="button" onclick="v46DraftReminder(null,'${_v46Esc(s.reason || '')}')" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px]">راجع ووافق</button>` : ''}
+                  </div>
+                  <div class="text-slate-300 mt-0.5">${_v46Esc(s.detail)}</div>
+                </div>`).join('')}
+            </div>
+          </div>` : '';
+
+        const memHtml = mem.slice(0, 6).map(m => `
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 px-2.5 py-2 text-[10.5px]">
+            <div class="flex items-center justify-between text-sky-300 font-bold">
+              <span>${_v46Esc(m.who)} • ${_v46Esc(m.topic)}</span>
+              <span class="text-slate-500">${_v46Esc(m.dateLabel)}</span>
+            </div>
+            <div class="text-slate-200 mt-0.5 leading-5">${_v46Esc(m.text)}</div>
+          </div>`).join('') || `<div class="text-[11px] text-slate-400">الذاكرة خاوية حاليا. أي هدف أو رسالة أو قرار تحكيه للوكيل يتخزن هنا.</div>`;
+
+        body = `
+          <div class="space-y-3">
+            <div class="v46-card">
+              <div class="text-xs font-extrabold text-amber-300 mb-1.5">🧠 أعطني الهدف — وأنا نخطّط وننفّذ وحدي</div>
+              <div class="flex gap-2">
+                <input id="v46-goal-inp" type="text" placeholder="مثال: تابع الحجم الساعي / شوفلي الموظفين والتقاعد…" class="flex-1 rounded-xl bg-slate-950 border border-sky-400/40 px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter')v46RunGoal(this.value)">
+                <button type="button" onclick="v46RunGoal(document.getElementById('v46-goal-inp').value)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">خطّط ونفّذ</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="v46RunGoal('تابع الحجم الساعي')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-200 text-[10.5px] font-bold">تابع الحجم الساعي</button>
+                <button type="button" onclick="v46RunGoal('شوفلي الموظفين والتقاعد')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-200 text-[10.5px] font-bold">الموظفين والتقاعد</button>
+                <button type="button" onclick="v46RunGoal('كشف الضغط والفائض')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10.5px] font-bold">الضغط والفائض</button>
+              </div>
+            </div>
+            <div id="v46-agent-status"></div>
+            ${planHtml}
+            <div class="v46-card">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-xs font-extrabold text-sky-300">🗂️ ذاكرة الوكيل الدائمة (${mem.length} سجل)</div>
+                ${mem.length ? `<button type="button" onclick="v46RequestPermission({title:'مسح ذاكرة الوكيل كاملة',spoken:'مسح كامل ذاكرة الوكيل',impact:'سيحذف ${mem.length} سجل نهائياً من هاد الجهاز',onConfirm:()=>{_v46SaveMem([]);v46RenderTab('brain');}})" class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">مسح</button>` : ''}
+              </div>
+              <div class="space-y-1.5 max-h-48 overflow-y-auto">${memHtml}</div>
+            </div>
+          </div>`;
+      }
+
+      modal.innerHTML = `
+        <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-slate-900 border border-amber-400/45 shadow-2xl overflow-hidden text-slate-100">
+          <div class="px-4 py-3 bg-gradient-to-l from-slate-900 via-sky-950/70 to-slate-900 border-b border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-amber-300">🤖 الوكيل الذكي المستقل — Autonomous Agent</div>
+              <div class="text-[10.5px] text-sky-200/85">يخدم مع خالد بـ 4 أعضاء: الحواس • الدماغ والذاكرة • التنفيذ • المبادرة</div>
+            </div>
+            <button type="button" onclick="closeAutonomousAgentHub()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto border-b border-white/10 bg-slate-950/40">
+            <button type="button" onclick="v46RenderTab('brain')" class="v46-organ-tab ${_v46ActiveTab==='brain'?'active':''}">🧠 الدماغ والذاكرة</button>
+            <button type="button" onclick="v46RenderTab('senses')" class="v46-organ-tab ${_v46ActiveTab==='senses'?'active':''}">👁️👂 العين والأذن</button>
+            <button type="button" onclick="v46RenderTab('hands')" class="v46-organ-tab ${_v46ActiveTab==='hands'?'active':''}">✋ اليدان والأتمتة</button>
+            <button type="button" onclick="v46RenderTab('persona')" class="v46-organ-tab ${_v46ActiveTab==='persona'?'active':''}">🤝 المبادرة (${alerts.length})</button>
+          </div>
+          <div class="p-3.5 overflow-y-auto flex-1">${body}</div>
+        </div>`;
+    }
+
+    // Hook into Voice Command Dock so Khaled can talk goals naturally
+    const _origHandleV45 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+      if (/^(تابع|دير متابعة|خطط|الوكيل|وكيل ذكي|افتح الوكيل|راقب)/.test(cmd) || /الحجم الساعي|واش لاحظت|شكون قال|افتح ذاكرة/.test(cmd)) {
+        if (/واش لاحظت/.test(cmd)) {
+          const alerts = v46BuildProactiveAlerts();
+          openAutonomousAgentHub('persona');
+          if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، ' + alerts[0].title + '. ' + alerts[0].detail, false);
+          return;
+        }
+        if (/شكون قال|افتح ذاكرة/.test(cmd)) {
+          openAutonomousAgentHub('brain');
+          if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتلك ذاكرة الوكيل يا خالد، تلقى فيها كامل واش تفقنا عليه.', false);
+          return;
+        }
+        await v46RunGoal(cmd);
+        return;
+      }
+      return _origHandleV45(cmd);
+    };
+
+    // =========================================================================
+    // V47: OFFICIAL LEGAL ENCYCLOPEDIA (EL WARTILANI PUBLIC INDEX + JORADP + MVET)
+    // Strictly public laws, decrees, orders, instructions & official gazette.
+    // Excludes inspector books & any licensed/copyrighted materials.
+    // =========================================================================
+    const V47_CUSTOM_LAWS_KEY = 'voctech_v47_custom_laws';
+    const V47_LEGAL_CORPUS = [
+      // --- 1. البيداغوجيا والتكوين والتعليم المهنيين (الورتيلاني 4 + وزارة التكوين) ---
+      {
+        cat: 'pedago', type: 'قانون', ref: '08-07', date: '23 فبراير 2008',
+        title: 'القانون التوجيهي للتكوين والتعليم المهنيين',
+        desc: 'النص المرجعي الأعلى للقطاع: يحدد مبادئ التكوين المهني، الأنماط (حضوري، تمهين، عن بعد)، التعليم المهني، والمؤسسات العمومية والخاصة.',
+        tags: ['تكوين', 'توجيهي', 'قانون', 'بيداغوجيا', 'الورتيلاني4'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '09-93', date: '22 فبراير 2009',
+        title: 'القانون الأساسي الخاص بالموظفين المنتمين للأسلاك الخاصة بالتكوين والتعليم المهنيين',
+        desc: 'يضبط مهام، رتب، ترقية، عطل وحجم العمل الأسبوعي لأساتذة التكوين المهني (بما في ذلك الأساتذة المتخصصون وإعادة التكييف).',
+        tags: ['أساتذة', 'قانون أساسي', 'حجم ساعي', 'رتب', 'ترقية', 'الورتيلاني4', 'جريدة رسمية'],
+        url: 'https://www.joradp.dz/ftp/jo-arabe/2009/a2009013.pdf'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '12-108', date: '5 مارس 2012',
+        title: 'المصادقة على المخطط التوجيهي للتكوين والتعليم المهنيين',
+        desc: 'الإطار الوطني لتخطيط خريطة التكوين، توزيع المؤسسات، ومواءمة التخصصات مع احتياجات الاقتصاد.',
+        tags: ['مخطط توجيهي', 'خريطة التكوين', 'وزارة'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '16-282', date: '2 نوفمبر 2016',
+        title: 'نظام التكوين المهني الأولي والشهادات المتوجة له',
+        desc: 'يحدد أنماط ومستويات التأهيل والشهادات الوطنية (CFPS، CAP، CMP، BT، BTS) وشروط القبول والتكوين الأولي.',
+        tags: ['شهادات', 'تكوين أولي', 'CFPS', 'CAP', 'BTS', 'جريدة رسمية', 'الورتيلاني4'],
+        url: 'http://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '18-162', date: '14 يونيو 2018',
+        title: 'شروط إنشاء وفتح ومراقبة المؤسسات الخاصة للتكوين أو التعليم المهني',
+        desc: 'يحدد ملف الاعتماد، اللجنة الولائية برئاسة مدير التكوين المهني، الملحقات، الالتزامات البيداغوجية، والرقابة على المدارس الخاصة.',
+        tags: ['خاصة', 'مؤسسة خاصة', 'اعتماد', 'لجنة ولائية', 'رقابة', 'جريدة رسمية', 'الورتيلاني4'],
+        url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018036.pdf'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '23-357', date: '17 أكتوبر 2023',
+        title: 'حل الصندوق الوطني لتطوير التمهين والتكوين المتواصل (FNAC)',
+        desc: 'يتضمن حل الصندوق وتحويل أملاكه وحقوقه والتزاماته ووسائله ومستخدميه إلى وزارة التكوين والتعليم المهنيين.',
+        tags: ['تمهين', 'حل', 'FNAC', 'صندوق', 'وزارة'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'pedago', type: 'مرسوم تنفيذي', ref: '24-74', date: '8 فبراير 2024',
+        title: 'شروط وكيفيات تنظيم وتتويج التكوين المهني المتواصل',
+        desc: 'إلغاء مراسيم 1982 (82-298، 82-299، 82-300) وتحديث الإطار القانوني للتكوين المهني المتواصل في المؤسسات الاقتصادية.',
+        tags: ['تكوين متواصل', 'مؤسسات', 'جديد', 'جريدة رسمية'],
+        url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2024/F2024010.pdf'
+      },
+      {
+        cat: 'pedago', type: 'مرجع وطني', ref: 'RNFC-2026', date: '16 مارس 2026',
+        title: 'المرجع الوطني للتكوين والكفاءات (RNFC)',
+        desc: 'يعوّض المدونة القديمة للشعب والتخصصات: 16 قطاعاً، 112 شعبة، 654 تخصصاً، 1,337 وحدة كفاءة، 9,746 كفاءة مهنية.',
+        tags: ['مدونة التخصصات', 'RNFC', 'كفاءات', 'تخصصات', 'الورتيلاني4'],
+        url: 'https://rnfc.dz/'
+      },
+      {
+        cat: 'org', type: 'مرسوم تنفيذي', ref: '14-140 / 20-294', date: 'مرجع الوزارة',
+        title: 'القوانين الأساسية النموذجية للمعاهد والمراكز والمؤسسات المتخصصة',
+        desc: 'تشمل القانون الأساسي النموذجي للمعاهد الوطنية المتخصصة (INSFP)، مراكز التكوين المهني والتمهين (CFPA)، معاهد التعليم المهني، المراكز المتخصصة لذوي الاحتياجات الخاصة، والمركز الوطني للتكوين عن بعد.',
+        tags: ['معهد', 'مركز', 'قانون أساسي', 'تنظيم', 'ذوي الاحتياجات'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'org', type: 'قرار وزاري مشترك', ref: '29 جانفي 2023', date: '29 جانفي 2023',
+        title: 'التنظيم الداخلي للمعاهد الوطنية المتخصصة في التكوين المهني (INSFP)',
+        desc: 'يحدد 4 مديريات فرعية: الإعلام والتوجيه والرقمنة والإدماج، الدراسات والتربصات، التمهين والتكوين المتواصل، والإدارة والمالية.',
+        tags: ['تنظيم داخلي', 'INSFP', 'معهد', 'مصالح', 'مكاتب'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'org', type: 'قرار وزاري مشترك', ref: '30 أبريل 2023', date: '30 أبريل 2023',
+        title: 'تشكيلة اللجنة المركزية لإعداد مشروع المخطط التوجيهي القطاعي',
+        desc: 'يضبط تشكيلة وكيفيات عمل اللجنة المركزية المكلفة بإعداد المخطط التوجيهي القطاعي للتكوين والتعليم المهنيين.',
+        tags: ['لجنة مركزية', 'مخطط توجيهي', 'قرار وزاري'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'org', type: 'قرار وزاري مشترك', ref: '14 جانفي 2024', date: '14 جانفي 2024',
+        title: 'لجنة الجرد الكمي والنوعي والتقديري لممتلكات الصندوق المنحل (FNAC)',
+        desc: 'تعيين أعضاء اللجنة المكلفة بجرد الممتلكات المنقولة للصندوق الوطني لتطوير التمهين والتكوين المتواصل المنحل.',
+        tags: ['جرد', 'ممتلكات', 'FNAC', 'قرار وزاري'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'org', type: 'مراسيم تنفيذية', ref: '13-146 / 16-50 / 18-265 / 19-61 / 19-123', date: '2013–2019',
+        title: 'مراسيم إنشاء وتحويل ونقل وحل المؤسسات التكوينية',
+        desc: 'مرجع مراسيم إنشاء وتحويل الملحقات إلى مراكز، ونقل أو حل مؤسسات قطاع التكوين والتعليم المهنيين.',
+        tags: ['إنشاء', 'تحويل', 'ملحقة', 'حل', 'نقل مقر'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+      {
+        cat: 'pedago', type: 'فهرس رسمي', ref: 'الورتيلاني 4', date: 'تجميع نصوص رسمية',
+        title: 'أبواب التسيير البيداغوجي (النظام الداخلي، التعريب، القبول والتوجيه، التمهين، لجان المكونين)',
+        desc: 'تجميع النصوص الرسمية الخاصة بـ: النظام الداخلي للمؤسسات التكوينية، منشورات تعريب القطاع والتسيير، شروط القبول والإدماج والإعلام والتوجيه، الحجم الساعي، التمهين، ذوي الاحتياجات الخاصة، وتسيير المؤسسات الخاصة (دون كتب/مراجع المفتشين).',
+        tags: ['الورتيلاني4', 'نظام داخلي', 'تعريب', 'قبول', 'توجيه', 'حجم ساعي', 'تمهين', 'لجان المكونين'],
+        url: 'https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/'
+      },
+
+      // --- 2. تسيير الموارد البشرية والوظيفة العمومية (الورتيلاني 2 - HR) ---
+      {
+        cat: 'hr', type: 'أمر تشريعي', ref: '06-03', date: '15 جويلية 2006',
+        title: 'القانون الأساسي العام للوظيفة العمومية',
+        desc: 'القاعدة الذهبية لتسيير الموظفين العموميين: التوظيف، الوضعيات القانونية، الحقوق والواجبات، الترقية، التأديب، وإنهاء الخدمة.',
+        tags: ['وظيفة عمومية', 'موظفين', 'قانون', 'الورتيلاني2', 'توظيف', 'تأديب'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'مرسوم رئاسي', ref: '07-304', date: '29 سبتمبر 2007',
+        title: 'الشبكة الاستدلالية لمرتبات الموظفين ونظام دفع رواتبهم',
+        desc: 'يحدد الأصناف والدرجات والأرقام الاستدلالية وقواعد حساب الأجر الأساسي والعلاوات والتعويضات.',
+        tags: ['أجور', 'رواتب', 'شبكة استدلالية', 'تصنيف', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'قرار وزاري مشترك', ref: '15 جانفي 2012', date: '15 جانفي 2012',
+        title: 'معايير تصنيف المؤسسات العمومية ذات الطابع الإداري',
+        desc: 'يحدد المعايير الرسمية لتصنيف المؤسسات وتطبيقات الأمر 06-03 والمرسوم الرئاسي 07-304.',
+        tags: ['تصنيف', 'مؤسسات عمومية', 'مناصب', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'فهرس تعليمات ومراسيم', ref: 'الورتيلاني 2 — التوظيف', date: 'نصوص رسمية',
+        title: 'المسابقات والتوظيف الخارجي والمخطط السنوي للموارد البشرية',
+        desc: 'القوانين والمناشير والتعليمات الخاصة بـ: قرارات الإطار، تسيير المناصب المالية، سلطة التعيين، ملف الترشح، التحقيق الإداري، توثيق الشهادات، القائمة الاحتياطية، المسابقات على أساس الشهادة، اعتماد الخبرة المهنية، المقابلة، وتوظيف ذوي الاحتياجات الخاصة والأجانب.',
+        tags: ['مسابقات', 'توظيف', 'قائمة احتياطية', 'مخطط سنوي', 'مناصب مالية', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'فهرس تعليمات ومراسيم', ref: 'الورتيلاني 2 — المسار المهني', date: 'نصوص رسمية',
+        title: 'المسار المهني: الترسيم، النقل، الترقية، والوظائف العليا',
+        desc: 'النصوص الرسمية الخاصة بـ: المعادلات الإدارية للشهادات، نقل الموظفين، الخدمة الوطنية، تحرير القرارات الإدارية، التفتيش والترسيم، الخبرة المهنية والترقية في الدرجات، الترقية الداخلية وقوائم التأهيل، الوظائف العليا، وتصنيف الشهادات.',
+        tags: ['ترسيم', 'نقل', 'ترقية', 'درجات', 'قوائم التأهيل', 'معادلة', 'خدمة وطنية', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'فهرس تعليمات ومراسيم', ref: 'الورتيلاني 2 — الوضعيات والعطل', date: 'نصوص رسمية',
+        title: 'الوضعيات القانونية، العطل، الغيابات، والتأديب والتقاعد',
+        desc: 'النصوص الرسمية الخاصة بـ: الفترة القانونية للعمل والأعياد، العطل السنوية والغيابات، العطلة المرضية طويلة المدى، العجز والمناصب المكيفة، الإحالة على الاستيداع، الانتداب وخارج الإطار، العقوبات التأديبية والتسريح والعزل والاستقالة، المنازعات القضائية، والإحالة على التقاعد.',
+        tags: ['عطل', 'غيابات', 'استيداع', 'انتداب', 'تقاعد', 'عقوبات', 'عزل', 'استقالة', 'منازعات', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'hr', type: 'فهرس تعليمات ومراسيم', ref: 'الورتيلاني 2 — الحقوق والضمان', date: 'نصوص رسمية',
+        title: 'الضمان الاجتماعي، المتعاقدون، النقابات، وطب العمل',
+        desc: 'النصوص الرسمية الخاصة بـ: التأمينات الاجتماعية، حوادث العمل والأمراض المهنية، التعاضديات، اللجان الاستشارية، الخدمات الاجتماعية، العمال المتعاقدون، جهاز الإدماج المهني، المجاهدون وأبناء الشهداء، الحق النقابي، الإضراب، الوقاية والأمن وطب العمل، مفتشية العمل، وامتيازات مناطق الظل والجنوب.',
+        tags: ['ضمان اجتماعي', 'حوادث عمل', 'متعاقدين', 'نقابة', 'إضراب', 'طب العمل', 'لجان', 'خدمات اجتماعية', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+
+      // --- 3. التسيير المالي والمحاسبة العمومية والصفقات (الورتيلاني 2 - Finance) ---
+      {
+        cat: 'fin', type: 'قانون', ref: '23-07', date: '21 جوان 2023',
+        title: 'القانون المتعلق بقواعد المحاسبة العمومية والتسيير المالي',
+        desc: 'يلغي القانون 90-21 ويؤسس الإصلاح الميزانياتي والمحاسبي الجديد، مسؤولية الآمر بالصرف والمحاسب العمومي، والرقابة الميزانياتية.',
+        tags: ['محاسبة عمومية', 'ميزانية', 'آمر بالصرف', 'مراقب مالي', 'جديد', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'fin', type: 'قانون', ref: '23-12', date: '2023',
+        title: 'القانون المحدد للقواعد العامة المتعلقة بالصفقات العمومية',
+        desc: 'الإطار التشريعي الجديد لإبرام وتنفيذ ومراقبة الصفقات العمومية ومكافحة الفساد والرقمنة في الطلبيات العمومية.',
+        tags: ['صفقات عمومية', 'استشارة', 'دفتر شروط', 'طلبيات', 'مالية', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'fin', type: 'مرسوم رئاسي', ref: '15-247', date: '16 سبتمبر 2015',
+        title: 'تنظيم الصفقات العمومية وتفويضات المرفق العام',
+        desc: 'النص التطبيقي المرجعي لإجراءات الاستشارة وطلب العروض ولجان فتح الأظرفة وتقييم العروض والتسوية (إلى غاية صدور كامل النصوص التطبيقية للقانون 23-12).',
+        tags: ['صفقات', 'لجنة فتح الأظرفة', 'استشارة', 'تفويض مرفق', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'fin', type: 'مرسوم تنفيذي', ref: '12-125', date: '2012',
+        title: 'مرجع التسيير المالي والمحاسبي والميزانياتي للمؤسسات العمومية',
+        desc: 'قواعد إعداد الميزانية، تنفيذ النفقات والإيرادات، ومتابعة الحسابات والممتلكات على مستوى المؤسسات.',
+        tags: ['مالية', 'ممتلكات', 'ميزانية', 'نفقات', 'إيرادات', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'fin', type: 'قرار وزاري', ref: '01 أكتوبر 2025', date: '01 أكتوبر 2025',
+        title: 'تحديد الأصناف الفرعية للنفقات وترميز التصنيف حسب الطبيعة الاقتصادية لأعباء ميزانية الدولة',
+        desc: 'الترميز الاقتصادي المحدّث لتصنيف النفقات وأعباء الميزانية في ظل الإصلاح الميزانياتي الجديد.',
+        tags: ['نفقات', 'ترميز', 'ميزانية الدولة', '2025', 'مالية'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      },
+      {
+        cat: 'fin', type: 'فهرس رسمي', ref: 'الورتيلاني 2 — المالية والممتلكات', date: 'نصوص رسمية',
+        title: 'الـ 32 بوابة الرسمية للتسيير المالي والممتلكات',
+        desc: 'يغطي النصوص القانونية للميزانية، الوكالات، الحسابات، الجرد، العقارات والمنقولات، حظيرة السيارات، الصيانة، الإطعام، الداخلية، التأمين، الأرشيف، والرقابة المالية (دون كتب/مراجع المفتشين).',
+        tags: ['جرد', 'عقارات', 'حظيرة سيارات', 'إطعام', 'داخلية', 'أرشيف', 'ممتلكات', 'الورتيلاني2'],
+        url: 'https://www.joradp.dz/HARM/Index.htm'
+      }
+    ];
+
+    let _v47Cat = 'all';
+    let _v47Query = '';
+
+    function _v47LoadCustomLaws() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(V47_CUSTOM_LAWS_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function _v47SaveCustomLaws(arr) {
+      try { localStorage.setItem(V47_CUSTOM_LAWS_KEY, JSON.stringify(arr || [])); } catch (e) {}
+    }
+    function _v47AllLaws() {
+      return [..._v47LoadCustomLaws(), ...V47_LEGAL_CORPUS];
+    }
+
+    function openLegalEncyclopediaHub(cat, initialQuery) {
+      _v47Cat = cat || 'all';
+      if (typeof initialQuery === 'string') _v47Query = initialQuery;
+      let modal = document.getElementById('v47-legal-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'v47-legal-modal';
+        modal.className = 'fixed inset-0 z-[9992] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4';
+        modal.setAttribute('dir', 'rtl');
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      v47RenderLegalHub();
+    }
+    function closeLegalEncyclopediaHub() {
+      const m = document.getElementById('v47-legal-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function v47FilterCat(c) { _v47Cat = c; v47RenderLegalHub(); }
+    function v47SetQuery(q) { _v47Query = q; v47RenderLegalListOnly(); }
+
+    function v47AddCustomLaw() {
+      const ref = (document.getElementById('v47-new-ref')?.value || '').trim();
+      const title = (document.getElementById('v47-new-title')?.value || '').trim();
+      const desc = (document.getElementById('v47-new-desc')?.value || '').trim();
+      const cat = document.getElementById('v47-new-cat')?.value || 'pedago';
+      const type = document.getElementById('v47-new-type')?.value || 'تعليمة / منشور';
+      if (!title) return;
+      const arr = _v47LoadCustomLaws();
+      arr.unshift({
+        cat, type, ref: ref || 'خاص', date: new Date().toLocaleDateString('ar-DZ'),
+        title, desc: desc || 'نص/تعليمة رسمية مضافة محلياً من طرف خالد.',
+        tags: ['مضاف محليا', type], url: 'https://www.joradp.dz/HARM/Index.htm', isCustom: true
+      });
+      _v47SaveCustomLaws(arr);
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، زدت النص القانوني «' + title + '» في الموسوعة تاعك.', false);
+      v47RenderLegalHub();
+    }
+
+    function v47GetFilteredLaws() {
+      const q = String(_v47Query || '').trim().toLowerCase();
+      return _v47AllLaws().filter(item => {
+        if (_v47Cat !== 'all' && item.cat !== _v47Cat) return false;
+        if (!q) return true;
+        const hay = [item.ref, item.type, item.date, item.title, item.desc, (item.tags || []).join(' ')].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function v47BuildLawCardsHtml(list) {
+      if (!list.length) {
+        return `<div class="rounded-2xl bg-slate-900/70 border border-slate-700 p-4 text-center text-xs text-slate-300">ما لقيناش نص مطابق لـ «${_v46Esc(_v47Query)}». جرب كلمة أخرى كيما: <b class="text-amber-300">تقاعد، صفقات، خاصة، 08-07، 23-07</b>.</div>`;
+      }
+      const catLbl = { pedago: '📚 بيداغوجيا وتكوين', hr: '👥 موارد بشرية', fin: '💰 مالية وصفقات', org: '🏛️ تنظيم ومراسيم' };
+      return list.map(item => `
+        <div class="rounded-2xl bg-slate-900/85 border border-sky-500/25 hover:border-amber-400/55 transition p-3 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">${_v46Esc(item.type)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold" dir="ltr">${_v46Esc(item.ref)}</span>
+              <span class="text-[10px] text-slate-400">${_v46Esc(item.date)}</span>
+            </div>
+            <span class="text-[10px] text-emerald-300 font-bold">${catLbl[item.cat] || 'قانون'}</span>
+          </div>
+          <div class="text-xs sm:text-[13px] font-extrabold text-white leading-5">${_v46Esc(item.title)}</div>
+          <div class="text-[11px] text-slate-300 leading-5">${_v46Esc(item.desc)}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap gap-1">
+              ${(item.tags || []).slice(0, 5).map(t => `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9.5px] text-slate-300">#${_v46Esc(t)}</span>`).join('')}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="if(typeof _v46LogMem==='function')_v46LogMem('الموسوعة القانونية','${_v46Esc(item.ref)}','${_v46Esc(item.title)}','note');if(typeof voiceEmpSay==='function')voiceEmpSay('خالد، خزنت مرجع ${_v46Esc(item.type)} ${_v46Esc(item.ref)} في ذاكرة الوكيل.',false);" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10px] font-bold">🧠 احفظ للوكيل</button>
+              <a href="${_v46Esc(item.url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-extrabold">🔗 المصدر الرسمي</a>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function v47RenderLegalListOnly() {
+      const box = document.getElementById('v47-legal-list');
+      const cnt = document.getElementById('v47-legal-count');
+      const list = v47GetFilteredLaws();
+      if (cnt) cnt.textContent = list.length + ' مرجع';
+      if (box) box.innerHTML = v47BuildLawCardsHtml(list);
+    }
+
+    function v47RenderLegalHub() {
+      const modal = document.getElementById('v47-legal-modal');
+      if (!modal) return;
+      const list = v47GetFilteredLaws();
+      modal.innerHTML = `
+        <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-slate-950 border border-amber-400/45 shadow-2xl overflow-hidden text-slate-100">
+          <div class="px-4 py-3 bg-gradient-to-l from-slate-900 via-sky-950/80 to-slate-900 border-b border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-amber-300">📚 المرجع الجزائري الشامل للتكوين المهني — الورتلاني + الجرائد الرسمية + RNFC</div>
+              <div class="text-[10.5px] text-sky-200/85">قوانين • مراسيم • قرارات • تعليمات رسمية فقط (دون كتب/مراجع المفتشين أو المواد المرخّصة)</div>
+            </div>
+            <button type="button" onclick="closeLegalEncyclopediaHub()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+
+          <div class="p-3 border-b border-white/10 bg-slate-900/60 space-y-2">
+            <div class="flex items-center gap-2">
+              <input id="v47-search-inp" type="text" value="${_v46Esc(_v47Query)}" oninput="v47SetQuery(this.value)" placeholder="ابحث بالرقم (08-07، 09-93، 23-07)، أو الموضوع (تقاعد، صفقات، خاصة، عطل)..." class="flex-1 rounded-xl bg-slate-950 border border-sky-400/40 px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+              <span id="v47-legal-count" class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[10.5px] font-extrabold shrink-0">${list.length} مرجع</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="v47FilterCat('all')" class="v46-organ-tab ${_v47Cat==='all'?'active':''}">الكل</button>
+              <button type="button" onclick="v47FilterCat('pedago')" class="v46-organ-tab ${_v47Cat==='pedago'?'active':''}">📚 بيداغوجيا (الورتيلاني 4)</button>
+              <button type="button" onclick="v47FilterCat('hr')" class="v46-organ-tab ${_v47Cat==='hr'?'active':''}">👥 موارد بشرية (الورتيلاني 2)</button>
+              <button type="button" onclick="v47FilterCat('fin')" class="v46-organ-tab ${_v47Cat==='fin'?'active':''}">💰 مالية وصفقات (الورتيلاني 2)</button>
+              <button type="button" onclick="v47FilterCat('org')" class="v46-organ-tab ${_v47Cat==='org'?'active':''}">🏛️ تنظيم داخلي ومراسيم</button>
+              <button type="button" onclick="v47FilterCat('joradp')" class="v46-organ-tab ${_v47Cat==='joradp'?'active':''}">🗞️ الجرائد الرسمية (1962–2026)</button>
+              <button type="button" onclick="v47FilterCat('ecosystem')" class="v46-organ-tab ${_v47Cat==='ecosystem'?'active':''}">🇩🇿 المنظومة والمنصات (RNFC)</button>
+            </div>
+          </div>
+
+          <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
+            ${_v47Cat === 'joradp' ? v48BuildJoradpPanel() : (_v47Cat === 'ecosystem' ? v49BuildEcosystemPanel() : `<div id="v47-legal-list" class="space-y-2.5">${v47BuildLawCardsHtml(list)}</div>`)}
+
+            <details class="rounded-2xl bg-slate-900/75 border border-slate-700 p-3 mt-3">
+              <summary class="text-xs font-extrabold text-emerald-300 cursor-pointer">➕ إضافة تعليمة أو منشور أو مرسوم جديد (يُحفظ محلياً في هاتفك)</summary>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
+                <input id="v47-new-ref" type="text" placeholder="رقم النص (مثلا: تعليمة 14/2026)" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-white">
+                <select id="v47-new-type" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-white">
+                  <option>تعليمة / منشور</option><option>قانون</option><option>مرسوم تنفيذي</option><option>قرار وزاري</option><option>مراسلة رسمية</option>
+                </select>
+                <select id="v47-new-cat" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-white">
+                  <option value="pedago">بيداغوجيا وتكوين</option><option value="hr">موارد بشرية</option><option value="fin">مالية وصفقات</option><option value="org">تنظيم داخلي</option>
+                </select>
+                <input id="v47-new-title" type="text" placeholder="عنوان النص القانوني" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-[11px] text-white">
+              </div>
+              <textarea id="v47-new-desc" rows="2" placeholder="ملخص مختصر للمحتوى..." class="w-full mt-2 rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white"></textarea>
+              <button type="button" onclick="v47AddCustomLaw()" class="mt-2 px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px]">حفظ النص في الموسوعة</button>
+            </details>
+
+            <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-2.5 text-[10.5px] text-slate-400 leading-5">
+              🔗 <b>بوابات رسمية مباشرة:</b>
+              <a href="https://www.joradp.dz/HARM/Index.htm" target="_blank" rel="noopener" class="text-sky-300 underline mx-1">الجريدة الرسمية (JORADP)</a> •
+              <a href="https://mvet.gov.dz/%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9/" target="_blank" rel="noopener" class="text-sky-300 underline mx-1">النصوص القانونية — وزارة التكوين المهني</a> •
+              <a href="https://rnfc.dz/" target="_blank" rel="noopener" class="text-sky-300 underline mx-1">المرجع الوطني RNFC</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Hook Legal Encyclopedia directly into Khaled's voice & agent commands
+    const _origHandleV46 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+      if (/ورتلاني|ورتيلاني|جريدة رسمية|قوانين|مرسوم|تعليمة|موسوعة قانونية|08-07|09-93|18-162|23-07|23-12|24-74|15-247|06-03|07-304|صفقات|محاسبة عمومية/.test(cmd)) {
+        const kwMatch = cmd.match(/(08-07|09-93|16-282|18-162|23-357|24-74|23-07|23-12|15-247|12-125|06-03|07-304|صفقات|تقاعد|خاصة|عطل|تمهين|محاسبة|ترقية|مسابقات)/);
+        const q = kwMatch ? kwMatch[1] : '';
+        openLegalEncyclopediaHub('all', q);
+        const hits = v47GetFilteredLaws();
+        if (typeof voiceEmpSay === 'function') {
+          if (hits.length) {
+            voiceEmpSay(`خالد، فتحتلك الموسوعة القانونية الرسمية. لقيت ${hits.length} مرجع، أبرزها: ${hits[0].type} ${hits[0].ref} — ${hits[0].title}.`, false);
+          } else {
+            voiceEmpSay('خالد، فتحتلك موسوعة القوانين وفهرس الورتلاني والجريدة الرسمية.', false);
+          }
+        }
+        return;
+      }
+      return _origHandleV46(cmd);
+    };
+
+    // =========================================================================
+    // V48: OFFICIAL GAZETTE (JORADP 1962-2026) EXPLORER & SMART ANALYZER
+    // =========================================================================
+    const V48_VERIFIED_ISSUES = [
+      { year: '2024', num: '010', lang: 'F', ref: 'العدد 10 لسنة 2024', title: 'المرسوم التنفيذي 24-74 (تنظيم وتتويج التكوين المهني المتواصل)', url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2024/F2024010.pdf' },
+      { year: '2018', num: '036', lang: 'F', ref: 'العدد 36 لسنة 2018', title: 'المرسوم التنفيذي 18-162 (إنشاء وفتح ومراقبة المؤسسات الخاصة للتكوين المهني)', url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018036.pdf' },
+      { year: '2016', num: '075', lang: 'A', ref: 'العدد 75 لسنة 2016', title: 'تنظيم وتسيير مؤسسات ومواقع التكوين المهني والتمهين', url: 'https://www.joradp.dz/FTP/jo-arabe/2016/A2016075.pdf' },
+      { year: '2016', num: '067', lang: 'A', ref: 'العدد 67 لسنة 2016', title: 'المرسوم التنفيذي 16-282 (نظام التكوين المهني الأولي والشهادات المتوجة له)', url: 'http://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf' },
+      { year: '2009', num: '013', lang: 'A', ref: 'العدد 13 لسنة 2009', title: 'المرسوم التنفيذي 09-93 (القانون الأساسي الخاص بأسلاك التكوين والتعليم المهنيين)', url: 'https://www.joradp.dz/ftp/jo-arabe/2009/a2009013.pdf' }
+    ];
+
+    function v48BuildJoradpUrl(year, issue, lang) {
+      const y = String(Math.max(1962, Math.min(2026, parseInt(year || '2026', 10) || 2026)));
+      const n = String(Math.max(1, Math.min(120, parseInt(issue || '1', 10) || 1))).padStart(3, '0');
+      const isFr = lang === 'F';
+      return isFr
+        ? `https://www.joradp.dz/FTP/JO-FRANCAIS/${y}/F${y}${n}.pdf`
+        : `https://www.joradp.dz/FTP/JO-ARABE/${y}/A${y}${n}.pdf`;
+    }
+
+    function v48OpenJoradpIssue() {
+      const y = document.getElementById('v48-jo-year')?.value || '2024';
+      const n = document.getElementById('v48-jo-num')?.value || '10';
+      const l = document.getElementById('v48-jo-lang')?.value || 'A';
+      const url = v48BuildJoradpUrl(y, n, l);
+      const preview = document.getElementById('v48-jo-preview');
+      if (preview) {
+        preview.innerHTML = `<div class="rounded-xl bg-slate-950 border border-sky-500/40 p-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="text-sky-200 break-all" dir="ltr">${_v46Esc(url)}</span>
+          <a href="${_v46Esc(url)}" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold shrink-0">📄 فتح PDF</a>
+        </div>`;
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function v48AnalyzeGazetteText() {
+      const raw = String(document.getElementById('v48-jo-text')?.value || '').trim();
+      const out = document.getElementById('v48-jo-analysis');
+      if (!raw || !out) return;
+      const refs = [...new Set((raw.match(/\b\d{2}\s*[-/]\s*\d{2,3}\b/g) || []).map(x => x.replace(/\s+/g, '')))].slice(0, 12);
+      const types = [];
+      if (/قانون/.test(raw)) types.push('قانون');
+      if (/أمر رقم/.test(raw)) types.push('أمر');
+      if (/مرسوم رئاسي/.test(raw)) types.push('مرسوم رئاسي');
+      if (/مرسوم تنفيذي/.test(raw)) types.push('مرسوم تنفيذي');
+      if (/قرار وزاري مشترك/.test(raw)) types.push('قرار وزاري مشترك');
+      else if (/قرار/.test(raw)) types.push('قرار');
+      if (/تعليمة|منشور/.test(raw)) types.push('تعليمة / منشور');
+
+      let cat = 'org';
+      let catLabel = '🏛️ تنظيم داخلي ومراسيم';
+      if (/تكوين|بيداغوج|متربص|تمهين|شهادة|معهد|مركز/.test(raw)) { cat = 'pedago'; catLabel = '📚 بيداغوجيا وتكوين'; }
+      else if (/موظف|توظيف|ترقية|تقاعد|عطل|أجر|مرتب|تأديب/.test(raw)) { cat = 'hr'; catLabel = '👥 موارد بشرية'; }
+      else if (/صفقات|محاسبة|ميزانية|نفقات|مالية|استشارة/.test(raw)) { cat = 'fin'; catLabel = '💰 مالية وصفقات'; }
+
+      const hasRepeal = /يلغي|تُلغى|يُلغى|تعديل|تتميم|يعدل|يتمم|abroge|modifie/i.test(raw);
+      const articleCount = (raw.match(/المادة\s+\d+|Art\.\s*\d+/gi) || []).length;
+      const mainRef = refs[0] || 'نص محلَّل';
+      const mainType = types[0] || 'نص رسمي';
+      const shortTitle = raw.split(/\n/)[0].slice(0, 120);
+
+      out.innerHTML = `
+        <div class="rounded-2xl bg-slate-900 border border-emerald-500/45 p-3 space-y-2 text-[11px]">
+          <div class="font-extrabold text-emerald-300">✅ نتيجة تحليل الجريدة الرسمية:</div>
+          <div class="grid grid-cols-2 gap-1.5 text-slate-200">
+            <div>• <b>النوع:</b> ${_v46Esc(types.join('، ') || 'غير محدد')}</div>
+            <div>• <b>المجال:</b> ${_v46Esc(catLabel)}</div>
+            <div>• <b>المواد المكتشفة:</b> ${articleCount}</div>
+            <div>• <b>تعديل/إلغاء:</b> ${hasRepeal ? '⚠️ نعم (يتضمن إلغاء أو تعديل)' : 'لا'}</div>
+          </div>
+          <div>• <b>الأرقام المستخرجة:</b> ${refs.length ? refs.map(r => `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 mx-0.5" dir="ltr">${_v46Esc(r)}</span>`).join('') : 'لم يتم رصد أرقام بصيغة XX-YYY'}</div>
+          <button type="button" onclick="v48SaveAnalyzedLaw('${_v46Esc(cat)}','${_v46Esc(mainType)}','${_v46Esc(mainRef)}',${JSON.stringify(shortTitle)},${JSON.stringify(raw.slice(0,380))})" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">💾 ادمجه الآن في الموسوعة + ذاكرة الوكيل</button>
+        </div>`;
+    }
+
+    function v48SaveAnalyzedLaw(cat, type, ref, title, desc) {
+      const arr = _v47LoadCustomLaws();
+      arr.unshift({
+        cat, type, ref, date: new Date().toLocaleDateString('ar-DZ'),
+        title: title || (type + ' ' + ref),
+        desc: desc || '',
+        tags: ['جريدة رسمية محللة', type, ref],
+        url: 'https://www.joradp.dz/HARM/Index.htm', isCustom: true
+      });
+      _v47SaveCustomLaws(arr);
+      if (typeof _v46LogMem === 'function') _v46LogMem('محلّل الجريدة الرسمية', ref, title, 'note');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، حللت النص ودمجته في الموسوعة وفي ذاكرة الوكيل.', false);
+      v47FilterCat('all');
+    }
+
+    function v48BuildJoradpPanel() {
+      return `
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-slate-900/85 border border-amber-400/40 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-amber-300">🗞️ مستكشف الجريدة الرسمية الجزائرية (1962 – 2026)</div>
+            <div class="text-[11px] text-slate-300 leading-5">تفتح أي عدد من الجريدة الرسمية مباشرة من الموقع الحكومي <b>JORADP</b> (بما أن الأرشيف الكامل منذ 1962 يضم آلاف ملفات PDF، التطبيق يربطك بكل عدد فوراً ويحلّل لك أي نص تلصقه منه).</div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">السنة</label>
+                <input id="v48-jo-year" type="number" min="1962" max="2026" value="2024" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white" dir="ltr">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">رقم العدد</label>
+                <input id="v48-jo-num" type="number" min="1" max="120" value="10" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white" dir="ltr">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">النسخة</label>
+                <select id="v48-jo-lang" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+                  <option value="A">عربي (A)</option>
+                  <option value="F">فرنسي (F)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" onclick="v48OpenJoradpIssue()" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">📄 فتح العدد الرسمي مباشرة (PDF)</button>
+            <div id="v48-jo-preview"></div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900/85 border border-sky-500/30 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-sky-300">✅ أعداد موثّقة ومربوطة مباشرة لقطاع التكوين المهني</div>
+            <div class="space-y-1.5">
+              ${V48_VERIFIED_ISSUES.map(x => `
+                <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="min-w-0">
+                    <div class="font-bold text-amber-200">${_v46Esc(x.ref)} <span class="text-slate-400 text-[10px]">(${x.lang==='A'?'عربي':'فرنسي'})</span></div>
+                    <div class="text-slate-300 truncate">${_v46Esc(x.title)}</div>
+                  </div>
+                  <a href="${_v46Esc(x.url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-extrabold shrink-0">فتح PDF</a>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900/85 border border-emerald-500/35 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-300">🧠 محلّل الجريدة الرسمية الذكي (ادمج أي نص أو مرسوم)</div>
+            <textarea id="v48-jo-text" rows="4" placeholder="الصق هنا نص المادة أو المرسوم من أي جريدة رسمية… وأنا نستخرجلك الأرقام، النوع، المجال، التعديلات/الإلغاءات، وندمجوه في الموسوعة." class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"></textarea>
+            <button type="button" onclick="v48AnalyzeGazetteText()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px]">تحليل واستخراج النصوص</button>
+              <div id="v48-jo-analysis"></div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // V49: UNIFIED ALGERIAN VOCATIONAL TRAINING MASTER ECOSYSTEM PANEL
+    // Merges: El Wartilani + JORADP + RNFC 2026 + MVET Platforms + Tiaret (14)
+    // =========================================================================
+    function v49BuildEcosystemPanel() {
+      const platforms = [
+        { name: 'وزارة التكوين والتعليم المهنيين (MVET)', desc: 'البوابة الرسمية للأخبار، النصوص القانونية، التنظيم الداخلي، والمشاريع.', url: 'https://mvet.gov.dz/' },
+        { name: 'المرجع الوطني للتكوين والكفاءات (RNFC 2026)', desc: '16 قطاعاً، 112 شعبة، 654 تخصصاً، 1,337 وحدة كفاءة، و9,746 كفاءة مهنية.', url: 'https://rnfc.dz/' },
+        { name: 'بوابة الخدمات الرقمية (services.mvet.dz)', desc: 'الخدمات الإدارية والبيداغوجية المرقمنة لقطاع التكوين والتعليم المهنيين.', url: 'https://services.mvet.dz/' },
+        { name: 'منصة تكوين (takwin.dz)', desc: 'التسجيلات الرسمية، عروض التكوين للدورات، ومتابعة مسار المتربصين.', url: 'https://takwin.dz/' },
+        { name: 'الجريدة الرسمية للجمهورية الجزائرية (JORADP)', desc: 'الأرشيف الرسمي الكامل للقوانين والمراسيم والقرارات منذ 1962.', url: 'https://www.joradp.dz/HARM/Index.htm' }
+      ];
+      return `
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-gradient-to-l from-indigo-950/90 via-slate-900 to-sky-950/80 border border-amber-400/45 p-3">
+            <div class="text-xs font-extrabold text-amber-300 mb-1">🇩🇿 المرجع الوطني الموحّد للتكوين المهني في الجزائر</div>
+            <div class="text-[11px] text-slate-200 leading-5">يجمع لك في شاشة وحدة: <b>فهرس الورتيلاني 2 و4 (نصوص رسمية فقط)</b> + <b>الجرائد الرسمية (1962–2026)</b> + <b>RNFC 2026</b> + <b>منصات الوزارة</b> + <b>بيانات قطاع تيارت (14)</b>.</div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-base font-extrabold text-amber-300">16</div><div class="text-[10px] text-slate-300">قطاع مهني (RNFC)</div></div>
+            <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-base font-extrabold text-sky-300">654</div><div class="text-[10px] text-slate-300">تخصص وطني</div></div>
+            <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-base font-extrabold text-emerald-300">35</div><div class="text-[10px] text-slate-300">مؤسسة بتيارت (14)</div></div>
+            <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-base font-extrabold text-violet-300">1962–2026</div><div class="text-[10px] text-slate-300">أرشيف الجريدة الرسمية</div></div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900/85 border border-sky-500/30 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-sky-300">⚡ وحداتك المدمجة داخل التطبيق (بضغطة زر)</div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <button type="button" onclick="closeLegalEncyclopediaHub();if(typeof openRnfcHub==='function')openRnfcHub();" class="p-2 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white font-bold text-right">📘 تفاصيل RNFC 2026</button>
+              <button type="button" onclick="closeLegalEncyclopediaHub();if(typeof openTiaretCompleteAtlas==='function')openTiaretCompleteAtlas();" class="p-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-right">🏛️ ملف قطاع تيارت (14)</button>
+              <button type="button" onclick="closeLegalEncyclopediaHub();if(typeof openSessionOffersHub==='function')openSessionOffersHub('offers');" class="p-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-right">🗓️ الدورات والعروض</button>
+              <button type="button" onclick="closeLegalEncyclopediaHub();if(typeof openAutonomousAgentHub==='function')openAutonomousAgentHub('brain');" class="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-right">🤖 الوكيل الذكي المستقل</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900/85 border border-emerald-500/30 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-300">🌐 المنصات الحكومية الرسمية المباشرة</div>
+            <div class="space-y-1.5">
+              ${platforms.map(p => `
+                <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="min-w-0">
+                    <div class="font-bold text-white">${_v46Esc(p.name)}</div>
+                    <div class="text-slate-400 text-[10.5px]">${_v46Esc(p.desc)}</div>
+                  </div>
+                  <a href="${_v46Esc(p.url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-extrabold shrink-0">فتح</a>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const _origHandleV47 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (/المرجع الشامل|منظومة التكوين|منصات الوزارة|تكوين المهني في الجزائر/.test(cmd)) {
+        openLegalEncyclopediaHub('ecosystem');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، فتحتلك المرجع الشامل اللي يجمع الورتلاني والجرائد الرسمية والـ RNFC ومنصات الوزارة.', false);
+        return;
+      }
+      return _origHandleV47(cmd);
+    };
+
+    // =========================================================================
+    // V50: TEACH ALL LAWS, JORADP, EL WARTILANI, RNFC & MVET TO VOICE ASSISTANT
+    // =========================================================================
+    function v50BuildVoiceKnowledgeDigest() {
+      const laws = (typeof _v47AllLaws === 'function') ? _v47AllLaws() : [];
+      const lawLines = laws.slice(0, 32).map(l => `- ${l.type} ${l.ref} (${l.date}): ${l.title}`).join('\n');
+      const joLines = (typeof V48_VERIFIED_ISSUES !== 'undefined')
+        ? V48_VERIFIED_ISSUES.map(j => `- الجريدة الرسمية ${j.ref} (${j.lang==='A'?'عربي':'فرنسي'}): ${j.title}`).join('\n')
+        : '';
+      return `قاعدة المعارف القانونية والقطاعية المدمجة (خاطب خالد بدارجة الغرب النظيفة):
+- قطاع التكوين المهني تيارت (14): 35 مؤسسة (31 عمومية + 4 خاصة؛ إبن رستم POF7A محذوفة نهائياً).
+- المرجع الوطني RNFC 2026 (أُطلق 16 مارس 2026): 16 قطاعاً، 112 شعبة، 654 تخصصاً، 1,337 وحدة كفاءة، 9,746 كفاءة.
+- المنصات الرسمية: mvet.gov.dz، rnfc.dz، services.mvet.dz، takwin.dz، joradp.dz (1962–2026).
+القوانين والمراسيم وفهرس الورتيلاني 2 و4 (نصوص رسمية فقط دون كتب مفتشين):
+${lawLines}
+الأعداد الموثّقة من الجريدة الرسمية:
+${joLines}`;
+    }
+
+    function v50ScoreLawMatch(item, query) {
+      const q = String(query || '').toLowerCase();
+      if (!q) return 0;
+      let score = 0;
+      const ref = String(item.ref || '').toLowerCase();
+      const title = String(item.title || '').toLowerCase();
+      const desc = String(item.desc || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      if (ref && q.includes(ref)) score += 12;
+      const tokens = q.replace(/[؟?!.,،;:()]/g, ' ').split(/\s+/).filter(t => t.length >= 2 && !/^(ما|هو|هي|واش|وش|قول|قولي|قانون|مرسوم|على|عن|في|من|الى|إلى|تاع|ديال|لي|اللي|هذا|هاذ)$/.test(t));
+      tokens.forEach(tok => {
+        if (ref.includes(tok)) score += 6;
+        if (title.includes(tok)) score += 4;
+        if (tags.includes(tok)) score += 3;
+        if (desc.includes(tok)) score += 2;
+      });
+      return score;
+    }
+
+    function v50AnswerLegalVoice(cmd) {
+      const q = String(cmd || '').trim();
+      if (!q) return false;
+
+      // Direct RNFC 2026 Q&A
+      if (/rnfc|مرجع وطني|كفاءات|مدونة التخصصات|شحال كاين تخصص|شحال من قطاع/i.test(q)) {
+        const msg = 'خالد، المرجع الوطني RNFC انطلق في 16 مارس 2026 ويعوّض المدونة القديمة: فيه 16 قطاع مهني، 112 شعبة، 654 تخصص، 1,337 وحدة كفاءة، و9,746 كفاءة مهنية.';
+        if (typeof _v46LogMem === 'function') _v46LogMem('المساعد الصوتي', 'سؤال RNFC', q, 'note');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay(msg, false);
+        if (typeof openLegalEncyclopediaHub === 'function') openLegalEncyclopediaHub('ecosystem');
+        return true;
+      }
+
+      // Direct Official Gazette year/issue opener by voice (e.g. "الجريدة الرسمية العدد 10 لسنة 2024")
+      const joMatch = q.match(/(?:عدد|العدد)\s*(\d{1,3}).*?(19\d{2}|20\d{2})/) || q.match(/(19\d{2}|20\d{2}).*?(?:عدد|العدد)\s*(\d{1,3})/);
+      if (joMatch && /جريدة|العدد/.test(q) && typeof v48BuildJoradpUrl === 'function') {
+        const a = joMatch[1], b = joMatch[2];
+        const year = a.length === 4 ? a : b;
+        const num = a.length === 4 ? b : a;
+        const lang = /فرنس|francais|fr/i.test(q) ? 'F' : 'A';
+        const url = v48BuildJoradpUrl(year, num, lang);
+        const msg = `خالد، جهزتلك العدد ${num} لسنة ${year} (${lang==='F'?'فرنسي':'عربي'}) من الجريدة الرسمية. دروك نفتحلك الرابط.`;
+        if (typeof voiceEmpSay === 'function') voiceEmpSay(msg, false);
+        if (typeof openLegalEncyclopediaHub === 'function') openLegalEncyclopediaHub('joradp');
+        window.open(url, '_blank', 'noopener');
+        return true;
+      }
+
+      // Smart search across ALL embedded + custom laws (El Wartilani 2 & 4 + MVET + JORADP)
+      const laws = (typeof _v47AllLaws === 'function') ? _v47AllLaws() : [];
+      const ranked = laws
+        .map(item => ({ item, score: v50ScoreLawMatch(item, q) }))
+        .filter(x => x.score >= 3)
+        .sort((a, b) => b.score - a.score);
+
+      if (ranked.length > 0) {
+        const best = ranked[0].item;
+        const second = ranked[1] ? ranked[1].item : null;
+        let spoken = `خالد، بخصوص سؤالك: عندك ${best.type} رقم ${best.ref} (${best.date}) — ${best.title}. ${best.desc.slice(0, 140)}`;
+        if (second && ranked[1].score >= 4) {
+          spoken += ` وعندك أيضاً ${second.type} ${second.ref}.`;
+        }
+        if (typeof _v46LogMem === 'function') _v46LogMem('المساعد الصوتي', best.ref, q + ' → ' + best.title, 'note');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay(spoken, false);
+        if (typeof openLegalEncyclopediaHub === 'function') openLegalEncyclopediaHub(best.cat || 'all', best.ref.split(' ')[0]);
+        return true;
+      }
+      return false;
+    }
+
+    // Upgrade Voice Command Pipeline: offline Legal RAG + Gemini live legal context
+    const _origHandleV49 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+
+      // If user explicitly asks a legal/sector/RNFC/gazette question, answer directly from trained corpus
+      const isKnowledgeQ = /قانون|أمر|مرسوم|قرار|تعليمة|منشور|ورتلاني|ورتيلاني|جريدة رسمية|العدد|أساتذة|شهادات|خاصة|اعتماد|تمهين|تكوين متواصل|وظيفة عمومية|أجر|مرتب|رواتب|شبكة استدلالية|مسابقات|توظيف|ترسيم|نقل|ترقية|عطل|غياب|استيداع|انتداب|تقاعد|عقوبات|عزل|استقالة|منازعات|ضمان اجتماعي|طب العمل|نقابة|إضراب|محاسبة|صفقات|ميزانية|ممتلكات|جرد|داخلية|إطعام|rnfc|مرجع وطني|كفاءات|مدونة|08-07|09-93|12-108|14-140|16-282|18-162|20-294|23-357|24-74|06-03|07-304|23-07|23-12|15-247|12-125|90-21/i.test(cmd);
+
+      if (isKnowledgeQ) {
+        const localKey = (typeof localStorage !== 'undefined' && (localStorage.getItem('voctech_gemini_key') || localStorage.getItem('gemini_api_key'))) || '';
+        if (localKey && /[^\s]/.test(localKey)) {
+          try {
+            const digest = v50BuildVoiceKnowledgeDigest();
+            const sys = `أنت المساعد الصوتي الذكي لخالد (مديرية التكوين المهني لولاية تيارت - 14).
+هدر بدارجة الغرب الجزائري النظيفة والطبيعية (تيارت/وهران) كيما إنسان عادي قريب لخالد، في 2 إلى 4 جمل مركزة ومناسبة للصوت.
+جاوب اعتماداً على هاد المعارف المدمجة عندك:
+${digest}`;
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nسؤال خالد: ' + cmd }] }] })
+            });
+            const data = await resp.json();
+            const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || '';
+            if (reply.trim()) {
+              const clean = reply.replace(/[*#]/g, '').trim();
+              if (typeof _v46LogMem === 'function') _v46LogMem('المساعد الصوتي (Gemini)', 'استشارة قانونية', cmd, 'note');
+              if (typeof voiceEmpSay === 'function') voiceEmpSay(clean, false);
+              return;
+            }
+          } catch (e) {}
+        }
+        if (v50AnswerLegalVoice(cmd)) return;
+      }
+
+      return _origHandleV49(cmd);
+    };
+
+    // Teach voice knowledge status badge on login/boot (concise)
+    window.v50GetTrainedLegalCount = function() {
+      return ((typeof _v47AllLaws === 'function') ? _v47AllLaws().length : 0)
+        + ((typeof V48_VERIFIED_ISSUES !== 'undefined') ? V48_VERIFIED_ISSUES.length : 0);
     };
 
   </script>
@@ -9756,7 +11366,7 @@ volumes:
             <button type="button" onclick="hideVoiceEmpDockTemporarily()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">✕</button>
           </div>
         </div>
-        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">أهلا خالد — راني واجد، اضغط الميكروفون وقولي واش تحب…</div>
+        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">سلام خالد، واش راك غاية؟ عبز الميكرو وقولي واش نخدمو…</div>
         <div class="flex items-center gap-1 mt-1.5">
           <input id="voice-emp-cmd-inp" type="text" placeholder="أو اكتب أي أمر ينفذه فوراً…" class="flex-1 min-w-0 rounded-full bg-slate-950/90 border border-sky-400/35 px-2.5 py-1 text-[10.5px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter'){handleVoiceEmployeeCommand(this.value);this.value='';}">
           <button type="button" onclick="const i=document.getElementById('voice-emp-cmd-inp');if(i&&i.value.trim()){handleVoiceEmployeeCommand(i.value);i.value='';}" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">نفّذ</button>
