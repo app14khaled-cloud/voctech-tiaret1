@@ -1,5 +1,6 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v22';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
+const CACHE_NAME = 'voctech-tiaret-pwa-v31';
+const ASSETS = ['./', './index.html',
+  './login-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
