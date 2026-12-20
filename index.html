@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>ADMIN INTELLIGENCE OS — ولاية تيارت (V25)</title>
+  <title>ADMIN INTELLIGENCE OS — ولاية تيارت (V77 NEXUS)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -979,6 +979,7 @@
       letter-spacing: 0.3px;
     }
   </style>
+  <link rel="stylesheet" href="./v77-control-room.css" />
 </head>
 <body class="min-h-screen">
 
@@ -2470,7 +2471,7 @@
     function getCleanDefaultState() {
       return {
         users: [
-          { username: 'admin', password: '123456', role: 'admin', active: true }
+          { username: 'admin', role: 'admin', active: true }
         ],
         settings: {
           orgHeader: 'مديرية التكوين والتعليم المهنيين لولاية تيارت',
@@ -2490,7 +2491,22 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.users) && parsed.users.length) return parsed;
+          if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.institutions)) {
+            let migrated = false;
+            parsed.users = parsed.users.map((user) => {
+              const safeUser = { ...user };
+              if (Object.prototype.hasOwnProperty.call(safeUser, 'password')) { delete safeUser.password; migrated = true; }
+              if (Object.prototype.hasOwnProperty.call(safeUser, 'pass')) { delete safeUser.pass; migrated = true; }
+              return safeUser;
+            });
+            ['staff', 'archive', 'notes', 'logs'].forEach((key) => {
+              if (!Array.isArray(parsed[key])) { parsed[key] = []; migrated = true; }
+            });
+            if (migrated) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+            }
+            return parsed;
+          }
         }
       } catch (e) {}
       return getCleanDefaultState();
@@ -3834,7 +3850,14 @@ ${escapeHtml(state.settings.orgHeader)}
     function applyCloudData(remote) {
       if (!remote || typeof remote !== 'object') return;
       const localApiKey = (state.settings && state.settings.apiKey) ? state.settings.apiKey : '';
-      if (Array.isArray(remote.users) && remote.users.length) state.users = remote.users;
+      if (Array.isArray(remote.users)) {
+        state.users = remote.users.map((user) => {
+          const safeUser = { ...user };
+          delete safeUser.password;
+          delete safeUser.pass;
+          return safeUser;
+        });
+      }
       if (remote.settings && typeof remote.settings === 'object') {
         state.settings = Object.assign({}, state.settings, remote.settings, { apiKey: localApiKey });
       }
@@ -16086,5 +16109,6 @@ ${digest}`;
     </div>
   </div>
 
+  <script src="./v77-control-room.js"></script>
 </body>
 </html>
