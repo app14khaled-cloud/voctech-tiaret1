@@ -855,6 +855,12 @@
             <button type="button" onclick="openFourBrainsHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-indigo-500 via-teal-500 to-emerald-500 text-white text-xs font-bold shadow-lg hover:opacity-95 flex items-center gap-1.5">
               <span>🧠</span><span>مركز القيادة الذكي (العقول الأربعة)</span>
             </button>
+            <button type="button" onclick="openTiaretCompleteAtlas()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-400 via-yellow-300 to-cyan-400 text-slate-950 text-xs font-extrabold shadow-xl hover:opacity-95 flex items-center gap-1.5 border border-white/70">
+              <span>🏛️</span><span>الملف الشامل لقطاع تيارت (14)</span>
+            </button>
+            <button type="button" onclick="openRnfcHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-emerald-400 via-teal-400 to-sky-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-emerald-100/80">
+              <span>📘</span><span>RNFC المرجع الوطني</span>
+            </button>
             <button type="button" onclick="openAmbientDirectorHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-500 via-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-300/60">
               <span>🌌</span><span>المدير المحيط (12 قدرة)</span>
             </button>
@@ -8803,6 +8809,246 @@ volumes:
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type:'text/csv;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `neural_matrix_${act.id}.csv`; a.click();
       showToast('تم تصدير المصفوفة الشاملة بنجاح');
+    }
+
+  
+    // =========================================================================
+    // V32: COMPLETE TIARET VOCATIONAL TRAINING SECTOR ATLAS (14)
+    // Combines 36 real institutions + verified 2024–2026 Tiaret sector data
+    // + official Algerian 5-level qualification grid + direct module launchers
+    // =========================================================================
+    const TIARET_SECTOR_FACTS_V32 = {
+      directorate: {
+        code: '1400',
+        name: 'مديرية التكوين والتعليم المهنيين لولاية تيارت',
+        address: 'طريق الفريقو، تيارت',
+        phone: '046222761',
+        fax: '042119975',
+        email: 'dfep.tiaret@gmail.com'
+      },
+      benchmarks: [
+        { year: 'أكتوبر 2026', metric: '8,180 مقعداً', note: 'العرض البيداغوجي التحضيري لدخول دورة أكتوبر 2026 عبر مختلف أنماط التكوين (الغد الجزائري)' },
+        { year: 'أكتوبر 2024', metric: '6,500 منصب • 16 تخصصاً • 82 شعبة • 600 أستاذ', note: 'عبر 29 مؤسسة تكوينية عمومية، منها تخصص زراعة الفطريات بمعهد تخمارت (Algeriescoop)' }
+      ],
+      platforms: [
+        { name: 'موقع الوزارة الرسمي', url: 'https://mvet.gov.dz' },
+        { name: 'منصة تكوين الوطنية', url: 'https://takwin.dz' },
+        { name: 'منصة التسجيل مهنتي', url: 'https://mihnati.mfep.gov.dz' },
+        { name: 'المرجع الوطني RNFC', url: 'https://rnfc.dz/' },
+        { name: 'بوابة الخدمات MVET', url: 'https://services.mvet.dz/' }
+      ],
+      qualifications: [
+        { lvl: 'المستوى 1', cert: 'شهادة التكوين المهني المتخصص (CFPS)', req: 'بدون اشتراط مستوى دراسي', dur: '6 أشهر' },
+        { lvl: 'المستوى 2', cert: 'شهادة الكفاءة المهنية (CAP)', req: 'نهاية الطور الابتدائي / معابر', dur: '12 شهراً' },
+        { lvl: 'المستوى 3', cert: 'شهادة التحكم المهني (CMP)', req: '2 أو 3 متوسط', dur: '18 إلى 24 شهراً' },
+        { lvl: 'المستوى 4', cert: 'شهادة تقني (BT)', req: '4 متوسط / BEM / معابر', dur: '24 شهراً' },
+        { lvl: 'المستوى 5', cert: 'شهادة تقني سامي (BTS)', req: '3 ثانوي / بكالوريا / BT بخبرة', dur: '30 شهراً' }
+      ],
+      sectors: [
+        { icon:'💻', title:'الرقمنة وتكنولوجيا المعلومات', ex:'تطوير الويب والتطبيقات، أمن الشبكات، صيانة الحواسيب، قواعد البيانات' },
+        { icon:'⚡', title:'الطاقات المتجددة والكهرباء', ex:'الألواح الشمسية، الكهرباء الصناعية والمعمارية، الكهروميكانيك' },
+        { icon:'🚗', title:'ميكانيك وصيانة المركبات', ex:'تشخيص الأعطال الإلكتروني (Scanner)، محركات الديزل والبنزين، التبريد' },
+        { icon:'📊', title:'التسيير والإدارة والتجارة', ex:'الموارد البشرية، المحاسبة والمالية، التجارة الدولية، الأمانة المكتبية' },
+        { icon:'🌱', title:'الفلاحة والصناعات الغذائية', ex:'الزراعات المحمية، تربية النحل والماشية، تحويل ومراقبة الجودة، زراعة الفطريات' },
+        { icon:'🏗️', title:'البناء والأشغال العمومية', ex:'الطبوغرافيا، الترصيص الصحي والغاز، دراسة الأسعار، الجبس والديكور' }
+      ]
+    };
+
+    function openTiaretCompleteAtlas() {
+      const insts = state.institutions || [];
+      const counts = { dfep:0, insfp:0, cfpa:0, annexe:0, priv:0 };
+      const communes = new Set();
+      let capT = 0, capC = 0;
+      insts.forEach(i => {
+        capT += Number(i.capTheory) || 0;
+        capC += Number(i.capCurrent) || 0;
+        if (i.commune) communes.add(i.commune);
+        const n = String(i.nature || '');
+        if (n.includes('مديرية')) counts.dfep++;
+        else if (n.includes('معهد')) counts.insfp++;
+        else if (n.includes('ملحقة')) counts.annexe++;
+        else if (n.includes('خاصة')) counts.priv++;
+        else counts.cfpa++;
+      });
+      const occ = capT > 0 ? Math.round((capC / capT) * 100) : 0;
+      const d = TIARET_SECTOR_FACTS_V32.directorate;
+
+      const byCommune = {};
+      insts.forEach(i => {
+        const c = i.commune || 'غير محدد';
+        byCommune[c] = (byCommune[c] || 0) + 1;
+      });
+      const topCommunes = Object.entries(byCommune).sort((a,b)=>b[1]-a[1]).slice(0, 12);
+
+      openModal('🏛️ الملف الشامل لقطاع التكوين والتعليم المهنيين — ولاية تيارت (14)', `
+        <div class="ultra-shell space-y-4 text-right text-xs text-slate-100" dir="rtl">
+          <div class="relative z-10 rounded-2xl p-3.5 bg-gradient-to-l from-amber-950/70 via-slate-900 to-cyan-950/70 border border-amber-400/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-base font-extrabold ultra-glow-title">${escH(d.name)} (رمز ${d.code})</div>
+              <div class="text-[11px] text-sky-200 mt-0.5">📍 ${escH(d.address)} • 📞 ${escH(d.phone)} • 📠 ${escH(d.fax)} • ✉️ ${escH(d.email)}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${TIARET_SECTOR_FACTS_V32.platforms.map(p => `<a href="${p.url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-cyan-300/40 text-cyan-200 font-bold text-[10px]">↗ ${escH(p.name)}</a>`).join('')}
+            </div>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
+            <div class="nmatrix-kpi gold"><div class="text-base font-extrabold text-amber-300">${insts.length}</div><div class="text-[10px]">مؤسسة مسجلة</div></div>
+            <div class="nmatrix-kpi"><div class="text-base font-extrabold text-cyan-300">${counts.insfp}</div><div class="text-[10px]">معهد INSFP</div></div>
+            <div class="nmatrix-kpi"><div class="text-base font-extrabold text-emerald-300">${counts.cfpa}</div><div class="text-[10px]">مركز CFPA</div></div>
+            <div class="nmatrix-kpi"><div class="text-base font-extrabold text-purple-300">${counts.priv}</div><div class="text-[10px]">خاصة معتمدة</div></div>
+            <div class="nmatrix-kpi"><div class="text-base font-extrabold text-sky-300">${communes.size}</div><div class="text-[10px]">بلدية</div></div>
+            <div class="nmatrix-kpi"><div class="text-base font-extrabold text-white">${occ}%</div><div class="text-[10px]">نسبة الشغل (${capC}/${capT})</div></div>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-2xl p-3 bg-slate-900/90 border border-emerald-400/40 space-y-1.5">
+              <div class="font-extrabold text-emerald-300">📊 مؤشرات مرجعية موثقة عن تيارت</div>
+              ${TIARET_SECTOR_FACTS_V32.benchmarks.map(b => `
+                <div class="p-2 rounded-xl bg-slate-950/70 border border-slate-700/80">
+                  <div class="font-bold text-amber-300">${escH(b.year)} — ${escH(b.metric)}</div>
+                  <div class="text-[10.5px] text-slate-300">${escH(b.note)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="rounded-2xl p-3 bg-slate-900/90 border border-sky-400/40 space-y-1.5">
+              <div class="font-extrabold text-sky-300">🗺️ توزيع المؤسسات حسب أهم البلديات</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topCommunes.map(([c, n]) => `<span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10.5px] font-bold">${escH(c)}: <b class="text-amber-300">${n}</b></span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 rounded-2xl p-3 bg-slate-900/90 border border-indigo-400/40 space-y-2">
+            <div class="font-extrabold text-indigo-300">🎓 هيكلة الشهادات والمستويات الوطنية الخمسة (الجزائر)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[10.5px] text-right whitespace-nowrap">
+                <thead class="text-amber-300 border-b border-slate-700"><tr><th class="p-1.5">المستوى</th><th class="p-1.5">الشهادة</th><th class="p-1.5">المستوى المطلوب</th><th class="p-1.5">المدة</th></tr></thead>
+                <tbody>
+                  ${TIARET_SECTOR_FACTS_V32.qualifications.map(q => `<tr class="border-b border-slate-800"><td class="p-1.5 font-bold text-cyan-300">${escH(q.lvl)}</td><td class="p-1.5 font-bold">${escH(q.cert)}</td><td class="p-1.5">${escH(q.req)}</td><td class="p-1.5 text-emerald-300">${escH(q.dur)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="relative z-10 rounded-2xl p-3 bg-slate-900/90 border border-amber-400/35 space-y-2">
+            <div class="font-extrabold text-amber-300">🚀 أبرز الشعب والتخصصات المطلوبة في تيارت وسوق العمل</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${TIARET_SECTOR_FACTS_V32.sectors.map(s => `<div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80"><div class="font-bold text-white">${s.icon} ${escH(s.title)}</div><div class="text-[10px] text-slate-300 mt-0.5">${escH(s.ex)}</div></div>`).join('')}
+            </div>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap gap-2 justify-center pt-1">
+            <button type="button" onclick="openRnfcHub()" class="px-3 py-2 rounded-xl bg-gradient-to-l from-amber-300 to-emerald-400 text-slate-950 font-extrabold text-[11px] shadow">📘 المرجع الوطني RNFC</button>
+            <button type="button" onclick="openSessionOffersHub('offers')" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">🗓️ الدورات والعروض</button>
+            <button type="button" onclick="openNeuralMatrixHub('matrix')" class="px-3 py-2 rounded-xl bg-rose-500 text-white font-extrabold text-[11px]">🧬 المصفوفة الشاملة</button>
+            <button type="button" onclick="openUltraPedagoFinDeck('all')" class="px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-[11px]">⚡ الواجهة الكونية (36 وحدة)</button>
+            <button type="button" onclick="openDirectorateDigitalTwin('command')" class="px-3 py-2 rounded-xl bg-indigo-500 text-white font-extrabold text-[11px]">🌐 التوأم الرقمي</button>
+            <button type="button" onclick="openSovereignOrgControl('1400')" class="px-3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]">👑 السيادة والمصالح</button>
+            <button type="button" onclick="openAmbientDirectorHub()" class="px-3 py-2 rounded-xl bg-violet-600 text-white font-extrabold text-[11px]">🌌 المدير المحيط (12 قدرة)</button>
+          </div>
+        </div>
+      `);
+    }
+
+  
+    // =========================================================================
+    // V33: RNFC (المرجع الوطني للتكوينات والكفاءات — rnfc.dz) + MVET DIGITAL SUITE
+    // Official launch: 16 March 2026 | Replaces legacy Nomenclature of Branches
+    // =========================================================================
+    const RNFC_DATA_V33 = {
+      launched: '16 مارس 2026',
+      url: 'https://rnfc.dz/',
+      stats: [
+        { k: 'القطاعات المهنية', v: '16' },
+        { k: 'المجالات المهنية', v: '112' },
+        { k: 'التخصصات المعتمدة', v: '654' },
+        { k: 'وحدات الكفاءة', v: '1,337' },
+        { k: 'الكفاءات المهنية', v: '9,746' }
+      ],
+      sectors: [
+        { name: 'الزراعة والصيد', desc: 'إنتاج المحاصيل، الثروة الحيوانية، صيد الأسماك وتربية الأحياء المائية' },
+        { name: 'الطاقة، الاستخراج والمحروقات', desc: 'إنتاج الطاقة، الكهرباء، الطاقات المتجددة، المناجم، النفط والغاز' },
+        { name: 'الصناعة', desc: 'الميكانيك، الكيمياء، الصناعات الغذائية والتحويل التصنيعي' },
+        { name: 'التركيب، الصيانة والنظافة', desc: 'عمليات التركيب والصيانة الصناعية والتقنية' },
+        { name: 'الحرف الفنية', desc: 'الصناعة التقليدية، السجاد، الفخار، المجوهرات والمهن الفنية' },
+        { name: 'البناء والأشغال العمومية والري', desc: 'البنية التحتية، التهيئة العمرانية، البناء والري' },
+        { name: 'التجارة', desc: 'المبيعات، التسويق، التوزيع والتجارة' },
+        { name: 'الفندقة والإطعام والسياحة', desc: 'الإيواء، الإطعام والخدمات السياحية' },
+        { name: 'الاتصال والإعلام والوسائط المتعددة', desc: 'الإعلام الرقمي، الويب، السمعي البصري والوسائط المتعددة' }
+      ],
+      pathways: [
+        { name: 'التكوين الأولي', desc: 'تكوين متوج بشهادة ضمن مسار أولي' },
+        { name: 'التكوين المتواصل', desc: 'تكوين متوج بشهادة ضمن مسار التكوين المتواصل' },
+        { name: 'التكوين التأهيلي', desc: 'تكوين قصير المدى لاكتساب كفاءات مهنية محددة' }
+      ],
+      ecosystem: [
+        { name: 'RNFC — المرجع الوطني', url: 'https://rnfc.dz/', desc: 'استكشاف القطاعات، المجالات، التخصصات والكفاءات' },
+        { name: 'MVET — بوابة الخدمات', url: 'https://services.mvet.dz/', desc: 'الخدمات الإلكترونية لوزارة التكوين والتعليم المهنيين' },
+        { name: 'منصة تكوين', url: 'https://takwin.dz/', desc: 'تسجيل طالبي التكوين ومتابعة المسار حتى الشهادة' },
+        { name: 'موقع الوزارة', url: 'https://mvet.gov.dz/', desc: 'النصوص القانونية، الأحداث والمديريات الولائية' }
+      ]
+    };
+
+    function openRnfcHub() {
+      const statsHtml = RNFC_DATA_V33.stats.map(s => `
+        <div class="nmatrix-kpi gold">
+          <div class="text-base sm:text-lg font-extrabold text-amber-300">${escH(s.v)}</div>
+          <div class="text-[10px] text-slate-200">${escH(s.k)}</div>
+        </div>
+      `).join('');
+
+      const sectorsHtml = RNFC_DATA_V33.sectors.map(s => `
+        <div class="rounded-xl p-2.5 bg-slate-950/75 border border-cyan-500/30 hover:border-amber-400/60 transition rnfc-sector-card" data-q="${escH(s.name + ' ' + s.desc)}">
+          <div class="font-extrabold text-cyan-300 text-[11px]">${escH(s.name)}</div>
+          <div class="text-[10px] text-slate-300 mt-0.5">${escH(s.desc)}</div>
+        </div>
+      `).join('');
+
+      openModal('📘 المرجع الوطني للتكوينات والكفاءات — RNFC (rnfc.dz)', `
+        <div class="ultra-shell space-y-3.5 text-right text-xs text-slate-100" dir="rtl">
+          <div class="relative z-10 rounded-2xl p-3 bg-gradient-to-l from-emerald-950/80 via-slate-900 to-amber-950/70 border border-emerald-400/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm sm:text-base font-extrabold ultra-glow-title">RNFC — المرجع الوطني للتكوينات والكفاءات</div>
+              <div class="text-[10.5px] text-emerald-200">أُطلق رسمياً في ${escH(RNFC_DATA_V33.launched)} • يحلّ محل المدونة الوطنية للشعب والمهن • يربط التكوين باحتياجات سوق العمل</div>
+            </div>
+            <a href="${RNFC_DATA_V33.url}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">↗ فتح rnfc.dz</a>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">${statsHtml}</div>
+
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${RNFC_DATA_V33.pathways.map(p => `<div class="rounded-xl p-2.5 bg-slate-900/90 border border-indigo-400/40"><div class="font-extrabold text-indigo-300">🎯 ${escH(p.name)}</div><div class="text-[10px] text-slate-300 mt-0.5">${escH(p.desc)}</div></div>`).join('')}
+          </div>
+
+          <div class="relative z-10 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-amber-300">📂 أبرز القطاعات المهنية المرجعية (عينة من أصل 16 قطاعاً)</div>
+              <input type="text" oninput="filterRnfcSectors(this.value)" placeholder="🔎 ابحث في القطاعات…" class="rounded-xl bg-slate-950 border border-cyan-400/40 px-3 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${sectorsHtml}</div>
+          </div>
+
+          <div class="relative z-10 rounded-2xl p-3 bg-slate-900/90 border border-sky-400/40 space-y-2">
+            <div class="font-extrabold text-sky-300">🌐 المنظومة الرقمية الرسمية للوزارة (MVET Digital Suite)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${RNFC_DATA_V33.ecosystem.map(e => `<a href="${e.url}" target="_blank" rel="noopener" class="block rounded-xl p-2.5 bg-slate-950/75 border border-slate-700 hover:border-amber-400/70 transition"><div class="font-bold text-amber-300">↗ ${escH(e.name)}</div><div class="text-[10px] text-slate-300">${escH(e.desc)}</div></a>`).join('')}
+            </div>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap gap-2 justify-center">
+            <button type="button" onclick="openSessionOffersHub('offers')" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">🗓️ إدراج عروض دورة تيارت</button>
+            <button type="button" onclick="openTiaretCompleteAtlas()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-[11px]">🏛️ العودة لملف تيارت الشامل</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function filterRnfcSectors(q) {
+      const n = (q || '').trim().toLowerCase();
+      document.querySelectorAll('.rnfc-sector-card').forEach(el => {
+        el.style.display = (!n || (el.getAttribute('data-q') || '').toLowerCase().includes(n)) ? 'block' : 'none';
+      });
     }
 
   </script>
