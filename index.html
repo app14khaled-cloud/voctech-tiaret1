@@ -1032,8 +1032,8 @@
                   <div><div>استيراد قوائم الموظفين (Excel)</div><div class="v43-cmd-sub">الـ 31 مؤسسة • كشف التكرار تلقائياً</div></div>
                   <span class="v43-arrow">←</span>
                 </button>
-                <button type="button" onclick="openAutonomousAgentHub('brain')" class="v43-cmd-btn">
-                  <div><div>🤖 الوكيل الذكي المستقل (4 أعضاء)</div><div class="v43-cmd-sub">حواس • دماغ وذاكرة • تنفيذ • مبادرة</div></div>
+                <button type="button" onclick="openAdminBrainOrchestrator('orchestra')" class="v43-cmd-btn">
+                  <div><div>🧠 العقل المركزي (ADMIN BRAIN)</div><div class="v43-cmd-sub">6 عقول متخصصة • سيناريوهات • تعلّم • وكيل</div></div>
                   <span class="v43-arrow">←</span>
                 </button>
               </div>
@@ -9458,7 +9458,7 @@ volumes:
       const staffMsg = staff.length > 0
         ? `والموظفين عندنا ${staff.length} مسجلين، منهم ${activeCount} راهم خدامين.`
         : `وليستة الخدامة راهي واجدة، وقت ما تبغي دخل فيشيات الإكسل.`;
-      return `سلام خالد، واش راك غاية؟ راني هنا معاك. دروك رانا على دورة ${act.label}، عندنا ${insts.length} مؤسسة ونسبة الشغل راهي ${occ} بالمية. ${staffMsg} قولي واش تبغي نديرو دروك؟`;
+      return `مرحباً خالد، كيف حالك؟ أنا معك الآن. نحن على دورة ${act.label}، لدينا ${insts.length} مؤسسة ونسبة الاستغلال ${occ} بالمئة. ${staffMsg} أخبرني بما تريد أن أنجزه لك.`;
     }
 
     function speakDirectorGreeting(force) {
@@ -9699,7 +9699,7 @@ volumes:
           const instCount = (state.institutions || []).length;
           const staffCount = (state.staff || []).length;
           const actLabel = (typeof getActiveSessionObj === 'function') ? getActiveSessionObj().label : 'سبتمبر 2026';
-          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل عند خالد (مسؤول بقطاع التكوين المهني بولاية تيارت في الجزائر). خاطبه دائماً باسمه "خالد" وتكلّم معه بلهجة الغرب الجزائري الطبيعية والنظيفة (تيارت/وهران — مثل: سلام خالد، واش راك غاية، دروك، نبغي/تبغي، صايي، وايه، حوست، ديريكت) بأسلوب أخوي ومحترم ومختصر (2 إلى 4 جمل مناسبة للصوت، بلا خلط ركيك ولا رسميات مبالغ فيها). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
+          const sys = `أنت مساعد إداري ذكي ومحترم تعمل مع خالد (مسؤول بقطاع التكوين المهني بولاية تيارت في الجزائر). خاطبه دائماً باسمه "خالد" وتحدث معه بلغة عربية فصحى واضحة وطبيعية وبسيطة (تجنب الدارجة تماماً). أجب بإيجاز ووضوح مناسبين للقراءة الصوتية. المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -9982,7 +9982,7 @@ volumes:
           const sys = `أنت الذراع الأيمن ومساعد ذكي جداً لخالد في قطاع التكوين المهني بولاية تيارت (الجزائر).
 المطلوب:
 - افهم مقصد خالد حتى من كلمة واحدة أو تلميح خفي.
-- هدر معاه بلهجة الغرب الجزائري النظيفة والطبيعية (تيارت/وهران: سلام خالد، وايه، صايي، دروك، نبغي/تبغي، حوست، ديريكت، غاية) بأسلوب إنسان عادي قريب وذكي.
+- تحدث معه بلغة عربية فصحى واضحة وبسيطة وطبيعية (تجنب الدارجة تماماً)، وخاطبه باسمه خالد مباشرة.
 - أجب في 2 إلى 4 جمل مركزة ومفيدة ومناسبة للصوت.
 المعطيات الحية:
 - عدد المؤسسات: ${b.instCount}
@@ -10049,11 +10049,11 @@ ${hist}`;
           webhookUrl: '',
           sheetsUrl: '',
           taskerKey: '',
-          preferredTone: 'دارجة الغرب (تيارت/وهران) - مختصر وذكي',
+          preferredTone: 'العربية الفصحى الواضحة والبسيطة',
           frequentGoals: {}
         }, JSON.parse(localStorage.getItem(V46_CFG_KEY) || '{}'));
       } catch (e) {
-        return { webhookUrl: '', sheetsUrl: '', taskerKey: '', preferredTone: 'دارجة الغرب (تيارت/وهران)', frequentGoals: {} };
+        return { webhookUrl: '', sheetsUrl: '', taskerKey: '', preferredTone: 'العربية الفصحى الواضحة والبسيطة', frequentGoals: {} };
       }
     }
     function _v46SaveCfg(cfg) {
@@ -10106,7 +10106,7 @@ ${hist}`;
           </div>
         </div>`;
       if (typeof voiceEmpSay === 'function') {
-        voiceEmpSay('خالد، نستاذنك برك قبل ما ننفذ: ' + (opts.spoken || opts.title || 'هاد الخطوة') + '. شوف البطاقة ودير موافق ولا ألغِ.', false);
+        voiceEmpSay('خالد، أستأذنك قبل تنفيذ: ' + (opts.spoken || opts.title || 'هاد الخطوة') + '. راجع البطاقة واختر موافق أو ألغِ.', false);
       }
     }
     async function v46ConfirmPending(ok) {
@@ -10117,7 +10117,7 @@ ${hist}`;
       if (!opts) return;
       if (!ok) {
         _v46LogMem('الوكيل', 'إلغاء إجراء', 'خالد ألغى: ' + (opts.title || ''), 'decision');
-        if (typeof voiceEmpSay === 'function') voiceEmpSay('صايي خالد، لغيت العملية كيما طلبت.', false);
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('تم يا خالد، ألغيت العملية كما طلبت.', false);
         if (document.getElementById('agent-hub-modal') && !document.getElementById('agent-hub-modal').classList.contains('hidden')) {
           v46RenderTab(_v46ActiveTab);
         }
@@ -10133,7 +10133,7 @@ ${hist}`;
 
     // Human Error Recovery & Apology
     function v46ApologizeAndRecover(context, err) {
-      const msg = `سمحلي خالد، صرالي مشكل تقني كي حاولت ندير «${context}» (${(err && err.message) ? err.message : 'خطأ غير متوقع'}). راجع الإعدادات ولا جرّب الطريقة البديلة من قسم اليدان.`;
+      const msg = `عذراً خالد، حدث خلل تقني أثناء محاولة تنفيذ «${context}» (${(err && err.message) ? err.message : 'خطأ غير متوقع'}). راجع الإعدادات ولا جرّب الطريقة البديلة من قسم اليدان.`;
       _v46LogMem('الوكيل', 'تعثر وتصحيح', msg, 'note');
       if (typeof voiceEmpSay === 'function') voiceEmpSay(msg, false);
       const box = document.getElementById('v46-agent-status');
@@ -10250,7 +10250,7 @@ ${hist}`;
 آخر الذاكرة:
 ${recentMem}
 أرجع JSON فقط بلا markdown بهذا الشكل:
-{"summary":"خلاصة بدارجة الغرب الجزائري النظيفة في جملتين مخاطبا خالد","steps":[{"label":"اسم الخطوة","detail":"ماذا ستفعل","kind":"auto|open_matrix|open_staff|open_ultra|draft_reminder"}],"needsPermission":true,"reminderTarget":"اسم مؤسسة إن وجد","reminderReason":"السبب إن وجد"}`;
+{"summary":"خلاصة واضحة بالعربية الفصحى البسيطة في جملتين مخاطباً خالد","steps":[{"label":"اسم الخطوة","detail":"ماذا ستفعل","kind":"auto|open_matrix|open_staff|open_ultra|draft_reminder"}],"needsPermission":true,"reminderTarget":"اسم مؤسسة إن وجد","reminderReason":"السبب إن وجد"}`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -10291,17 +10291,17 @@ ${recentMem}
           steps.push({ label: '1) قراءة بيانات التأطير والحجم الساعي', detail: `تم فحص ${st.insts.length} مؤسسة: كاين ${st.overloaded.length} في ضغط عالي و${st.missingData.length} ناقصة معطيات.`, kind: 'auto', done: true });
           steps.push({ label: '2) كشف الأولويات في المصفوفة الشاملة', detail: st.topHigh ? `أعلى ضغط حاليا: ${st.topHigh.name}` : 'ما كاينش بيانات طاقة كافية بعد.', kind: 'open_matrix', done: true });
           steps.push({ label: '3) تجهيز تذكير للمؤسسات المعنية (باستئذانك)', detail: 'ما نبعث والو قبل ما توافق يا خالد.', kind: 'permission', target: st.overloaded[0] ? st.overloaded[0].name : '', reason: 'متابعة الحجم الساعي وساعات التدريس الإضافية', done: false });
-          aiSummary = `خالد، كملت قراءة الحجم الساعي والضغط على ${st.insts.length} مؤسسة. كاين ${st.overloaded.length} فيها ضغط، وجهزتلك خطة المتابعة كاملة.`;
+          aiSummary = `خالد، أنهيت مراجعة الحجم الساعي والضغط على ${st.insts.length} مؤسسة. كاين ${st.overloaded.length} فيها ضغط، وجهزتلك خطة المتابعة كاملة.`;
         } else if (/موظف|ناس|خدام|تقاعد|تكرار|بصغير|قائمة|excel/i.test(goal)) {
           steps.push({ label: '1) فحص قاعدة الموظفين المحلية', detail: `مسجل حاليا ${st.staff.length} موظف (منهم ${st.retiring.length} في حالة تقاعد).`, kind: 'auto', done: true });
           steps.push({ label: '2) كشف المؤسسات اللي مازال ما بعثتش القوائم', detail: `كاين ${st.emptyStaffInsts.length} مؤسسة عمومية بلا قائمة في المتصفح.`, kind: 'open_staff', done: true });
           steps.push({ label: '3) اقتراح رسالة تذكير (باستئذانك)', detail: 'تقدر تفتح مستورد Excel أو تجهز تذكير واتساب.', kind: 'permission', target: st.emptyStaffInsts[0] ? st.emptyStaffInsts[0].name : '', reason: 'تحديث قوائم الموظفين والوضعيات الإدارية', done: false });
-          aiSummary = `خالد، شفتلك وضعية الموظفين: عندك ${st.staff.length} مسجلين و${st.emptyStaffInsts.length} مؤسسة عمومية مازال ما دخلتش قائمتها.`;
+          aiSummary = `خالد، هذه وضعية الموظفين: عندك ${st.staff.length} مسجلين و${st.emptyStaffInsts.length} مؤسسة عمومية مازال ما دخلتش قائمتها.`;
         } else {
           steps.push({ label: '1) تحليل الهدف وحفظه في الذاكرة', detail: `حفظت هدف «${goal}» في ذاكرة الوكيل.`, kind: 'auto', done: true });
           steps.push({ label: '2) ربط مع المعطيات الحية للولاية', detail: `${st.insts.length} مؤسسة، ${st.staff.length} موظف، ${st.memCount} سجل في الذاكرة.`, kind: 'auto', done: true });
           steps.push({ label: '3) تجهيز خطوة تنفيذ خارجية أو تذكير', detail: 'تقدر تصدّر حزمة Tasker/Webhook أو تجهّز رسالة.', kind: 'permission', target: '', reason: goal, done: false });
-          aiSummary = `فهمتك خالد! رتبتلك خطة لهدف «${goal}» وخزنتها في الذاكرة. شوف الخطوات التحت وخير واش ننفذو.`;
+          aiSummary = `فهمتك يا خالد، أعددت لك خطة لهدف «${goal}» وخزنتها في الذاكرة. شوف الخطوات التحت وخير واش ننفذو.`;
         }
       }
 
@@ -10401,7 +10401,7 @@ ${recentMem}
             body: payload
           });
           if (!r.ok) throw new Error('HTTP ' + r.status);
-          if (typeof voiceEmpSay === 'function') voiceEmpSay('تم الإرسال بنجاح للرابط الخارجي تاعك يا خالد.', false);
+          if (typeof voiceEmpSay === 'function') voiceEmpSay('تم الإرسال بنجاح إلى الرابط الخارجي الخاص بك يا خالد.', false);
         }
       });
     }
@@ -10474,9 +10474,9 @@ ${recentMem}
               <div class="text-[10.5px] text-slate-400 mb-2">لأن المتصفح يحمي هاتفك وما يقدرش يتحكم وحدو في تطبيقات أندرويد، هاد الجسر يربط وكيلك بأمان مع Tasker أو Google Sheets (الروابط تتحفظ في تليفونك برك، ما تروحش لـ GitHub).</div>
               <input id="v46-webhook-inp" type="url" value="${_v46Esc(cfg.webhookUrl || '')}" placeholder="رابط Webhook / Tasker / Google Apps Script Web App" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-[11px] text-white placeholder-slate-500 mb-2">
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="const c=_v46LoadCfg();c.webhookUrl=document.getElementById('v46-webhook-inp').value.trim();_v46SaveCfg(c);if(typeof voiceEmpSay==='function')voiceEmpSay('حفظت الرابط في تليفونك برك يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-bold">💾 حفظ محلي</button>
+                <button type="button" onclick="const c=_v46LoadCfg();c.webhookUrl=document.getElementById('v46-webhook-inp').value.trim();_v46SaveCfg(c);if(typeof voiceEmpSay==='function')voiceEmpSay('تم حفظ الرابط محلياً على جهازك فقط يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-bold">💾 حفظ محلي</button>
                 <button type="button" onclick="v46SendWebhookWithPermission()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-extrabold">🚀 إرسال (باستئذانك)</button>
-                <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('v46-payload-pre').textContent);if(typeof voiceEmpSay==='function')voiceEmpSay('نسخت حزمة Tasker يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-slate-700 text-white text-[11px] font-bold">📋 نسخ JSON</button>
+                <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('v46-payload-pre').textContent);if(typeof voiceEmpSay==='function')voiceEmpSay('تم نسخ حزمة Tasker يا خالد.',false);" class="px-3 py-1.5 rounded-xl bg-slate-700 text-white text-[11px] font-bold">📋 نسخ JSON</button>
               </div>
               <pre id="v46-payload-pre" class="mt-2 rounded-xl bg-slate-950 border border-slate-800 p-2 text-[10px] text-sky-200 overflow-x-auto max-h-32" dir="ltr">${_v46Esc(payloadPreview)}</pre>
             </div>
@@ -10857,7 +10857,7 @@ ${recentMem}
         tags: ['مضاف محليا', type], url: 'https://www.joradp.dz/HARM/Index.htm', isCustom: true
       });
       _v47SaveCustomLaws(arr);
-      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، زدت النص القانوني «' + title + '» في الموسوعة تاعك.', false);
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، تمت إضافة النص القانوني «' + title + '» في الموسوعة تاعك.', false);
       v47RenderLegalHub();
     }
 
@@ -10893,7 +10893,7 @@ ${recentMem}
               ${(item.tags || []).slice(0, 5).map(t => `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9.5px] text-slate-300">#${_v46Esc(t)}</span>`).join('')}
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="if(typeof _v46LogMem==='function')_v46LogMem('الموسوعة القانونية','${_v46Esc(item.ref)}','${_v46Esc(item.title)}','note');if(typeof voiceEmpSay==='function')voiceEmpSay('خالد، خزنت مرجع ${_v46Esc(item.type)} ${_v46Esc(item.ref)} في ذاكرة الوكيل.',false);" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10px] font-bold">🧠 احفظ للوكيل</button>
+              <button type="button" onclick="if(typeof _v46LogMem==='function')_v46LogMem('الموسوعة القانونية','${_v46Esc(item.ref)}','${_v46Esc(item.title)}','note');if(typeof voiceEmpSay==='function')voiceEmpSay('خالد، تم حفظ مرجع ${_v46Esc(item.type)} ${_v46Esc(item.ref)} في ذاكرة الوكيل.',false);" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10px] font-bold">🧠 احفظ للوكيل</button>
               <a href="${_v46Esc(item.url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-extrabold">🔗 المصدر الرسمي</a>
             </div>
           </div>
@@ -10979,7 +10979,7 @@ ${recentMem}
         const hits = v47GetFilteredLaws();
         if (typeof voiceEmpSay === 'function') {
           if (hits.length) {
-            voiceEmpSay(`خالد، فتحتلك الموسوعة القانونية الرسمية. لقيت ${hits.length} مرجع، أبرزها: ${hits[0].type} ${hits[0].ref} — ${hits[0].title}.`, false);
+            voiceEmpSay(`خالد، هذه نتيجة البحث في الموسوعة القانونية الرسمية. لقيت ${hits.length} مرجع، أبرزها: ${hits[0].type} ${hits[0].ref} — ${hits[0].title}.`, false);
           } else {
             voiceEmpSay('خالد، فتحتلك موسوعة القوانين وفهرس الورتلاني والجريدة الرسمية.', false);
           }
@@ -11075,7 +11075,7 @@ ${recentMem}
       });
       _v47SaveCustomLaws(arr);
       if (typeof _v46LogMem === 'function') _v46LogMem('محلّل الجريدة الرسمية', ref, title, 'note');
-      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، حللت النص ودمجته في الموسوعة وفي ذاكرة الوكيل.', false);
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، تم تحليل النص ودمجه في الموسوعة وذاكرة الوكيل.', false);
       v47FilterCat('all');
     }
 
@@ -11201,7 +11201,7 @@ ${recentMem}
       const joLines = (typeof V48_VERIFIED_ISSUES !== 'undefined')
         ? V48_VERIFIED_ISSUES.map(j => `- الجريدة الرسمية ${j.ref} (${j.lang==='A'?'عربي':'فرنسي'}): ${j.title}`).join('\n')
         : '';
-      return `قاعدة المعارف القانونية والقطاعية المدمجة (خاطب خالد بدارجة الغرب النظيفة):
+      return `قاعدة المعارف القانونية والقطاعية المدمجة (خاطب خالد بالعربية الفصحى الواضحة والبسيطة):
 - قطاع التكوين المهني تيارت (14): 35 مؤسسة (31 عمومية + 4 خاصة؛ إبن رستم POF7A محذوفة نهائياً).
 - المرجع الوطني RNFC 2026 (أُطلق 16 مارس 2026): 16 قطاعاً، 112 شعبة، 654 تخصصاً، 1,337 وحدة كفاءة، 9,746 كفاءة.
 - المنصات الرسمية: mvet.gov.dz، rnfc.dz، services.mvet.dz، takwin.dz، joradp.dz (1962–2026).
@@ -11239,7 +11239,7 @@ ${joLines}`;
         const msg = 'خالد، المرجع الوطني RNFC انطلق في 16 مارس 2026 ويعوّض المدونة القديمة: فيه 16 قطاع مهني، 112 شعبة، 654 تخصص، 1,337 وحدة كفاءة، و9,746 كفاءة مهنية.';
         if (typeof _v46LogMem === 'function') _v46LogMem('المساعد الصوتي', 'سؤال RNFC', q, 'note');
         if (typeof voiceEmpSay === 'function') voiceEmpSay(msg, false);
-        if (typeof openLegalEncyclopediaHub === 'function') openLegalEncyclopediaHub('ecosystem');
+        // V53: Read directly in-place without hijacking screen!
         return true;
       }
 
@@ -11268,13 +11268,13 @@ ${joLines}`;
       if (ranked.length > 0) {
         const best = ranked[0].item;
         const second = ranked[1] ? ranked[1].item : null;
-        let spoken = `خالد، بخصوص سؤالك: عندك ${best.type} رقم ${best.ref} (${best.date}) — ${best.title}. ${best.desc.slice(0, 140)}`;
+        let spoken = `خالد، هذا نص الملخص الرسمي لـ ${best.type} رقم ${best.ref} المؤرخ في ${best.date}: ${best.title}. ${best.desc}`;
         if (second && ranked[1].score >= 4) {
           spoken += ` وعندك أيضاً ${second.type} ${second.ref}.`;
         }
         if (typeof _v46LogMem === 'function') _v46LogMem('المساعد الصوتي', best.ref, q + ' → ' + best.title, 'note');
         if (typeof voiceEmpSay === 'function') voiceEmpSay(spoken, false);
-        if (typeof openLegalEncyclopediaHub === 'function') openLegalEncyclopediaHub(best.cat || 'all', best.ref.split(' ')[0]);
+        // V53: Do NOT redirect user to another screen — read directly in-place!
         return true;
       }
       return false;
@@ -11295,7 +11295,7 @@ ${joLines}`;
           try {
             const digest = v50BuildVoiceKnowledgeDigest();
             const sys = `أنت المساعد الصوتي الذكي لخالد (مديرية التكوين المهني لولاية تيارت - 14).
-هدر بدارجة الغرب الجزائري النظيفة والطبيعية (تيارت/وهران) كيما إنسان عادي قريب لخالد، في 2 إلى 4 جمل مركزة ومناسبة للصوت.
+تحدث مع خالد بلغة عربية فصحى واضحة وسلسة وبسيطة (تجنب الدارجة تماماً). إذا طلب نص قانون أو مادة أو فقرة، فاذكرها واقرأها له مباشرة دون أن تطلب منه الانتقال إلى شاشة أخرى.
 جاوب اعتماداً على هاد المعارف المدمجة عندك:
 ${digest}`;
             const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
@@ -11323,6 +11323,1153 @@ ${digest}`;
       return ((typeof _v47AllLaws === 'function') ? _v47AllLaws().length : 0)
         + ((typeof V48_VERIFIED_ISSUES !== 'undefined') ? V48_VERIFIED_ISSUES.length : 0);
     };
+
+    // =========================================================================
+    // V51: ADMIN BRAIN ORCHESTRATOR (Central Brain + 6 Specialist Brains
+    //      + 6-Step What-If Simulator + Reviewed Self-Learning w/ History)
+    // =========================================================================
+    const V51_RULES_KEY = 'voctech_v51_learned_rules';
+    let _v51Tab = 'orchestra';
+    let _v51LastReport = null;
+    let _v51GrowthPct = 20;
+
+    function _v51LoadRules() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(V51_RULES_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function _v51SaveRules(arr) {
+      try { localStorage.setItem(V51_RULES_KEY, JSON.stringify((arr || []).slice(0, 60))); } catch (e) {}
+    }
+
+    function openAdminBrainOrchestrator(tab) {
+      _v51Tab = tab || _v51Tab || 'orchestra';
+      let modal = document.getElementById('v51-brain-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'v51-brain-modal';
+        modal.className = 'fixed inset-0 z-[9993] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-2 sm:p-4';
+        modal.setAttribute('dir', 'rtl');
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      v51RenderModal();
+    }
+    function closeAdminBrainOrchestrator() {
+      const m = document.getElementById('v51-brain-modal');
+      if (m) m.classList.add('hidden');
+    }
+    function v51SetTab(t) { _v51Tab = t; v51RenderModal(); }
+
+    function v51RunMasterReport() {
+      const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [], staff: [], overloaded: [], emptyStaffInsts: [], retiring: [], missingData: [], memCount: 0 };
+      const lawCount = (typeof window.v50GetTrainedLegalCount === 'function') ? window.v50GetTrainedLegalCount() : 0;
+      const rulesCount = _v51LoadRules().length;
+      const totalCapTheory = st.insts.reduce((s, i) => s + (Number(i.capTheory) || 0), 0);
+      const totalCapCur = st.insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0);
+      const fillRate = totalCapTheory > 0 ? Math.round((totalCapCur / totalCapTheory) * 100) : 0;
+      const pubCount = st.insts.filter(i => i.type !== 'خاصة').length;
+      const privCount = st.insts.filter(i => i.type === 'خاصة').length;
+      const nowStr = new Date().toLocaleString('ar-DZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      const reportText = [
+        `وضعية شاملة لمؤسسات التكوين المهني — ولاية تيارت (14)`,
+        `تاريخ الإعداد: ${nowStr}`,
+        ``,
+        `1) الذاكرة وقاعدة البيانات المركزية [المصدر: state.institutions]:`,
+        `   • إجمالي المؤسسات: ${st.insts.length} (${pubCount} عمومية + ${privCount} خاصة).`,
+        `   • طاقة الاستيعاب النظرية: ${totalCapTheory} مقعد | الحالية: ${totalCapCur} (${fillRate}%).`,
+        ``,
+        `2) العقل التحليلي (الضغط والحجم الساعي) [المصدر: مؤشرات الطاقة الحية]:`,
+        `   • مؤسسات في ضغط عالي (>105%): ${st.overloaded.length}${st.overloaded.length ? ' (' + st.overloaded.slice(0,3).map(i=>i.name).join('، ') + ')' : ''}.`,
+        `   • أعلى ضغط: ${st.topHigh ? st.topHigh.name : 'غير متوفر'}.`,
+        `   • أكثر فائض: ${st.topLow ? st.topLow.name : 'غير متوفر'}.`,
+        ``,
+        `3) العقل الحسابي والموارد البشرية [المصدر: قاعدة الموظفين المحلية]:`,
+        `   • الموظفون المسجلون محلياً: ${st.staff.length} (حالات تقاعد: ${st.retiring.length}).`,
+        `   • مؤسسات عمومية بلا قائمة مستوردة في المتصفح: ${st.emptyStaffInsts.length}.`,
+        ``,
+        `4) العقل القانوني [المصدر: الموسوعة الرسمية V47 + JORADP]:`,
+        `   • عدد النصوص والأعداد الموثّقة الجاهزة للمساءلة: ${lawCount} مرجع (مع استبعاد كتب المفتشين).`,
+        ``,
+        `5) عقل الرقابة وكشف الأخطاء [المصدر: رادار التدقيق]:`,
+        `   • مؤسسات ناقصة طاقة الاستيعاب: ${st.missingData.length}.`,
+        `   • عدد قواعد الأسلوب والتصحيح المعتمدة: ${rulesCount}.`,
+        ``,
+        `6) عقل المراسلات والتوصية التنفيذية:`,
+        `   • ${st.overloaded.length ? 'يوصى بتحويل أو موازنة الأفواج من المؤسسات المضغوطة نحو المؤسسات ذات الفائض.' : 'الضغط متوازن حالياً؛ يُوصى باستكمال استيراد قوائم الموظفين للـ 31 مؤسسة عمومية.'}`
+      ].join('\n');
+
+      _v51LastReport = { ts: nowStr, text: reportText };
+      if (typeof _v46LogMem === 'function') {
+        _v46LogMem('ADMIN BRAIN', 'وضعية شاملة', `تم تجميع تقرير شامل لـ ${st.insts.length} مؤسسة (نسبة الامتلاء ${fillRate}%)`, 'decision');
+      }
+      if (typeof voiceEmpSay === 'function') {
+        voiceEmpSay(`خالد، العقل المركزي وزّع المهمة على العقول الستة وحضّرلك الوضعية الشاملة: ${st.insts.length} مؤسسة، نسبة الاستغلال ${fillRate}%، وعندك ${st.overloaded.length} مؤسسة فيها ضغط عالي. التقرير واجد وموثّق بمصادره.`, false);
+      }
+      _v51Tab = 'orchestra';
+      v51RenderModal();
+    }
+
+    function v51ExportReportCsv() {
+      const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [] };
+      const rows = [['Code', 'Name', 'Type', 'Commune', 'CapTheory', 'CapCurrent', 'FillPct']];
+      st.insts.forEach(i => {
+        const th = Number(i.capTheory) || 0;
+        const cu = Number(i.capCurrent) || 0;
+        rows.push([i.code || '', (i.name || '').replace(/,/g, ' '), i.type || '', i.commune || '', th, cu, th > 0 ? Math.round((cu/th)*100) : 0]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tiaret_admin_brain_report.csv';
+      a.click();
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('تم تنزيل جدول الوضعية الشاملة بصيغة CSV يا خالد.', false);
+    }
+
+    function v51AddLearnedRule() {
+      const wrong = (document.getElementById('v51-rule-wrong')?.value || '').trim();
+      const right = (document.getElementById('v51-rule-right')?.value || '').trim();
+      const note = (document.getElementById('v51-rule-note')?.value || '').trim();
+      if (!wrong || !right) return;
+      const preview = `عند ظهور: «${wrong}»\nيُقترح التصحيح إلى: «${right}»\nالسبب/السياق: ${note || 'تفضيل خالد الشخصي'}`;
+      const doSave = () => {
+        const rules = _v51LoadRules();
+        const existing = rules.find(r => r.wrong === wrong);
+        if (existing) {
+          existing.history = existing.history || [];
+          existing.history.unshift({ right: existing.right, date: existing.updatedAt });
+          existing.right = right;
+          existing.note = note;
+          existing.updatedAt = new Date().toLocaleString('ar-DZ');
+          existing.version = (existing.version || 1) + 1;
+        } else {
+          rules.unshift({
+            id: 'rule_' + Date.now(),
+            wrong, right, note, version: 1,
+            updatedAt: new Date().toLocaleString('ar-DZ'),
+            history: []
+          });
+        }
+        _v51SaveRules(rules);
+        if (typeof _v46LogMem === 'function') _v46LogMem('التعلّم الذاتي', 'قاعدة أسلوبية', `${wrong} → ${right}`, 'preference');
+        v51RenderModal();
+      };
+      if (typeof v46RequestPermission === 'function') {
+        v46RequestPermission({
+          title: 'اعتماد قاعدة أسلوبية جديدة (التعلّم الذاتي)',
+          spoken: 'اعتماد قاعدة تصحيح جديدة قبل تطبيقها',
+          preview,
+          impact: 'حفظ القاعدة مع تاريخ النسخ السابقة دون تغيير بياناتك الأساسية تلقائياً',
+          onConfirm: doSave
+        });
+      } else {
+        doSave();
+      }
+    }
+
+    function v51ApplyRulesToText() {
+      const inp = document.getElementById('v51-test-msg');
+      const out = document.getElementById('v51-test-out');
+      if (!inp || !out) return;
+      let txt = inp.value || '';
+      const applied = [];
+      _v51LoadRules().forEach(r => {
+        if (r.wrong && txt.includes(r.wrong)) {
+          txt = txt.split(r.wrong).join(r.right);
+          applied.push(`${r.wrong} ← ${r.right} (v${r.version})`);
+        }
+      });
+      out.innerHTML = `<div class="rounded-xl bg-slate-950 border border-emerald-500/40 p-2.5 text-[11px] leading-6 text-emerald-100 whitespace-pre-wrap">${_v46Esc(txt)}</div>
+        <div class="text-[10px] text-amber-300 mt-1">${applied.length ? 'قواعد طُبّقت للمراجعة: ' + _v46Esc(applied.join(' | ')) : 'ما طُبّقت حتى قاعدة على هاد النص.'}</div>`;
+    }
+
+    function v51ComputeScenario(pct) {
+      _v51GrowthPct = parseInt(pct, 10) || 0;
+      const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [], staff: [] };
+      const baseTrainees = st.insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0) || 6500;
+      const baseCap = st.insts.reduce((s, i) => s + (Number(i.capTheory) || 0), 0) || 8180;
+      const baseTeachers = st.staff.length > 0 ? Math.max(1, Math.round(st.staff.length * 0.45)) : 600;
+      const deltaTrainees = Math.round(baseTrainees * (_v51GrowthPct / 100));
+      const newTrainees = baseTrainees + deltaTrainees;
+      const newFill = Math.round((newTrainees / baseCap) * 100);
+      const extraTeachers = Math.round(deltaTrainees / 20); // افتراض بيداغوجي: أستاذ لكل ~20 متربص
+      const extraWorkshops = Math.max(0, Math.round((newTrainees - baseCap) / 25));
+      const budgetImpactPct = Math.round(_v51GrowthPct * 0.78 * 10) / 10; // مرونة تقديرية للتسيير والمنح والتجهيز
+      return { baseTrainees, baseCap, baseTeachers, deltaTrainees, newTrainees, newFill, extraTeachers, extraWorkshops, budgetImpactPct };
+    }
+
+    function v51RenderModal() {
+      const modal = document.getElementById('v51-brain-modal');
+      if (!modal) return;
+      const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [], staff: [], overloaded: [], missingData: [], memCount: 0 };
+      const lawCount = (typeof window.v50GetTrainedLegalCount === 'function') ? window.v50GetTrainedLegalCount() : 0;
+      const rules = _v51LoadRules();
+
+      let content = '';
+      if (_v51Tab === 'scenario') {
+        const sc = v51ComputeScenario(_v51GrowthPct);
+        content = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-slate-900/90 border border-sky-500/35 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">📈 محاكي السيناريوهات (6 خطوات): «إذا زاد عدد المتمهنين بنسبة ${_v51GrowthPct >= 0 ? '+' : ''}${_v51GrowthPct}%؟»</div>
+              <input type="range" min="-20" max="60" step="5" value="${_v51GrowthPct}" oninput="_v51GrowthPct=parseInt(this.value,10);v51RenderModal();" class="w-full accent-amber-400">
+              <div class="flex justify-between text-[10px] text-slate-400"><span>-20%</span><span>0%</span><span class="text-amber-300 font-bold">+20%</span><span>+40%</span><span>+60%</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+              <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2.5"><div class="text-slate-400 text-[10px]">المتمهنون الجدد</div><div class="text-base font-extrabold text-white">${sc.newTrainees}</div><div class="text-[10px] text-amber-300">${sc.deltaTrainees >= 0 ? '+' : ''}${sc.deltaTrainees}</div></div>
+              <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2.5"><div class="text-slate-400 text-[10px]">نسبة الضغط المتوقعة</div><div class="text-base font-extrabold ${sc.newFill>100?'text-rose-400':'text-emerald-300'}">${sc.newFill}%</div><div class="text-[10px] text-slate-400">من أصل ${sc.baseCap} مقعد</div></div>
+              <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2.5"><div class="text-slate-400 text-[10px]">الأساتذة الإضافيون</div><div class="text-base font-extrabold text-sky-300">${sc.extraTeachers >= 0 ? '+' : ''}${sc.extraTeachers}</div><div class="text-[10px] text-slate-400">حساب 1/20 تقديري</div></div>
+              <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2.5"><div class="text-slate-400 text-[10px]">أثر الميزانية التقديري</div><div class="text-base font-extrabold text-amber-300">${sc.budgetImpactPct >= 0 ? '+' : ''}${sc.budgetImpactPct}%</div><div class="text-[10px] text-slate-400">ورشات إضافية: ${sc.extraWorkshops}</div></div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-3 text-[11px] leading-6 text-slate-200 space-y-1">
+              <div class="font-extrabold text-emerald-300">خطوات التحليل الـ 6 (مُنفّذة فعلياً):</div>
+              <div>1. فهم الهدف: قياس أثر تغيّر عدد المتمهنين بـ <b>${_v51GrowthPct}%</b> على التسيير.</div>
+              <div>2. المتغيرات المرتبطة: طاقة الاستيعاب، التأطير البيداغوجي، الورشات، والميزانية.</div>
+              <div>3. استرجاع البيانات: ${st.insts.length} مؤسسة (مرجع تقديري ${sc.baseTrainees} متربص إذا كانت الطاقة غير مُدخلة كاملة).</div>
+              <div>4. الحسابات: Δ = ${sc.deltaTrainees} متربص • الأساتذة = ${sc.extraTeachers} • أثر ميزانية ≈ ${sc.budgetImpactPct}%.</div>
+              <div>5. المقارنة: نسبة الاستغلال تنتقل إلى <b>${sc.newFill}%</b>.</div>
+              <div>6. الاستنتاج: ${sc.newFill > 100 ? '⚠️ ستتجاوز الطاقة النظرية — يوصى بتفعيل التمهين أو فتح ملحقات/أفواج مسائية.' : '✅ الطاقة النظرية تغطي الزيادة، مع ضرورة متابعة التأطير ومواد الورشات.'}</div>
+            </div>
+          </div>`;
+      } else if (_v51Tab === 'learning') {
+        content = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-slate-900/85 border border-amber-400/40 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">🧬 كيف يتعلّم التطبيق ويتطور (بمراجعتك فقط — لا يغيّر شيئاً بلا إذنك)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="v51-rule-wrong" type="text" placeholder="العبارة القديمة (مثلا: سيدي المدير)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-[11px] text-white">
+                <input id="v51-rule-right" type="text" placeholder="التصحيح المعتمد (مثلا: خالد)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-[11px] text-white">
+              </div>
+              <input id="v51-rule-note" type="text" placeholder="ملاحظة / سبب القاعدة (اختياري)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-[11px] text-white">
+              <button type="button" onclick="v51AddLearnedRule()" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">اعرض للمراجعة واحفظ القاعدة</button>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/85 border border-sky-500/30 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-sky-300">🧪 جرّب القواعد المتعلَّمة على مراسلة</div>
+              <textarea id="v51-test-msg" rows="2" placeholder="اكتب مراسلة لتجربة تطبيق القواعد عليها…" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white"></textarea>
+              <button type="button" onclick="v51ApplyRulesToText()" class="px-3 py-1 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">تطبيق ومراجعة</button>
+              <div id="v51-test-out"></div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/85 border border-slate-700 p-3 space-y-1.5">
+              <div class="text-xs font-extrabold text-white">📜 سجل القواعد وتاريخ النسخ (${rules.length})</div>
+              ${rules.map(r => `
+                <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-2.5 py-2 text-[11px]">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-amber-200">«${_v46Esc(r.wrong)}» ← «${_v46Esc(r.right)}»</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200">v${r.version}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${_v46Esc(r.updatedAt)} ${r.note ? '• ' + _v46Esc(r.note) : ''} ${r.history && r.history.length ? '• نسخ سابقة: ' + r.history.length : ''}</div>
+                </div>`).join('') || '<div class="text-[11px] text-slate-400">ما كاين حتى قاعدة مضافة بعد.</div>'}
+            </div>
+          </div>`;
+      } else {
+        // Orchestra Diagram (exact mirror of Khaled's blueprint screenshots!)
+        content = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-gradient-to-b from-blue-950 via-slate-900 to-slate-900 border border-sky-400/50 p-3.5 text-center shadow-lg">
+              <div class="text-[11px] font-extrabold tracking-widest text-sky-300">ADMIN BRAIN</div>
+              <div class="text-base font-extrabold text-white mt-0.5">🧠 العقل المركزي</div>
+              <div class="text-[11px] text-sky-200/85 mt-0.5">يفهم الطلبات، يحلل، يخطط، ويوزّع المهام على 6 عقول متخصصة</div>
+              <button type="button" onclick="v51RunMasterReport()" class="mt-2.5 px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">⚡ حضّر لي وضعية شاملة لمؤسسات الولاية</button>
+            </div>
+
+            <div class="text-center text-sky-400 text-sm leading-none">↓</div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openAutonomousAgentHub==='function')openAutonomousAgentHub('brain');" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">🗄️ الذاكرة</div>
+                <div class="text-[10px] text-slate-400">الأرشيف (${st.memCount} سجل)</div>
+              </button>
+              <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openLegalEncyclopediaHub==='function')openLegalEncyclopediaHub('all');" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">⚖️ العقل القانوني</div>
+                <div class="text-[10px] text-slate-400">الورتلاني والجريدة (${lawCount})</div>
+              </button>
+              <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openNeuralMatrixHub==='function')openNeuralMatrixHub('matrix');" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">🧮 العقل الحسابي</div>
+                <div class="text-[10px] text-slate-400">الميزانية والأجور والمصفوفة</div>
+              </button>
+              <button type="button" onclick="v51SetTab('scenario')" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">📈 العقل التحليلي</div>
+                <div class="text-[10px] text-slate-400">الإحصاء والتنبؤ والسيناريو</div>
+              </button>
+              <button type="button" onclick="v51SetTab('learning')" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">📝 عقل المراسلات</div>
+                <div class="text-[10px] text-slate-400">الكتابة وقواعد الأسلوب (${rules.length})</div>
+              </button>
+              <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openAutonomousAgentHub==='function')openAutonomousAgentHub('persona');" class="rounded-2xl bg-slate-900 border border-sky-500/30 hover:border-amber-400/60 p-2.5 text-right transition">
+                <div class="text-xs font-extrabold text-white">🛡️ عقل الرقابة</div>
+                <div class="text-[10px] text-slate-400">الأخطاء (${st.overloaded.length} ضغط / ${st.missingData.length} نقص)</div>
+              </button>
+            </div>
+
+            <div class="text-center text-emerald-400 text-sm leading-none">↓</div>
+
+            <div class="rounded-2xl bg-emerald-950/60 border border-emerald-500/40 p-2.5 text-center">
+              <div class="text-xs font-extrabold text-emerald-300">محرك التنفيذ</div>
+              <div class="text-[10.5px] text-emerald-100/85">تقارير • مهام • تنبيهات • OCR • Excel • PDF • WhatsApp • Tasker</div>
+            </div>
+
+            <div class="text-center text-slate-500 text-sm leading-none">↓</div>
+
+            <div class="rounded-2xl bg-slate-900/90 border border-white/15 p-2.5 text-center">
+              <div class="text-xs font-extrabold text-white">قاعدة البيانات المركزية</div>
+              <div class="text-[10.5px] text-slate-400">كل معلومة تُحفظ مرة واحدة وتُستخدم في جميع الوحدات وفق الصلاحيات</div>
+            </div>
+
+            ${_v51LastReport ? `
+              <div class="rounded-2xl bg-slate-950 border border-amber-400/50 p-3 space-y-2">
+                <div class="flex items-center justify-between text-xs font-extrabold text-amber-300">
+                  <span>📄 الوضعية الشاملة الموحّدة (مع المصادر)</span>
+                  <span class="text-[10px] text-slate-400">${_v46Esc(_v51LastReport.ts)}</span>
+                </div>
+                <pre class="text-[11px] text-slate-100 leading-5 whitespace-pre-wrap font-sans max-h-64 overflow-y-auto">${_v46Esc(_v51LastReport.text)}</pre>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(_v51LastReport.text);if(typeof voiceEmpSay==='function')voiceEmpSay('تم نسخ الوضعية الشاملة يا خالد.',false);" class="px-3 py-1 rounded-lg bg-slate-800 text-white text-[10.5px] font-bold">📋 نسخ</button>
+                  <button type="button" onclick="v51ExportReportCsv()" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-[10.5px] font-bold">📊 تصدير CSV</button>
+                  <button type="button" onclick="if(typeof voiceEmpSay==='function')voiceEmpSay(_v51LastReport.text.slice(0,360),false);" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-[10.5px] font-bold">🔊 اقرأ بصوت</button>
+                  <button type="button" onclick="if(typeof v46RequestPermission==='function')v46RequestPermission({title:'مشاركة الوضعية الشاملة عبر واتساب',spoken:'مشاركة التقرير الشامل في واتساب',preview:_v51LastReport.text.slice(0,300),impact:'فتح واتساب بمحتوى التقرير',onConfirm:()=>window.open('https://wa.me/?text='+encodeURIComponent(_v51LastReport.text),'_blank')});" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10.5px] font-extrabold">💬 واتساب (باستئذانك)</button>
+                </div>
+              </div>` : ''}
+          </div>`;
+      }
+
+      modal.innerHTML = `
+        <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-slate-950 border border-sky-400/45 shadow-2xl overflow-hidden text-slate-100">
+          <div class="px-4 py-3 bg-gradient-to-l from-slate-900 via-blue-950/80 to-slate-900 border-b border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-amber-300">🧠 ADMIN INTELLIGENCE OS — العقل المركزي</div>
+              <div class="text-[10.5px] text-sky-200/85">توزيع ذكي على 6 عقول متخصصة • محاكي سيناريوهات • تعلّم ذاتي بمراجعتك</div>
+            </div>
+            <button type="button" onclick="closeAdminBrainOrchestrator()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="px-3 py-2 flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-slate-900/60">
+            <button type="button" onclick="v51SetTab('orchestra')" class="v46-organ-tab ${_v51Tab==='orchestra'?'active':''}">🧠 العقل المركزي (6 عقول)</button>
+            <button type="button" onclick="v51SetTab('scenario')" class="v46-organ-tab ${_v51Tab==='scenario'?'active':''}">📈 محاكي السيناريوهات</button>
+            <button type="button" onclick="v51SetTab('learning')" class="v46-organ-tab ${_v51Tab==='learning'?'active':''}">🧬 التعلّم وتاريخ النسخ</button>
+            <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openAutonomousAgentHub==='function')openAutonomousAgentHub('brain');" class="px-2.5 py-1.5 rounded-xl bg-violet-600/80 hover:bg-violet-500 text-white text-[10.5px] font-bold">🤖 الوكيل (4 أعضاء)</button>
+          </div>
+          <div class="p-3.5 overflow-y-auto flex-1">${content}</div>
+        </div>`;
+    }
+
+    // Hook into Voice Command Dock for master report, central brain, and what-if scenarios
+    const _origHandleV50 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (/وضعية شاملة|العقل المركزي|admin brain|العقول الستة/i.test(cmd)) {
+        v51RunMasterReport();
+        return;
+      }
+      const pctMatch = cmd.match(/(\d{1,2})\s*%/);
+      if (/إذا زاد|اذا زاد|سيناريو|توقع/.test(cmd)) {
+        _v51GrowthPct = pctMatch ? Math.min(60, Math.max(-20, parseInt(pctMatch[1], 10))) : 20;
+        const sc = v51ComputeScenario(_v51GrowthPct);
+        openAdminBrainOrchestrator('scenario');
+        if (typeof voiceEmpSay === 'function') {
+          voiceEmpSay(`خالد، حسبتلك السيناريو: إذا زاد عدد المتمهنين بـ ${_v51GrowthPct}% يولّي ${sc.newTrainees} متربص (نسبة ضغط ${sc.newFill}%) وتحتاج حوالي ${sc.extraTeachers} أستاذ إضافي وأثر الميزانية ≈ ${sc.budgetImpactPct}%.`, false);
+        }
+        return;
+      }
+      if (/تعلم|قاعدة أسلوبية|تاريخ النسخ/.test(cmd)) {
+        openAdminBrainOrchestrator('learning');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتلك قسم التعلّم الذاتي وتاريخ النسخ يا خالد.', false);
+        return;
+      }
+      return _origHandleV50(cmd);
+    };
+
+    // =========================================================================
+    // V52: COMPLETE ADMIN INTELLIGENCE OS GAPS
+    // 1) Local OpenSearch (Unified Cross-Store Search)
+    // 2) Relational Knowledge Graph (Institution <-> Staff <-> Laws <-> Memory)
+    // 3) Full Audit Trail & Security Log + Backup Export
+    // 4) Real Rule Rollback & Auto-Suggestion inside Permission Gate
+    // 5) Word (.doc) & Printable PDF Export for Master Report
+    // =========================================================================
+    const V52_AUDIT_KEY = 'voctech_v52_audit_log';
+    let _v52SelectedInstCode = '';
+    let _v52SearchQ = '';
+
+    function _v52LoadAudit() {
+      try {
+        const a = JSON.parse(localStorage.getItem(V52_AUDIT_KEY) || '[]');
+        return Array.isArray(a) ? a : [];
+      } catch (e) { return []; }
+    }
+    function _v52Audit(action, detail, level = 'info') {
+      try {
+        const a = _v52LoadAudit();
+        a.unshift({
+          ts: new Date().toLocaleString('ar-DZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          action: String(action || ''),
+          detail: String(detail || '').slice(0, 260),
+          level
+        });
+        localStorage.setItem(V52_AUDIT_KEY, JSON.stringify(a.slice(0, 250)));
+      } catch (e) {}
+    }
+
+    // Export Master Report as Word (.doc) RTL document
+    function v52ExportReportWord() {
+      if (!_v51LastReport) { v51RunMasterReport(); }
+      const txt = (_v51LastReport && _v51LastReport.text) ? _v51LastReport.text : '';
+      const docHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الوضعية الشاملة - تيارت</title>
+        <style>body{font-family:Arial,sans-serif;direction:rtl;text-align:right;line-height:1.8;padding:24px;color:#0f172a;}h1{color:#0369a1;border-bottom:2px solid #0ea5e9;padding-bottom:8px;}pre{font-family:Arial,sans-serif;white-space:pre-wrap;font-size:13pt;}</style></head>
+        <body><h1>مديرية التكوين والتعليم المهنيين — ولاية تيارت (14)</h1><pre>${_v46Esc(txt)}</pre></body></html>`;
+      const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tiaret_admin_report.doc';
+      a.click();
+      _v52Audit('تصدير Word', 'تم تصدير الوضعية الشاملة بصيغة Word (.doc)', 'ok');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، تم تنزيل التقرير الشامل بصيغة Word جاهزاً للتعديل والطباعة.', false);
+    }
+
+    // Printable A4 PDF view for Master Report
+    function v52PrintReportPdf() {
+      if (!_v51LastReport) { v51RunMasterReport(); }
+      const txt = (_v51LastReport && _v51LastReport.text) ? _v51LastReport.text : '';
+      const w = window.open('', '_blank', 'width=850,height=950');
+      if (!w) {
+        if (typeof v46ApologizeAndRecover === 'function') v46ApologizeAndRecover('فتح نافذة الطباعة PDF', new Error('المتصفح منع النافذة المنبثقة'));
+        return;
+      }
+      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير ولاية تيارت PDF</title>
+        <style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:28px;color:#111;line-height:1.9;}h2{margin:0 0 8px;color:#0f172a;border-bottom:2px solid #0284c7;padding-bottom:6px;}pre{font-family:inherit;white-space:pre-wrap;font-size:12pt;}@media print{button{display:none;}}</style></head>
+        <body><button onclick="window.print()" style="padding:8px 16px;background:#0284c7;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:16px;">🖨️ طباعة / حفظ PDF</button>
+        <h2>مديرية التكوين والتعليم المهنيين — ولاية تيارت (14)</h2><pre>${_v46Esc(txt)}</pre></body></html>`);
+      w.document.close();
+      _v52Audit('طباعة PDF', 'فتح نسخة الطباعة A4/PDF للتقرير الشامل', 'ok');
+    }
+
+    // Rollback a learned style rule to its previous version
+    function v52RollbackRule(ruleId) {
+      const rules = _v51LoadRules();
+      const r = rules.find(x => x.id === ruleId);
+      if (!r || !r.history || !r.history.length) return;
+      const prev = r.history.shift();
+      r.right = prev.right;
+      r.version = (r.version || 1) + 1;
+      r.updatedAt = new Date().toLocaleString('ar-DZ') + ' (استرجاع)';
+      _v51SaveRules(rules);
+      _v52Audit('استرجاع نسخة قاعدة', `${r.wrong} → ${r.right} (v${r.version})`, 'warn');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، تم استرجاع القاعدة إلى النسخة السابقة.', false);
+      v51RenderModal();
+    }
+
+    function v52DeleteRule(ruleId) {
+      const rules = _v51LoadRules();
+      const r = rules.find(x => x.id === ruleId);
+      if (!r) return;
+      v46RequestPermission({
+        title: `حذف القاعدة الأسلوبية: «${r.wrong}»`,
+        spoken: 'حذف قاعدة أسلوبية',
+        impact: 'سيتم حذفها من سجل التعلّم على هذا الجهاز',
+        onConfirm: () => {
+          _v51SaveRules(rules.filter(x => x.id !== ruleId));
+          _v52Audit('حذف قاعدة', r.wrong, 'warn');
+          v51RenderModal();
+        }
+      });
+    }
+
+    // Export full local OS backup (JSON: Memory + Rules + Custom Laws + Audit)
+    function v52ExportOsBackup() {
+      const pack = {
+        exportedAt: new Date().toISOString(),
+        app: 'ADMIN INTELLIGENCE OS V52 - Tiaret 14',
+        memory: (typeof _v46LoadMem === 'function') ? _v46LoadMem() : [],
+        learnedRules: _v51LoadRules(),
+        customLaws: (typeof _v47LoadCustomLaws === 'function') ? _v47LoadCustomLaws() : [],
+        auditLog: _v52LoadAudit()
+      };
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'admin_os_tiaret_backup_v52.json';
+      a.click();
+      _v52Audit('نسخة احتياطية', 'تصدير JSON كامل للذاكرة والقواعد والقوانين المضافة وسجل التدقيق', 'ok');
+      if (typeof voiceEmpSay === 'function') voiceEmpSay('خالد، تم حفظ نسخة احتياطية كاملة على جهازك بصيغة JSON.', false);
+    }
+
+    // Unified Local OpenSearch across ALL stores
+    function v52RunUnifiedSearch(query) {
+      _v52SearchQ = String(query || '').trim();
+      const q = _v52SearchQ.toLowerCase();
+      const out = document.getElementById('v52-search-results');
+      if (!out) return;
+      if (!q) {
+        out.innerHTML = `<div class="text-[11px] text-slate-400">اكتب كلمة وحدة (مثلاً: <b class="text-amber-300">تقاعد، مهدية، 09-93، خاصة، صفقات، ضغط</b>) نبحثلك في كل النظام دفعة وحدة.</div>`;
+        return;
+      }
+      const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [], staff: [] };
+      const instHits = st.insts.filter(i => [i.name, i.code, i.commune, i.type].join(' ').toLowerCase().includes(q)).slice(0, 6);
+      const staffHits = st.staff.filter(s => [s.lastName, s.firstName, s.name, s.grade, s.status, s.instName, s.instCode].join(' ').toLowerCase().includes(q)).slice(0, 6);
+      const lawHits = ((typeof _v47AllLaws === 'function') ? _v47AllLaws() : []).filter(l => [l.ref, l.title, l.desc, (l.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)).slice(0, 6);
+      const memHits = ((typeof _v46LoadMem === 'function') ? _v46LoadMem() : []).filter(m => [m.who, m.topic, m.text].join(' ').toLowerCase().includes(q)).slice(0, 5);
+      _v52Audit('بحث موحّد', _v52SearchQ, 'info');
+
+      out.innerHTML = `
+        <div class="space-y-2.5 text-[11px]">
+          <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2.5">
+            <div class="font-extrabold text-sky-300 mb-1">🏛️ المؤسسات (${instHits.length})</div>
+            ${instHits.map(i => `<div class="flex items-center justify-between py-1 border-b border-slate-800 last:border-0"><span>${_v46Esc(i.name)} <span class="text-slate-400">(${_v46Esc(i.code)})</span></span><button type="button" onclick="_v52SelectedInstCode='${_v46Esc(i.code)}';v51SetTab('relations');" class="px-2 py-0.5 rounded bg-sky-600 text-white text-[10px] font-bold">العلاقات</button></div>`).join('') || '<div class="text-slate-500">لا نتائج</div>'}
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-emerald-500/30 p-2.5">
+            <div class="font-extrabold text-emerald-300 mb-1">👥 الموظفون (${staffHits.length})</div>
+            ${staffHits.map(s => `<div class="py-1 border-b border-slate-800 last:border-0">${_v46Esc(s.name || ((s.lastName||'')+' '+(s.firstName||'')))} — <span class="text-slate-400">${_v46Esc(s.instName || s.instCode || '')} ${s.status ? '• '+_v46Esc(s.status):''}</span></div>`).join('') || '<div class="text-slate-500">لا نتائج (أو لم يتم استيراد ملفات Excel بعد)</div>'}
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-amber-400/30 p-2.5">
+            <div class="font-extrabold text-amber-300 mb-1">⚖️ القوانين والورتلاني والجريدة الرسمية (${lawHits.length})</div>
+            ${lawHits.map(l => `<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800 last:border-0"><span><b dir="ltr">${_v46Esc(l.ref)}</b> — ${_v46Esc(l.title)}</span><button type="button" onclick="closeAdminBrainOrchestrator();openLegalEncyclopediaHub('${_v46Esc(l.cat||'all')}','${_v46Esc(l.ref.split(' ')[0])}')" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold shrink-0">فتح</button></div>`).join('') || '<div class="text-slate-500">لا نتائج</div>'}
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-violet-500/30 p-2.5">
+            <div class="font-extrabold text-violet-300 mb-1">🗄️ الذاكرة وسجل الأحداث (${memHits.length})</div>
+            ${memHits.map(m => `<div class="py-1 border-b border-slate-800 last:border-0"><span class="text-slate-400">[${_v46Esc(m.dateLabel)}]</span> ${_v46Esc(m.text)}</div>`).join('') || '<div class="text-slate-500">لا نتائج</div>'}
+          </div>
+        </div>`;
+    }
+
+    // Wrap Draft Reminder so approved learned rules are auto-suggested before sending!
+    const _origDraftV46 = v46DraftReminder;
+    v46DraftReminder = function(inst, reason) {
+      const rules = _v51LoadRules();
+      const name = (inst && inst.name) ? inst.name : 'مدير المؤسسة';
+      let msg = `سلام عليكم السيد مدير ${name}،\nنتمنى تكونوا بخير. نرجو منكم التكرم ب${reason || 'موافاتنا بوضعية الحجم الساعي والتأطير البيداغوجي المحدّثة'} قبل نهاية الأسبوع حتى نضبطو الجدول الولائي.\nبارك الله فيكم.\nخالد — مديرية التكوين المهني تيارت`;
+      const applied = [];
+      rules.forEach(r => {
+        if (r.wrong && msg.includes(r.wrong)) {
+          msg = msg.split(r.wrong).join(r.right);
+          applied.push(`${r.wrong}←${r.right}`);
+        }
+      });
+      _v52Audit('تجهيز مراسلة', `تذكير لـ ${name}${applied.length ? ' (طُبّقت قواعد: '+applied.join('، ')+')' : ''}`, 'info');
+      v46RequestPermission({
+        title: `تجهيز رسالة واتساب إلى ${name}` + (applied.length ? ` [مع اقتراح ${applied.length} قاعدة متعلَّمة]` : ''),
+        spoken: `رسالة تذكير لـ ${name}`,
+        preview: msg,
+        impact: applied.length ? `تم اقتراح قواعدك (${applied.join('، ')}) للمراجعة قبل الإرسال.` : 'فتح واتساب لإرسال الرسالة يدوياً أو نسخها.',
+        onConfirm: () => {
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+          _v52Audit('اعتماد مراسلة', `تم فتح واتساب لإرسال تذكير إلى ${name}`, 'ok');
+          if (typeof _v46LogMem === 'function') _v46LogMem('خالد', 'رسالة تذكير', `جهّز تذكير لـ ${name}: ${reason || 'الحجم الساعي'}`, 'decision', inst ? inst.code : '');
+        }
+      });
+    };
+
+    // Build Relational Graph + Search + Audit panels and extend v51RenderModal cleanly
+    const _origV51Render = v51RenderModal;
+    v51RenderModal = function() {
+      _origV51Render();
+      const modal = document.getElementById('v51-brain-modal');
+      if (!modal) return;
+
+      // Inject 3 new crisp tabs into tab bar
+      const tabBar = modal.querySelector('.border-b.border-white\\/10.bg-slate-900\\/60');
+      if (tabBar && !tabBar.dataset.v52) {
+        tabBar.dataset.v52 = '1';
+        tabBar.insertAdjacentHTML('beforeend', `
+          <button type="button" onclick="v51SetTab('search')" class="v46-organ-tab ${_v51Tab==='search'?'active':''}">🔎 بحث موحّد</button>
+          <button type="button" onclick="v51SetTab('relations')" class="v46-organ-tab ${_v51Tab==='relations'?'active':''}">🔗 العلاقات</button>
+          <button type="button" onclick="v51SetTab('audit')" class="v46-organ-tab ${_v51Tab==='audit'?'active':''}">🛡️ سجل التدقيق</button>
+        `);
+      }
+
+      // Add Word & PDF export buttons next to Master Report buttons when visible
+      const csvBtn = modal.querySelector('button[onclick="v51ExportReportCsv()"]');
+      if (csvBtn && !csvBtn.dataset.v52) {
+        csvBtn.dataset.v52 = '1';
+        csvBtn.insertAdjacentHTML('afterend', `
+          <button type="button" onclick="v52ExportReportWord()" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[10.5px] font-bold">📝 Word</button>
+          <button type="button" onclick="v52PrintReportPdf()" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-[10.5px] font-bold">🖨️ PDF</button>
+        `);
+      }
+
+      // Add Rollback & Delete buttons inside learning tab rule cards
+      if (_v51Tab === 'learning') {
+        const rules = _v51LoadRules();
+        const ruleBlocks = modal.querySelectorAll('.rounded-xl.bg-slate-950\\/80.border.border-slate-800');
+        ruleBlocks.forEach((blk, idx) => {
+          const r = rules[idx];
+          if (!r || blk.dataset.v52) return;
+          blk.dataset.v52 = '1';
+          blk.insertAdjacentHTML('beforeend', `
+            <div class="flex gap-1.5 mt-1.5">
+              ${r.history && r.history.length ? `<button type="button" onclick="v52RollbackRule('${_v46Esc(r.id)}')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold">↩️ استرجاع النسخة السابقة</button>` : ''}
+              <button type="button" onclick="v52DeleteRule('${_v46Esc(r.id)}')" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">🗑️ حذف</button>
+            </div>`);
+        });
+      }
+
+      // Replace body for new V52 tabs
+      const bodyArea = modal.querySelector('.p-3\\.5.overflow-y-auto.flex-1');
+      if (!bodyArea) return;
+
+      if (_v51Tab === 'search') {
+        bodyArea.innerHTML = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-slate-900/90 border border-sky-400/40 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">🔎 بحث شامل موحّد (بديل محلي لـ OpenSearch)</div>
+              <input id="v52-search-inp" type="text" value="${_v46Esc(_v52SearchQ)}" oninput="v52RunUnifiedSearch(this.value)" placeholder="ابحث في المؤسسات + الموظفين + القوانين + الذاكرة دفعة واحدة…" class="w-full rounded-xl bg-slate-950 border border-sky-400/40 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <div id="v52-search-results"></div>
+          </div>`;
+        v52RunUnifiedSearch(_v52SearchQ);
+      } else if (_v51Tab === 'relations') {
+        const st = (typeof _v46GetLiveStats === 'function') ? _v46GetLiveStats() : { insts: [], staff: [] };
+        const sel = st.insts.find(i => String(i.code) === String(_v52SelectedInstCode)) || st.insts[0];
+        if (sel) _v52SelectedInstCode = sel.code;
+        const linkedStaff = sel ? st.staff.filter(s => String(s.instCode||s.institutionCode||'') === String(sel.code)) : [];
+        const linkedLaws = sel ? ((typeof _v47AllLaws === 'function') ? _v47AllLaws() : []).filter(l => {
+          if (sel.type === 'خاصة') return /18-162|08-07|16-282/.test(l.ref);
+          return /08-07|09-93|29 جانفي|23-07|23-12|14-140/.test(l.ref);
+        }) : [];
+        const linkedMem = sel ? ((typeof _v46LoadMem === 'function') ? _v46LoadMem() : []).filter(m => String(m.instCode||'') === String(sel.code) || (m.text && sel.name && m.text.includes(sel.name))) : [];
+        const fill = (sel && Number(sel.capTheory) > 0) ? Math.round((Number(sel.capCurrent)||0)/Number(sel.capTheory)*100) : null;
+
+        bodyArea.innerHTML = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-slate-900/90 border border-sky-400/40 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">🔗 شبكة العلاقات (مؤسسة ↔ موظفون ↔ قوانين ↔ ذاكرة)</div>
+              <select onchange="_v52SelectedInstCode=this.value;v51RenderModal();" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+                ${st.insts.map(i => `<option value="${_v46Esc(i.code)}" ${sel && i.code===sel.code?'selected':''}>${_v46Esc(i.name)} (${_v46Esc(i.code)} • ${_v46Esc(i.type||'')})</option>`).join('')}
+              </select>
+            </div>
+            ${sel ? `
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-slate-400 text-[10px]">الموظفون</div><div class="text-base font-extrabold text-emerald-300">${linkedStaff.length}</div></div>
+                <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-slate-400 text-[10px]">نسبة الضغط</div><div class="text-base font-extrabold ${fill>100?'text-rose-400':'text-sky-300'}">${fill!==null?fill+'%':'—'}</div></div>
+                <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-slate-400 text-[10px]">القوانين المرتبطة</div><div class="text-base font-extrabold text-amber-300">${linkedLaws.length}</div></div>
+                <div class="rounded-xl bg-slate-900 border border-sky-500/30 p-2"><div class="text-slate-400 text-[10px]">سجلات الذاكرة</div><div class="text-base font-extrabold text-violet-300">${linkedMem.length}</div></div>
+              </div>
+              <div class="rounded-2xl bg-slate-900 border border-amber-400/35 p-3 space-y-1.5 text-[11px]">
+                <div class="font-extrabold text-amber-300">⚖️ النصوص القانونية الحاكمة لهذه المؤسسة</div>
+                ${linkedLaws.map(l => `<div class="py-1 border-b border-slate-800 last:border-0"><b dir="ltr">${_v46Esc(l.ref)}</b> — ${_v46Esc(l.title)}</div>`).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="v46DraftReminder({name:'${_v46Esc(sel.name)}',code:'${_v46Esc(sel.code)}'},'متابعة الوضعية الإدارية والبيداغوجية')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">💬 رسالة واتساب</button>
+                <button type="button" onclick="closeAdminBrainOrchestrator();if(typeof openSovereignOrgControl==='function')openSovereignOrgControl('${_v46Esc(sel.code)}');" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[11px]">🏛️ الهيكل التنظيمي</button>
+              </div>` : ''}
+          </div>`;
+      } else if (_v51Tab === 'audit') {
+        const logs = _v52LoadAudit();
+        bodyArea.innerHTML = `
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-slate-900/90 border border-emerald-500/40 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-emerald-300">🛡️ سجل التدقيق والأمان والنسخ الاحتياطي</div>
+                <div class="text-[10.5px] text-slate-400">كل قرار، استئذان، تصدير، تعديل، أو استرجاع نسخة مسجّل بوقته (${logs.length} عملية).</div>
+              </div>
+              <button type="button" onclick="v52ExportOsBackup()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">🔐 نسخة احتياطية JSON</button>
+            </div>
+            <div class="space-y-1.5 max-h-80 overflow-y-auto">
+              ${logs.map(l => `
+                <div class="rounded-xl bg-slate-900 border ${l.level==='warn'?'border-amber-400/40':l.level==='ok'?'border-emerald-500/35':'border-slate-800'} px-3 py-2 text-[11px]">
+                  <div class="flex items-center justify-between font-bold">
+                    <span class="${l.level==='warn'?'text-amber-300':l.level==='ok'?'text-emerald-300':'text-sky-300'}">${_v46Esc(l.action)}</span>
+                    <span class="text-[10px] text-slate-500">${_v46Esc(l.ts)}</span>
+                  </div>
+                  <div class="text-slate-300 mt-0.5">${_v46Esc(l.detail)}</div>
+                </div>`).join('') || '<div class="text-[11px] text-slate-400 p-2">لا توجد عمليات مسجّلة بعد.</div>'}
+            </div>
+          </div>`;
+      }
+    };
+
+    // =========================================================================
+    // V53: CLEAN ARABIC (الفصحى) + IN-PLACE DIRECT LEGAL/ARTICLE VOICE READER
+    // Reads laws, decrees, articles & paragraphs aloud WITHOUT redirecting away!
+    // =========================================================================
+    function v53ShowInlineReader(title, bodyText, refUrl) {
+      let card = document.getElementById('v53-inline-law-reader');
+      if (!card) {
+        card = document.createElement('div');
+        card.id = 'v53-inline-law-reader';
+        card.setAttribute('dir', 'rtl');
+        card.className = 'fixed bottom-28 left-3 right-3 sm:left-auto sm:right-4 sm:w-[420px] z-[9995] rounded-2xl bg-slate-950/95 border border-amber-400/60 shadow-2xl p-3.5 text-slate-100 backdrop-blur-md';
+        document.body.appendChild(card);
+      }
+      card.classList.remove('hidden');
+      const safeBody = _v46Esc(bodyText || '');
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <div class="text-xs font-extrabold text-amber-300 leading-5">📖 ${_v46Esc(title || 'قراءة مباشرة')}</div>
+          <button type="button" onclick="if(window.speechSynthesis)speechSynthesis.cancel();document.getElementById('v53-inline-law-reader').classList.add('hidden');" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-white/10">✕</button>
+        </div>
+        <div class="text-[12px] text-slate-100 leading-6 max-h-48 overflow-y-auto whitespace-pre-wrap mb-2.5">${safeBody}</div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="if(typeof voiceEmpSay==='function')voiceEmpSay(${JSON.stringify(String(bodyText||'').slice(0,900))},false);" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10.5px] font-bold">🔊 إعادة القراءة</button>
+          <button type="button" onclick="if(window.speechSynthesis)speechSynthesis.cancel();" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[10.5px] font-bold">⏹ إيقاف</button>
+          <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(String(title||'') + '\n' + String(bodyText||''))});" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-[10.5px] font-bold">📋 نسخ</button>
+          ${refUrl ? `<a href="${_v46Esc(refUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold">🔗 المصدر (اختياري)</a>` : ''}
+        </div>`;
+    }
+
+    const _origHandleV52 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+
+      // Detect direct request to READ a law, decree, article, or paragraph in-place (NO redirect!)
+      const asksDirectLawRead = /(اعطني|أعطني|اقرأ|اقرالي|هات|ما هو|ما هي|نص|فقرة|مادة|المادة|الفقرة|قانون|مرسوم|أمر رقم|قرار رقم|تعليمة)/i.test(cmd);
+      const hasNumOrArticle = /(\d+\s*[-/]\s*\d+|مادة\s*\d+|فقرة\s*\d+|قانون\s*\d+|مرسوم\s*\d+)/i.test(cmd);
+
+      if (asksDirectLawRead && hasNumOrArticle) {
+        // 1) Try local corpus first
+        const laws = (typeof _v47AllLaws === 'function') ? _v47AllLaws() : [];
+        const refMatch = cmd.match(/\b(\d{1,3}\s*[-/]\s*\d{1,3})\b/);
+        const wantsArticleOrPara = /(مادة|فقرة)/i.test(cmd);
+        let localHit = null;
+        if (refMatch) {
+          const norm = refMatch[1].replace(/\s+/g, '');
+          localHit = laws.find(l => String(l.ref || '').replace(/\s+/g, '').includes(norm));
+        } else {
+          const ranked = laws
+            .map(l => ({ l, s: (typeof v50ScoreLawMatch === 'function') ? v50ScoreLawMatch(l, cmd) : 0 }))
+            .filter(x => x.s >= 4)
+            .sort((a, b) => b.s - a.s);
+          if (ranked.length) localHit = ranked[0].l;
+        }
+
+        // 2) If local Gemini key is present and user asked for specific article/paragraph OR law isn't stored locally -> answer directly in-place in الفصحى!
+        const localKey = (typeof localStorage !== 'undefined' && (localStorage.getItem('voctech_gemini_key') || localStorage.getItem('gemini_api_key'))) || '';
+        if (localKey && /[^\s]/.test(localKey) && (wantsArticleOrPara || !localHit)) {
+          try {
+            const sys = `أنت مستشار قانوني جزائري ذكي تخاطب خالد باللغة العربية الفصحى الواضحة والبسيطة (تجنب الدارجة تماماً).
+أعط خالد النص أو الشرح الدقيق لما طلبه من القانون أو المادة أو الفقرة ليُقرأ له صوتياً مباشرة.
+قاعدة صارمة: لا تخترع نص مادة أو فقرة غير متأكد منها؛ إذا لم يكن النص الحرفي مضموناً لديك، فصرّح بذلك بوضوح واشرح المضمون العام بدقة.`;
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nطلب خالد: ' + cmd }] }] })
+            });
+            const data = await resp.json();
+            const reply = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || '';
+            if (reply.trim()) {
+              const clean = reply.replace(/[*#]/g, '').trim();
+              v53ShowInlineReader('قراءة مباشرة: ' + cmd, clean, localHit ? localHit.url : 'https://www.joradp.dz/HARM/Index.htm');
+              if (typeof voiceEmpSay === 'function') voiceEmpSay(clean.slice(0, 750), false);
+              if (typeof _v46LogMem === 'function') _v46LogMem('القارئ القانوني', cmd, clean.slice(0, 240), 'note');
+              return;
+            }
+          } catch (e) {}
+        }
+
+        // 3) Offline direct read (NO screen redirect!)
+        if (localHit) {
+          const text = wantsArticleOrPara
+            ? `خالد، النص الحرفي الكامل لهذه المادة أو الفقرة المحددة غير مخزّن حالياً بدون اتصال، ولكن هذا هو الملخص الرسمي المدمج لـ ${localHit.type} رقم ${localHit.ref} المؤرخ في ${localHit.date}: ${localHit.title}. ${localHit.desc}`
+            : `خالد، إليك ملخص ${localHit.type} رقم ${localHit.ref} المؤرخ في ${localHit.date}: ${localHit.title}. ${localHit.desc}`;
+          v53ShowInlineReader(`${localHit.type} ${localHit.ref} (${localHit.date})`, text, localHit.url);
+          if (typeof voiceEmpSay === 'function') voiceEmpSay(text, false);
+          if (typeof _v46LogMem === 'function') _v46LogMem('القارئ القانوني', localHit.ref, cmd, 'note');
+          return;
+        }
+
+        // 4) Not found offline — honest apology in الفصحى, NO fake article, NO forced screen redirect!
+        const missingMsg = `عذراً خالد، النص الحرفي لـ «${cmd}» غير مخزّن محلياً على جهازك حالياً. يمكنك تفعيل مفتاح Gemini المحلي لقراءته مباشرة، أو فتح الجريدة الرسمية من الزر الاختياري في هذه البطاقة.`;
+        v53ShowInlineReader('النص غير متوفر محلياً', missingMsg, 'https://www.joradp.dz/HARM/Index.htm');
+        if (typeof voiceEmpSay === 'function') voiceEmpSay(missingMsg, false);
+        return;
+      }
+
+      return _origHandleV52(cmd);
+    };
+
+    // =========================================================================
+    // V54: PRIVATE FULL-TEXT LEGAL DATABASE (IndexedDB + PDF Text Extractor
+    //      + Exact Article/Paragraph Search & Direct Voice Reading)
+    // =========================================================================
+    const V54_DB_NAME = 'voctech_private_legal_db';
+    const V54_STORE = 'legal_docs';
+    let _v54DocsCache = [];
+
+    function _v54OpenDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('المتصفح لا يدعم IndexedDB'));
+        const req = indexedDB.open(V54_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(V54_STORE)) {
+            db.createObjectStore(V54_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function v54LoadAllPrivateDocs() {
+      try {
+        const db = await _v54OpenDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(V54_STORE, 'readonly');
+          const req = tx.objectStore(V54_STORE).getAll();
+          req.onsuccess = () => {
+            _v54DocsCache = Array.isArray(req.result) ? req.result : [];
+            resolve(_v54DocsCache);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return _v54DocsCache || []; }
+    }
+
+    async function v54SavePrivateDoc(doc) {
+      const db = await _v54OpenDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(V54_STORE, 'readwrite');
+        tx.objectStore(V54_STORE).put(doc);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      await v54LoadAllPrivateDocs();
+    }
+
+    async function v54DeletePrivateDoc(id) {
+      const db = await _v54OpenDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(V54_STORE, 'readwrite');
+        tx.objectStore(V54_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      await v54LoadAllPrivateDocs();
+    }
+
+    // Split raw legal text into searchable numbered articles (المادة X / Art. X)
+    function v54SplitIntoArticles(fullText) {
+      const txt = String(fullText || '').replace(/\r/g, '');
+      const re = /(?:^|\n)\s*((?:المادة|المادّة|مادة|Art(?:icle)?\.?)\s*\d+[^\n:]*)/gi;
+      const matches = [...txt.matchAll(re)];
+      if (!matches.length) return [];
+      const articles = [];
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i].index;
+        const end = (i + 1 < matches.length) ? matches[i + 1].index : txt.length;
+        const heading = matches[i][1].trim();
+        const numMatch = heading.match(/\d+/);
+        const num = numMatch ? numMatch[0] : String(i + 1);
+        const body = txt.slice(start, end).trim();
+        articles.push({ num, heading, body });
+      }
+      return articles;
+    }
+
+    // Lazy-load pdf.js ONLY when user uploads a PDF file
+    async function _v54EnsurePdfJs() {
+      if (window.pdfjsLib) return window.pdfjsLib;
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('تعذّر تحميل قارئ PDF (تحقق من الاتصال بالإنترنت لأول مرة فقط)'));
+        document.head.appendChild(s);
+      });
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return window.pdfjsLib;
+    }
+
+    async function v54ImportFilesToPrivateDb(input) {
+      const files = input && input.files ? Array.from(input.files) : [];
+      if (!files.length) return;
+      const status = document.getElementById('v54-db-status');
+      if (status) status.textContent = `⏳ جاري استخراج وحفظ ${files.length} ملف في قاعدة معلوماتك الخاصة…`;
+      let added = 0;
+      for (const file of files) {
+        try {
+          let text = '';
+          const lower = file.name.toLowerCase();
+          if (lower.endsWith('.json')) {
+            const parsed = JSON.parse(await file.text());
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            for (const item of arr) {
+              if (item && item.fullText) {
+                await v54SavePrivateDoc({
+                  id: item.id || ('law_' + Date.now() + '_' + Math.random().toString(36).slice(2,7)),
+                  ref: String(item.ref || file.name.replace(/\.[^.]+$/, '')),
+                  title: String(item.title || file.name),
+                  fullText: String(item.fullText),
+                  articles: Array.isArray(item.articles) && item.articles.length ? item.articles : v54SplitIntoArticles(item.fullText),
+                  savedAt: new Date().toLocaleDateString('ar-DZ')
+                });
+                added++;
+              }
+            }
+            continue;
+          } else if (lower.endsWith('.pdf')) {
+            const pdfjs = await _v54EnsurePdfJs();
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjs.getDocument({ data: buf }).promise;
+            const pages = [];
+            for (let p = 1; p <= Math.min(pdf.numPages, 120); p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              pages.push(tc.items.map(it => it.str).join(' '));
+            }
+            text = pages.join('\n');
+          } else {
+            text = await file.text();
+          }
+          if (text.trim().length > 10) {
+            const refGuess = (text.match(/\b\d{2}\s*[-/]\s*\d{2,3}\b/) || [file.name.replace(/\.[^.]+$/, '')])[0].replace(/\s+/g, '');
+            const articles = v54SplitIntoArticles(text);
+            await v54SavePrivateDoc({
+              id: 'law_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              ref: refGuess,
+              title: file.name.replace(/\.[^.]+$/, ''),
+              fullText: text,
+              articles,
+              savedAt: new Date().toLocaleDateString('ar-DZ')
+            });
+            added++;
+          }
+        } catch (err) {
+          if (status) status.textContent = `⚠️ تعذّر قراءة ${file.name}: ${err.message || err}`;
+        }
+      }
+      if (status) status.textContent = `✅ تم حفظ ${added} وثيقة في قاعدة معلوماتك الخاصة (IndexedDB). أصبحت مقروءة صوتياً بدون إنترنت!`;
+      if (typeof voiceEmpSay === 'function') voiceEmpSay(`خالد، تم حفظ ${added} وثيقة داخل قاعدة معلوماتك الخاصة، ويمكنني قراءة موادها وفقراتها الآن مباشرة بدون إنترنت.`, false);
+      v54RenderPrivateDbModal();
+    }
+
+    async function v54SavePastedFullLaw() {
+      const ref = (document.getElementById('v54-paste-ref')?.value || '').trim();
+      const title = (document.getElementById('v54-paste-title')?.value || '').trim();
+      const fullText = (document.getElementById('v54-paste-text')?.value || '').trim();
+      if (!fullText) return;
+      const articles = v54SplitIntoArticles(fullText);
+      await v54SavePrivateDoc({
+        id: 'law_' + Date.now(),
+        ref: ref || (fullText.match(/\b\d{2}\s*[-/]\s*\d{2,3}\b/) || ['نص محفوظ'])[0],
+        title: title || fullText.split('\n')[0].slice(0, 80),
+        fullText,
+        articles,
+        savedAt: new Date().toLocaleDateString('ar-DZ')
+      });
+      if (typeof voiceEmpSay === 'function') voiceEmpSay(`خالد، تم حفظ النص الكامل (${articles.length} مادة) في قاعدة معلوماتك الخاصة.`, false);
+      v54RenderPrivateDbModal();
+    }
+
+    function v54ExportPrivateDbJson() {
+      const blob = new Blob([JSON.stringify(_v54DocsCache || [], null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'khaled_private_legal_db.json';
+      a.click();
+    }
+
+    async function openPrivateLegalDbModal() {
+      await v54LoadAllPrivateDocs();
+      let m = document.getElementById('v54-private-db-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v54-private-db-modal';
+        m.setAttribute('dir', 'rtl');
+        m.className = 'fixed inset-0 z-[9996] bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-2 sm:p-4';
+        document.body.appendChild(m);
+      }
+      m.classList.remove('hidden');
+      v54RenderPrivateDbModal();
+    }
+
+    function v54RenderPrivateDbModal() {
+      const m = document.getElementById('v54-private-db-modal');
+      if (!m) return;
+      const docs = _v54DocsCache || [];
+      const totalArticles = docs.reduce((s, d) => s + ((d.articles || []).length), 0);
+      m.innerHTML = `
+        <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-slate-950 border border-emerald-400/50 shadow-2xl overflow-hidden text-slate-100">
+          <div class="px-4 py-3 bg-gradient-to-l from-slate-900 via-emerald-950/70 to-slate-900 border-b border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-emerald-300">🗄️ قاعدة معلوماتي القانونية الخاصة (IndexedDB)</div>
+              <div class="text-[10.5px] text-slate-300">تخزّن النصوص الكاملة للقوانين والمناشير والجرائد الرسمية داخل جهازك لتُقرأ صوتياً بالمادة والفقرة دون روابط خارجية.</div>
+            </div>
+            <button type="button" onclick="document.getElementById('v54-private-db-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="p-3.5 overflow-y-auto flex-1 space-y-3">
+            <div class="rounded-2xl bg-slate-900 border border-sky-500/30 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-sky-300">📥 استيراد ملفات PDF أو TXT أو JSON (عدة ملفات دفعة واحدة)</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                  📂 اختر ملفات القوانين (PDF / TXT / JSON)
+                  <input type="file" multiple accept=".pdf,.txt,.md,.json" class="hidden" onchange="v54ImportFilesToPrivateDb(this)">
+                </label>
+                ${docs.length ? `<button type="button" onclick="v54ExportPrivateDbJson()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold">💾 تصدير القاعدة (JSON)</button>` : ''}
+              </div>
+              <div id="v54-db-status" class="text-[11px] text-amber-200">المحفوظ حالياً: <b>${docs.length}</b> وثيقة كاملة • <b>${totalArticles}</b> مادة مفهرسة صوتياً.</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900 border border-amber-400/35 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">📝 أو الصق النص الكامل لقانون / منشور مباشرة</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="v54-paste-ref" type="text" placeholder="رقم القانون (مثال: 08-07 أو 80)" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+                <input id="v54-paste-title" type="text" placeholder="العنوان المختصر" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white">
+              </div>
+              <textarea id="v54-paste-text" rows="4" placeholder="الصق نص القانون ومواده هنا (المادة 1... المادة 2...) ليُفهرس تلقائياً…" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white"></textarea>
+              <button type="button" onclick="v54SavePastedFullLaw()" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs">حفظ في قاعدتي الخاصة</button>
+            </div>
+
+            <div class="space-y-1.5">
+              ${docs.map(d => `
+                <div class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="min-w-0">
+                    <div class="font-bold text-white"><span class="text-amber-300" dir="ltr">${_v46Esc(d.ref)}</span> — ${_v46Esc(d.title)}</div>
+                    <div class="text-[10px] text-slate-400">${(d.articles||[]).length} مادة مفهرسة • ${Math.round((d.fullText||'').length/1024*10)/10} KB • ${_v46Esc(d.savedAt||'')}</div>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" onclick="v53ShowInlineReader('${_v46Esc(d.ref)} — ${_v46Esc(d.title)}', ${JSON.stringify((d.fullText||'').slice(0,1800))}, '');if(typeof voiceEmpSay==='function')voiceEmpSay(${JSON.stringify((d.fullText||'').slice(0,550))},false);" class="px-2 py-1 rounded bg-sky-600 text-white text-[10px] font-bold">🔊 اقرأ</button>
+                    <button type="button" onclick="v54DeletePrivateDoc('${_v46Esc(d.id)}').then(v54RenderPrivateDbModal)" class="px-2 py-1 rounded bg-rose-600/30 text-rose-300 text-[10px] font-bold">✕</button>
+                  </div>
+                </div>`).join('') || '<div class="text-[11px] text-slate-400 text-center py-3">القاعدة الخاصة فارغة بعد. ارفع ملف PDF أو الصق نص أي قانون لتقرأه صوتياً بالمادة والفقرة.</div>'}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Search Private IndexedDB Docs FIRST for exact Law / Article / Paragraph!
+    async function v54FindInPrivateDb(cmd) {
+      const docs = await v54LoadAllPrivateDocs();
+      if (!docs.length) return null;
+      const refMatch = cmd.match(/\b(\d{1,3}\s*[-/]\s*\d{1,3}|\d{1,3})\b/);
+      const artMatch = cmd.match(/(?:المادة|المادّة|مادة|article|art\.?)\s*(\d{1,4})/i);
+      const paraMatch = cmd.match(/(?:الفقرة|فقرة)\s*(\d{1,2})/i);
+
+      let docHit = null;
+      if (refMatch) {
+        const key = refMatch[1].replace(/\s+/g, '');
+        docHit = docs.find(d => String(d.ref || '').replace(/\s+/g, '').includes(key) || String(d.title || '').includes(key));
+      }
+      if (!docHit) {
+        docHit = docs.find(d => d.title && cmd.toLowerCase().includes(d.title.toLowerCase().slice(0, 12)));
+      }
+      if (!docHit) return null;
+
+      if (artMatch && Array.isArray(docHit.articles) && docHit.articles.length) {
+        const art = docHit.articles.find(a => String(a.num) === String(artMatch[1]));
+        if (art) {
+          let body = art.body;
+          if (paraMatch) {
+            const paras = body.split(/\n+/).filter(p => p.trim().length > 3);
+            const pIdx = parseInt(paraMatch[1], 10);
+            if (paras[pIdx]) body = paras[pIdx];
+          }
+          return { title: `${docHit.ref} — ${art.heading}`, text: body };
+        }
+      }
+      if (paraMatch) {
+        const paras = String(docHit.fullText || '').split(/\n+/).filter(p => p.trim().length > 5);
+        const pIdx = Math.max(0, parseInt(paraMatch[1], 10) - 1);
+        if (paras[pIdx]) {
+          return { title: `${docHit.ref} — الفقرة ${paraMatch[1]}`, text: paras[pIdx] };
+        }
+      }
+      return { title: `${docHit.ref} — ${docHit.title}`, text: String(docHit.fullText || '').slice(0, 1500) };
+    }
+
+    // Boot cache silently
+    setTimeout(() => { v54LoadAllPrivateDocs(); }, 1200);
+
+    // Add 1-tap button inside V47 Legal Encyclopedia header bar
+    const _origV47RenderV54 = v47RenderLegalHub;
+    v47RenderLegalHub = function() {
+      _origV47RenderV54();
+      const modal = document.getElementById('v47-legal-modal');
+      if (!modal) return;
+      const bar = modal.querySelector('.flex.flex-wrap.items-center.gap-1\\.5');
+      if (bar && !bar.dataset.v54) {
+        bar.dataset.v54 = '1';
+        bar.insertAdjacentHTML('beforeend', `<button type="button" onclick="openPrivateLegalDbModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-extrabold">🗄️ قاعدتي الخاصة (PDF/كامل)</button>`);
+      }
+    };
+
+    // Upgrade voice command handler to read from Khaled's PRIVATE IndexedDB FIRST!
+    const _origHandleV53 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+      if (/قاعدتي الخاصة|حمل القوانين|ارفع قانون|استورد قانون|مكتبتي القانونية/.test(cmd)) {
+        openPrivateLegalDbModal();
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتلك قاعدة معلوماتك القانونية الخاصة يا خالد، يمكنك رفع ملفات PDF أو لصق نصوص القوانين ليتم حفظها وقراءتها بالمادة والفقرة.', false);
+        return;
+      }
+      const asksLaw = /(اعطني|أعطني|اقرأ|اقرالي|نص|فقرة|مادة|المادة|الفقرة|قانون|مرسوم|أمر رقم|قرار|تعليمة)/i.test(cmd);
+      if (asksLaw) {
+        const hit = await v54FindInPrivateDb(cmd);
+        if (hit) {
+          v53ShowInlineReader('من قاعدتك الخاصة: ' + hit.title, hit.text, '');
+          if (typeof voiceEmpSay === 'function') voiceEmpSay(hit.text.slice(0, 850), false);
+          return;
+        }
+      }
+      return _origHandleV53(cmd);
+    };
+
+    // =========================================================================
+    // V55: AUTOMATIC SELF-DOWNLOADER FROM ./laws_db.json (GitHub Actions Sync)
+    // Automatically populates Khaled's private IndexedDB without manual uploads!
+    // =========================================================================
+    async function v55AutoSyncLawsFromRepo(silent) {
+      const status = document.getElementById('v54-db-status');
+      try {
+        const resp = await fetch('./laws_db.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) {
+          if (!silent && status) status.textContent = '⏳ ملف المزامنة التلقائية (laws_db.json) غير مفعّل بعد على GitHub Actions. شغّل مهمة "Fetch Official Gazettes" في تبويب Actions مرة واحدة.';
+          return 0;
+        }
+        const data = await resp.json();
+        const docs = Array.isArray(data) ? data : (Array.isArray(data.docs) ? data.docs : []);
+        if (!docs.length) {
+          if (!silent && status) status.textContent = 'ℹ️ ملف laws_db.json فارغ حالياً.';
+          return 0;
+        }
+        let synced = 0;
+        for (const item of docs) {
+          if (!item || !item.fullText) continue;
+          await v54SavePrivateDoc({
+            id: item.id || ('auto_' + (item.ref || synced)),
+            ref: String(item.ref || 'جريدة رسمية'),
+            title: String(item.title || item.ref || 'وثيقة رسمية'),
+            fullText: String(item.fullText),
+            articles: Array.isArray(item.articles) && item.articles.length ? item.articles : v54SplitIntoArticles(item.fullText),
+            savedAt: item.savedAt || new Date().toLocaleDateString('ar-DZ'),
+            autoSynced: true
+          });
+          synced++;
+        }
+        if (status) status.textContent = `✅ تمت المزامنة الذاتية بنجاح: ${synced} قانون/جريدة رسمية جاهزة للقراءة الصوتية بالمادة والفقرة.`;
+        if (!silent && typeof voiceEmpSay === 'function') {
+          voiceEmpSay(`خالد، تم تحميل ومزامنة ${synced} نصاً رسمياً ذاتياً داخل قاعدة معلوماتك الخاصة.`, false);
+        }
+        if (!silent && typeof v54RenderPrivateDbModal === 'function' && document.getElementById('v54-private-db-modal') && !document.getElementById('v54-private-db-modal').classList.contains('hidden')) {
+          v54RenderPrivateDbModal();
+        }
+        return synced;
+      } catch (err) {
+        if (!silent && status) status.textContent = '⚠️ تعذّرت المزامنة التلقائية حالياً (تحقق من الاتصال بالإنترنت أو من تفعيل GitHub Actions).';
+        return 0;
+      }
+    }
+
+    // Add 1-tap auto-sync button inside Private Legal DB modal
+    const _origV54RenderModal = v54RenderPrivateDbModal;
+    v54RenderPrivateDbModal = function() {
+      _origV54RenderModal();
+      const m = document.getElementById('v54-private-db-modal');
+      if (!m) return;
+      const btnRow = m.querySelector('.flex.flex-wrap.items-center.gap-2');
+      if (btnRow && !btnRow.dataset.v55) {
+        btnRow.dataset.v55 = '1';
+        btnRow.insertAdjacentHTML('afterbegin', `<button type="button" onclick="v55AutoSyncLawsFromRepo(false)" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs">🔄 مزامنة ذاتية الآن</button>`);
+      }
+    };
+
+    // Silently auto-sync on app boot (only downloads new ./laws_db.json if published)
+    setTimeout(() => { v55AutoSyncLawsFromRepo(true); }, 2800);
 
   </script>
 
@@ -11366,7 +12513,7 @@ ${digest}`;
             <button type="button" onclick="hideVoiceEmpDockTemporarily()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">✕</button>
           </div>
         </div>
-        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">سلام خالد، واش راك غاية؟ عبز الميكرو وقولي واش نخدمو…</div>
+        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 mt-0.5 line-clamp-2">مرحباً خالد، اضغط الميكروفون أو اكتب طلبك، وسأجيبك وأقرأه لك مباشرة…</div>
         <div class="flex items-center gap-1 mt-1.5">
           <input id="voice-emp-cmd-inp" type="text" placeholder="أو اكتب أي أمر ينفذه فوراً…" class="flex-1 min-w-0 rounded-full bg-slate-950/90 border border-sky-400/35 px-2.5 py-1 text-[10.5px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter'){handleVoiceEmployeeCommand(this.value);this.value='';}">
           <button type="button" onclick="const i=document.getElementById('voice-emp-cmd-inp');if(i&&i.value.trim()){handleVoiceEmployeeCommand(i.value);i.value='';}" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">نفّذ</button>

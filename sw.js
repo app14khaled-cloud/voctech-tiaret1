@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v50';
+const CACHE_NAME = 'voctech-tiaret-pwa-v55';
 const ASSETS = ['./', './index.html',
   './login-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
 

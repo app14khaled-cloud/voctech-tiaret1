@@ -1,0 +1,36 @@
+name: Fetch Official Gazettes
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Weekly automatic sync every Monday 04:00 UTC
+  workflow_dispatch:     # 1-tap manual run from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  sync-laws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pypdf
+        run: pip install pypdf
+
+      - name: Download & Index Official Gazette PDFs
+        run: python scripts/fetch_joradp.py
+
+      - name: Commit updated laws_db.json
+        run: |
+          if [ -f laws_db.json ]; then
+            git config user.name "voctech-auto-sync"
+            git config user.email "actions@users.noreply.github.com"
+            git add laws_db.json
+            git diff --cached --quiet || (git commit -m "chore: auto-sync official gazettes into laws_db.json" && git push)
+          fi
