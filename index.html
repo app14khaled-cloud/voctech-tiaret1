@@ -570,6 +570,51 @@
       background: linear-gradient(90deg, #10b981, #38bdf8, #fde047);
     }
 
+  
+    /* =====================================================================
+       V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("سيدي المدير" Voice Assistant)
+       ===================================================================== */
+    #voice-emp-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 48;
+      width: calc(100% - 24px);
+      max-width: 460px;
+      background: linear-gradient(145deg, rgba(2, 6, 23, 0.96), rgba(15, 23, 42, 0.94));
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      border-radius: 24px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.8), 0 0 28px rgba(56, 189, 248, 0.28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    #voice-emp-mic {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #fde047, #f59e0b 65%, #b45309 100%);
+      color: #020617;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.65);
+      cursor: pointer;
+    }
+    #voice-emp-mic.listening {
+      background: radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 65%, #9f1239 100%);
+      color: #fff;
+      animation: voiceEmpPulse 1s ease-in-out infinite;
+    }
+    @keyframes voiceEmpPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(244, 63, 94, 0.7); transform: scale(1); }
+      50% { box-shadow: 0 0 32px rgba(244, 63, 94, 1); transform: scale(1.08); }
+    }
+
   </style>
   <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="manifest.json" />
@@ -863,6 +908,9 @@
             </button>
             <button type="button" onclick="openBulkStaffExcelImporter()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-lime-400 via-emerald-400 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-lime-100/80">
               <span>📥</span><span>استيراد قوائم الموظفين (Excel)</span>
+            </button>
+            <button type="button" onclick="showVoiceEmpAndGreet()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-rose-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-100/80">
+              <span>🎙️</span><span>تحدّث مع مساعدك (سيدي المدير)</span>
             </button>
             <button type="button" onclick="openAmbientDirectorHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-500 via-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-300/60">
               <span>🌌</span><span>المدير المحيط (12 قدرة)</span>
@@ -6187,6 +6235,7 @@ volumes:
       if (shellEl) { shellEl.classList.add('hidden'); shellEl.classList.remove('flex'); }
       if (lockBtn) lockBtn.classList.add('hidden');
       const ambOrb = document.getElementById('ambient-floating-orb'); if (ambOrb) ambOrb.classList.add('hidden');
+      const veDock = document.getElementById('voice-emp-dock'); if (veDock) veDock.classList.add('hidden');
       if (portalEl) portalEl.classList.remove('hidden');
 
       const inst = (state.institutions || []).find(i => i.token === portalToken);
@@ -9222,6 +9271,346 @@ volumes:
       showToast(`تم استيراد ${imported} موظف/أستاذ بنجاح`);
     }
 
+  
+    // =========================================================================
+    // V39: VOICE-FIRST EXECUTIVE EMPLOYEE ("سيدي المدير")
+    // Speaks to the user respectfully like a loyal employee reporting to the Director
+    // =========================================================================
+    let _veRec = null;
+    let _veListening = false;
+    let _veAutoLoop = false;
+    let _veDismissed = false;
+    let _veGreetedOnce = false;
+
+    function syncVoiceEmpVisibility() {
+      const dock = document.getElementById('voice-emp-dock');
+      if (!dock) return;
+      const isPortal = new URLSearchParams(window.location.search).has('portal');
+      const shell = document.getElementById('app-shell');
+      const shellVisible = shell && !shell.classList.contains('hidden');
+      if (!isPortal && shellVisible && !_veDismissed) {
+        dock.classList.remove('hidden');
+        if (!_veGreetedOnce) {
+          _veGreetedOnce = true;
+          setTimeout(() => speakDirectorGreeting(false), 700);
+        }
+      } else {
+        dock.classList.add('hidden');
+      }
+    }
+
+    function showVoiceEmpAndGreet() {
+      _veDismissed = false;
+      syncVoiceEmpVisibility();
+      speakDirectorGreeting(true);
+    }
+
+    function hideVoiceEmpDockTemporarily() {
+      _veDismissed = true;
+      const dock = document.getElementById('voice-emp-dock');
+      if (dock) dock.classList.add('hidden');
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function toggleVoiceEmpLoop() {
+      _veAutoLoop = !_veAutoLoop;
+      const btn = document.getElementById('voice-emp-auto-btn');
+      if (btn) {
+        btn.className = _veAutoLoop
+          ? 'text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-bold'
+          : 'text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600';
+      }
+      showToast(_veAutoLoop ? 'تم تفعيل المحادثة الصوتية المستمرة' : 'تم إيقاف التكرار التلقائي');
+    }
+
+    function voiceEmpSay(text, thenListen) {
+      const el = document.getElementById('voice-emp-text');
+      if (el) { el.textContent = text; el.title = text; }
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ar-DZ';
+          u.rate = 1.02;
+          u.onend = () => {
+            if ((thenListen || _veAutoLoop) && !_veDismissed) {
+              setTimeout(() => { if (!_veListening) toggleVoiceEmployeeListen(); }, 350);
+            }
+          };
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function buildDirectorBriefingText() {
+      const insts = state.institutions || [];
+      const staff = state.staff || [];
+      const activeCount = staff.filter(s => String(s.adminStatus || '').includes('قيد الخدمة')).length;
+      const act = (typeof getActiveSessionObj === 'function') ? getActiveSessionObj() : { label: 'سبتمبر 2026' };
+      const capT = insts.reduce((s, i) => s + (Number(i.capTheory) || 0), 0);
+      const capC = insts.reduce((s, i) => s + (Number(i.capCurrent) || 0), 0);
+      const occ = capT > 0 ? Math.round((capC / capT) * 100) : 0;
+      const staffMsg = staff.length > 0
+        ? `وعندنا ${staff.length} موظفاً وأستاذاً مسجلاً، منهم ${activeCount} قيد الخدمة.`
+        : `وقاعدة الموظفين جاهزة لاستيراد ملفات الإكسل متى أمرت.`;
+      return `مرحباً سيدي المدير، أنا مساعدك الإداري وتحت أمرك. نعمل حالياً على دورة ${act.label}، لدينا ${insts.length} مؤسسة بنسبة شغل ${occ} بالمئة. ${staffMsg} بماذا تأمرني الآن؟`;
+    }
+
+    function speakDirectorGreeting(force) {
+      voiceEmpSay(buildDirectorBriefingText(), false);
+    }
+
+    function toggleVoiceEmployeeListen() {
+      const mic = document.getElementById('voice-emp-mic');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        voiceEmpSay('عذراً سيدي المدير، متصفح هذا الهاتف لا يدعم التقاط الصوت. يمكنك الضغط على أزرار الشاشة أو استخدام Chrome.', false);
+        return;
+      }
+      if (_veListening && _veRec) {
+        try { _veRec.stop(); } catch (e) {}
+        _veListening = false;
+        if (mic) mic.classList.remove('listening');
+        return;
+      }
+      _veRec = new SR();
+      _veRec.lang = 'ar-DZ';
+      _veRec.interimResults = false;
+      _veListening = true;
+      if (mic) mic.classList.add('listening');
+      const el = document.getElementById('voice-emp-text');
+      if (el) el.textContent = '🎙️ أستمع إليك سيدي المدير…';
+
+      _veRec.onresult = (e) => {
+        const spoken = (e.results[0][0].transcript || '').trim();
+        _veListening = false;
+        if (mic) mic.classList.remove('listening');
+        handleVoiceEmployeeCommand(spoken);
+      };
+      _veRec.onerror = () => {
+        _veListening = false;
+        if (mic) mic.classList.remove('listening');
+        voiceEmpSay('عذراً سيدي المدير، لم أسمعك بوضوح. اضغط الميكروفون وأعد الأمر.', false);
+      };
+      _veRec.onend = () => {
+        _veListening = false;
+        if (mic) mic.classList.remove('listening');
+      };
+      try { _veRec.start(); } catch (e) { _veListening = false; if (mic) mic.classList.remove('listening'); }
+    }
+
+    function handleVoiceEmployeeCommand(cmdRaw) {
+      const cmd = (cmdRaw || '').trim();
+      const lower = cmd.toLowerCase();
+      if (!cmd) return;
+
+      // 1. Direct staff search command: "ابحث عن ..." / "وين راه ..."
+      const searchMatch = cmd.match(/(?:ابحث عن|دور على|فتش عن|أين|وين|اعطني معلومات عن)\s+(.+)/);
+      if (searchMatch) {
+        const q = searchMatch[1].trim().toLowerCase();
+        const hits = (state.staff || []).filter(s => {
+          const hay = `${s.name||''} ${s.lastName||''} ${s.firstName||''} ${s.nomFr||''} ${s.prenomFr||''}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (hits.length === 0) {
+          voiceEmpSay(`حاضر سيدي المدير، بحثت في جميع السجلات المستوردة ولم أجد أي شخص يطابق "${searchMatch[1]}".`, false);
+        } else {
+          const h = hits[0];
+          voiceEmpSay(`تم العثور على ${hits.length} نتيجة سيدي المدير. الأولى: ${h.name}، في ${h.institution}، الوضعية: ${h.adminStatus || 'غير محددة'}، الاختصاص: ${h.specialty || 'غير محدد'}.`, false);
+        }
+        return;
+      }
+
+      // 2. Navigation / Action commands as a loyal employee
+      if (/تقرير|وضعية|صباح|موجز|أخبار|وش كاين/.test(lower)) {
+        speakDirectorGreeting(true); return;
+      }
+      if (/كم موظف|عدد الموظفين|شحال من|الاساتذة|الأساتذة/.test(lower)) {
+        const st = state.staff || [];
+        const males = st.filter(s => s.gender === 'ذكر').length;
+        const females = st.filter(s => s.gender === 'أنثى').length;
+        const active = st.filter(s => String(s.adminStatus || '').includes('قيد الخدمة')).length;
+        voiceEmpSay(`سيدي المدير، إجمالي المسجلين حالياً ${st.length} موظفاً وأستاذاً. منهم ${males} ذكور و${females} إناث، و${active} قيد الخدمة.`, false);
+        return;
+      }
+      if (/دورة|الدورات|العروض/.test(lower)) {
+        if (typeof openSessionOffersHub === 'function') openSessionOffersHub('offers');
+        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك الآن شاشة الدورات وعروض التكوين.', false); return;
+      }
+      if (/مصفوفة|مكرر|منح|أجور|اجور|ساعات/.test(lower)) {
+        if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('matrix');
+        voiceEmpSay('تحت أمرك سيدي المدير، المصفوفة الشاملة ورادار المكررين مفتوحة الآن.', false); return;
+      }
+      if (/توأم رقمي|محاكاة|ميزانية/.test(lower)) {
+        if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('command');
+        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك التوأم الرقمي للمديرية.', false); return;
+      }
+      if (/سيادة|صلاحيات|كلمة مرور|مصالح/.test(lower)) {
+        if (typeof openSovereignOrgControl === 'function') openSovereignOrgControl('1400');
+        voiceEmpSay('أمرك سيدي المدير، شاشة السيادة والمصالح أمامك الآن.', false); return;
+      }
+      if (/ملف شامل|تيارت/.test(lower)) {
+        if (typeof openTiaretCompleteAtlas === 'function') openTiaretCompleteAtlas();
+        voiceEmpSay('حاضر سيدي المدير، هذا هو الملف الشامل لقطاع تيارت.', false); return;
+      }
+      if (/rnfc|مرجع/.test(lower)) {
+        if (typeof openRnfcHub === 'function') openRnfcHub();
+        voiceEmpSay('تمّ سيدي المدير، فتحتُ لك المرجع الوطني للتكوينات والكفاءات.', false); return;
+      }
+      if (/استيراد|اكسل|إكسل/.test(lower)) {
+        if (typeof openBulkStaffExcelImporter === 'function') openBulkStaffExcelImporter();
+        voiceEmpSay('حاضر سيدي المدير، يمكنك الآن تحديد ملفات الإكسل لاستيرادها فوراً.', false); return;
+      }
+      if (/بودكاست/.test(lower)) {
+        if (typeof openDailyPodcastModal === 'function') { openDailyPodcastModal(); setTimeout(playDailyPodcast, 250); }
+        voiceEmpSay('حاضر سيدي المدير، سأشغل لك البودكاست الإداري الآن.', false); return;
+      }
+      if (/اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
+        voiceEmpSay('تحت أمرك دائماً سيدي المدير، يومك موفق.', false); return;
+      }
+
+      // 3. Fallback: acknowledge respectfully
+      voiceEmpSay(`فهمت طلبك سيدي المدير: "${cmd}". يمكنك أن تقول: اعطني تقرير اليوم، أو ابحث عن اسم، أو افتح الدورات، أو افتح المصفوفة.`, false);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(syncVoiceEmpVisibility, 800);
+      setInterval(syncVoiceEmpVisibility, 2000);
+    });
+
+  
+    // =========================================================================
+    // V40: UNIVERSAL AI ACTION EXECUTOR ("اطلب منه أي شيء ينفذه فوراً")
+    // Executes real app actions directly + falls back to Gemini AI Brain when API key is set
+    // =========================================================================
+    const _origHandleVoiceV39 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(cmdRaw) {
+      const cmd = (cmdRaw || '').trim();
+      const lower = cmd.toLowerCase();
+      if (!cmd) return;
+
+      // A. Direct Creation / Writing Actions
+      const letterMatch = cmd.match(/(?:اكتب|حرر|حضّر|حضر|انشئ|أنشئ)\s+(?:مراسلة|إرسالية|ارسالية|تقرير|مذكرة|رسالة)\s*(?:عن|بخصوص|حول|:)?\s*(.*)/);
+      if (letterMatch) {
+        const topic = (letterMatch[1] || 'متابعة الوضعية البيداغوجية').trim();
+        if (typeof openAdminTwinModal === 'function') {
+          openAdminTwinModal();
+          setTimeout(() => {
+            const inp = document.getElementById('twin-topic');
+            if (inp) inp.value = topic;
+            if (typeof generateTwinLetter === 'function') generateTwinLetter();
+          }, 120);
+        }
+        voiceEmpSay(`حاضر سيدي المدير، كتبتُ لك مسودة رسمية حول "${topic}" وعرضتها أمامك للموافقة فقط.`, false);
+        return;
+      }
+
+      const noteMatch = cmd.match(/(?:أضف|اضف|سجل|سجّل|احفظ)\s+(?:ملاحظة|مهمة|تذكير|تذكيراً)\s*(?::)?\s*(.+)/);
+      if (noteMatch) {
+        const text = noteMatch[1].trim();
+        if (!Array.isArray(state.notes)) state.notes = [];
+        state.notes.unshift({ id:'NOTE-'+Date.now().toString(36), title:'أمر صوتي من المدير', body:text, text, date:new Date().toLocaleString('ar-DZ') });
+        saveState();
+        voiceEmpSay(`تمّ سيدي المدير، سجّلتُ الملاحظة في ذاكرة النظام: "${text}".`, false);
+        return;
+      }
+
+      const sesMatch = cmd.match(/(?:أضف|اضف|انشئ|أنشئ)\s+دورة\s+(.+)/);
+      if (sesMatch && typeof ensureSessionStore === 'function') {
+        const label = sesMatch[1].trim();
+        const se = ensureSessionStore();
+        const id = 'SES-' + Date.now().toString(36).toUpperCase();
+        se.sessions.unshift({ id, label, startDate: new Date().toISOString().slice(0,10), type:'دورة تكوينية', semester:'السداسي 1', status:'نشطة' });
+        se.activeSessionId = id;
+        saveState();
+        if (typeof syncHeroSessionLabel === 'function') syncHeroSessionLabel();
+        voiceEmpSay(`حاضر سيدي المدير، أنشأتُ وفعلتُ دورة "${label}" الآن.`, false);
+        return;
+      }
+
+      // B. Extra direct module launchers
+      if (/مكرر|مكررين|صرف مزدوج/.test(lower)) {
+        if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('repeaters');
+        voiceEmpSay('حاضر سيدي المدير، فتحتُ لك رادار كشف المكررين والصرف المزدوج.', false); return;
+      }
+      if (/تصدير|حمل التقرير|حمّل التقرير|تقرير تلقائي/.test(lower)) {
+        if (typeof generateTwinAutoReport === 'function') generateTwinAutoReport();
+        voiceEmpSay('تمّ سيدي المدير، جهّزتُ وحمّلتُ لك التقرير الإداري التلقائي.', false); return;
+      }
+      if (/كاميرا|صور|وثيقة|عين ذكية/.test(lower)) {
+        if (typeof openDocumentVisionModal === 'function') openDocumentVisionModal();
+        voiceEmpSay('تحت أمرك سيدي المدير، العين الذكية جاهزة لتصوير الوثيقة.', false); return;
+      }
+      if (/صفر|وضع صفري/.test(lower)) {
+        if (typeof openZeroUIMode === 'function') openZeroUIMode();
+        voiceEmpSay('حاضر سيدي المدير، فعّلتُ الوضع الصفري.', false); return;
+      }
+      if (/وكيل|سرب|تفاوض/.test(lower)) {
+        if (typeof openSwarmModal === 'function') openSwarmModal();
+        voiceEmpSay('تمّ سيدي المدير، سرب الوكلاء الـ 36 يعرض مقترحاته الآن.', false); return;
+      }
+      if (/إنذار|انذار|خطر|أزمة|ازمة/.test(lower)) {
+        if (typeof openAnticipatoryModal === 'function') openAnticipatoryModal();
+        voiceEmpSay('حاضر سيدي المدير، فتحتُ محرك الإنذار المبكر لفحص المخاطر.', false); return;
+      }
+      if (/قانون|منشور|مرسوم/.test(lower)) {
+        if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('legal');
+        voiceEmpSay('أمرك سيدي المدير، المكتبة القانونية مفتوحة الآن.', false); return;
+      }
+      if (/الكونية|بيداغوج|كل الوحدات/.test(lower)) {
+        if (typeof openUltraPedagoFinDeck === 'function') openUltraPedagoFinDeck('all');
+        voiceEmpSay('تحت أمرك سيدي المدير، فتحتُ الواجهة الكونية ذات الـ 36 وحدة.', false); return;
+      }
+      if (/محيط|قدرات/.test(lower)) {
+        if (typeof openAmbientDirectorHub === 'function') openAmbientDirectorHub();
+        voiceEmpSay('حاضر سيدي المدير، مركز المدير المحيط أمامك.', false); return;
+      }
+      if (/ذاكرة|تاريخ مؤسسة/.test(lower)) {
+        if (typeof openExocortexModal === 'function') openExocortexModal();
+        voiceEmpSay('حاضر سيدي المدير، فتحتُ الذاكرة الحية للقطاع.', false); return;
+      }
+      if (/احاكي|محاكي|ماذا لو|سيناريو/.test(lower)) {
+        if (typeof openCounterfactualModal === 'function') openCounterfactualModal();
+        voiceEmpSay('تحت أمرك سيدي المدير، محاكي القرار جاهز.', false); return;
+      }
+      if (/اقفل|قفل|أمن/.test(lower)) {
+        if (typeof lockFortressOverlay === 'function') lockFortressOverlay();
+        voiceEmpSay('حاضر سيدي المدير، تم قفل النظام فوراً.', false); return;
+      }
+
+      // C. Check known search / briefing / basic commands from V39 first
+      if (/(?:ابحث عن|دور على|فتش عن|أين|وين|اعطني معلومات عن)\s+(.+)/.test(cmd) ||
+          /تقرير|وضعية|صباح|موجز|أخبار|وش كاين|كم موظف|عدد الموظفين|شحال من|الاساتذة|الأساتذة|دورة|الدورات|العروض|مصفوفة|منح|أجور|اجور|ساعات|توأم رقمي|ميزانية|سيادة|صلاحيات|كلمة مرور|مصالح|ملف شامل|تيارت|rnfc|مرجع|استيراد|اكسل|إكسل|بودكاست|اسكت|توقف|خلاص|شكراً|شكرا/.test(lower)) {
+        _origHandleVoiceV39(cmd);
+        return;
+      }
+
+      // D. Universal Gemini AI Brain Fallback (if user added their local Gemini API key)
+      const localKey = (state.settings && state.settings.apiKey) || localStorage.getItem('gemini_api_key') || '';
+      if (localKey) {
+        const el = document.getElementById('voice-emp-text');
+        if (el) el.textContent = '⏳ أفكر وأنّفذ أمرك سيدي المدير…';
+        try {
+          const instCount = (state.institutions || []).length;
+          const staffCount = (state.staff || []).length;
+          const actLabel = (typeof getActiveSessionObj === 'function') ? getActiveSessionObj().label : 'سبتمبر 2026';
+          const sys = `أنت مساعد وموظف إداري ذكي ومخلص تعمل تحت إمرة مدير التكوين والتعليم المهنيين بولاية تيارت (الجزائر). خاطبه دائماً باحترام بـ "سيدي المدير"، وأجب باختصار واضح مناسب للقراءة الصوتية (2-4 جمل). المعطيات الحية: ${instCount} مؤسسة، ${staffCount} موظف/أستاذ مسجل، الدورة الفعالة: ${actLabel}.`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(localKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\nأمر المدير: ' + cmd }] }] })
+          });
+          const data = await resp.json();
+          const reply = (((data.candidates||[])[0]||{}).content||{}).parts?.[0]?.text || 'حاضر سيدي المدير، لم يصلني رد واضح من المحرك.';
+          voiceEmpSay(reply.replace(/[*#]/g, '').trim(), false);
+          return;
+        } catch (e) {}
+      }
+
+      // E. Graceful offline fallback
+      voiceEmpSay(`تحت أمرك سيدي المدير. لتنفيذ الطلبات المفتوحة بالذكاء الاصطناعي أضف مفتاح Gemini API المحلي في الإعدادات. حالياً يمكنك أمري فوراً بـ: اكتب مراسلة عن...، أضف ملاحظة...، ابحث عن...، افتح أي شاشة، أو صدّر التقرير.`, false);
+    };
+
   </script>
 
   <!-- V26: Ambient Director Floating Orb (Strictly hidden in ?portal= mode and on login screen) -->
@@ -9247,6 +9636,29 @@ volumes:
         <input type="file" accept="image/*" capture="environment" class="hidden" onchange="closeZeroUIMode();openDocumentVisionModal();setTimeout(()=>handleVisionImage(this),150);">
       </label>
       <button type="button" onclick="closeZeroUIMode();openDailyPodcastModal();setTimeout(playDailyPodcast,250);" class="px-3.5 py-2 rounded-full bg-indigo-600/80 hover:bg-indigo-500 text-white text-xs font-bold">🎧 البودكاست</button>
+    </div>
+  </div>
+
+
+  <!-- V39: Voice-First Executive Employee Dock ("سيدي المدير") -->
+  <div id="voice-emp-dock" dir="rtl" class="hidden">
+    <div class="flex items-center gap-2.5">
+      <button id="voice-emp-mic" type="button" onclick="toggleVoiceEmployeeListen()" title="تحدث مع مساعدك الإداري">🎙️</button>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] font-extrabold text-amber-300">مساعدك الإداري الصوتي</span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="speakDirectorGreeting(true)" class="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40" title="إعادة التقرير الصوتي">🔊</button>
+            <button type="button" id="voice-emp-auto-btn" onclick="toggleVoiceEmpLoop()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600" title="المحادثة المستمرة">↺ تلقائي</button>
+            <button type="button" onclick="hideVoiceEmpDockTemporarily()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">✕</button>
+          </div>
+        </div>
+        <div id="voice-emp-text" class="text-[11px] text-slate-100 leading-4 truncate mt-0.5">تحت أمرك سيدي المدير — اضغط الميكروفون وتكلّم…</div>
+        <div class="flex items-center gap-1 mt-1.5">
+          <input id="voice-emp-cmd-inp" type="text" placeholder="أو اكتب أي أمر ينفذه فوراً…" class="flex-1 min-w-0 rounded-full bg-slate-950/90 border border-sky-400/35 px-2.5 py-1 text-[10.5px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter'){handleVoiceEmployeeCommand(this.value);this.value='';}">
+          <button type="button" onclick="const i=document.getElementById('voice-emp-cmd-inp');if(i&&i.value.trim()){handleVoiceEmployeeCommand(i.value);i.value='';}" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">نفّذ</button>
+        </div>
+      </div>
     </div>
   </div>
 
