@@ -1,12 +1,15 @@
-[
-  {
-    "id": "joradp-vt-01",
-    "title": "القانون الأساسي للتكوين والتعليم المهنيين",
-    "url": "https://www.joradp.dz/"
-  },
-  {
-    "id": "joradp-vt-02",
-    "title": "النصوص التنظيمية للتمهين والتكوين الحضوري",
-    "url": "https://www.joradp.dz/"
-  }
-]
+{
+  "version": "8.1.0-PRO",
+  "sources": [
+    {
+      "id": "joradp_voc",
+      "name": "الجريدة الرسمية الجزائرية - التكوين المهني",
+      "url": "https://www.joradp.dz/"
+    },
+    {
+      "id": "weekly_cap",
+      "name": "سقف الساعات الأسبوعية للمؤطرين",
+      "max_hours": 40
+    }
+  ]
+}
