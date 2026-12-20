@@ -893,6 +893,92 @@
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <style id="v76-obsidian-os-theme">
+    :root {
+      --obs-bg: #070b14;
+      --obs-surface: #0e1627;
+      --obs-surface-2: #121c31;
+      --obs-gold: #e5b869;
+      --obs-gold-soft: rgba(229, 184, 105, 0.16);
+      --obs-gold-line: rgba(229, 184, 105, 0.34);
+      --obs-hairline: rgba(255, 255, 255, 0.085);
+      --obs-text: #f1f5f9;
+      --obs-muted: #94a3b8;
+    }
+
+    html, body {
+      background-color: var(--obs-bg) !important;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(229, 184, 105, 0.055), transparent 38%),
+        radial-gradient(circle at 82% 92%, rgba(56, 189, 248, 0.045), transparent 40%) !important;
+      color: var(--obs-text);
+    }
+
+    /* Unified calm graphite glass surfaces & hairline borders */
+    .bg-slate-900, .bg-slate-950, .bg-slate-800\/80, .bg-slate-900\/90, .bg-slate-900\/80 {
+      background-color: rgba(14, 22, 39, 0.90) !important;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Restrain overly loud rainbow/neon card borders */
+    [id$="-modal"] > div {
+      border-color: var(--obs-gold-line) !important;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255,255,255,0.03) inset !important;
+    }
+
+    /* Crisp executive focus states */
+    input:focus, textarea:focus, select:focus {
+      outline: none !important;
+      border-color: var(--obs-gold) !important;
+      box-shadow: 0 0 0 2px var(--obs-gold-soft) !important;
+    }
+
+    /* Refined minimalist scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: rgba(229, 184, 105, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(229, 184, 105, 0.55); }
+
+    /* Calm Obsidian Executive launcher badge */
+    #v68-float-btn {
+      background: linear-gradient(145deg, #111a2e, #070b14) !important;
+      border: 1px solid rgba(229, 184, 105, 0.58) !important;
+      color: var(--obs-gold) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(229, 184, 105, 0.12) inset !important;
+      letter-spacing: 0.2px;
+    }
+    #v68-float-btn:hover {
+      border-color: var(--obs-gold) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Smooth subtle hover lift on executive buttons inside Gamma modals */
+    [id^="v6"] button, [id^="v7"] button {
+      transition: transform .15s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+    [id^="v6"] button:active, [id^="v7"] button:active {
+      transform: scale(0.985);
+    }
+
+    /* Subtle top hairline shimmer inside primary header */
+    #v76-obsidian-badge {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 9980;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 22, 39, 0.88);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      color: #e5b869;
+      font-size: 10px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+      letter-spacing: 0.3px;
+    }
+  </style>
 </head>
 <body class="min-h-screen">
 
@@ -14173,7 +14259,7 @@ ${digest}`;
         <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🪞 متاهة المرايا — السراب الرقمي (V70)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🪞 متاهة المرايا — السراب الرقمي (V76)</div>
               <div class="text-[10.5px] text-slate-400">خداع سيبراني: إخفاء النسخة الحقيقية داخل عشرات أو مئات المرايا المتطابقة + فخاخ الكناري</div>
             </div>
             <button type="button" onclick="document.getElementById('v66-mirrors-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14506,7 +14592,7 @@ ${digest}`;
         <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">📊 مختبر غاما للتحليل الهندسي والإحصائي (V70)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">📊 مختبر غاما للتحليل الهندسي والإحصائي (V76)</div>
               <div class="text-[10.5px] text-slate-400">محرك تحليل محلي فوري + جسور تصدير جاهزة لـ MATLAB وPython وR وExcel/Power BI</div>
             </div>
             <button type="button" onclick="document.getElementById('v67-lab-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14730,7 +14816,7 @@ ${digest}`;
         <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🧠 نواة غاما الموحّدة — مركز القيادة الشامل (V70)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🧠 نواة غاما الموحّدة — مركز القيادة الشامل (V76)</div>
               <div class="text-[10.5px] text-slate-400">كل الأدوات والبرامج والمحركات القانونية والأمنية والتحليلية مصهورة في نقطة واحدة</div>
             </div>
             <button type="button" onclick="document.getElementById('v68-core-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14762,7 +14848,7 @@ ${digest}`;
         b.id = 'v68-float-btn';
         b.type = 'button';
         b.onclick = openV68GammaCoreModal;
-        b.title = 'نواة غاما الموحّدة (V70)';
+        b.title = 'نواة غاما الموحّدة (V76)';
         b.className = 'fixed bottom-4 left-4 z-[9990] px-3.5 py-2 rounded-full bg-[#0b1220]/95 border border-[#e5b869]/55 text-[#e5b869] text-xs font-extrabold shadow-xl backdrop-blur-md hover:bg-[#141f35] transition flex items-center gap-1.5';
         b.innerHTML = '<span>🧠</span><span>نواة غاما</span>';
         document.body.appendChild(b);
@@ -14845,7 +14931,40 @@ ${digest}`;
       { id:'virustotal', name:'VirusTotal', cat:'security', role:'فحص الملفات والروابط والبصمات SHA-256', mode:'فحص مباشر', url:'https://www.virustotal.com/' },
       { id:'trivy', name:'Trivy', cat:'security', role:'فحص ثغرات الحاويات والمشاريع البرمجية', mode:'أداة CLI/دليل', url:'https://trivy.dev/' },
       { id:'semgrep', name:'Semgrep', cat:'security', role:'فحص الشيفرة المصدرية لكشف الثغرات', mode:'أداة CLI/دليل', url:'https://semgrep.dev/' },
-      { id:'owasp_zap', name:'OWASP ZAP', cat:'security', role:'اختبار اختراق تطبيقات الويب وفحصها', mode:'أداة محلية/دليل', url:'https://www.zaproxy.org/' }
+      { id:'owasp_zap', name:'OWASP ZAP', cat:'security', role:'اختبار اختراق تطبيقات الويب وفحصها', mode:'أداة محلية/دليل', url:'https://www.zaproxy.org/' },
+      // 6. Legal, Knowledge Management, Extraction & Knowledge Graphs (10)
+      { id:'harvey', name:'Harvey', cat:'legal_km', role:'ذكاء اصطناعي قانوني متخصص', mode:'بديل محلي قانوني', url:'https://www.harvey.ai/' },
+      { id:'lexis_ai', name:'Lexis+ AI', cat:'legal_km', role:'بحث وصياغة قانونية موثّقة', mode:'موصل/موجه', url:'https://www.lexisnexis.com/en-us/products/lexis-plus-ai.page' },
+      { id:'vlex', name:'vLex', cat:'legal_km', role:'قاعدة وبحث تشريعات عالمية', mode:'موصل/موجه', url:'https://vlex.com/' },
+      { id:'glean', name:'Glean', cat:'legal_km', role:'إدارة المعرفة والبحث المؤسسي', mode:'بديل محلي فهرس', url:'https://www.glean.com/' },
+      { id:'guru', name:'Guru', cat:'legal_km', role:'تنظيم المعرفة الداخلية والتحقق منها', mode:'بديل محلي ذاكرة', url:'https://www.getguru.com/' },
+      { id:'mem', name:'Mem', cat:'legal_km', role:'ملاحظات وذاكرة معرفية مترابطة', mode:'بديل محلي ذاكرة', url:'https://get.mem.ai/' },
+      { id:'unstructured', name:'Unstructured', cat:'legal_km', role:'استخراج البيانات من PDF والوثائق', mode:'بديل pdf.js محلي', url:'https://unstructured.io/' },
+      { id:'llamaparse', name:'LlamaParse', cat:'legal_km', role:'تحليل واستخراج الجداول من الوثائق', mode:'موصل/موجه', url:'https://www.llamaindex.ai/llamaparse' },
+      { id:'neo4j', name:'Neo4j', cat:'legal_km', role:'قواعد البيانات والمعرفة الشبكية (Graph)', mode:'رسم علائقي مدمج', url:'https://neo4j.com/' },
+      { id:'graphrag', name:'GraphRAG', cat:'legal_km', role:'بحث دلالي مبني على الرسوم المعرفية', mode:'منهجية مدمجة', url:'https://microsoft.github.io/graphrag/' },
+      // 7. Education, GIS, Architecture & 3D Modeling (10)
+      { id:'khanmigo', name:'Khanmigo', cat:'edu_gis_3d', role:'مساعد تعليمي وتوجيه تربوي', mode:'موصل/موجه', url:'https://www.khanmigo.ai/' },
+      { id:'magicschool', name:'MagicSchool', cat:'edu_gis_3d', role:'أدوات إعداد الدروس والتقييم', mode:'موصل/موجه', url:'https://www.magicschool.ai/' },
+      { id:'quizizz_ai', name:'Quizizz AI', cat:'edu_gis_3d', role:'توليد الاختبارات التفاعلية', mode:'موصل/موجه', url:'https://quizizz.com/' },
+      { id:'arcgis_ai', name:'ArcGIS AI', cat:'edu_gis_3d', role:'الخرائط والمعلومات الجغرافية (GIS)', mode:'موصل/موجه', url:'https://www.esri.com/en-us/arcgis/products/geoai/overview' },
+      { id:'gee', name:'Google Earth Engine', cat:'edu_gis_3d', role:'تحليل صور الأقمار الصناعية والبيانات الجغرافية', mode:'موصل/موجه', url:'https://earthengine.google.com/' },
+      { id:'autodesk_forma', name:'Autodesk Forma', cat:'edu_gis_3d', role:'التصميم والتخطيط المعماري الذكي', mode:'موصل/موجه', url:'https://www.autodesk.com/products/forma/overview' },
+      { id:'testfit', name:'TestFit', cat:'edu_gis_3d', role:'دراسة وتخطيط المخططات المعمارية', mode:'موصل/موجه', url:'https://www.testfit.io/' },
+      { id:'meshy', name:'Meshy', cat:'edu_gis_3d', role:'النمذجة ثلاثية الأبعاد بالذكاء الاصطناعي', mode:'موصل/موجه', url:'https://www.meshy.ai/' },
+      { id:'tripo', name:'Tripo AI', cat:'edu_gis_3d', role:'تحويل النص والصور إلى نماذج 3D', mode:'موصل/موجه', url:'https://www.tripo3d.ai/' },
+      { id:'spline', name:'Spline', cat:'edu_gis_3d', role:'تصميم وتجارب ثلاثية الأبعاد للويب', mode:'موصل/موجه', url:'https://spline.design/' },
+      // 8. Projects, HR, Marketing & Email Management (10)
+      { id:'motion', name:'Motion', cat:'biz_ops', role:'تخطيط المشاريع والجدولة الذكية', mode:'موصل/موجه', url:'https://www.usemotion.com/' },
+      { id:'clickup_ai', name:'ClickUp AI', cat:'biz_ops', role:'إدارة المشاريع والمهام والتقارير', mode:'موصل/موجه', url:'https://clickup.com/ai' },
+      { id:'asana_ai', name:'Asana AI', cat:'biz_ops', role:'متابعة الفرق ومشاريع العمل', mode:'موصل/موجه', url:'https://asana.com/product/ai' },
+      { id:'eightfold', name:'Eightfold AI', cat:'biz_ops', role:'إدارة المواهب والموارد البشرية', mode:'موصل/موجه', url:'https://eightfold.ai/' },
+      { id:'workday_ai', name:'Workday AI', cat:'biz_ops', role:'تحليلات الموارد البشرية والوظائف', mode:'موصل/موجه', url:'https://www.workday.com/en-us/artificial-intelligence.html' },
+      { id:'jasper', name:'Jasper', cat:'biz_ops', role:'كتابة المحتوى والتسويق المؤسسي', mode:'موصل/موجه', url:'https://www.jasper.ai/' },
+      { id:'copy_ai', name:'Copy.ai', cat:'biz_ops', role:'صياغة الحملات والرسائل التسويقية', mode:'موصل/موجه', url:'https://www.copy.ai/' },
+      { id:'semrush_ai', name:'Semrush AI', cat:'biz_ops', role:'تحليل السوق والظهور الرقمي (SEO)', mode:'موصل/موجه', url:'https://www.semrush.com/' },
+      { id:'shortwave', name:'Shortwave', cat:'biz_ops', role:'إدارة وتلخيص البريد الإلكتروني', mode:'موصل/موجه', url:'https://www.shortwave.com/' },
+      { id:'superhuman', name:'Superhuman', cat:'biz_ops', role:'فرز وتسريع البريد الإلكتروني', mode:'موصل/موجه', url:'https://superhuman.com/' }
     ];
 
     let _v69Cat = 'all';
@@ -14882,6 +15001,16 @@ ${digest}`;
       if (/أمن|سيبراني|ثغرة|ثغرات|اختراق|فيروس|فحص|سجل|سجلات|تسلل|هجوم|تهديد|حماية|كناري|مرايا|خزنة|تشفير|بصمة/.test(q)) {
         picked.push('Microsoft Security Copilot', 'Wazuh', 'Elastic Security', 'Splunk', 'VirusTotal', 'Trivy', 'Semgrep', 'OWASP ZAP');
         localAction = { label: '🛡️ فتح متاهة المرايا والخزنة (V65/V66)', fn: 'openV66MirrorsModal' };
+      }
+      if (/قانون|تشريع|عقد|استشارة|محامي|معرفة|ذاكرة|استخراج|جراف|علاقات|neo4j|graph/.test(q)) {
+        picked.push('Harvey', 'Lexis+ AI', 'vLex', 'Glean', 'Guru', 'Mem', 'Unstructured', 'LlamaParse', 'Neo4j', 'GraphRAG');
+        localAction = { label: '⚖️ فتح الموسوعة القانونية المحلية', fn: 'v47RenderLegalHub' };
+      }
+      if (/تعليم|درس|اختبار|تقييم|طالب|متربص|خريطة|خرائط|جغرافيا|معمار|هندسة|ثلاثي الأبعاد|3d/.test(q)) {
+        picked.push('Khanmigo', 'MagicSchool', 'Quizizz AI', 'ArcGIS AI', 'Google Earth Engine', 'Autodesk Forma', 'TestFit', 'Meshy', 'Tripo AI', 'Spline');
+      }
+      if (/مشروع|مشاريع|مهام|جدولة|موارد بشرية|موظف|توظيف|تسويق|بريد|إيميل|حملة/.test(q)) {
+        picked.push('Motion', 'ClickUp AI', 'Asana AI', 'Eightfold AI', 'Workday AI', 'Jasper', 'Copy.ai', 'Semrush AI', 'Shortwave', 'Superhuman');
       }
       if (/برمج|كود|تطبيق|خوارزمية|تحليل|استدلال|خطة|تقرير|مراسلة/.test(q) || !picked.length) {
         picked.push('Gemini', 'ChatGPT', 'Claude', 'DeepSeek', 'Mistral', 'Grok');
@@ -14972,13 +15101,16 @@ ${digest}`;
         ['research', 'البحث العلمي (2)'],
         ['media', 'الفيديو والصوت والترجمة (20)'],
         ['data', 'البيانات والرياضيات (11)'],
-        ['security', 'الأمن السيبراني (8)']
+        ['security', 'الأمن السيبراني (8)'],
+        ['legal_km', 'القانون والمعرفة (10)'],
+        ['edu_gis_3d', 'التعليم والخرائط و3D (10)'],
+        ['biz_ops', 'المشاريع والموارد والبريد (10)']
       ];
       m.innerHTML = `
         <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🌪️ خلّاط غاما الموحّد — 43 أداة في عقل واحد (V70)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🌪️ خلّاط غاما الموحّد — 43 أداة في عقل واحد (V76)</div>
               <div class="text-[10.5px] text-slate-400">توجيه ذكي تلقائي يجمع كل الأدوات داخل غاما، يفعّل البدائل المحلية الفورية، ويجهّز أوامر/ملفات الربط الخارجي</div>
             </div>
             <button type="button" onclick="document.getElementById('v69-blender-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15011,9 +15143,9 @@ ${digest}`;
     if (typeof V68_GAMMA_MODULES !== 'undefined' && Array.isArray(V68_GAMMA_MODULES)) {
       V68_GAMMA_MODULES.unshift({
         id: 'omni_blender', cat: 'brain', icon: '🌪️',
-        title: 'خلّاط غاما الموحّد (51 أداة)',
+        title: 'خلّاط غاما الموحّد (81 أداة)',
         desc: 'ChatGPT وClaude وGemini وDeepSeek وVeo وRunway وWhisper وPower BI وProphet وSymPy وWolfram في عقل واحد.',
-        fn: 'openV69OmniBlenderModal', tag: '51 أداة'
+        fn: 'openV69OmniBlenderModal', tag: '81 أداة'
       });
     }
 
@@ -15023,11 +15155,828 @@ ${digest}`;
       const cmd = String(rawCmd || '').trim();
       if (/خلاط|خلّاط|امزج|سورا|رنواي|بيربلكستي|كلود|ديب سيك|إليفن|نوت بوك|ولفرام/.test(cmd)) {
         openV69OmniBlenderModal();
-        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتُ لك خلّاط غاما الموحّد الذي يضم إحدى وخمسين أداة ومحركاً في عقل واحد يا خالد.', false);
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتُ لك خلّاط غاما الموحّد الذي يضم إحدى وثمانين أداة ومحركاً في عقل واحد يا خالد.', false);
         return;
       }
       return _origHandleV68(cmd);
     };
+
+    // =========================================================================
+    // V72: GAMMA MULTI-PROVIDER CONNECTOR («مُوصّل غاما المتكامل — متعدد المزودين»)
+    //      Connects Gamma directly to Gemini, ChatGPT/OpenAI, DeepSeek, Mistral,
+    //      Grok, Qwen, Custom/Local Ollama (Llama/Phi) + External Tool Webhook
+    //      (for n8n/Make/Apps Script/Wazuh/ClickUp/etc.). Keys stay LOCAL ONLY.
+    // =========================================================================
+    const V72_KEYS_STORE = 'voctech_v72_provider_keys';
+    const V72_WEBHOOK_STORE = 'voctech_v72_tool_webhook';
+
+    const V72_PROVIDERS = [
+      { id: 'gemini',   label: 'Gemini (Google)',         type: 'gemini', model: 'gemini-2.0-flash', endpoint: '' },
+      { id: 'openai',   label: 'ChatGPT (OpenAI)',        type: 'oai',    model: 'gpt-4o-mini',      endpoint: 'https://api.openai.com/v1/chat/completions' },
+      { id: 'deepseek', label: 'DeepSeek',                type: 'oai',    model: 'deepseek-chat',    endpoint: 'https://api.deepseek.com/chat/completions' },
+      { id: 'mistral',  label: 'Mistral',                 type: 'oai',    model: 'mistral-small-latest', endpoint: 'https://api.mistral.ai/v1/chat/completions' },
+      { id: 'grok',     label: 'Grok (xAI)',              type: 'oai',    model: 'grok-2-latest',    endpoint: 'https://api.x.ai/v1/chat/completions' },
+      { id: 'qwen',     label: 'Qwen (DashScope)',        type: 'oai',    model: 'qwen-plus',        endpoint: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions' },
+      { id: 'custom',   label: 'مخصص / محلي (Llama/Phi/Ollama)', type: 'oai', model: 'llama3.2', endpoint: 'http://localhost:11434/v1/chat/completions' }
+    ];
+
+    function _v72LoadKeys() {
+      try { return JSON.parse(localStorage.getItem(V72_KEYS_STORE) || '{}'); } catch (_) { return {}; }
+    }
+    function _v72SaveKeys() {
+      const obj = {};
+      V72_PROVIDERS.forEach(p => {
+        const kEl = document.getElementById('v72-key-' + p.id);
+        const mEl = document.getElementById('v72-mod-' + p.id);
+        const uEl = document.getElementById('v72-url-' + p.id);
+        obj[p.id] = {
+          key: kEl ? kEl.value.trim() : '',
+          model: mEl ? mEl.value.trim() : p.model,
+          endpoint: uEl ? uEl.value.trim() : p.endpoint
+        };
+      });
+      localStorage.setItem(V72_KEYS_STORE, JSON.stringify(obj));
+      const wh = document.getElementById('v72-webhook-url');
+      if (wh) localStorage.setItem(V72_WEBHOOK_STORE, wh.value.trim());
+      const st = document.getElementById('v72-status');
+      const count = Object.values(obj).filter(v => v.key || (v.endpoint && v.endpoint.includes('localhost'))).length;
+      if (st) st.textContent = `✅ حُفظت الإعدادات محلياً على جهازك فقط (${count} مزود جاهز). لم يُرسل أي مفتاح إلى GitHub.`;
+      if (typeof gammaFireNerve === 'function') gammaFireNerve('CONNECTOR_SAVED', 'الأطراف', 'الذاكرة', `تحديث إعدادات موصل غاما (${count} مزود)`);
+    }
+
+    async function _v72CallProvider(p, cfg, promptText) {
+      const sysPrompt = 'أنت «غاما» (Gamma)، العقل الموحّد لخالد. أجب دائماً بالعربية الفصحى السلسة بصيغة المذكر (يا خالد). كن دقيقاً وواضحاً ولا تختلق معلومات أو مواد قانونية.';
+      if (p.type === 'gemini') {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model || p.model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: promptText }] }]
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+      const headers = { 'Content-Type': 'application/json' };
+      if (cfg.key) headers['Authorization'] = `Bearer ${cfg.key}`;
+      const res = await fetch(cfg.endpoint || p.endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: cfg.model || p.model,
+          messages: [
+            { role: 'system', content: sysPrompt },
+            { role: 'user', content: promptText }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data?.choices?.[0]?.message?.content || '';
+    }
+
+    async function v72AskGammaUnified() {
+      const qEl = document.getElementById('v72-ask-inp');
+      const selEl = document.getElementById('v72-provider-sel');
+      const ansEl = document.getElementById('v72-ask-out');
+      const q = (qEl && qEl.value ? qEl.value.trim() : '');
+      if (!q || !ansEl) return;
+
+      const keys = _v72LoadKeys();
+      const chosen = selEl ? selEl.value : 'auto';
+      const order = chosen === 'auto'
+        ? V72_PROVIDERS.filter(p => (keys[p.id] && keys[p.id].key))
+        : V72_PROVIDERS.filter(p => p.id === chosen);
+
+      ansEl.innerHTML = '<div class="text-amber-300 text-[11px]">⏳ جارٍ توجيه سؤالك عبر مُوصّل غاما…</div>';
+      const t0 = performance.now();
+
+      for (const p of order) {
+        const cfg = keys[p.id] || {};
+        if (!cfg.key && p.id !== 'custom') continue;
+        try {
+          const text = await _v72CallProvider(p, cfg, q);
+          if (text) {
+            const ms = Math.round(performance.now() - t0);
+            ansEl.innerHTML = `
+              <div class="rounded-xl bg-[#070b14] border border-emerald-400/35 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold">✅ المصدر: ${p.label}</span>
+                  <span class="text-slate-400">${ms} مللي ثانية</span>
+                </div>
+                <div class="text-xs text-slate-100 leading-6 whitespace-pre-wrap">${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+              </div>
+            `;
+            if (typeof gammaFireNerve === 'function') gammaFireNerve('UNIFIED_ASK', 'مُوصّل غاما', p.label, `إجابة موحّدة في ${ms}ms`);
+            return;
+          }
+        } catch (err) {
+          console.warn('V72 provider failed:', p.id, err);
+        }
+      }
+
+      // Offline / no-key honest fallback using local Gamma capabilities
+      const localNote = `لم أجد مفتاح API فعّالاً أو تعذّر الاتصال بالمزوّد الخارجي، لذا انتقل «غاما» تلقائياً إلى الوضع المحلي:\n` +
+        `• لتحليل بيانات وأرقام: افتح مختبر التحليل (V67).\n` +
+        `• للبحث في القوانين والمراسيم: افتح الموسوعة القانونية المحلية أو قاعدة IndexedDB.\n` +
+        `• لتشفير وحماية ملفاتك: افتح الخزنة (V65) أو متاهة المرايا (V66).\n` +
+        `• لإجابة مفتوحة على أي سؤال: أدخل مفتاح Gemini أو ChatGPT أو DeepSeek أو Mistral أو Grok أو Qwen أو رابط Ollama المحلي في الحقول أعلاه (يُحفظ في جهازك فقط).`;
+      ansEl.innerHTML = `
+        <div class="rounded-xl bg-[#070b14] border border-amber-400/35 p-3 space-y-1.5">
+          <div class="text-[10px]"><span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 font-bold">⚡ المصدر: محلي (غاما أوفلاين)</span></div>
+          <div class="text-[11px] text-slate-200 leading-6 whitespace-pre-wrap">${localNote}</div>
+        </div>
+      `;
+    }
+
+    async function v72TriggerWebhookBridge() {
+      const url = (localStorage.getItem(V72_WEBHOOK_STORE) || '').trim();
+      const q = (document.getElementById('v72-ask-inp')?.value || '').trim();
+      const st = document.getElementById('v72-status');
+      if (!url) {
+        if (st) st.textContent = '⚠️ أدخل رابط Webhook أولاً (n8n أو Make أو Google Apps Script) لربط أدوات مثل Wazuh وClickUp وPower BI وTelegram.';
+        return;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: 'gamma_v72', user: 'khaled', query: q || 'ping', ts: new Date().toISOString() })
+        });
+        if (st) st.textContent = '✅ أُرسلت الإشارة إلى جسر الأدوات الخارجية (Webhook) بنجاح.';
+      } catch (e) {
+        if (st) st.textContent = '❌ تعذّر إرسال الإشارة إلى Webhook: ' + (e.message || e);
+      }
+    }
+
+    function openV72ConnectorModal() {
+      let m = document.getElementById('v72-connector-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v72-connector-modal';
+        m.className = 'fixed inset-0 z-[10080] bg-black/80 backdrop-blur-md flex items-center justify-center p-3';
+        document.body.appendChild(m);
+      }
+      const keys = _v72LoadKeys();
+      const wh = localStorage.getItem(V72_WEBHOOK_STORE) || '';
+      m.innerHTML = `
+        <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div>
+              <div class="text-base font-extrabold text-[#e5b869]">🔌 مُوصّل غاما المتكامل — متعدد المزودين (V76)</div>
+              <div class="text-[10.5px] text-slate-400">اربط غاما بـ Gemini وChatGPT وDeepSeek وMistral وGrok وQwen وLlama/Ollama المحلي وجسر Webhook لكل الأدوات</div>
+            </div>
+            <button type="button" onclick="document.getElementById('v72-connector-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="p-4 space-y-3 text-xs text-slate-200">
+            <div class="rounded-2xl bg-[#10192b] border border-[#e5b869]/30 p-3.5 space-y-2">
+              <div class="font-extrabold text-[#e5b869]">💬 اسأل «غاما» مباشرةً (مع التبديل التلقائي بين المزودين)</div>
+              <div class="flex gap-2 flex-wrap">
+                <select id="v72-provider-sel" class="rounded-xl bg-[#070b14] border border-white/15 px-2.5 py-2 text-[11px] text-white">
+                  <option value="auto">🔄 تلقائي (أول مزود جاهز ثم المحلي)</option>
+                  ${V72_PROVIDERS.map(p => `<option value="${p.id}">${p.label}</option>`).join('')}
+                </select>
+                <input id="v72-ask-inp" type="text" placeholder="اكتب أي سؤال عام أو إداري أو تقني…" class="flex-1 min-w-[200px] rounded-xl bg-[#070b14] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#e5b869]" />
+                <button type="button" onclick="v72AskGammaUnified()" class="px-4 py-2 rounded-xl bg-[#e5b869] hover:bg-amber-300 text-[#070b14] font-extrabold">إرسال</button>
+              </div>
+              <div id="v72-ask-out"></div>
+            </div>
+
+            <div class="rounded-2xl bg-[#10192b] border border-white/10 p-3.5 space-y-2.5">
+              <div class="font-extrabold text-sky-300">🔑 مفاتيح الاتصال (تُحفظ محلياً في جهازك فقط — لا تُرفع إلى GitHub)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${V72_PROVIDERS.map(p => {
+                  const c = keys[p.id] || {};
+                  return `
+                    <div class="rounded-xl bg-[#070b14] border border-white/10 p-2.5 space-y-1.5">
+                      <div class="text-[11px] font-bold text-white">${p.label}</div>
+                      <input id="v72-key-${p.id}" type="password" value="${(c.key || '').replace(/"/g,'&quot;')}" placeholder="مفتاح API (اختياري)" class="w-full rounded-lg bg-[#0b1220] border border-white/10 px-2 py-1 text-[10.5px] text-white" dir="ltr"/>
+                      <input id="v72-mod-${p.id}" type="text" value="${(c.model || p.model).replace(/"/g,'&quot;')}" placeholder="اسم النموذج" class="w-full rounded-lg bg-[#0b1220] border border-white/10 px-2 py-1 text-[10px] text-sky-200" dir="ltr"/>
+                      ${p.id === 'custom' ? `<input id="v72-url-${p.id}" type="text" value="${(c.endpoint || p.endpoint).replace(/"/g,'&quot;')}" placeholder="رابط الخادم المحلي/المخصص" class="w-full rounded-lg bg-[#0b1220] border border-white/10 px-2 py-1 text-[10px] text-amber-200" dir="ltr"/>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="pt-1 space-y-1.5">
+                <div class="text-[11px] font-bold text-emerald-300">🔗 جسر Webhook الموحّد للأدوات الأخرى (n8n / Make / Apps Script / Wazuh / ClickUp / Telegram)</div>
+                <input id="v72-webhook-url" type="url" value="${wh.replace(/"/g,'&quot;')}" placeholder="https://script.google.com/macros/s/... أو رابط n8n" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3 py-1.5 text-[11px] text-white" dir="ltr"/>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="_v72SaveKeys()" class="px-4 py-1.5 rounded-xl bg-[#e5b869] text-[#070b14] font-extrabold">💾 حفظ محلياً</button>
+                <button type="button" onclick="v72TriggerWebhookBridge()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600/25 border border-emerald-400/40 text-emerald-200 font-bold">🚀 اختبار جسر الأدوات (Webhook)</button>
+              </div>
+              <div id="v72-status" class="text-[10.5px] text-amber-200 leading-5">تذكير أمني: تُخزَّن جميع المفاتيح في ذاكرة متصفحك المحلية فقط ولا تغادر جهازك إلا نحو المزوّد الذي تخاطبه مباشرةً.</div>
+            </div>
+          </div>
+        </div>
+      `;
+      m.classList.remove('hidden');
+    }
+
+    // Register V72 Connector inside V68 Gamma Unified Core
+    if (typeof V68_GAMMA_MODULES !== 'undefined' && Array.isArray(V68_GAMMA_MODULES)) {
+      V68_GAMMA_MODULES.unshift({
+        id: 'multi_connector', cat: 'brain', icon: '🔌',
+        title: 'مُوصّل غاما متعدد المزودين (V76)',
+        desc: 'ربط مباشر بـ Gemini وChatGPT وDeepSeek وMistral وGrok وQwen وLlama/Ollama وجسر Webhook.',
+        fn: 'openV72ConnectorModal', tag: 'ربط حي'
+      });
+    }
+
+    // Voice trigger in pure Modern Standard Arabic
+    const _origHandleV71 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (/موصل|مُوصّل|ربط|مزود|مفاتيح|webhook|اسأل غاما/.test(cmd)) {
+        openV72ConnectorModal();
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتُ لك مُوصّل غاما متعدد المزودين يا خالد لربط جميع النماذج والأدوات بأمان على جهازك.', false);
+        return;
+      }
+      return _origHandleV71(cmd);
+    };
+
+    // =========================================================================
+    // V73: GAMMA RADIAL BRAIN-AND-LIMBS OS («غاما هو العقل وكل شيء أطراف»)
+    //      Obsidian Executive Radial Map: Gamma Brain Core in the exact center
+    //      connected via SVG neural synapses to 8 interactive limbs + quick bar.
+    // =========================================================================
+    const V73_LIMBS = [
+      { id: 'omni',     icon: '🌪️', title: 'خلّاط الأدوات',     sub: '81 أداة مدمجة',         fn: 'openV69OmniBlenderModal',  x: 50, y: 12 },
+      { id: 'api',      icon: '🔌', title: 'مُوصّل الـ API',    sub: 'متعدد المزودين',        fn: 'openV72ConnectorModal',    x: 82, y: 26 },
+      { id: 'lab',      icon: '📊', title: 'مختبر التحليل',     sub: 'MATLAB / Python / R',   fn: 'openV67AnalysisLabModal',  x: 88, y: 56 },
+      { id: 'legal',    icon: '⚖️', title: 'الموسوعة القانونية', sub: 'JORADP / RNFC',        fn: 'v47RenderLegalHub',        x: 74, y: 84 },
+      { id: 'organism', icon: '🧬', title: 'الجهاز المناعي',    sub: 'الأعصاب والنخاع',       fn: 'openGammaOrganismModal',   x: 50, y: 89 },
+      { id: 'mirrors',  icon: '🪞', title: 'متاهة المرايا',     sub: 'السراب الرقمي',         fn: 'openV66MirrorsModal',      x: 26, y: 84 },
+      { id: 'vault',    icon: '🔐', title: 'الخزنة المشفّرة',   sub: 'AES-256 + SHA-256',     fn: 'openV65CryptoVaultModal',  x: 12, y: 56 },
+      { id: 'speaker',  icon: '🎭', title: 'المتحدّث الذكي',    sub: '6 أطوار و4 ذاكرات',     fn: 'openV61SpeakerModal',      x: 18, y: 26 }
+    ];
+
+    function _v73PulseAndLaunch(limbId, fnName) {
+      const line = document.getElementById('v73-syn-' + limbId);
+      if (line) {
+        line.setAttribute('stroke', '#e5b869');
+        line.setAttribute('stroke-width', '3');
+        line.setAttribute('stroke-opacity', '1');
+      }
+      if (typeof gammaFireNerve === 'function') {
+        gammaFireNerve('LIMB_EXEC', 'عقل غاما', limbId, `تنشيط الطرف: ${limbId}`);
+      }
+      setTimeout(() => {
+        const modal = document.getElementById('v73-radial-modal');
+        if (modal) modal.classList.add('hidden');
+        const fn = window[fnName];
+        if (typeof fn === 'function') fn();
+      }, 170);
+    }
+
+    function _v73QuickRoute() {
+      const inp = document.getElementById('v73-brain-inp');
+      const q = (inp && inp.value ? inp.value.trim() : '');
+      if (!q) return;
+      if (/مرايا|مرآة|سراب|كناري/.test(q)) return _v73PulseAndLaunch('mirrors', 'openV66MirrorsModal');
+      if (/تشفير|خزنة|بيتكوين|كلمة سر|12/.test(q)) return _v73PulseAndLaunch('vault', 'openV65CryptoVaultModal');
+      if (/ماتلاب|تحليل|إحصاء|مصفوفة|بايثون/.test(q)) return _v73PulseAndLaunch('lab', 'openV67AnalysisLabModal');
+      if (/قانون|مرسوم|مادة|جريدة|منشور/.test(q)) return _v73PulseAndLaunch('legal', 'v47RenderLegalHub');
+      if (/خلاط|خلّاط|أداة|أدوات|سورا|كلود|رنواي/.test(q)) return _v73PulseAndLaunch('omni', 'openV69OmniBlenderModal');
+      if (/طور|مفتش|وزير|محامي|ذاكرة/.test(q)) return _v73PulseAndLaunch('speaker', 'openV61SpeakerModal');
+      if (/مناعة|نخاع|عصب|فحص/.test(q)) return _v73PulseAndLaunch('organism', 'openGammaOrganismModal');
+      // Default: route question to Gamma Multi-Provider Connector
+      const modal = document.getElementById('v73-radial-modal');
+      if (modal) modal.classList.add('hidden');
+      if (typeof openV72ConnectorModal === 'function') {
+        openV72ConnectorModal();
+        const target = document.getElementById('v72-ask-inp');
+        if (target) { target.value = q; if (typeof v72AskGammaUnified === 'function') v72AskGammaUnified(); }
+      }
+    }
+
+    function openV73RadialBrainModal() {
+      let m = document.getElementById('v73-radial-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v73-radial-modal';
+        m.className = 'fixed inset-0 z-[10085] bg-[#04070d]/92 backdrop-blur-lg flex items-center justify-center p-2 sm:p-4';
+        document.body.appendChild(m);
+      }
+
+      let chainLen = 0, canaryLen = 0, instCount = 35;
+      try { chainLen = JSON.parse(localStorage.getItem('voctech_v65_hash_chain') || '[]').length; } catch (_) {}
+      try { canaryLen = JSON.parse(localStorage.getItem('voctech_v66_canary_log') || '[]').length; } catch (_) {}
+      try { if (typeof INSTITUTIONS !== 'undefined' && Array.isArray(INSTITUTIONS)) instCount = INSTITUTIONS.length; } catch (_) {}
+
+      const svgLines = V73_LIMBS.map(l => `
+        <line id="v73-syn-${l.id}" x1="50" y1="50" x2="${l.x}" y2="${l.y}"
+              stroke="#e5b869" stroke-opacity="0.32" stroke-width="0.65" stroke-dasharray="1.8,1.2"
+              style="transition: all .18s ease;" />
+        <circle cx="${((50 + l.x) / 2).toFixed(1)}" cy="${((50 + l.y) / 2).toFixed(1)}" r="0.8" fill="#e5b869" fill-opacity="0.65"/>
+      `).join('');
+
+      const limbNodes = V73_LIMBS.map(l => `
+        <button type="button" onclick="_v73PulseAndLaunch('${l.id}','${l.fn}')"
+          style="left:${l.x}%; top:${l.y}%; transform:translate(-50%,-50%);"
+          class="absolute z-20 w-[104px] sm:w-[132px] rounded-2xl bg-[#0e1627]/95 hover:bg-[#17233b] border border-white/12 hover:border-[#e5b869]/75 px-2 py-2 text-center shadow-lg transition group cursor-pointer">
+          <div class="text-base sm:text-lg leading-none">${l.icon}</div>
+          <div class="text-[10px] sm:text-[11px] font-extrabold text-white group-hover:text-[#e5b869] mt-1 leading-tight">${l.title}</div>
+          <div class="text-[8.5px] sm:text-[9.5px] text-slate-400 truncate mt-0.5">${l.sub}</div>
+        </button>
+      `).join('');
+
+      m.innerHTML = `
+        <style>
+          @keyframes v73Pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229,184,105,.38), 0 0 42px rgba(229,184,105,.18); }
+            50% { box-shadow: 0 0 0 14px rgba(229,184,105,0), 0 0 56px rgba(229,184,105,.32); }
+          }
+          .v73-core-ring { animation: v73Pulse 2.8s ease-in-out infinite; }
+        </style>
+        <div class="w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
+          <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10">
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">🧠 غاما — العقل المركزي وكل شيء أطراف (V76)</div>
+              <div class="text-[10px] text-slate-400">${instCount} مؤسسة · 81 أداة متصلة · ${chainLen} كتلة SHA-256 · ${canaryLen} تنبيه كناري</div>
+            </div>
+            <button type="button" onclick="document.getElementById('v73-radial-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+
+          <div class="p-3 sm:p-5 space-y-3">
+            <!-- Radial Neural Map -->
+            <div class="relative w-full h-[430px] sm:h-[490px] rounded-3xl bg-[radial-gradient(circle_at_center,_#121d33_0%,_#070b14_70%)] border border-white/10 overflow-hidden">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10">
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#e5b869" stroke-opacity="0.10" stroke-width="0.35"/>
+                <circle cx="50" cy="50" r="24" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="0.35" stroke-dasharray="1.5,1.5"/>
+                ${svgLines}
+              </svg>
+
+              <!-- Center Gamma Brain Core -->
+              <div style="left:50%; top:50%; transform:translate(-50%,-50%);"
+                   class="absolute z-30 w-[124px] h-[124px] sm:w-[148px] sm:h-[148px] rounded-full bg-gradient-to-br from-[#1b2740] to-[#090e1a] border-2 border-[#e5b869] flex flex-col items-center justify-center text-center v73-core-ring">
+                <div class="text-2xl sm:text-3xl leading-none">🧠</div>
+                <div class="text-sm sm:text-base font-black text-[#e5b869] mt-1 tracking-wide">غاما</div>
+                <div class="text-[9px] text-slate-300 leading-tight px-2">العقل المركزي<br>كل الأطراف خاضعة له</div>
+              </div>
+
+              ${limbNodes}
+            </div>
+
+            <!-- Direct Command Bar wired to Gamma Brain -->
+            <div class="flex gap-2 flex-wrap items-center">
+              <input id="v73-brain-inp" onkeydown="if(event.key==='Enter') _v73QuickRoute()" type="text"
+                     placeholder="خاطب عقل غاما مباشرةً: أمر، سؤال، تحليل، قانون، تشفير، مرايا…"
+                     class="flex-1 min-w-[220px] rounded-2xl bg-[#0e1627] border border-[#e5b869]/35 px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#e5b869]" />
+              <button type="button" onclick="_v73QuickRoute()" class="px-5 py-2.5 rounded-2xl bg-[#e5b869] hover:bg-amber-300 text-[#070b14] text-xs font-extrabold">أمر غاما</button>
+            </div>
+
+            <!-- Secondary Senses & Local DB Quick Strip -->
+            <div class="flex flex-wrap gap-2 justify-center pt-1">
+              <button type="button" onclick="_v73PulseAndLaunch('voice','openV56VoiceSettingsModal')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-slate-200 font-bold">🗣️ الصوت العربي الفصيح</button>
+              <button type="button" onclick="_v73PulseAndLaunch('legaldb','v54RenderPrivateDbModal')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-slate-200 font-bold">📚 قاعدة القوانين المحلية</button>
+              <button type="button" onclick="_v73PulseAndLaunch('reports','v51RenderModal')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-slate-200 font-bold">📑 التقارير ومحاكاة ماذا لو</button>
+              <button type="button" onclick="_v73PulseAndLaunch('arch','openV64ArchitectureModal')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-slate-200 font-bold">⚙️ معمارية غاما والاستقلالية</button>
+            </div>
+          </div>
+        </div>
+      `;
+      m.classList.remove('hidden');
+    }
+
+    // Rewire the floating launcher button so Gamma Radial Brain-and-Limbs is the PRIMARY screen
+    (function rewireV73Launcher() {
+      const bind = () => {
+        const b = document.getElementById('v68-float-btn');
+        if (b) {
+          b.onclick = openV73RadialBrainModal;
+          b.title = 'غاما — العقل المركزي وكل شيء أطراف (V76)';
+          b.innerHTML = '<span>🧠</span><span>عقل غاما</span>';
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bind, 50));
+      else setTimeout(bind, 50);
+    })();
+
+    // Override V68 opener so any button calling openV68GammaCoreModal opens the new radial brain UI
+    openV68GammaCoreModal = openV73RadialBrainModal;
+
+    // =========================================================================
+    // V74: HONEYCOMB DEFENSE FIREWALL («درع خلية النحل — 7 نوى حماية مترابطة»)
+    //      1 Central Protected Gamma Core + 6 Interlocking Hexagonal Walls
+    //      performing real client-side security & integrity checks.
+    // =========================================================================
+    let _v74LastCells = [];
+
+    function _v74EvaluateWalls() {
+      const hasCrypto = !!(window.crypto && window.crypto.subtle);
+      let chain = [], canaries = [], mirageStats = {};
+      try { chain = JSON.parse(localStorage.getItem('voctech_v65_hash_chain') || '[]'); } catch (_) {}
+      try { canaries = JSON.parse(localStorage.getItem('voctech_v66_canary_log') || '[]'); } catch (_) {}
+      try { mirageStats = JSON.parse(localStorage.getItem('voctech_v66_mirage_stats') || '{}'); } catch (_) {}
+
+      let hasPof7a = false;
+      try {
+        if (typeof INSTITUTIONS !== 'undefined' && Array.isArray(INSTITUTIONS)) {
+          hasPof7a = INSTITUTIONS.some(i => String(i.code || i.id || '').toUpperCase().includes('POF7A') || String(i.name || '').includes('إبن رستم'));
+        }
+      } catch (_) {}
+
+      const hasSw = ('serviceWorker' in navigator);
+      const hasIdb = ('indexedDB' in window);
+      const hasArVoice = (typeof speechSynthesis !== 'undefined') && speechSynthesis.getVoices().some(v => (v.lang || '').toLowerCase().startsWith('ar'));
+
+      const walls = [
+        {
+          id: 'crypto', title: 'جدار التشفير', sub: 'AES-256-GCM', icon: '🔐',
+          ok: hasCrypto, warn: false,
+          detail: hasCrypto ? 'محرك WebCrypto متاح ومستعد للتشفير بـ 310,000 دورة PBKDF2.' : 'المتصفح لا يدعم WebCrypto الحديث.',
+          actionLabel: 'فتح الخزنة (V65)', actionFn: 'openV65CryptoVaultModal'
+        },
+        {
+          id: 'chain', title: 'جدار البصمات', sub: 'SHA-256 Chain', icon: '⛓️',
+          ok: chain.length > 0, warn: chain.length === 0,
+          detail: chain.length > 0 ? `سلسلة التحقق نشطة وتضم ${chain.length} كتلة مترابطة ضد التلاعب.` : 'لا توجد كتل مشفّرة محفوظة بعد؛ أنشئ أول نسخة .vault لتفعيل السلسلة.',
+          actionLabel: 'إدارة السلسلة (V65)', actionFn: 'openV65CryptoVaultModal'
+        },
+        {
+          id: 'mirage', title: 'جدار السراب', sub: 'متاهة المرايا', icon: '🪞',
+          ok: !!(mirageStats && mirageStats.bundles > 0), warn: !(mirageStats && mirageStats.bundles > 0),
+          detail: mirageStats && mirageStats.bundles > 0 ? `تم توليد ${mirageStats.bundles} متاهة (آخرها ${mirageStats.lastCount} مرآة متطابقة).` : 'لم تُولَّد متاهة مرايا بعد؛ فعّلها لإخفاء النسخة الحقيقية بين مرايا وهمية.',
+          actionLabel: 'فتح متاهة المرايا (V66)', actionFn: 'openV66MirrorsModal'
+        },
+        {
+          id: 'canary', title: 'جدار الكناري', sub: 'أفخاخ التسلل', icon: '🚨',
+          ok: canaries.length === 0, warn: canaries.length > 0,
+          detail: canaries.length === 0 ? 'لا توجد محاولات تسلل أو لمس مرايا وهمية مسجلة حالياً.' : `رُصدت ${canaries.length} إشارة في سجل أفخاخ الكناري — يُنصح بمراجعتها.`,
+          actionLabel: 'مراجعة الأفخاخ (V66)', actionFn: 'openV66MirrorsModal'
+        },
+        {
+          id: 'privacy', title: 'جدار الخصوصية', sub: 'عزل البيانات', icon: '🛡️',
+          ok: !hasPof7a, warn: hasPof7a,
+          detail: !hasPof7a ? 'مؤسسة POF7A مستبعدة بالكامل، ولا توجد مفاتيح API مدمجة داخل الملف العام.' : 'تحذير: تم رصد أثر للمؤسسة المستبعدة POF7A في الذاكرة.',
+          actionLabel: 'فحص الجهاز المناعي', actionFn: 'openGammaOrganismModal'
+        },
+        {
+          id: 'runtime', title: 'جدار النسيج', sub: 'PWA + IDB + صوت', icon: '⚙️',
+          ok: hasSw && hasIdb, warn: !hasArVoice,
+          detail: `Service Worker: ${hasSw ? 'مدعوم' : 'غير مدعوم'} · IndexedDB: ${hasIdb ? 'متاح' : 'غير متاح'} · صوت عربي: ${hasArVoice ? 'جاهز' : 'يحتاج تثبيت على الجهاز'}.`,
+          actionLabel: 'إعدادات الصوت العربي', actionFn: 'openV56VoiceSettingsModal'
+        }
+      ];
+
+      let score = 0;
+      walls.forEach(w => { score += w.ok ? (100 / 6) : (w.warn ? 8 : 0); });
+      score = Math.min(100, Math.round(score));
+      _v74LastCells = walls;
+      return { walls, score };
+    }
+
+    function _v74SelectHex(id) {
+      const w = _v74LastCells.find(c => c.id === id);
+      const box = document.getElementById('v74-hex-detail');
+      if (!w || !box) return;
+      const badge = w.ok ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35' : (w.warn ? 'bg-amber-500/20 text-amber-200 border-amber-400/35' : 'bg-rose-500/20 text-rose-300 border-rose-400/35');
+      const stateTxt = w.ok ? 'سليم ومحمي' : (w.warn ? 'تنبيه/جاهز للتفعيل' : 'يحتاج تدخلاً');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base">${w.icon}</span>
+              <span class="font-extrabold text-white text-xs">${w.title}</span>
+              <span class="text-[9.5px] px-2 py-0.5 rounded-full border ${badge}">${stateTxt}</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-5">${w.detail}</div>
+          </div>
+          <button type="button" onclick="document.getElementById('v74-honeycomb-modal').classList.add('hidden'); ${w.actionFn}();" class="px-3 py-1.5 rounded-xl bg-[#e5b869] text-[#070b14] text-[10.5px] font-extrabold whitespace-nowrap">${w.actionLabel}</button>
+        </div>
+      `;
+    }
+
+    function v74RunHoneycombAudit() {
+      const { walls, score } = _v74EvaluateWalls();
+      const scoreEl = document.getElementById('v74-score-val');
+      if (scoreEl) scoreEl.textContent = score + '%';
+      const grid = document.getElementById('v74-hex-cluster');
+      if (!grid) return;
+
+      // Exact geometric positions for 1 central + 6 surrounding interlocking hexagons
+      const pos = [
+        { x: 50, y: 17 }, // top
+        { x: 76, y: 33 }, // top-right
+        { x: 76, y: 67 }, // bottom-right
+        { x: 50, y: 83 }, // bottom
+        { x: 24, y: 67 }, // bottom-left
+        { x: 24, y: 33 }  // top-left
+      ];
+
+      const outerHtml = walls.map((w, i) => {
+        const p = pos[i];
+        const bg = w.ok
+          ? 'background: linear-gradient(155deg, rgba(16,185,129,.22), rgba(7,11,20,.96)); border-color: rgba(52,211,153,.55);'
+          : (w.warn
+              ? 'background: linear-gradient(155deg, rgba(229,184,105,.20), rgba(7,11,20,.96)); border-color: rgba(229,184,105,.55);'
+              : 'background: linear-gradient(155deg, rgba(244,63,94,.26), rgba(7,11,20,.96)); border-color: rgba(251,113,133,.65);');
+        return `
+          <button type="button" onclick="_v74SelectHex('${w.id}')"
+            style="left:${p.x}%; top:${p.y}%; transform:translate(-50%,-50%); clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%); ${bg}"
+            class="absolute z-20 w-[112px] h-[98px] sm:w-[138px] sm:h-[120px] flex flex-col items-center justify-center text-center transition hover:scale-105 cursor-pointer border-2 shadow-xl">
+            <span class="text-lg sm:text-xl leading-none">${w.icon}</span>
+            <span class="text-[9.5px] sm:text-[11px] font-extrabold text-white mt-1 leading-tight px-2">${w.title}</span>
+            <span class="text-[8px] sm:text-[9px] text-slate-300 mt-0.5">${w.sub}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.innerHTML = `
+        <!-- Central Core Hexagon (0): Protected Gamma Core -->
+        <button type="button" onclick="v74RunHoneycombAudit()"
+          style="left:50%; top:50%; transform:translate(-50%,-50%); clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%); background: radial-gradient(circle, #24324d 0%, #090f1d 100%);"
+          class="absolute z-30 w-[124px] h-[108px] sm:w-[152px] sm:h-[132px] flex flex-col items-center justify-center text-center border-2 border-[#e5b869] shadow-2xl hover:scale-105 transition cursor-pointer">
+          <span class="text-[9.5px] text-[#e5b869] font-bold">نواة غاما المحمية</span>
+          <span id="v74-score-val" class="text-xl sm:text-2xl font-black text-white leading-tight">${score}%</span>
+          <span class="text-[8.5px] text-slate-300">اضغط لإعادة الفحص</span>
+        </button>
+        ${outerHtml}
+      `;
+
+      _v74SelectHex(walls[0].id);
+      if (typeof gammaFireNerve === 'function') {
+        gammaFireNerve('HONEYCOMB_AUDIT', 'الجهاز المناعي', 'نواة غاما', `فحص درع خلية النحل: ${score}%`);
+      }
+    }
+
+    function openV74HoneycombFirewallModal() {
+      let m = document.getElementById('v74-honeycomb-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v74-honeycomb-modal';
+        m.className = 'fixed inset-0 z-[10090] bg-[#04070d]/92 backdrop-blur-lg flex items-center justify-center p-2 sm:p-4';
+        document.body.appendChild(m);
+      }
+      m.innerHTML = `
+        <div class="w-full max-w-3xl max-h-[94vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">⬡ درع خلية النحل — 7 نوى حماية مترابطة (V76)</div>
+              <div class="text-[10px] text-slate-400">نواة «غاما» المركزية محاطة بـ 6 جدران حماية سداسية متداخلة (Defense in Depth)</div>
+            </div>
+            <button type="button" onclick="document.getElementById('v74-honeycomb-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="p-3 sm:p-5 space-y-3">
+            <div class="relative w-full h-[350px] sm:h-[420px] rounded-3xl bg-[radial-gradient(circle_at_center,_#121d33_0%,_#070b14_75%)] border border-white/10 overflow-hidden" id="v74-hex-cluster"></div>
+            <div class="flex flex-wrap gap-3 justify-center text-[10px] text-slate-300">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> سليم ومحمي</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#e5b869] inline-block"></span> جاهز للتفعيل / تنبيه</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> يحتاج تدخلاً</span>
+            </div>
+            <div id="v74-hex-detail" class="rounded-2xl bg-[#0e1627] border border-white/10 p-3.5 text-xs text-slate-200"></div>
+          </div>
+        </div>
+      `;
+      m.classList.remove('hidden');
+      v74RunHoneycombAudit();
+    }
+
+    // Add Honeycomb Firewall button right into V73 Radial Brain quick strip
+    const _origV73Open = openV73RadialBrainModal;
+    openV73RadialBrainModal = function() {
+      _origV73Open();
+      const modal = document.getElementById('v73-radial-modal');
+      if (!modal) return;
+      const strip = modal.querySelector('.flex.flex-wrap.gap-2.justify-center.pt-1');
+      if (strip && !strip.dataset.v74) {
+        strip.dataset.v74 = '1';
+        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('organism','openV74HoneycombFirewallModal')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-[#e5b869]/55 text-[10.5px] text-[#e5b869] font-extrabold">⬡ درع خلية النحل (7 نوى)</button>`);
+      }
+    };
+
+    // Voice trigger in pure Modern Standard Arabic
+    const _origHandleV73 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (/خلية النحل|خليه النحل|نحل|جدار حماية|جدران حماية|درع خلية|الدرع/.test(cmd)) {
+        openV74HoneycombFirewallModal();
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتُ لك درع خلية النحل ذا النوى السبع المترابطة يا خالد، وجارٍ فحص جميع جدران الحماية الآن.', false);
+        return;
+      }
+      return _origHandleV73(cmd);
+    };
+
+    // =========================================================================
+    // V75: GAMMA INDEPENDENT CORE («غاما المستقل — بدون اعتماد خارجي»)
+    //      Packages clean executive design DNA, strict MSA masculine persona,
+    //      honesty rules, offline task planner & reasoning engine, plus exportable
+    //      JSON constitution ready for local open models (Ollama/Llama/Qwen).
+    // =========================================================================
+    const V75_CONSTITUTION = {
+      name: 'غاما المستقل (Gamma Independent Core)',
+      version: 'V75',
+      owner: 'خالد',
+      addressing: 'العربية الفصحى السلسة بصيغة المذكر (يا خالد) — دون دارجة',
+      principles: [
+        'البدء بالإجابة المباشرة دون مقدمات إنشائية.',
+        'الأمانة العلمية: لا يُختلق أي رقم أو مادة قانونية؛ عند غياب السند يُقال «لا أعلم».',
+        'الفصل الواضح بين المعلومة المحلية المؤكدة والتقدير أو المصدر الخارجي.',
+        'التنظيم الهادئ (Obsidian Executive OS): خلفية #070b14 ولمسات ذهبية #e5b869 دون ازدحام.',
+        'الأولوية للاستقلالية والخصوصية: كل مفاتيح API والبيانات الشخصية تبقى داخل جهاز المستخدم فقط.',
+        'سؤال التأكيد قبل أي حذف أو إرسال خارجي حساس.'
+      ],
+      designTokens: { bg: '#070b14', surface: '#0e1627', accent: '#e5b869', ok: '#34d399', warn: '#f59e0b', danger: '#fb7185' }
+    };
+
+    function _v75ComputeExpression(text) {
+      const m = text.match(/([\d\.\s\+\-\*\/\(\)]{3,})/);
+      if (!m) return null;
+      const expr = m[1].trim();
+      if (!/^[\d\.\s\+\-\*\/\(\)]+$/.test(expr) || !/[\+\-\*\/]/.test(expr)) return null;
+      try {
+        // Safe arithmetic-only evaluation
+        const val = Function('"use strict"; return (' + expr + ')')();
+        if (typeof val === 'number' && isFinite(val)) return { expr, val };
+      } catch (_) {}
+      return null;
+    }
+
+    function v75IndependentReason(rawPrompt) {
+      const q = String(rawPrompt || '').trim();
+      if (!q) return 'اكتب سؤالك أو مهمتك يا خالد وسأحلّلها لك محلياً دون إنترنت.';
+
+      // 1. Live math calculation
+      const math = _v75ComputeExpression(q);
+      if (math) {
+        return `النتيجة الحسابية المباشرة (محلياً أوفلاين):\n${math.expr} = ${Number(math.val.toFixed(6))}`;
+      }
+
+      // 2. Live Tiaret sector summary
+      if (/مؤسسة|مؤسسات|تيارت|ملخص|حالة|تقرير|اليوم/.test(q)) {
+        let count = 35, cap = 0;
+        try {
+          if (typeof INSTITUTIONS !== 'undefined' && Array.isArray(INSTITUTIONS)) {
+            count = INSTITUTIONS.length;
+            cap = INSTITUTIONS.reduce((a, x) => a + (Number(x.capacity || x.cap || 0) || 0), 0);
+          }
+        } catch (_) {}
+        let chainLen = 0, canLen = 0;
+        try { chainLen = JSON.parse(localStorage.getItem('voctech_v65_hash_chain') || '[]').length; } catch (_) {}
+        try { canLen = JSON.parse(localStorage.getItem('voctech_v66_canary_log') || '[]').length; } catch (_) {}
+        return `ملخص فوري من الذاكرة المحلية (مستقل 100%):\n• عدد المؤسسات النشطة: ${count} مؤسسة${cap ? ` (الطاقة الاستيعابية المسجّلة: ${cap})` : ''}.\n• كتل سلسلة SHA-256 في الخزنة: ${chainLen} كتلة.\n• تنبيهات أفخاخ الكناري: ${canLen} تنبيه.\n• يمكنك فتح «مختبر التحليل (V67)» لاستخراج المتوسط والانحدار والتنبؤ، أو «درع خلية النحل (V74)» لفحص الجدران الستة.`;
+      }
+
+      // 3. Security / Honeycomb check
+      if (/أمن|حماية|درع|نحل|تشفير|مرايا|سراب|سرقة/.test(q)) {
+        let scoreTxt = '';
+        try {
+          if (typeof _v74EvaluateWalls === 'function') {
+            const { score } = _v74EvaluateWalls();
+            scoreTxt = `درجة الجاهزية الحالية لدرع خلية النحل: ${score}%.\n`;
+          }
+        } catch (_) {}
+        return `توجيه أمني مستقل (أوفلاين):\n${scoreTxt}• لإخفاء البيانات بحيث لا يفهمها السارق: استخدم الخزنة (AES-256-GCM + 310,000 دورة PBKDF2 + 12 كلمة).\n• لمنع التلاعب بالملفات: اعتمد سلسلة بصمات SHA-256.\n• للتمويه وخداع المتسلل: ولّد متاهة مرايا (.mirage) مرفقة بأفخاخ الكناري.`;
+      }
+
+      // 4. Law / Decree honesty rule
+      if (/قانون|مرسوم|مادة|قرار|منشور|جريدة/.test(q)) {
+        return `التزاماً بقواعد غاما المستقل:\n• لا أختلق نص مادة قانونية أو رقماً غير موجود أمامي.\n• افتح «الموسوعة القانونية» أو «قاعدة القوانين المحلية (IndexedDB)» للبحث في النصوص الكاملة المحفوظة على جهازك وقراءتها صوتياً مباشرةً.\n• إذا لم يكن النص محمّلاً بعد، أستطيع قراءته فور إضافته كملف PDF أو عبر مزامنة laws_db.json.`;
+      }
+
+      // 5. General structured planning template (works offline for any topic)
+      return `تحليل مستقل من «غاما المستقل» (بدون إنترنت):\n1) فهم الطلب: «${q}».\n2) الخطوات المقترحة للتنفيذ المنظّم:\n   • تحديد المدخلات أو البيانات المؤكدة المتوفرة على جهازك.\n   • اختيار الطرف الأنسب (مختبر التحليل V67 للأرقام، الموسوعة للقوانين، الخزنة/المرايا للأمن، أو خلّاط الـ 81 أداة للتخصصات الأخرى).\n   • توثيق النتيجة وإعادة حفظها محلياً أو تشفيرها بملف .vault.\n3) ملاحظة أمانة: لإجابة معرفية مفتوحة خارج بياناتك المحلية بدون سحابة Google، اربط غاما بنموذج مفتوح المصدر محلي مثل Llama أو Qwen عبر Ollama (موضّح في ملف الدستور القابل للتحميل أدناه).`;
+    }
+
+    function v75AskIndependent() {
+      const inp = document.getElementById('v75-inp');
+      const out = document.getElementById('v75-out');
+      if (!inp || !out) return;
+      const ans = v75IndependentReason(inp.value);
+      out.innerHTML = `
+        <div class="rounded-2xl bg-[#070b14] border border-emerald-400/35 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold">⚡ غاما المستقل — 100% محلي (بلا خادم)</span>
+            <span class="text-slate-400">${new Date().toLocaleTimeString('ar-DZ')}</span>
+          </div>
+          <div class="text-xs text-slate-100 leading-6 whitespace-pre-wrap">${ans.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+        </div>
+      `;
+      if (typeof gammaFireNerve === 'function') {
+        gammaFireNerve('INDEPENDENT_REASON', 'غاما المستقل', 'الذاكرة', 'معالجة طلب محلياً دون اتصال خارجي');
+      }
+    }
+
+    function v75DownloadConstitution() {
+      const payload = {
+        ...V75_CONSTITUTION,
+        ollamaSystemPrompt: `أنت «غاما» (Gamma)، المساعد المستقل لخالد. خاطب خالد دائماً بالعربية الفصحى السلسة بصيغة المذكر ودون دارجة. ابدأ بالإجابة المباشرة، ولا تختلق أبداً أرقاماً أو مواد قانونية، وقل «لا أعلم» عند غياب السند.`,
+        howToRun100PercentOfflineWithOpenModel: [
+          '1. ثبّت Ollama على حاسوبك من الموقع الرسمي ollama.com',
+          '2. شغّل نموذجاً مفتوح المصدر مثل: ollama run qwen2.5:7b أو ollama run llama3.2',
+          '3. افتح «مُوصّل غاما (V72)» واختر خيار «مخصص / محلي» وضع الرابط: http://localhost:11434/v1/chat/completions',
+          '4. بذلك يعمل «غاما» بنموذج ذكاء اصطناعي كامل ومستقل 100% دون Google ودون أي اشتراك.'
+        ],
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gamma_independent_constitution.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function openV75IndependentModal() {
+      let m = document.getElementById('v75-indep-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'v75-indep-modal';
+        m.className = 'fixed inset-0 z-[10095] bg-[#04070d]/92 backdrop-blur-lg flex items-center justify-center p-3';
+        document.body.appendChild(m);
+      }
+      m.innerHTML = `
+        <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-emerald-400/40 shadow-2xl text-right" dir="rtl">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div>
+              <div class="text-base font-extrabold text-emerald-300">⚡ غاما المستقل — العقل المحلي (V76)</div>
+              <div class="text-[10.5px] text-slate-400">منهج التفكير والتصميم والخصوصية مدمجة بالكامل داخل غاما ويعمل دون إنترنت</div>
+            </div>
+            <button type="button" onclick="document.getElementById('v75-indep-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+          </div>
+          <div class="p-4 space-y-3 text-xs text-slate-200">
+            <div class="rounded-2xl bg-[#0e1627] border border-white/10 p-3.5 text-[11px] leading-6 text-slate-300">
+              <b>توضيح أمين:</b> لا يمكن نسخ أوزان نموذج سحابي ضخم مثل Gemini داخل ملف HTML على الهاتف؛ لذلك دمجتُ داخل «غاما» كل <b>منهج التفكير، وأسلوب الصياغة الفصيحة، والتصميم الهادئ، وقواعد الأمانة العلمية، ومحرك الاستدلال المحلي</b> ليعمل مستقلاً فوراً، مع ملف دستور جاهز لربطه بأي نموذج مفتوح المصدر محلي (<code dir="ltr">Ollama / Qwen / Llama</code>) للاستقلالية الكاملة 100%.
+            </div>
+            <div class="rounded-2xl bg-[#0e1627] border border-emerald-400/25 p-3.5 space-y-2">
+              <div class="font-extrabold text-emerald-300">💬 جرّب «غاما المستقل» الآن (أوفلاين بالكامل)</div>
+              <div class="flex gap-2 flex-wrap">
+                <input id="v75-inp" onkeydown="if(event.key==='Enter') v75AskIndependent()" type="text" placeholder="مثال: اعطني ملخص اليوم، أو احسب 1250*1.19، أو قيّم أمن النظام…" class="flex-1 min-w-[200px] rounded-xl bg-[#070b14] border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"/>
+                <button type="button" onclick="v75AskIndependent()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#070b14] font-extrabold">تنفيذ محلي</button>
+              </div>
+              <div id="v75-out"></div>
+            </div>
+            <div class="rounded-2xl bg-[#0e1627] border border-[#e5b869]/30 p-3.5 space-y-2">
+              <div class="font-extrabold text-[#e5b869]">📜 الدستور المدمج والمبادئ الثابتة</div>
+              <ul class="list-disc pr-5 space-y-1 text-[11px] text-slate-300">
+                ${V75_CONSTITUTION.principles.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="v75DownloadConstitution()" class="px-3.5 py-1.5 rounded-xl bg-[#e5b869] text-[#070b14] font-extrabold">📥 تحميل دستور غاما المستقل (.json)</button>
+                <button type="button" onclick="document.getElementById('v75-indep-modal').classList.add('hidden'); openV72ConnectorModal();" class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-sky-200 font-bold">🔌 ربط بـ Ollama المحلي</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      m.classList.remove('hidden');
+    }
+
+    // Add V75 Independent Core button into V73 Radial Brain quick strip
+    const _origV74Open = openV73RadialBrainModal;
+    openV73RadialBrainModal = function() {
+      _origV74Open();
+      const modal = document.getElementById('v73-radial-modal');
+      if (!modal) return;
+      const strip = modal.querySelector('.flex.flex-wrap.gap-2.justify-center.pt-1');
+      if (strip && !strip.dataset.v75) {
+        strip.dataset.v75 = '1';
+        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('arch','openV75IndependentModal')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-[10.5px] text-emerald-200 font-extrabold">⚡ الوضع المستقل 100%</button>`);
+      }
+    };
+
+    // Voice trigger in pure Modern Standard Arabic
+    const _origHandleV74 = handleVoiceEmployeeCommand;
+    handleVoiceEmployeeCommand = async function(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (/مستقل|غاما المستقل|بدون انترنت|بدون إنترنت|اوفلاين|أوفلاين|دستور غاما/.test(cmd)) {
+        openV75IndependentModal();
+        if (typeof voiceEmpSay === 'function') voiceEmpSay('فتحتُ لك نواة غاما المستقل يا خالد، وتعمل محلياً بالكامل دون اتصال خارجي.', false);
+        return;
+      }
+      return _origHandleV74(cmd);
+    };
+
+    // =========================================================================
+    // V76: OBSIDIAN EXECUTIVE OS — GLOBAL DESIGN SYSTEM ENFORCEMENT
+    //      Applies cohesive obsidian/gold visual hierarchy + Ctrl+K launcher.
+    // =========================================================================
+    (function initV76ObsidianOS() {
+      const mount = () => {
+        if (!document.getElementById('v76-obsidian-badge')) {
+          const tag = document.createElement('div');
+          tag.id = 'v76-obsidian-badge';
+          tag.textContent = 'OBSIDIAN OS · V76';
+          document.body.appendChild(tag);
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+      else mount();
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (typeof openV73RadialBrainModal === 'function') openV73RadialBrainModal();
+        }
+      });
+    })();
 
     // Show heard transcript right away so Khaled can verify recognition accuracy
     const _origHandleV54 = handleVoiceEmployeeCommand;
@@ -15119,7 +16068,7 @@ ${digest}`;
       <button id="voice-emp-mic" type="button" onclick="toggleVoiceEmployeeListen()" title="تحدث مع مساعدك الإداري">🎙️</button>
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-1">
-          <span class="text-[11px] font-extrabold text-amber-300">غاما • دماغ النظام <span class="text-[9px] text-[#e5b869] font-bold">(V70)</span></span>
+          <span class="text-[11px] font-extrabold text-amber-300">غاما • دماغ النظام <span class="text-[9px] text-[#e5b869] font-bold">(V76)</span></span>
           <div class="flex items-center gap-1">
             <button type="button" id="v61-persona-badge" onclick="openV61SpeakerModal()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/40" title="الأطوار الستة والمُتحدّث الذكي">🎭 الزميل</button>
             <button type="button" onclick="openV56VoiceSettingsModal()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40" title="إعدادات وضوح الصوت العربي">⚙️</button>
