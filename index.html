@@ -861,6 +861,9 @@
             <button type="button" onclick="openRnfcHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-emerald-400 via-teal-400 to-sky-400 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-emerald-100/80">
               <span>📘</span><span>RNFC المرجع الوطني</span>
             </button>
+            <button type="button" onclick="openBulkStaffExcelImporter()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-lime-400 via-emerald-400 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-lime-100/80">
+              <span>📥</span><span>استيراد قوائم الموظفين (Excel)</span>
+            </button>
             <button type="button" onclick="openAmbientDirectorHub()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-l from-amber-500 via-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-1.5 border border-amber-300/60">
               <span>🌌</span><span>المدير المحيط (12 قدرة)</span>
             </button>
@@ -9049,6 +9052,174 @@ volumes:
       document.querySelectorAll('.rnfc-sector-card').forEach(el => {
         el.style.display = (!n || (el.getAttribute('data-q') || '').toLowerCase().includes(n)) ? 'block' : 'none';
       });
+    }
+
+  
+    // =========================================================================
+    // V34: SECURE BULK EXCEL (.xlsx) STAFF ROSTER IMPORTER (Privacy-First)
+    // Parses multiple CFPA/INSFP Excel rosters client-side into private state/Firestore
+    // Never stores personal data inside the public GitHub index.html
+    // =========================================================================
+    const CFPA_FILE_MATCH_RULES_V34 = [
+      { kw: 'عين الحديد', code: '1420', label: 'مركز 17 أكتوبر عين الحديد' },
+      { kw: 'تخمارت', code: '1416', label: 'مركز بحرية محمد تخمارت' },
+      { kw: 'بن يحي', code: '1406', label: 'مركز بن يحي بختة إناث تيارت' },
+      { kw: 'عين الذهب', code: '1417', label: 'مركز بوشيخي مسعود عين الذهب' },
+      { kw: 'عبن الذهب', code: '1417', label: 'مركز بوشيخي مسعود عين الذهب' },
+      { kw: 'توراك', code: '1413', label: 'مركز توراك محمد السوقر 02' },
+      { kw: 'توسنينة', code: '1425', label: 'مركز توسنينة' },
+      { kw: 'جلولي', code: '1405', label: 'مركز جلولي ميسوم تيارت 2' },
+      { kw: 'حمداني', code: '1401', label: 'مركز حمداني عدة تيارت 1' },
+      { kw: 'ملحقة مهدية', code: '1407A1', label: 'ملحقة مهدية' },
+      { kw: 'معهد قصر الشلالة', code: '1422', label: 'المعهد الوطني المتخصص قصر الشلالة' },
+      { kw: 'معهد فرندة', code: '1423', label: 'المعهد الوطني المتخصص فرندة' },
+      { kw: 'معهد سوقر', code: '1426', label: 'المعهد الوطني المتخصص السوقر' },
+      { kw: 'مديرية التكوين', code: '1400', label: 'مديرية التكوين والتعليم المهنيين تيارت' },
+      { kw: 'مدروسة', code: '1424', label: 'مركز مدروسة' },
+      { kw: 'مشرع صفا', code: '1428', label: 'مركز مشرع الصفا' },
+      { kw: 'أحمد زبانة', code: '1403', label: 'مركز أحمد زبانة السوقر' },
+      { kw: 'احمد زبانة', code: '1403', label: 'مركز أحمد زبانة السوقر' },
+      { kw: 'مركز الشلالة', code: '1402', label: 'مركز قصر الشلالة' },
+      { kw: 'مركز فرندة', code: '1404', label: 'مركز فرندة' },
+      { kw: 'مهدية', code: '1407', label: 'مركز التكوين المهني مهدية' },
+      { kw: 'حمادية', code: '1415', label: 'مركز نمار امحمد حمادية' },
+      { kw: 'نمار', code: '1415', label: 'مركز نمار امحمد حمادية' },
+      { kw: 'واد ليلي', code: '1418', label: 'مركز واد ليلي' },
+      { kw: 'مدريسة', code: '1414', label: 'مركز خيثر عامر مدريسة' },
+      { kw: 'خيثر', code: '1414', label: 'مركز خيثر عامر مدريسة' },
+      { kw: 'دحموني', code: '1411', label: 'مركز الدحموني' },
+      { kw: 'رحوية', code: '1408', label: 'مركز رحوية' },
+      { kw: 'زمالة', code: '1427', label: 'مركز زمالة الأمير عبد القادر' },
+      { kw: 'زيان بلقاسم', code: '1421', label: 'المعهد الوطني المتخصص حي السانية (زيان بلقاسم)' },
+      { kw: 'سيدي الحسني', code: '1419', label: 'مركز سيدي حسني' },
+      { kw: 'سيدي حسني', code: '1419', label: 'مركز سيدي حسني' },
+      { kw: 'صايم سعيد', code: '1412', label: 'المعهد الوطني المتخصص (صايم سعيد)' },
+      { kw: 'عين كرمس', code: '1410', label: 'مركز عين كرمس' },
+      { kw: 'قادة بلقاسم', code: '1409', label: 'المعهد الوطني المتخصص تيارت (قادة بلقاسم)' },
+      { kw: '1429', code: '1429', label: 'مركز قايد بن مسعودة 1429' },
+      { kw: 'قايد بن مسعودة', code: '1429', label: 'مركز قايد بن مسعودة 1429' }
+    ];
+
+    function matchInstByFilenameV34(filename) {
+      const n = String(filename || '').toLowerCase();
+      for (const r of CFPA_FILE_MATCH_RULES_V34) {
+        if (n.includes(r.kw)) return r;
+      }
+      const insts = state.institutions || [];
+      for (const i of insts) {
+        if (i.commune && i.commune.length > 2 && n.includes(i.commune.toLowerCase())) {
+          return { code: i.code, label: i.name };
+        }
+      }
+      return { code: '1400', label: 'غير مطابق تلقائياً (مديرية تيارت)' };
+    }
+
+    function openBulkStaffExcelImporter() {
+      const staffCount = (state.staff || []).length;
+      openModal('📥 استيراد قوائم الأساتذة والموظفين (Excel .xlsx) — آمن وخاص', `
+        <div class="ultra-shell space-y-3 text-right text-xs text-slate-100" dir="rtl">
+          <div class="relative z-10 rounded-2xl p-3 bg-emerald-950/60 border border-emerald-400/50 space-y-1">
+            <div class="font-extrabold text-emerald-300">🛡️ حماية الخصوصية أولاً</div>
+            <div class="text-[11px] text-slate-200">البيانات الشخصية تُقرأ محلياً على جهازك وتُحفظ فقط في قاعدة بياناتك الخاصة المحمية بـ <b>Firebase Auth</b>، ولا تُوضع أبداً داخل ملف GitHub العام. يتجاهل النظام تلقائياً ملفات القفل المؤقتة (<code>~$*.xlsx</code>).</div>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+            <label class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold cursor-pointer shadow-lg">
+              📂 اختر ملفات Excel (.xlsx) معاً
+              <input type="file" accept=".xlsx,.xls" multiple class="hidden" onchange="handleBulkStaffExcelFiles(this)">
+            </label>
+            <span class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold">المسجلون حالياً في النظام: ${staffCount}</span>
+          </div>
+
+          <div id="v34-import-status" class="relative z-10 text-[11px] text-slate-300">
+            يدعم الأعمدة الرسمية تلقائياً: <b>اللقب، Nom، الاسم، Prenom، الجنس، تاريخ الميلاد، المكان، تصنيف الوضعية، الوضعية الادارية، الشهادة، الاختصاص، الرتبة الحالية</b>.
+          </div>
+          <div id="v34-import-report" class="relative z-10 space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+      `);
+    }
+
+    async function handleBulkStaffExcelFiles(input) {
+      const files = Array.from(input.files || []);
+      const statusEl = document.getElementById('v34-import-status');
+      const reportEl = document.getElementById('v34-import-report');
+      if (!files.length) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('مكتبة Excel قيد التحميل، أعد المحاولة بعد ثوانٍ', 'warning');
+        return;
+      }
+      if (!Array.isArray(state.staff)) state.staff = [];
+      let imported = 0, skippedLock = 0, dupesFound = 0;
+      const fileSummary = [];
+      const existingKeys = new Set(state.staff.map(s => `${(s.lastName||'').trim().toLowerCase()}|${(s.firstName||'').trim().toLowerCase()}|${String(s.birthDate||'').slice(0,10)}`));
+
+      for (const f of files) {
+        if (f.name.startsWith('~$')) {
+          skippedLock++;
+          fileSummary.push({ name: f.name, msg: 'تم تجاهله (ملف قفل مؤقت لـ Excel)', ok: false });
+          continue;
+        }
+        try {
+          const buf = await f.arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+          const match = matchInstByFilenameV34(f.name);
+          const instObj = (state.institutions || []).find(i => String(i.code) === String(match.code));
+          let addedHere = 0, dupHere = 0;
+          rows.forEach(r => {
+            const ln = String(r['اللقب'] || r['Nom'] || '').trim();
+            const fn = String(r['الاسم'] || r['Prenom'] || '').trim();
+            if (!ln && !fn) return;
+            const bd = String(r['تاريخ الميلاد'] || '').trim().slice(0, 10);
+            const key = `${ln.toLowerCase()}|${fn.toLowerCase()}|${bd}`;
+            if (existingKeys.has(key)) {
+              dupHere++;
+              dupesFound++;
+              return;
+            }
+            existingKeys.add(key);
+            state.staff.push({
+              id: 'STF-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+              instId: instObj ? instObj.id : 'tiaret-' + match.code,
+              instCode: match.code,
+              institution: instObj ? instObj.name : match.label,
+              lastName: ln,
+              firstName: fn,
+              name: `${ln} ${fn}`.trim(),
+              nomFr: String(r['Nom'] || '').trim(),
+              prenomFr: String(r['Prenom'] || '').trim(),
+              gender: String(r['الجنس'] || '').trim(),
+              birthDate: bd,
+              birthPlace: String(r['المكان'] || '').trim(),
+              situationType: String(r['تصنيف الوضعية'] || '').trim(),
+              adminStatus: String(r['الوضعية الادارية'] || '').trim(),
+              diploma: String(r['الشهادة'] || '').trim(),
+              specialty: String(r['الاختصاص'] || '').trim(),
+              role: String(r['الرتبة الحالية'] || '').trim(),
+              sourceFile: f.name,
+              importedAt: new Date().toISOString()
+            });
+            addedHere++;
+            imported++;
+          });
+          fileSummary.push({ name: f.name, msg: `[${match.code}] +${addedHere} سجل (مكررات متجاوزة: ${dupHere})`, ok: true });
+        } catch (err) {
+          fileSummary.push({ name: f.name, msg: 'تعذّر قراءة الملف', ok: false });
+        }
+      }
+
+      saveState();
+      if (statusEl) statusEl.innerHTML = `<b class="text-emerald-300">✅ اكتمل الاستيراد:</b> أُضيف <b>${imported}</b> سجل • تم تجاوز <b>${dupesFound}</b> تكرار • ملفات قفل مؤقتة: <b>${skippedLock}</b> • الإجمالي الآن: <b>${state.staff.length}</b>.`;
+      if (reportEl) {
+        reportEl.innerHTML = fileSummary.map(s => `
+          <div class="rounded-xl p-2 ${s.ok?'bg-slate-900 border border-emerald-500/35':'bg-amber-950/50 border border-amber-400/40'} flex justify-between gap-2 text-[11px]">
+            <span class="font-bold text-white">${escH(s.name)}</span>
+            <span class="${s.ok?'text-emerald-300':'text-amber-300'}">${escH(s.msg)}</span>
+          </div>
+        `).join('');
+      }
+      showToast(`تم استيراد ${imported} موظف/أستاذ بنجاح`);
     }
 
   </script>
