@@ -1,4 +1,4 @@
-/* Gamma V96 — Unified All-Apps AI Hub inside Gamma Core (37 real verified apps V56–V107) */
+/* Gamma V96 — Unified All-Apps AI Hub inside Gamma Core (38 real verified apps V56–V109) */
 (() => {
   "use strict";
 
@@ -13,7 +13,8 @@
     { cat: "ai", icon: "🔊", title: "إعدادات الصوت العربي المزدوج", ver: "V56/V82", fn: "openV56VoiceSettingsModal", desc: "صوت محلي + بث عربي تلقائي احتياطي" },
 
     // Living Sector, Oracle & Analytics
-                    { cat: "mgmt", icon: "🏦", title: "نواة التسيير المترابطة (ERP)", ver: "V107", fn: "openV107ErpModal", desc: "متربصون · منح · أجور · ميزانية · تجهيزات · مواد + سجل تتبع وتشفير AES-GCM" },
+                    { cat: "ai", icon: "🧠", title: "غاما × ضمير — المساعد الحي", ver: "V109", fn: "openV109GammaMindModal", desc: "4 ذاكرات حيّة · 6 شخصيات · كشف مشاعر · 11 نصاً قانونياً JORADP · صدق لا أعلم" },
+    { cat: "mgmt", icon: "🏦", title: "نواة التسيير المترابطة (ERP)", ver: "V109", fn: "openV109ErpModal", desc: "متربصون · منح · أجور · ميزانية · تجهيزات · مواد + سجل تتبع وتشفير AES-GCM" },
     { cat: "ai", icon: "🌐", title: "كتالوج RNFC وتكوين + السحابة", ver: "V105", fn: "openV104CatalogModal", desc: "183 عرضاً لتيارت + 678 تخصصاً وطنياً (فيفري 2027) + تصدير CSV ومزامنة سحابية" },
     { cat: "ai", icon: "✨", title: "ملخّص القيادة الموحّد", ver: "V103", fn: "openV103BriefingModal", desc: "تقرير تنفيذي حيّ يجمع V100–V102 + نطق صوتي وتنزيل HTML" },
     { cat: "intel", icon: "🛫", title: "الطيار الآلي الأسبوعي", ver: "V102", fn: "v103GoTab('dashboard')", desc: "خطة أسبوع مرتبة بالأولوية + مكاسب سريعة + رسائل رسمية" },
@@ -121,7 +122,7 @@
         <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-gradient-to-l from-[#e5b869]/15 to-transparent">
           <div>
             <div class="text-base font-extrabold text-[#f5d694]">🧠 نواة غاما الموحّدة — جميع تطبيقات الذكاء والنظام (V96)</div>
-            <div class="text-[10.5px] text-slate-300">37 تطبيقاً مدمجاً (من V56 إلى V107) • جاهزة للتشغيل بضغطة واحدة</div>
+            <div class="text-[10.5px] text-slate-300">38 تطبيقاً مدمجاً (من V56 إلى V109) • جاهزة للتشغيل بضغطة واحدة</div>
           </div>
           <button type="button" onclick="document.getElementById('v96-hub-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
         </div>

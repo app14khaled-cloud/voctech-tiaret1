@@ -835,7 +835,7 @@
         <div style="display:flex;align-items:center;gap:9px">
           <div style="width:32px;height:32px;border-radius:10px;background:#0c1322;border:1px solid rgba(229,184,105,.55);display:flex;align-items:center;justify-content:center;font-size:16px">🏛️</div>
           <div>
-            <div style="font-size:13px;font-weight:800;color:#e5b869">المرصد — غرفة القيادة الموحّدة (V107)</div>
+            <div style="font-size:13px;font-weight:800;color:#e5b869">المرصد — غرفة القيادة الموحّدة (V109)</div>
             <div style="font-size:9px;color:#94a3b8;letter-spacing:.8px">TIARET 14 · LIVE · PREDICT · GENETIC OPTIMIZE</div>
           </div>
         </div>
@@ -978,7 +978,7 @@
         const strip = document.querySelector("#v73-radial-modal .flex.flex-wrap.gap-2.justify-center.pt-1");
         if (strip && !strip.dataset.v99) {
           strip.dataset.v99 = "1";
-          strip.insertAdjacentHTML("afterbegin", `<button type="button" onclick="_v73PulseAndLaunch('reports','v98OpenObservatory')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-l from-[#e5b869] to-amber-500 text-[#060911] text-[10.5px] font-extrabold shadow-lg">🏛️ المرصد PRO (V107)</button>`);
+          strip.insertAdjacentHTML("afterbegin", `<button type="button" onclick="_v73PulseAndLaunch('reports','v98OpenObservatory')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-l from-[#e5b869] to-amber-500 text-[#060911] text-[10.5px] font-extrabold shadow-lg">🏛️ المرصد PRO (V109)</button>`);
         }
       };
     }
@@ -992,9 +992,9 @@
     btn.id = "v99-fab-btn";
     btn.type = "button";
     btn.onclick = () => window.v98OpenObservatory();
-    btn.title = "فتح المرصد PRO (V107)";
+    btn.title = "فتح المرصد PRO (V109)";
     btn.style.cssText = "position:fixed;bottom:58px;left:16px;z-index:9940;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#e5b869,#d99b26);color:#060911;font-family:inherit;font-size:11.5px;font-weight:900;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(229,184,105,.38);cursor:pointer";
-    btn.innerHTML = '<span>🏛️</span><span>المرصد PRO · V107</span>';
+    btn.innerHTML = '<span>🏛️</span><span>المرصد PRO · V109</span>';
     document.body.appendChild(btn);
   }
   if (document.readyState === "loading") {

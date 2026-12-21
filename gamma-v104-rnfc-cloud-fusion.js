@@ -372,12 +372,12 @@
           return `بحسب ملف عروض التكوين الرسمي لدورة فيفري 2027:\n• وطنياً: ${meta.nationalTotalOffers} عرضاً مفتوحاً في ${meta.nationalWilayas} ولاية، تشمل ${meta.nationalSpecialties} تخصصاً عبر ${meta.nationalBranches} شعبة.\n• ولاية تيارت (14): ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً مختلفاً)، تبدأ بتاريخ 2027-02-14.`;
         }
         if (matches.length === tiaret.length || matches.length > 25) {
-          return `لدينا في غاما (V107) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V107)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
+          return `لدينا في غاما (V109) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V109)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
         }
       }
       return orig.apply(this, arguments);
     };
   };
 
-  setInterval(hookBrain, 1500);
+  /* V109: unified smart search lives in gamma-v95-sovereign-brain.js */
 })();

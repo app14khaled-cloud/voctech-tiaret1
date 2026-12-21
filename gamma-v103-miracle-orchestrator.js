@@ -155,7 +155,7 @@ ${b.topGaps.length ? `<ul>${b.topGaps.map(g => `<li><b>${esc(g.sp)}</b>: فار�
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-base font-extrabold text-[#f5d694]">✨ ملخّص القيادة التنفيذي الموحّد</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V107</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V109</span>
             </div>
             <div class="text-[11px] text-slate-300 mt-0.5">${esc(b.dateStr)} • يجمع بيانات V100 + V101 + V102 + V99.4 في شاشة واحدة</div>
           </div>
@@ -195,9 +195,10 @@ ${b.topGaps.length ? `<ul>${b.topGaps.map(g => `<li><b>${esc(g.sp)}</b>: فار�
                 <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.v97OpenGA&&v97OpenGA()" class="py-2 px-2 rounded-xl bg-purple-500/15 border border-purple-400/35 text-purple-200 font-bold">🧬 المحرك الوراثي (V97)</button>
                 <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.v95OpenOracle&&v95OpenOracle()" class="py-2 px-2 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 font-bold">🔮 العرّاف (V95)</button>
                 <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV88TempLinksModal&&openV88TempLinksModal()" class="py-2 px-2 rounded-xl bg-teal-500/15 border border-teal-400/35 text-teal-200 font-bold">🔗 روابط مؤقتة (V88)</button>
-                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV107ErpModal&&openV107ErpModal()" class="py-2 px-2 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-bold">🏦 نواة التسيير ERP (V107)</button>
-                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV104CatalogModal&&openV104CatalogModal()" class="py-2 px-2 rounded-xl bg-cyan-500/20 border border-cyan-400/45 text-cyan-200 font-bold">🌐 كتالوج RNFC وتكوين (V107)</button>
-                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV96AllAppsHub&&openV96AllAppsHub()" class="py-2 px-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold">🧩 كل التطبيقات (37)</button>
+                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV109ErpModal&&openV109ErpModal()" class="py-2 px-2 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-bold">🏦 نواة التسيير ERP (V109)</button>
+                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV109GammaMindModal&&openV109GammaMindModal()" class="py-2 px-2 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/45 text-fuchsia-200 font-bold">🧠 غاما × ضمير (V109)</button>
+                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV104CatalogModal&&openV104CatalogModal()" class="py-2 px-2 rounded-xl bg-cyan-500/20 border border-cyan-400/45 text-cyan-200 font-bold">🌐 كتالوج RNFC وتكوين (V109)</button>
+                <button type="button" onclick="document.getElementById('v103-modal').classList.add('hidden');window.openV96AllAppsHub&&openV96AllAppsHub()" class="py-2 px-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold">🧩 كل التطبيقات (38)</button>
               </div>
             </div>
           </div>
@@ -214,7 +215,7 @@ ${b.topGaps.length ? `<ul>${b.topGaps.map(g => `<li><b>${esc(g.sp)}</b>: فار�
     b.type = "button";
     b.onclick = () => window.openV103BriefingModal();
     b.style.cssText = "position:fixed;bottom:100px;left:16px;z-index:9945;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-family:inherit;font-size:11px;font-weight:900;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(99,102,241,.4);cursor:pointer";
-    b.innerHTML = '<span>✨</span><span>ملخّص القيادة · V107</span>';
+    b.innerHTML = '<span>✨</span><span>ملخّص القيادة · V109</span>';
     document.body.appendChild(b);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(mountFab, 600));
