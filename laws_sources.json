@@ -1,17 +1,12 @@
-{
-  "edition": "VOCTECH-V90-FERRARI",
-  "upgraded_from": "VOCTECH-V77",
-  "weekly_hours_cap": 40,
-  "sources": [
-    {
-      "id": "joradp_main",
-      "name": "الجريدة الرسمية للجمهورية الجزائرية",
-      "url": "https://www.joradp.dz/"
-    },
-    {
-      "id": "voc_rules",
-      "name": "التنظيم البيداغوجي والتمهين",
-      "cap_hours": 40
-    }
-  ]
-}
+[
+  {
+    "id": "joradp-vt-01",
+    "title": "القانون الأساسي للتكوين والتعليم المهنيين",
+    "url": "https://www.joradp.dz/"
+  },
+  {
+    "id": "joradp-vt-02",
+    "title": "النصوص التنظيمية للتمهين والتكوين الحضوري",
+    "url": "https://www.joradp.dz/"
+  }
+]

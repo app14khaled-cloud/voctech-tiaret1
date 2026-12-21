@@ -1,29 +1,28 @@
 {
-  "name": "VOCTECH V90 FERRARI",
-  "short_name": "VOCTECH V90",
+  "name": "VocTech Tiaret v81",
+  "short_name": "VocTech v81",
   "start_url": "./index.html",
   "display": "standalone",
+  "background_color": "#070d16",
+  "theme_color": "#10b981",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#0b0f17",
-  "theme_color": "#b91c1c",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "./maskable-512.png",
+      "src": "maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "description": "منصة غرفة تحكم للتكوين المهني مع محرك معالجة لهجات صوتية وتأكيد هجين (V90.1)"
+  ]
 }
