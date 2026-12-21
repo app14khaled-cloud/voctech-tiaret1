@@ -1,0 +1,70 @@
+/* Gamma V83 — High-Contrast Obsidian Readability Fix */
+@media screen {
+  /* Convert legacy light cards to crisp Obsidian graphite so white text is NEVER invisible on white cards */
+  body .bg-white:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-slate-50:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-slate-100:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-gray-50:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-gray-100:not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    background-color: #0e1627 !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+  }
+
+  /* Ensure dark-ink Tailwind text classes inside converted dark cards become bright & readable */
+  body .bg-white:not(#v80-letter-sheet) .text-slate-900,
+  body .bg-white:not(#v80-letter-sheet) .text-slate-800,
+  body .bg-white:not(#v80-letter-sheet) .text-slate-700,
+  body .bg-white:not(#v80-letter-sheet) .text-gray-900,
+  body .bg-white:not(#v80-letter-sheet) .text-gray-800,
+  body .bg-white:not(#v80-letter-sheet) .text-gray-700,
+  body .bg-slate-50 .text-slate-900,
+  body .bg-slate-50 .text-slate-800,
+  body .bg-slate-50 .text-slate-700,
+  body .bg-slate-100 .text-slate-900,
+  body .bg-slate-100 .text-slate-800,
+  body .bg-slate-100 .text-slate-700,
+  body .text-slate-900,
+  body .text-slate-800,
+  body .text-slate-700 {
+    color: #f1f5f9 !important;
+  }
+
+  /* Muted captions remain comfortably legible on dark obsidian */
+  body .text-slate-600,
+  body .text-slate-500,
+  body .text-gray-600,
+  body .text-gray-500 {
+    color: #cbd5e1 !important;
+  }
+
+  /* Inputs, selects, textareas always have high contrast */
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body select,
+  body textarea {
+    background-color: #070b14 !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+  }
+  body input::placeholder,
+  body textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+
+  /* Preserve printable official letter sheet as true black-on-white paper */
+  #v80-letter-sheet,
+  #v80-letter-sheet * {
+    color: #111827 !important;
+    background-color: transparent !important;
+  }
+  #v80-letter-sheet {
+    background-color: #ffffff !important;
+  }
+
+  /* Tables inside dark containers */
+  body table td,
+  body table th {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+}
