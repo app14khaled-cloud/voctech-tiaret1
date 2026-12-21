@@ -1,0 +1,269 @@
+/* ============================================================================
+   Gamma V86 — Obsidian Executive OS · Creative Redesign & Universal High-Contrast
+   Fixes ALL white-on-white / dark-on-dark unreadable text across every module,
+   while elevating surfaces with refined obsidian glassmorphism & champagne gold.
+   ============================================================================ */
+
+:root {
+  --v86-bg-deep: #060911;
+  --v86-bg-panel: #0c1322;
+  --v86-bg-elevated: #111b30;
+  --v86-gold: #e5b869;
+  --v86-gold-bright: #f5d694;
+  --v86-gold-soft: rgba(229, 184, 105, 0.16);
+  --v86-gold-border: rgba(229, 184, 105, 0.34);
+  --v86-border: rgba(255, 255, 255, 0.10);
+  --v86-ink: #f8fafc;
+  --v86-ink-soft: #cbd5e1;
+  --v86-ink-muted: #94a3b8;
+  --v86-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+@media screen {
+  /* 1. Ambient Luxury Obsidian Canvas */
+  html, body {
+    background-color: var(--v86-bg-deep) !important;
+    background-image:
+      radial-gradient(900px 520px at 88% -8%, rgba(229, 184, 105, 0.11), transparent 62%),
+      radial-gradient(760px 460px at 10% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
+      radial-gradient(640px 420px at 50% 100%, rgba(16, 185, 129, 0.06), transparent 65%) !important;
+    background-attachment: fixed !important;
+    color: var(--v86-ink) !important;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #070b14; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(229, 184, 105, 0.45), rgba(148, 163, 184, 0.30));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(229, 184, 105, 0.72); }
+
+  /* 2. UNIVERSAL LIGHT-BACKGROUND → TINTED OBSIDIAN GLASS CONVERSION
+        Preserves #v80-letter-sheet (printable white official paper) */
+  body .bg-white:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-white\/95:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-white\/90:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-white\/85:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-white\/80:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-slate-50:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-slate-100:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-slate-200:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-gray-50:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-gray-100:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .bg-gray-200:not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    background-color: rgba(12, 19, 34, 0.90) !important;
+    color: var(--v86-ink) !important;
+    border-color: var(--v86-border) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Pastel tinted cards & alert banners → refined dark jewel glass */
+  body .bg-amber-50, body .bg-amber-100, body .bg-amber-200, body .bg-yellow-50, body .bg-orange-50 {
+    background-color: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.36) !important;
+    color: #fef3c7 !important;
+  }
+  body .bg-emerald-50, body .bg-emerald-100, body .bg-emerald-200, body .bg-green-50 {
+    background-color: rgba(16, 185, 129, 0.13) !important;
+    border-color: rgba(16, 185, 129, 0.34) !important;
+    color: #d1fae5 !important;
+  }
+  body .bg-teal-50, body .bg-teal-100, body .bg-cyan-50 {
+    background-color: rgba(20, 184, 166, 0.14) !important;
+    border-color: rgba(45, 212, 191, 0.34) !important;
+    color: #ccfbf1 !important;
+  }
+  body .bg-indigo-50, body .bg-indigo-100, body .bg-purple-50, body .bg-violet-50 {
+    background-color: rgba(99, 102, 241, 0.15) !important;
+    border-color: rgba(129, 140, 248, 0.36) !important;
+    color: #e0e7ff !important;
+  }
+  body .bg-sky-50, body .bg-sky-100, body .bg-blue-50, body .bg-blue-100 {
+    background-color: rgba(14, 165, 233, 0.14) !important;
+    border-color: rgba(56, 189, 248, 0.34) !important;
+    color: #e0f2fe !important;
+  }
+  body .bg-rose-50, body .bg-rose-100, body .bg-red-50, body .bg-red-100 {
+    background-color: rgba(244, 63, 94, 0.14) !important;
+    border-color: rgba(251, 113, 133, 0.36) !important;
+    color: #ffe4e6 !important;
+  }
+
+  /* Also convert any hardcoded white inline backgrounds (except printable sheet & swatches) */
+  body [style*="background:#fff"]:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body [style*="background: #fff"]:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body [style*="background-color:#fff"]:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body [style*="background-color: white"]:not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    background-color: var(--v86-bg-panel) !important;
+    color: var(--v86-ink) !important;
+  }
+
+  /* 3. UNIVERSAL DARK-INK TEXT → LUMINOUS HIGH-CONTRAST INK
+        Covers ALL 26 Tailwind dark-ink classes found in audit (incl. *-950!) */
+  body .text-black:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-slate-950:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-slate-900:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-slate-800:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-slate-700:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-950:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-900:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-800:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-700:not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    color: #f8fafc !important;
+  }
+  body .text-slate-600:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-slate-500:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-600:not(#v80-letter-sheet):not(#v80-letter-sheet *),
+  body .text-gray-500:not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    color: #cbd5e1 !important;
+  }
+
+  /* Jewel-toned dark text classes → luminous pastel equivalents (WCAG AAA on dark) */
+  body .text-amber-700, body .text-amber-800, body .text-amber-900, body .text-amber-950 { color: #fde68a !important; }
+  body .text-emerald-700, body .text-emerald-800, body .text-emerald-900, body .text-emerald-950 { color: #a7f3d0 !important; }
+  body .text-teal-700, body .text-teal-800, body .text-teal-900, body .text-teal-950 { color: #99f6e4 !important; }
+  body .text-cyan-800, body .text-cyan-900, body .text-cyan-950 { color: #a5f3fc !important; }
+  body .text-indigo-700, body .text-indigo-800, body .text-indigo-900, body .text-indigo-950 { color: #c7d2fe !important; }
+  body .text-rose-700, body .text-rose-800, body .text-rose-900 { color: #fecdd3 !important; }
+
+  /* 4. Inputs, Selects, Options, Textareas — ALWAYS Crisp & Focused */
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  body select,
+  body textarea {
+    background-color: #070c17 !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(229, 184, 105, 0.28) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  body select:focus,
+  body textarea:focus {
+    border-color: var(--v86-gold) !important;
+    box-shadow: 0 0 0 3px rgba(229, 184, 105, 0.18) !important;
+    outline: none !important;
+  }
+  body select option {
+    background-color: #0c1322 !important;
+    color: #f8fafc !important;
+  }
+  body input::placeholder,
+  body textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+
+  /* 5. Buttons — Ensure Zero Invisible Labels + Luxury Micro-Transitions */
+  body button {
+    transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  body button:active:not(:disabled) { transform: scale(0.98); }
+  body button.bg-white:not(#v80-letter-sheet *),
+  body button.bg-slate-50,
+  body button.bg-slate-100 {
+    color: #f8fafc !important;
+    border-color: rgba(229, 184, 105, 0.30) !important;
+  }
+  /* Guarantee light-yellow/gold buttons use crisp dark obsidian ink */
+  body button.bg-\[\#e5b869\],
+  body button.bg-amber-300,
+  body button.bg-amber-400,
+  body button.bg-yellow-300,
+  body button.bg-yellow-400 {
+    color: #060911 !important;
+  }
+
+  /* 6. Refined Executive Tables */
+  body table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  body table thead th {
+    background-color: rgba(229, 184, 105, 0.10) !important;
+    color: var(--v86-gold-bright) !important;
+    border-bottom: 1px solid rgba(229, 184, 105, 0.30) !important;
+    font-weight: 800 !important;
+  }
+  body table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.025);
+  }
+  body table tbody tr:hover {
+    background-color: rgba(229, 184, 105, 0.08) !important;
+  }
+  body table td, body table th {
+    border-color: rgba(255, 255, 255, 0.07) !important;
+    color: #f1f5f9 !important;
+  }
+
+  /* 7. Creative Luxury Borders & Soft Gold Ambient Elevation on Modals */
+  body .rounded-3xl,
+  body .rounded-2xl {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.30);
+  }
+  body header,
+  body nav {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* 8. V86 VIP Ultra-Contrast Mode (toggled from Security Shield) */
+  html.v86-ultra-contrast body {
+    background: #020408 !important;
+  }
+  html.v86-ultra-contrast body *:not(svg):not(path):not(#v80-letter-sheet):not(#v80-letter-sheet *) {
+    text-shadow: none !important;
+  }
+  html.v86-ultra-contrast body .text-slate-300,
+  html.v86-ultra-contrast body .text-slate-400,
+  html.v86-ultra-contrast body .text-slate-500 {
+    color: #f8fafc !important;
+  }
+
+  /* 9. Printable Official Letter Sheet (STRICT Black-on-White Paper) */
+  #v80-letter-sheet,
+  #v80-letter-sheet * {
+    color: #111827 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+  }
+  #v80-letter-sheet {
+    background-color: #ffffff !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55) !important;
+    border-radius: 12px !important;
+  }
+
+  /* 10. Floating V86 Executive Shield Pill */
+  #v86-fab-shield {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9980;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(12, 19, 34, 0.94), rgba(17, 27, 48, 0.94));
+    border: 1px solid rgba(229, 184, 105, 0.55);
+    color: #f5d694 !important;
+    font-size: 11.5px;
+    font-weight: 800;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(229, 184, 105, 0.16);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+  }
+  #v86-fab-shield:hover {
+    border-color: #f5d694;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 24px rgba(229, 184, 105, 0.28);
+  }
+}
+
+/* Keep printing clean & pure black-on-white */
+@media print {
+  #v86-fab-shield, #v86-security-modal { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+}

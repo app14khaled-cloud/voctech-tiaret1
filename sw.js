@@ -1,13 +1,38 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v84';
-const ASSETS = ['./', './index.html',
-  './login-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
+const CACHE_NAME = 'voctech-tiaret-pwa-v86';
+const ASSETS = [
+  './',
+  './index.html',
+  './login-bg.jpg',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './maskable-512.png',
+  './v79-radar-addons.js',
+  './gamma-v80-creative.js',
+  './v81-portal-fix.js',
+  './v82-voice-engine.js',
+  './v83-contrast-fix.css',
+  './v84-rnfc-takwin-hub.js',
+  './v85-cloud-search.js',
+  './v86-design-and-security.css',
+  './v86-security-shield.js',
+  './vendor/xlsx.full.min.js'
+];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((c) => c.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (event) => {
@@ -18,6 +43,7 @@ self.addEventListener('fetch', (event) => {
     url.includes('firebase') ||
     url.includes('googleapis.com') ||
     url.includes('gstatic.com') ||
+    url.includes('translate_tts') ||
     url.includes('?portal=')
   ) {
     event.respondWith(fetch(event.request));

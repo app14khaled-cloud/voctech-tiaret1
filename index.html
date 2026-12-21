@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;" />
   <title>ADMIN INTELLIGENCE OS — ولاية تيارت (V25)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -888,7 +889,7 @@
       box-shadow: none !important;
     }
 </style>
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#060911" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -986,6 +987,7 @@
     }
   </style>
   <link rel="stylesheet" href="./v83-contrast-fix.css" />
+  <link rel="stylesheet" href="./v86-design-and-security.css" />
 </head>
 <body class="min-h-screen">
 
@@ -10916,7 +10918,7 @@ ${recentMem}
         title: 'نظام التكوين المهني الأولي والشهادات المتوجة له',
         desc: 'يحدد أنماط ومستويات التأهيل والشهادات الوطنية (CFPS، CAP، CMP، BT، BTS) وشروط القبول والتكوين الأولي.',
         tags: ['شهادات', 'تكوين أولي', 'CFPS', 'CAP', 'BTS', 'جريدة رسمية', 'الورتيلاني4'],
-        url: 'http://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf'
+        url: 'https://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf'
       },
       {
         cat: 'pedago', type: 'مرسوم تنفيذي', ref: '18-162', date: '14 يونيو 2018',
@@ -11276,7 +11278,7 @@ ${recentMem}
       { year: '2024', num: '010', lang: 'F', ref: 'العدد 10 لسنة 2024', title: 'المرسوم التنفيذي 24-74 (تنظيم وتتويج التكوين المهني المتواصل)', url: 'https://www.joradp.dz/FTP/JO-FRANCAIS/2024/F2024010.pdf' },
       { year: '2018', num: '036', lang: 'F', ref: 'العدد 36 لسنة 2018', title: 'المرسوم التنفيذي 18-162 (إنشاء وفتح ومراقبة المؤسسات الخاصة للتكوين المهني)', url: 'https://www.joradp.dz/FTP/jo-francais/2018/F2018036.pdf' },
       { year: '2016', num: '075', lang: 'A', ref: 'العدد 75 لسنة 2016', title: 'تنظيم وتسيير مؤسسات ومواقع التكوين المهني والتمهين', url: 'https://www.joradp.dz/FTP/jo-arabe/2016/A2016075.pdf' },
-      { year: '2016', num: '067', lang: 'A', ref: 'العدد 67 لسنة 2016', title: 'المرسوم التنفيذي 16-282 (نظام التكوين المهني الأولي والشهادات المتوجة له)', url: 'http://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf' },
+      { year: '2016', num: '067', lang: 'A', ref: 'العدد 67 لسنة 2016', title: 'المرسوم التنفيذي 16-282 (نظام التكوين المهني الأولي والشهادات المتوجة له)', url: 'https://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf' },
       { year: '2009', num: '013', lang: 'A', ref: 'العدد 13 لسنة 2009', title: 'المرسوم التنفيذي 09-93 (القانون الأساسي الخاص بأسلاك التكوين والتعليم المهنيين)', url: 'https://www.joradp.dz/ftp/jo-arabe/2009/a2009013.pdf' }
     ];
 
@@ -14266,7 +14268,7 @@ ${digest}`;
         <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🪞 متاهة المرايا — السراب الرقمي (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🪞 متاهة المرايا — السراب الرقمي (V85)</div>
               <div class="text-[10.5px] text-slate-400">خداع سيبراني: إخفاء النسخة الحقيقية داخل عشرات أو مئات المرايا المتطابقة + فخاخ الكناري</div>
             </div>
             <button type="button" onclick="document.getElementById('v66-mirrors-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14599,7 +14601,7 @@ ${digest}`;
         <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">📊 مختبر غاما للتحليل الهندسي والإحصائي (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">📊 مختبر غاما للتحليل الهندسي والإحصائي (V85)</div>
               <div class="text-[10.5px] text-slate-400">محرك تحليل محلي فوري + جسور تصدير جاهزة لـ MATLAB وPython وR وExcel/Power BI</div>
             </div>
             <button type="button" onclick="document.getElementById('v67-lab-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14823,7 +14825,7 @@ ${digest}`;
         <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🧠 نواة غاما الموحّدة — مركز القيادة الشامل (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🧠 نواة غاما الموحّدة — مركز القيادة الشامل (V85)</div>
               <div class="text-[10.5px] text-slate-400">كل الأدوات والبرامج والمحركات القانونية والأمنية والتحليلية مصهورة في نقطة واحدة</div>
             </div>
             <button type="button" onclick="document.getElementById('v68-core-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -14855,7 +14857,7 @@ ${digest}`;
         b.id = 'v68-float-btn';
         b.type = 'button';
         b.onclick = openV68GammaCoreModal;
-        b.title = 'نواة غاما الموحّدة (V84)';
+        b.title = 'نواة غاما الموحّدة (V85)';
         b.className = 'fixed bottom-4 left-4 z-[9990] px-3.5 py-2 rounded-full bg-[#0b1220]/95 border border-[#e5b869]/55 text-[#e5b869] text-xs font-extrabold shadow-xl backdrop-blur-md hover:bg-[#141f35] transition flex items-center gap-1.5';
         b.innerHTML = '<span>🧠</span><span>نواة غاما</span>';
         document.body.appendChild(b);
@@ -15117,7 +15119,7 @@ ${digest}`;
         <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🌪️ خلّاط غاما الموحّد — 43 أداة في عقل واحد (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🌪️ خلّاط غاما الموحّد — 43 أداة في عقل واحد (V85)</div>
               <div class="text-[10.5px] text-slate-400">توجيه ذكي تلقائي يجمع كل الأدوات داخل غاما، يفعّل البدائل المحلية الفورية، ويجهّز أوامر/ملفات الربط الخارجي</div>
             </div>
             <button type="button" onclick="document.getElementById('v69-blender-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15334,7 +15336,7 @@ ${digest}`;
         <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0b1220] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🔌 مُوصّل غاما المتكامل — متعدد المزودين (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🔌 مُوصّل غاما المتكامل — متعدد المزودين (V85)</div>
               <div class="text-[10.5px] text-slate-400">اربط غاما بـ Gemini وChatGPT وDeepSeek وMistral وGrok وQwen وLlama/Ollama المحلي وجسر Webhook لكل الأدوات</div>
             </div>
             <button type="button" onclick="document.getElementById('v72-connector-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15388,7 +15390,7 @@ ${digest}`;
     if (typeof V68_GAMMA_MODULES !== 'undefined' && Array.isArray(V68_GAMMA_MODULES)) {
       V68_GAMMA_MODULES.unshift({
         id: 'multi_connector', cat: 'brain', icon: '🔌',
-        title: 'مُوصّل غاما متعدد المزودين (V84)',
+        title: 'مُوصّل غاما متعدد المزودين (V85)',
         desc: 'ربط مباشر بـ Gemini وChatGPT وDeepSeek وMistral وGrok وQwen وLlama/Ollama وجسر Webhook.',
         fn: 'openV72ConnectorModal', tag: 'ربط حي'
       });
@@ -15503,7 +15505,7 @@ ${digest}`;
         <div class="w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-[#e5b869]/35 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10">
             <div>
-              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">🧠 غاما — العقل المركزي وكل شيء أطراف (V84)</div>
+              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">🧠 غاما — العقل المركزي وكل شيء أطراف (V85)</div>
               <div class="text-[10px] text-slate-400">${instCount} مؤسسة · 81 أداة متصلة · ${chainLen} كتلة SHA-256 · ${canaryLen} تنبيه كناري</div>
             </div>
             <button type="button" onclick="document.getElementById('v73-radial-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15556,7 +15558,7 @@ ${digest}`;
         const b = document.getElementById('v68-float-btn');
         if (b) {
           b.onclick = openV73RadialBrainModal;
-          b.title = 'غاما — العقل المركزي وكل شيء أطراف (V84)';
+          b.title = 'غاما — العقل المركزي وكل شيء أطراف (V85)';
           b.innerHTML = '<span>🧠</span><span>عقل غاما</span>';
         }
       };
@@ -15724,7 +15726,7 @@ ${digest}`;
         <div class="w-full max-w-3xl max-h-[94vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
             <div>
-              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">⬡ درع خلية النحل — 7 نوى حماية مترابطة (V84)</div>
+              <div class="text-sm sm:text-base font-extrabold text-[#e5b869]">⬡ درع خلية النحل — 7 نوى حماية مترابطة (V85)</div>
               <div class="text-[10px] text-slate-400">نواة «غاما» المركزية محاطة بـ 6 جدران حماية سداسية متداخلة (Defense in Depth)</div>
             </div>
             <button type="button" onclick="document.getElementById('v74-honeycomb-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15903,7 +15905,7 @@ ${digest}`;
         <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-emerald-400/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-emerald-300">⚡ غاما المستقل — العقل المحلي (V84)</div>
+              <div class="text-base font-extrabold text-emerald-300">⚡ غاما المستقل — العقل المحلي (V85)</div>
               <div class="text-[10.5px] text-slate-400">منهج التفكير والتصميم والخصوصية مدمجة بالكامل داخل غاما ويعمل دون إنترنت</div>
             </div>
             <button type="button" onclick="document.getElementById('v75-indep-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -15970,7 +15972,7 @@ ${digest}`;
         if (!document.getElementById('v76-obsidian-badge')) {
           const tag = document.createElement('div');
           tag.id = 'v76-obsidian-badge';
-          tag.textContent = 'OBSIDIAN OS · V84';
+          tag.textContent = 'OBSIDIAN OS · V85';
           document.body.appendChild(tag);
         }
       };
@@ -16345,7 +16347,7 @@ ${digest}`;
       const strip = modal.querySelector('.flex.flex-wrap.gap-2.justify-center.pt-1');
       if (strip && !strip.dataset.v77) {
         strip.dataset.v77 = '1';
-        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('reports','openV77OpsModal')" class="px-3 py-1.5 rounded-xl bg-[#e5b869]/20 hover:bg-[#e5b869]/30 border border-[#e5b869]/60 text-[10.5px] text-[#e5b869] font-extrabold">🏆 العمليات والتدقيق (V84)</button>`);
+        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('reports','openV77OpsModal')" class="px-3 py-1.5 rounded-xl bg-[#e5b869]/20 hover:bg-[#e5b869]/30 border border-[#e5b869]/60 text-[10.5px] text-[#e5b869] font-extrabold">🏆 العمليات والتدقيق (V85)</button>`);
       }
     };
 
@@ -16544,7 +16546,7 @@ ${digest}`;
         <div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#070b14] border border-[#e5b869]/40 shadow-2xl text-right" dir="rtl">
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
-              <div class="text-base font-extrabold text-[#e5b869]">🎓 منظومة التكوين العلائقية والتحقق الكامل (V84)</div>
+              <div class="text-base font-extrabold text-[#e5b869]">🎓 منظومة التكوين العلائقية والتحقق الكامل (V85)</div>
               <div class="text-[10.5px] text-slate-400">تخصصات ↔ أفواج ↔ متربصون مع تنبيهات ذكية + إعادة فحص سلسلة SHA-256 + طباعة رسمية A4</div>
             </div>
             <button type="button" onclick="document.getElementById('v78-cohorts-modal').classList.add('hidden')" class="v78-noprint w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
@@ -16641,7 +16643,7 @@ ${digest}`;
       const strip = modal.querySelector('.flex.flex-wrap.gap-2.justify-center.pt-1');
       if (strip && !strip.dataset.v78) {
         strip.dataset.v78 = '1';
-        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('legal','openV78CohortsModal')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-[10.5px] text-sky-200 font-extrabold">🎓 الأفواج والمتربصون (V84)</button>`);
+        strip.insertAdjacentHTML('afterbegin', `<button type="button" onclick="_v73PulseAndLaunch('legal','openV78CohortsModal')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-[10.5px] text-sky-200 font-extrabold">🎓 الأفواج والمتربصون (V85)</button>`);
       }
     };
 
@@ -16747,7 +16749,7 @@ ${digest}`;
       <button id="voice-emp-mic" type="button" onclick="toggleVoiceEmployeeListen()" title="تحدث مع مساعدك الإداري">🎙️</button>
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-1">
-          <span class="text-[11px] font-extrabold text-amber-300">غاما • دماغ النظام <span class="text-[9px] text-[#e5b869] font-bold">(V84)</span></span>
+          <span class="text-[11px] font-extrabold text-amber-300">غاما • دماغ النظام <span class="text-[9px] text-[#e5b869] font-bold">(V85)</span></span>
           <div class="flex items-center gap-1">
             <button type="button" id="v61-persona-badge" onclick="openV61SpeakerModal()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/40" title="الأطوار الستة والمُتحدّث الذكي">🎭 الزميل</button>
             <button type="button" onclick="openV56VoiceSettingsModal()" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40" title="إعدادات وضوح الصوت العربي">⚙️</button>
@@ -16770,5 +16772,7 @@ ${digest}`;
   <script src="./v81-portal-fix.js" defer></script>
   <script src="./v82-voice-engine.js" defer></script>
   <script src="./v84-rnfc-takwin-hub.js" defer></script>
+  <script src="./v85-cloud-search.js" defer></script>
+  <script src="./v86-security-shield.js"></script>
 </body>
 </html>
