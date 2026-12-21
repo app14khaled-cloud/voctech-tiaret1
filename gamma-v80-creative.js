@@ -266,7 +266,7 @@
       const origCmd = window.handleVoiceEmployeeCommand;
       window.handleVoiceEmployeeCommand = async function (rawCmd) {
         const cmd = String(rawCmd || "").trim();
-        if (/مراسلة|رسالة رسمية|استفسار|محاكاة|ماذا لو|موجز الصباح|استوديو/.test(cmd)) {
+        if (/مراسلة|مراسلات|نموذج|نماذج|رسالة رسمية|استفسار|محاكاة|ماذا لو|موجز الصباح|استوديو/.test(cmd)) {
           window.openV80CreativeSuiteModal();
           if (typeof voiceEmpSay === "function") voiceEmpSay("فتحتُ لك استوديو غاما التنفيذي للمراسلات الرسمية ومحاكي ماذا لو والموجز الصباحي يا خالد.", false);
           return;

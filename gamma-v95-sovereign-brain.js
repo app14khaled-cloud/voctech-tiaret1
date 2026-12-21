@@ -163,6 +163,20 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     return (typeof state !== "undefined" && state && Array.isArray(state.staff)) ? state.staff : [];
   }
 
+  function cleanInstName(rawName, code) {
+    let n = String(rawName || code || "").replace(/\s+/g, " ").trim();
+    n = n.replace(/\|\s*[^|]+_تيارت\s*$/g, "").trim();
+    n = n.replace(/تيارت_تيارت/g, "تيارت");
+    n = n.replace(/^مركز التكوين المهني\s*و\s*التمهين\s*/g, "مركز ");
+    n = n.replace(/^المعهد الوطني المتخصص في التكوين المهني\s*/g, "معهد ");
+    n = n.replace(/\|\s*\|/g, "|").replace(/\s*\|\s*$/g, "").replace(/\s+/g, " ").trim();
+    const parts = n.split("|").map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      return parts.join(" — ");
+    }
+    return n;
+  }
+
   function formatInstOffers(grp, list) {
     const uniqueSpecs = [];
     const seen = new Set();
@@ -173,9 +187,9 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         uniqueSpecs.push({ sa: o.sa, sc: o.sc, c: o.c, m: o.m });
       }
     }
-    const cleanName = grp.name.replace(/\s+/g, " ").trim();
+    const cleanName = cleanInstName(grp.name, grp.code);
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V114.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V115.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -243,20 +257,26 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       if (scored.length) {
         const topScore = scored[0].s;
         const bestRows = scored.filter((x) => x.s >= Math.max(1, topScore - 0.5));
-        const lines = bestRows.slice(0, 12).map(({ o }) => `• ${o.sa} (${o.sc}) — ${o.c} | ${o.m} | ${o.in}`);
-        const more = bestRows.length > 12 ? `\n... و${bestRows.length - 12} عرضاً إضافياً داخل كتالوج V114.` : "";
-        return `عروض دورة فيفري 2027 المطابقة في تيارت (${bestRows.length} عرضاً):\n${lines.join("\n")}${more}`;
+        const byInst = new Map();
+        for (const { o } of bestRows) {
+          const ic = o.ic || "0000";
+          if (!byInst.has(ic)) byInst.set(ic, { name: cleanInstName(o.in, ic), specs: [] });
+          const entry = byInst.get(ic);
+          const label = `${o.sa} (${o.c})`;
+          if (!entry.specs.includes(label)) entry.specs.push(label);
+        }
+        const groups = Array.from(byInst.values());
+        const lines = groups.slice(0, 10).map((g) => `• ${g.name}: ${g.specs.slice(0, 3).join("، ")}${g.specs.length > 3 ? ` (+${g.specs.length - 3})` : ""}`);
+        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V115.` : "";
+        return `عروض دورة فيفري 2027 المطابقة (${bestRows.length} عرضاً في ${groups.length} مؤسسة):\n${lines.join("\n")}${more}`;
       }
     }
 
-    // 5. General summary if asked without specific name
-    if (!tokens.length && /(عروض|عرض|تخصص|تخصصات|فيفري|مفتوح|موجود)/.test(qNorm)) {
+    // 5. STRICT Intent Gate: ONLY give wilaya-wide total when EXPLICITLY asked for count/availability!
+    const askedTotal = /(كم عرض|عدد العروض|كم تخصص|عدد التخصصات|احصاء العروض|مجموع العروض|خل تخصصات موجوده|هل تخصصات موجوده|هل التخصصات موجوده|هل توجد عروض|هل توجد تخصصات)/.test(qNorm);
+    if (askedTotal) {
       const meta = cat.meta || {};
-      return `نعم، لديّ الآن ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة بولاية تيارت لدورة فيفري 2027 (${meta.tiaretUniqueSpecialties} تخصصاً)، و${meta.nationalTotalOffers} عرضاً وطنياً. اذكر اسم المؤسسة أو التخصص وسأعرضه لك فوراً.`;
-    }
-    if (/(عروض|عرض|تخصص|تخصصات|فيفري|مفتوح)/.test(qNorm)) {
-      const meta = cat.meta || {};
-      return `في ولاية تيارت لدورة فيفري 2027: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً). اذكر اسم المؤسسة أو التخصص وسأسرده لك فوراً.`;
+      return `في ولاية تيارت لدورة فيفري 2027 يوجد ${meta.tiaretTotalOffers} عرضاً مفتوحاً عبر ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً فريداً).`;
     }
     return null;
   }
@@ -266,6 +286,38 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     const q = normAr(qRaw);
     if (!q) return null;
     const tokens = extractDistinctTokens(q);
+
+    // 0. Correspondence templates (نماذج المراسلات الرسمية — verified from gamma-v80-creative.js + gamma-v90-omega.js)
+    if (/(مراسل|نموذج|نماذج|قالب|قوالب|خطاب|استفسار اداري|اشعار بعجز|محضر اجتماع)/.test(q)) {
+      return [
+        "يضم النظام 4 نماذج رسمية للمراسلات جاهزة للطباعة A4 والتصدير إلى Word داخل استوديو غاما (V80):",
+        "• استفسار إداري",
+        "• إشعار بعجز بيداغوجي",
+        "• مراسلة رسمية عامة",
+        "• محضر اجتماع وتكليف",
+        "كما تتوفر ميزة المراسلة المدعّمة قانونياً داخل «الضمير القانوني أوميغا» (V90)."
+      ].join("\n");
+    }
+
+    // 0.5. Clean non-repeating Tiaret institution count/list when explicitly asked
+    if (/(قائمه المؤسسات|اسماء المؤسسات|المراكز والمعاهد|مراكز ومعاهد|كم مؤسسه|عدد المؤسسات)/.test(q)) {
+      const cat = getCatalog();
+      const map = new Map();
+      if (cat && Array.isArray(cat.tiaretOffers)) {
+        for (const o of cat.tiaretOffers) {
+          if (o.ic && !map.has(o.ic)) map.set(o.ic, cleanInstName(o.in, o.ic));
+        }
+      }
+      if (/(كم مؤسسه|عدد المؤسسات)/.test(q)) {
+        const insts = getInsts();
+        const cnt = insts.length || map.size || 30;
+        return `يضم القطاع في ولاية تيارت ${cnt} مؤسسة مسجّلة في النظام، منها ${map.size || 30} مؤسسة لها عروض مفتوحة في دورة فيفري 2027.`;
+      }
+      if (map.size) {
+        const uniq = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([c, n]) => `• ${c}: ${n}`);
+        return `مؤسسات تيارت ذات العروض المفتوحة في فيفري 2027 (${uniq.length} مؤسسة بدون تكرار):\n${uniq.join("\n")}`;
+      }
+    }
 
     // 1. Official decrees / laws
     if (/(جريده|جرائد|مرسوم|مراسيم|قانون|قوانين|تشريع|joradp)/.test(q) && OFFICIAL_LAWS.length) {
@@ -328,7 +380,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     const lines = String(fullText || "").split("\n").filter(Boolean);
     if (lines.length <= 3) return fullText;
     const head = lines[0];
-    const items = lines.slice(1, 5).map((l) => l.replace(/^[•\-\s]+/, "").replace(/\([^)]*\)/g, "").replace(/—.*/, "").trim()).filter(Boolean);
+    const items = lines.slice(1, 5).map((l) => l.replace(/^[•\-\s]+/, "").replace(/\([^)]*\)/g, "").replace(/:.*/, "").replace(/—.*/, "").trim()).filter((v, idx, arr) => v && arr.indexOf(v) === idx);
     const rest = lines.length - 1 - items.length;
     return `${head} أبرزها: ${items.join("، ")}${rest > 0 ? `، بالإضافة إلى ${rest} عروض أخرى معروضة على الشاشة.` : "."}`;
   }
@@ -336,9 +388,9 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
   // Patch voice handler cleanly
   const patchVoice = () => {
     if (typeof window.handleVoiceEmployeeCommand !== "function") return;
-    if (window.handleVoiceEmployeeCommand.__v114TopBrain) return;
+    if (window.handleVoiceEmployeeCommand.__v115TopBrain) return;
     const orig = window.handleVoiceEmployeeCommand;
-    const __v114BrainHandler = async function (rawCmd) {
+    const __v115BrainHandler = async function (rawCmd) {
       const cmd = String(rawCmd || "").trim();
       const nCmd = normAr(cmd);
 
@@ -351,14 +403,14 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       }
 
       // Always ensure catalog is loaded BEFORE answering!
-      if (/(تخصص|تخصصات|عرض|عروض|فيفري|rnfc|تكوين|جريده|مرسوم|قانون|حمداني|قاده|زياني|فرنده|سوقر|شلاله|مدروسه|مدريسه|مهديه|رحويه|كرمس|تخمارت|تخمرت|دحموني|حماديه|مشرع|زماله|توسنينه|حسني|ليلي|اناث|شروق|bts|cap|cmp|cqp|cfps)/.test(nCmd)) {
+      if (/(مراسل|نموذج|نماذج|قالب|قوالب|محضر|تخصص|تخصصات|عرض|عروض|فيفري|rnfc|تكوين|جريده|مرسوم|قانون|حمداني|قاده|زياني|فرنده|سوقر|شلاله|مدروسه|مدريسه|مهديه|رحويه|كرمس|تخمارت|تخمرت|دحموني|حماديه|مشرع|زماله|توسنينه|حسني|ليلي|اناث|شروق|كم مؤسسه|عدد المؤسسات|قائمه المؤسسات|اسماء المؤسسات|مراكز ومعاهد|bts|cap|cmp|cqp|cfps)/.test(nCmd)) {
         await ensureCatalog();
         const reply = window.v95SovereignAnswer(cmd);
         if (reply && typeof voiceEmpSay === "function") {
           // Put FULL text on screen and speak concise natural Arabic summary
           const el = document.getElementById("voice-emp-text");
           const spoken = toSpokenSummary(reply);
-          voiceEmpSay(spoken, false);
+          voiceEmpSay(spoken, false); if (window.v115HumanVoice) window.v115HumanVoice.speak(spoken);
           if (el) { el.textContent = reply; el.title = reply; }
           return;
         }
@@ -378,8 +430,8 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         window.voiceEmpSay = origSay;
       }
     };
-    __v114BrainHandler.__v114TopBrain = true;
-    window.handleVoiceEmployeeCommand = __v114BrainHandler;
+    __v115BrainHandler.__v115TopBrain = true;
+    window.handleVoiceEmployeeCommand = __v115BrainHandler;
   };
 
   window.handleVoiceEmployeeCommand = window.handleVoiceEmployeeCommand;
