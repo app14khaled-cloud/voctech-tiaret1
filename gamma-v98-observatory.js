@@ -983,4 +983,38 @@
       };
     }
   }, 1450);
+
+  // Visible floating shortcut on the main admin screen (strictly hidden in ?portal= mode)
+  function mountFloatingButton() {
+    if (/[?&]portal=/.test(window.location.search || "")) return;
+    if (document.getElementById("v99-fab-btn")) return;
+    const btn = document.createElement("button");
+    btn.id = "v99-fab-btn";
+    btn.type = "button";
+    btn.onclick = () => window.v98OpenObservatory();
+    btn.title = "فتح المرصد PRO (V99)";
+    btn.style.cssText = "position:fixed;bottom:84px;left:16px;z-index:9940;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#e5b869,#d99b26);color:#060911;font-family:inherit;font-size:11.5px;font-weight:900;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(229,184,105,.38);cursor:pointer";
+    btn.innerHTML = '<span>🏛️</span><span>المرصد PRO</span>';
+    document.body.appendChild(btn);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(mountFloatingButton, 400));
+  } else {
+    setTimeout(mountFloatingButton, 400);
+  }
+  // Voice trigger
+  setTimeout(() => {
+    if (typeof window.handleVoiceEmployeeCommand === "function" && !window.__v99VoiceHook) {
+      window.__v99VoiceHook = true;
+      const origCmd = window.handleVoiceEmployeeCommand;
+      window.handleVoiceEmployeeCommand = async function (raw) {
+        if (/المرصد|غرفه القياده|غرفة القيادة/.test(String(raw || ""))) {
+          window.v98OpenObservatory();
+          if (typeof window.voiceEmpSay === "function") window.voiceEmpSay("فتحتُ لك المرصد PRO يا خالد.", false);
+          return;
+        }
+        return origCmd(raw);
+      };
+    }
+  }, 1500);
 })();
