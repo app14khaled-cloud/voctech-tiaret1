@@ -1,4 +1,4 @@
-/* Gamma V111 — RNFC + Takwin February 2027 Session Catalog & Cloud Fusion
+/* Gamma V113 — RNFC + Takwin February 2027 Session Catalog & Cloud Fusion
  * Loads ./data/rnfc_takwin_catalog.json (183 real Tiaret offers, 678 national specialties,
  * 24 branches, 16 RNFC sectors, 23 modes, 5 library.takwin.dz programs with Plan d'équipement).
  * Fuses directly into Gamma (window.v95SovereignAnswer) and provides 1-click Firestore sync & CSV export.
@@ -73,7 +73,7 @@
       const db = firebase.firestore();
       await db.collection("gamma_knowledge_base").doc("tiaret_kb_main").set(
         {
-          version: "V111",
+          version: "V113",
           session: cat.meta?.session || "دورة فيفري 2027",
           updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
           updatedBy: user.email || "admin",
@@ -294,7 +294,7 @@
             <div class="flex items-center gap-2">
               <span class="text-lg">🌐</span>
               <span class="font-black text-sm sm:text-base text-[#f5d694]">كتالوج RNFC وتكوين · عروض فيفري 2027</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V111</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V113</span>
             </div>
             <div class="text-[10.5px] text-slate-400 mt-0.5">
               تيارت: <b class="text-emerald-300">${esc(meta.tiaretTotalOffers || 0)}</b> عرضاً (${esc(meta.tiaretInstitutions || 0)} مؤسسة · ${esc(meta.tiaretUniqueSpecialties || 0)} تخصصاً) | وطنياً: <b class="text-sky-300">${esc(meta.nationalTotalOffers || 0)}</b> عرضاً (${esc(meta.nationalSpecialties || 0)} تخصصاً · ${esc(meta.nationalBranches || 0)} شعبة)
@@ -365,14 +365,14 @@
         }
         if (tokens.length && matches.length > 0 && matches.length <= 25) {
           const lines = matches.slice(0, 12).map((o) => `• ${o.sa} (${o.sc}) — ${o.c} | ${o.m} | ${o.in}`).join("\n");
-          const more = matches.length > 12 ? `\n... و${matches.length - 12} عرضاً إضافياً داخل نافذة كتالوج V111.` : "";
+          const more = matches.length > 12 ? `\n... و${matches.length - 12} عرضاً إضافياً داخل نافذة كتالوج V113.` : "";
           return `عروض ولاية تيارت لدورة فيفري 2027 المطابقة لسؤالك (${matches.length} عرضاً):\n${lines}${more}`;
         }
         if (/(وطني|الوطن|الجزائر|كم عرض|كم تخصص)/.test(q)) {
           return `بحسب ملف عروض التكوين الرسمي لدورة فيفري 2027:\n• وطنياً: ${meta.nationalTotalOffers} عرضاً مفتوحاً في ${meta.nationalWilayas} ولاية، تشمل ${meta.nationalSpecialties} تخصصاً عبر ${meta.nationalBranches} شعبة.\n• ولاية تيارت (14): ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً مختلفاً)، تبدأ بتاريخ 2027-02-14.`;
         }
         if (matches.length === tiaret.length || matches.length > 25) {
-          return `لدينا في غاما (V111) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V111)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
+          return `لدينا في غاما (V113) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V113)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
         }
       }
       return orig.apply(this, arguments);

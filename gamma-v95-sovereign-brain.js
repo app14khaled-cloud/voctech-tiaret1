@@ -1,4 +1,4 @@
-/* Gamma V111 — Ultimate Smart Voice Brain (محرك البحث الصوتي الذكي)
+/* Gamma V113 — Ultimate Smart Voice Brain (محرك البحث الصوتي الذكي)
  * Fixes the exact bug where glued words like "ماهي" + single word "حمداني" caused 0 matches.
  * Features:
  *  - Understands MSA + Algerian colloquial + glued words (ماهي، واش كاين، شحال، تاع، حمداني، قادة، فرندة...)
@@ -59,7 +59,7 @@
     // Glued & standalone question words
     "ما", "ماهي", "ماهو", "ماهم", "ماهيا", "هي", "هو", "هم", "هن",
     "في", "من", "عن", "الي", "الى", "علي", "على", "مع", "عند", "لدي", "لدينا", "عندي", "عندنا",
-    "كم", "كل", "هل", "اين", "وين", "كيف", "لماذا", "متي", "متى", "شحال",
+    "كم", "كل", "هل", "خل", "ام", "لا", "نعم", "ايه", "اي", "بالصح", "اين", "وين", "كيف", "لماذا", "متي", "متى", "شحال",
     "التي", "الذي", "الذين", "هذا", "هذه", "هاذي", "هذي", "ذلك", "تلك", "هناك",
     "وش", "واش", "شنو", "شنهي", "وشنو", "كاين", "كاينه", "تاع", "نتاع", "ديال", "لي", "لنا", "لك",
     "اعطني", "اعطيني", "عطيني", "قل", "قللي", "قولي", "اخبرني", "وريني", "ابحث", "هات", "ممكن",
@@ -172,7 +172,7 @@
     }
     const cleanName = grp.name.replace(/\s+/g, " ").trim();
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V111.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V113.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -241,12 +241,16 @@
         const topScore = scored[0].s;
         const bestRows = scored.filter((x) => x.s >= Math.max(1, topScore - 0.5));
         const lines = bestRows.slice(0, 12).map(({ o }) => `• ${o.sa} (${o.sc}) — ${o.c} | ${o.m} | ${o.in}`);
-        const more = bestRows.length > 12 ? `\n... و${bestRows.length - 12} عرضاً إضافياً داخل كتالوج V111.` : "";
+        const more = bestRows.length > 12 ? `\n... و${bestRows.length - 12} عرضاً إضافياً داخل كتالوج V113.` : "";
         return `عروض دورة فيفري 2027 المطابقة في تيارت (${bestRows.length} عرضاً):\n${lines.join("\n")}${more}`;
       }
     }
 
     // 5. General summary if asked without specific name
+    if (!tokens.length && /(عروض|عرض|تخصص|تخصصات|فيفري|مفتوح|موجود)/.test(qNorm)) {
+      const meta = cat.meta || {};
+      return `نعم، لديّ الآن ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة بولاية تيارت لدورة فيفري 2027 (${meta.tiaretUniqueSpecialties} تخصصاً)، و${meta.nationalTotalOffers} عرضاً وطنياً. اذكر اسم المؤسسة أو التخصص وسأعرضه لك فوراً.`;
+    }
     if (/(عروض|عرض|تخصص|تخصصات|فيفري|مفتوح)/.test(qNorm)) {
       const meta = cat.meta || {};
       return `في ولاية تيارت لدورة فيفري 2027: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً). اذكر اسم المؤسسة أو التخصص وسأسرده لك فوراً.`;
@@ -324,10 +328,10 @@
 
   // Patch voice handler cleanly
   const patchVoice = () => {
-    if (typeof window.handleVoiceEmployeeCommand !== "function" || window.__v95VoicePatched) return;
-    window.__v95VoicePatched = true;
+    if (typeof window.handleVoiceEmployeeCommand !== "function") return;
+    if (window.handleVoiceEmployeeCommand.__v113TopBrain) return;
     const orig = window.handleVoiceEmployeeCommand;
-    window.handleVoiceEmployeeCommand = async function (rawCmd) {
+    const __v113BrainHandler = async function (rawCmd) {
       const cmd = String(rawCmd || "").trim();
       const nCmd = normAr(cmd);
 
@@ -367,7 +371,13 @@
         window.voiceEmpSay = origSay;
       }
     };
+    __v113BrainHandler.__v113TopBrain = true;
+    window.handleVoiceEmployeeCommand = __v113BrainHandler;
   };
 
+  window.handleVoiceEmployeeCommand = window.handleVoiceEmployeeCommand;
+  // Re-assert top-level priority after all deferred scripts mount
   setTimeout(patchVoice, 900);
+  setTimeout(patchVoice, 2200);
+  setTimeout(patchVoice, 4000);
 })();

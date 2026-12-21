@@ -1,4 +1,4 @@
-/* Gamma V111 — Living Mind Fusion (ضمير × غاما في عقل واحد)
+/* Gamma V113 — Living Mind Fusion (ضمير × غاما في عقل واحد)
  * Merges the 4-layer memory, 6 personas, emotion detection, honesty ("لا أعلم"),
  * and proactive alert summary from «ضمير» directly into real «غاما» — ZERO fake demo data.
  * Connected directly to:
@@ -289,7 +289,7 @@
     window.v109AppendChat("bot", "تم مسح الذاكرة والبدء من جديد يا خالد.");
   };
 
-  window.openV111GammaMindModal = () => {
+  window.openV113GammaMindModal = () => {
     if (isPortal()) return;
     let m = document.getElementById("v109-modal");
     if (!m) {
@@ -307,7 +307,7 @@
           <div class="flex items-center gap-2">
             <span class="text-lg">🧠</span>
             <div>
-              <div class="font-black text-sm text-[#f5d694]">غاما — المساعد الحي (ضمير × غاما) <span class="px-1.5 py-0.5 rounded bg-[#e5b869] text-[#060911] text-[9px] font-mono">V111</span></div>
+              <div class="font-black text-sm text-[#f5d694]">غاما — المساعد الحي (ضمير × غاما) <span class="px-1.5 py-0.5 rounded bg-[#e5b869] text-[#060911] text-[9px] font-mono">V113</span></div>
               <div class="text-[10px] text-slate-400">4 ذاكرات حيّة · 6 شخصيات · كشف المشاعر · فهرس القوانين الرسمية · صدق «لا أعلم»</div>
             </div>
           </div>
