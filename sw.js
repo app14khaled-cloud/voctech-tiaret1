@@ -1,21 +1,38 @@
-const CACHE_NAME = 'voctech-tiaret-v81-7';
-const ASSETS = ['./', './index.html', './manifest.json', './v81-control-room.css', './v81-control-room.js', './icon-192.png', './icon-512.png', './maskable-512.png'];
-self.addEventListener('install', (e) => {
-  // إضافة كل ملف على حدة حتى لا يفشل التخزين كله بسبب ملف واحد
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))));
-  self.skipWaiting();
+const CACHE_NAME = 'voctech-tiaret-pwa-v79';
+const ASSETS = ['./', './index.html',
+  './login-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './maskable-512.png'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
-  self.clients.claim();
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return; // لا نعترض Webhook ولا الطلبات الخارجية
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('./index.html', { ignoreSearch: true })));
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = event.request.url || '';
+  if (
+    url.includes('firestore.googleapis.com') ||
+    url.includes('firebase') ||
+    url.includes('googleapis.com') ||
+    url.includes('gstatic.com') ||
+    url.includes('?portal=')
+  ) {
+    event.respondWith(fetch(event.request));
     return;
   }
-  // الشبكة أولاً (لتجنب خلط ملفات قديمة بجديدة) ثم الكاش عند انقطاع الاتصال
-  e.respondWith(fetch(req).then((r) => { if (r.ok) { const cp = r.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cp)); } return r; }).catch(() => caches.match(req)));
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const fetched = fetch(event.request).then((res) => {
+        if (res && res.ok && url.startsWith(self.location.origin)) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        }
+        return res;
+      }).catch(() => cached || caches.match('./index.html'));
+      return cached || fetched;
+    })
+  );
 });
