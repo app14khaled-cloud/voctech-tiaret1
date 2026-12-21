@@ -1,4 +1,4 @@
-/* VOCTECH V109 — Relational ERP Core + Audit Trail + WebCrypto AES-GCM Backup
+/* VOCTECH V110 — Relational ERP Core + Audit Trail + WebCrypto AES-GCM Backup
  * Addresses the 6 missing administrative modules without fake demo data:
  *   1. trainees (المتربصون والأفواج والغيابات)
  *   2. scholarships (المنح وشبه الرواتب — linked to traineeId)
@@ -129,7 +129,7 @@
     const payload = new TextEncoder().encode(JSON.stringify(DB));
     const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, payload));
     const out = {
-      format: "VOCTECH-V109-AESGCM",
+      format: "VOCTECH-V110-AESGCM",
       salt: btoa(String.fromCharCode(...salt)),
       iv: btoa(String.fromCharCode(...iv)),
       data: btoa(String.fromCharCode(...cipher)),
@@ -150,7 +150,7 @@
     if (!pw) return;
     try {
       const obj = JSON.parse(await file.text());
-      if (obj.format !== "VOCTECH-V109-AESGCM") throw new Error("تنسيق غير مدعوم");
+      if (obj.format !== "VOCTECH-V110-AESGCM") throw new Error("تنسيق غير مدعوم");
       const b2u = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
       const key = await deriveKey(pw, b2u(obj.salt));
       const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b2u(obj.iv) }, key, b2u(obj.data));
@@ -456,7 +456,7 @@
     }
   };
 
-  window.openV109ErpModal = () => {
+  window.openV110ErpModal = () => {
     if (isPortal()) return;
     loadDB();
     let m = document.getElementById("v107-modal");
@@ -475,7 +475,7 @@
             <div class="flex items-center gap-2">
               <span class="text-lg">🏦</span>
               <span class="font-black text-sm sm:text-base text-[#f5d694]">نواة التسيير الإداري المترابطة (ERP)</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V109</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#060911] text-[10px] font-black font-mono">V110</span>
             </div>
             <div class="text-[10.5px] text-slate-400 mt-0.5">متربصون · منح · أجور · ميزانية · تجهيزات · مواد + سجل تتبع وتشفير AES-GCM</div>
           </div>
