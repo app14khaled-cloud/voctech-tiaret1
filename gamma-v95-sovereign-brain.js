@@ -1,4 +1,4 @@
-/* Gamma V110 — Ultimate Smart Voice Brain (محرك البحث الصوتي الذكي)
+/* Gamma V111 — Ultimate Smart Voice Brain (محرك البحث الصوتي الذكي)
  * Fixes the exact bug where glued words like "ماهي" + single word "حمداني" caused 0 matches.
  * Features:
  *  - Understands MSA + Algerian colloquial + glued words (ماهي، واش كاين، شحال، تاع، حمداني، قادة، فرندة...)
@@ -172,7 +172,7 @@
     }
     const cleanName = grp.name.replace(/\s+/g, " ").trim();
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V110.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V111.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -241,7 +241,7 @@
         const topScore = scored[0].s;
         const bestRows = scored.filter((x) => x.s >= Math.max(1, topScore - 0.5));
         const lines = bestRows.slice(0, 12).map(({ o }) => `• ${o.sa} (${o.sc}) — ${o.c} | ${o.m} | ${o.in}`);
-        const more = bestRows.length > 12 ? `\n... و${bestRows.length - 12} عرضاً إضافياً داخل كتالوج V110.` : "";
+        const more = bestRows.length > 12 ? `\n... و${bestRows.length - 12} عرضاً إضافياً داخل كتالوج V111.` : "";
         return `عروض دورة فيفري 2027 المطابقة في تيارت (${bestRows.length} عرضاً):\n${lines.join("\n")}${more}`;
       }
     }

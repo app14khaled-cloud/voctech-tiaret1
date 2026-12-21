@@ -1,4 +1,4 @@
-/* Gamma V97 — Chief of Staff Genetic Optimizer (رئيس الديوان — محرك الأمثلية الجيني (⚠️ مؤشر رياضي استشاري فقط))
+/* Gamma V97 — Chief of Staff Genetic Optimizer (رئيس الديوان — محرك الأمثلية الجيني)
    Learned from Khaled's draft & completed for production:
    - Real 35 Tiaret institutions (POF7A excluded) & real state.staff (zero fake demo data)
    - Tournament selection, 2-point crossover, elitism, mutation, multi-objective fitness
@@ -311,7 +311,7 @@
     overlay.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #1a2333;background:rgba(4,7,13,0.96);flex-wrap:wrap;gap:8px">
         <div>
-          <div style="font-size:13.5px;font-weight:800;color:#f5d694">🧬 رئيس الديوان — محرك الأمثلية الجيني (⚠️ مؤشر رياضي استشاري فقط) (V97)</div>
+          <div style="font-size:13.5px;font-weight:800;color:#f5d694">🧬 رئيس الديوان — محرك الأمثلية الجيني (V97)</div>
           <div id="v97-status" style="font-size:10px;color:#94a3b8">خوارزمية جينية • 44 فرداً × 120 جيلاً • نسخة تراجع تلقائية</div>
         </div>
         <div style="display:flex;gap:12px;font-size:11px;font-weight:800">

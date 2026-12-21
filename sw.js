@@ -1,11 +1,13 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v110';
+const CACHE_NAME = 'voctech-tiaret-pwa-v111';
 const ASSETS = [
   './',
   './index.html',
   './login-bg.jpg',
   './manifest.json',
   './laws_sources.json',
+  './gamma-v109-living-mind.js',
   './data/laws_db.json',
+  './data/tiaret_offers_feb2027.js',
   './data/rnfc_takwin_catalog.json',
   './icon-192.png',
   './icon-512.png',
@@ -36,8 +38,7 @@ const ASSETS = [
   './gamma-v102-autopilot.js',
   './gamma-v103-miracle-orchestrator.js',
   './gamma-v104-rnfc-cloud-fusion.js',
-  './v107-relational-erp.js',
-  './gamma-v109-living-mind.js',
+  './v107-voice-knowledge.js',
   './vendor/xlsx.full.min.js'
 ];
 
