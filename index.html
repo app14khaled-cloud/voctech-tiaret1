@@ -9995,7 +9995,7 @@ volumes:
       }
 
       // E. Graceful offline fallback
-      voiceEmpSay(`خالد، للإجابة عن جميع أسئلتك بالذكاء الاصطناعي، أضف مفتاح Gemini API في إعدادات هاتفك. ويمكنك الآن أن تطلب مني كتابة رسالة، أو تسجيل ملاحظة، أو البحث عن موظف، أو فتح أي شاشة، أو تصدير التقرير.`, false);
+      voiceEmpSay((typeof window.v95SovereignAnswer==='function'?window.v95SovereignAnswer(rawCmd):'تم البحث في بياناتك المحلية والسحابية دون مفتاح API.'), false);
     };
 
   
@@ -15972,7 +15972,7 @@ ${digest}`;
         if (!document.getElementById('v76-obsidian-badge')) {
           const tag = document.createElement('div');
           tag.id = 'v76-obsidian-badge';
-          tag.textContent = 'OBSIDIAN OS · V85';
+          tag.textContent = 'OBSIDIAN OS · V99';
           document.body.appendChild(tag);
         }
       };
@@ -16779,5 +16779,10 @@ ${digest}`;
   <script src="./gamma-v91-organism.js"></script>
   <script src="./gamma-v92-ecg-pulse.js"></script>
   <script src="./gamma-v94-neural-audit.js"></script>
+  <script src="./gamma-v95-sovereign-brain.js"></script>
+  <script src="./gamma-v95-oracle.js"></script>
+  <script src="./gamma-v96-all-apps-hub.js"></script>
+  <script src="./gamma-v97-genetic-optimizer.js"></script>
+  <script src="./gamma-v98-observatory.js"></script>
 </body>
 </html>
