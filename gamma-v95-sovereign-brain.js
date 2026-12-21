@@ -138,6 +138,24 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     return false;
   }
 
+  function levenshtein1(a, b) {
+    if (a === b) return true;
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 4) return false;
+    let i = 0, j = 0, diff = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; }
+      else {
+        diff++;
+        if (diff > 1) return false;
+        if (la > lb) i++;
+        else if (lb > la) j++;
+        else { i++; j++; }
+      }
+    }
+    return diff + (la - i) + (lb - j) <= 1;
+  }
+
   function scoreHay(hay, tokens) {
     if (!tokens.length) return 0;
     const h = normAr(hay);
@@ -189,7 +207,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
     const cleanName = cleanInstName(grp.name, grp.code);
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V115.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V116.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -267,7 +285,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         }
         const groups = Array.from(byInst.values());
         const lines = groups.slice(0, 10).map((g) => `• ${g.name}: ${g.specs.slice(0, 3).join("، ")}${g.specs.length > 3 ? ` (+${g.specs.length - 3})` : ""}`);
-        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V115.` : "";
+        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V116.` : "";
         return `عروض دورة فيفري 2027 المطابقة (${bestRows.length} عرضاً في ${groups.length} مؤسسة):\n${lines.join("\n")}${more}`;
       }
     }
@@ -286,6 +304,17 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     const q = normAr(qRaw);
     if (!q) return null;
     const tokens = extractDistinctTokens(q);
+
+    // -1. Conversational greetings / identity / help (pure MSA, ZERO ignoring!)
+    if (/^(سلام|السلام عليكم|اهلا|مرحبا|صباح الخير|مساء الخير|كيف الحال|كيفك|هاي|هالو)/.test(q)) {
+      return "أهلاً بك يا خالد. أنا جاهز للاستماع إليك — يمكنك قول اسم أي مركز أو شهيد أو تخصص أو سؤال عن نماذج المراسلات والقوانين.";
+    }
+    if (/(من انت|عرف بنفسك|ما اسمك|ماذا تستطيع|قدراتك|مساعده|ساعدني)/.test(q)) {
+      return "أنا غاما (النسخة V116) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
+    }
+    if (/^(شكرا|بارك الله|يعطيك الصحه|ممتاز|رائع|احسنت)/.test(q)) {
+      return "على الرحب والسعة يا خالد. أنا هنا دائماً متى احتجتني.";
+    }
 
     // 0. Correspondence templates (نماذج المراسلات الرسمية — verified from gamma-v80-creative.js + gamma-v90-omega.js)
     if (/(مراسل|نموذج|نماذج|قالب|قوالب|خطاب|استفسار اداري|اشعار بعجز|محضر اجتماع)/.test(q)) {
@@ -372,7 +401,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       if (out.length) return out.map((x) => "• " + x).join("\n");
     }
 
-    return `لم أجد نتيجة مطابقة لـ «${qRaw}». جرّب ذكر اسم المؤسسة أو الشهيد أو التخصص مباشرةً (مثال: «حمداني»، «قادة بلقاسم»، «فرندة»، «BTS»).`;
+    return `سمعتك بوضوح يا خالد: «${qRaw}». لم أجد سجلاً مطابقاً في بيانات العروض أو القوانين. يمكنك قول اسم أي مؤسسة أو شهيد (مثل: حمداني عدة، واد ليلي، مدروسة)، أو تخصص، أو «نماذج المراسلات»، أو «مراكز ومعاهد تيارت».`;
   };
 
   // Make spoken voice crisp & human (short headline + top names without reading long codes)
@@ -388,9 +417,9 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
   // Patch voice handler cleanly
   const patchVoice = () => {
     if (typeof window.handleVoiceEmployeeCommand !== "function") return;
-    if (window.handleVoiceEmployeeCommand.__v115TopBrain) return;
+    if (window.handleVoiceEmployeeCommand.__v116TopBrain) return;
     const orig = window.handleVoiceEmployeeCommand;
-    const __v115BrainHandler = async function (rawCmd) {
+    const __v116BrainHandler = async function (rawCmd) {
       const cmd = String(rawCmd || "").trim();
       const nCmd = normAr(cmd);
 
@@ -402,15 +431,18 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         }
       }
 
-      // Always ensure catalog is loaded BEFORE answering!
-      if (/(مراسل|نموذج|نماذج|قالب|قوالب|محضر|تخصص|تخصصات|عرض|عروض|فيفري|rnfc|تكوين|جريده|مرسوم|قانون|حمداني|قاده|زياني|فرنده|سوقر|شلاله|مدروسه|مدريسه|مهديه|رحويه|كرمس|تخمارت|تخمرت|دحموني|حماديه|مشرع|زماله|توسنينه|حسني|ليلي|اناث|شروق|كم مؤسسه|عدد المؤسسات|قائمه المؤسسات|اسماء المؤسسات|مراكز ومعاهد|bts|cap|cmp|cqp|cfps)/.test(nCmd)) {
+      // V116 ZERO-IGNORE UNIVERSAL ROUTER:
+      // Only let navigation/action commands pass to legacy handler; route EVERYTHING else directly here!
+      const isUiAction = /^(افتح|شغل|اكتب رساله|سجل ملاحظه|انشئ دوره|صدر|حمل|صور|فعل|اغلق|ابحث عن موظف)/.test(nCmd);
+      if (!isUiAction) {
         await ensureCatalog();
         const reply = window.v95SovereignAnswer(cmd);
         if (reply && typeof voiceEmpSay === "function") {
-          // Put FULL text on screen and speak concise natural Arabic summary
           const el = document.getElementById("voice-emp-text");
           const spoken = toSpokenSummary(reply);
-          voiceEmpSay(spoken, false); if (window.v115HumanVoice) window.v115HumanVoice.speak(spoken);
+          voiceEmpSay(spoken, false);
+          if (window.v116VoiceStudio) window.v116VoiceStudio.speak(spoken);
+          else if (window.v115HumanVoice) window.v115HumanVoice.speak(spoken);
           if (el) { el.textContent = reply; el.title = reply; }
           return;
         }
@@ -430,8 +462,8 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         window.voiceEmpSay = origSay;
       }
     };
-    __v115BrainHandler.__v115TopBrain = true;
-    window.handleVoiceEmployeeCommand = __v115BrainHandler;
+    __v116BrainHandler.__v116TopBrain = true;
+    window.handleVoiceEmployeeCommand = __v116BrainHandler;
   };
 
   window.handleVoiceEmployeeCommand = window.handleVoiceEmployeeCommand;

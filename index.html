@@ -894,7 +894,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <script src="./vendor/xlsx.full.min.js?v=115" defer></script>
+  <script src="./vendor/xlsx.full.min.js?v=116" defer></script>
 
   <style id="v76-obsidian-os-theme">
     :root {
@@ -987,8 +987,8 @@
       #v78-cohorts-modal > div { max-height: none !important; border: 1px solid #999 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="./v83-contrast-fix.css?v=115" />
-  <link rel="stylesheet" href="./v86-design-and-security.css?v=115" />
+  <link rel="stylesheet" href="./v83-contrast-fix.css?v=116" />
+  <link rel="stylesheet" href="./v86-design-and-security.css?v=116" />
 </head>
 <body class="min-h-screen">
 
@@ -3630,6 +3630,12 @@ ${escapeHtml(state.settings.orgHeader)}
       </div>
     </div>
   </div>
+  <script>
+    window.__VOCTECH_NEXUS_ADAPTER = {
+      snapshot: () => (typeof state !== "undefined" && state && typeof state === "object") ? state : {}
+    };
+  </script>
+  <script src="./nexus-core.js?v=116" defer></script>
 </body></html>`, 'تقرير_شامل.doc', 'application/msword');
     }
 
@@ -9829,7 +9835,7 @@ volumes:
           voiceEmpSay(`خالد، بحثت في جميع قوائم الموظفين ولم أجد أي نتيجة مطابقة لاسم "${searchMatch[1]}".`, false);
         } else {
           const h = hits[0];
-          voiceEmpSay(`لقيتلك ${hits.length} نتيجة يا خالد. اللول هو ${h.name}، يخدم في ${h.institution}، وضعيتو ${h.adminStatus || 'مش محددة'}، واختصاصو ${h.specialty || 'مش مسجل'}.`, false);
+          voiceEmpSay(`وجدتُ ${hits.length} نتيجة يا خالد. الأولى هي ${h.name}، يعمل في ${h.institution}، والوضعية ${h.adminStatus || 'غير محددة'}، والاختصاص ${h.specialty || 'غير مسجّل'}.`, false);
         }
         return;
       }
@@ -9848,7 +9854,7 @@ volumes:
       }
       if (/دورة|الدورات|العروض/.test(lower)) {
         if (typeof openSessionOffersHub === 'function') openSessionOffersHub('offers');
-        voiceEmpSay('وايه خالد، هاهي الدورات والعروض محلولة قدامك.', false); return;
+        voiceEmpSay('حسناً خالد، فتحتُ لك الدورات والعروض أمامك الآن.', false); return;
       }
       if (/مصفوفة|مكرر|منح|أجور|اجور|ساعات/.test(lower)) {
         if (typeof openNeuralMatrixHub === 'function') openNeuralMatrixHub('matrix');
@@ -9856,7 +9862,7 @@ volumes:
       }
       if (/توأم رقمي|محاكاة|ميزانية/.test(lower)) {
         if (typeof openDirectorateDigitalTwin === 'function') openDirectorateDigitalTwin('command');
-        voiceEmpSay('وايه خالد، التوأم الرقمي راه محلول.', false); return;
+        voiceEmpSay('حسناً خالد، التوأم الرقمي مفتوح أمامك الآن.', false); return;
       }
       if (/سيادة|صلاحيات|كلمة مرور|مصالح/.test(lower)) {
         if (typeof openSovereignOrgControl === 'function') openSovereignOrgControl('1400');
@@ -9864,11 +9870,11 @@ volumes:
       }
       if (/ملف شامل|تيارت/.test(lower)) {
         if (typeof openTiaretCompleteAtlas === 'function') openTiaretCompleteAtlas();
-        voiceEmpSay('هاهوا خالد، الملف الشامل تاع تيارت قدامك.', false); return;
+        voiceEmpSay('حسناً خالد، الملف الشامل لولاية تيارت معروض أمامك الآن.', false); return;
       }
       if (/rnfc|مرجع/.test(lower)) {
         if (typeof openRnfcHub === 'function') openRnfcHub();
-        voiceEmpSay('وايه خالد، هاهوا المرجع الوطني RNFC.', false); return;
+        voiceEmpSay('حسناً خالد، فتحتُ لك المرجع الوطني للتكوين المهني RNFC.', false); return;
       }
       if (/استيراد|اكسل|إكسل/.test(lower)) {
         if (typeof openBulkStaffExcelImporter === 'function') openBulkStaffExcelImporter();
@@ -9883,7 +9889,7 @@ volumes:
       }
 
       // 3. Fallback: acknowledge respectfully
-      voiceEmpSay(`فهمت طلبك يا خالد: "${cmd}". يمكنك أن تقول مثلاً: ما الجديد اليوم، ابحث عن فلان، اكتب رسالة، أو افتح الدورات.`, false);
+      voiceEmpSay(`سمعتك يا خالد: «${cmd}». اذكر اسم المؤسسة أو الشهيد أو التخصص أو «نماذج المراسلات» وسأبحث لك فوراً.`, false);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -9952,7 +9958,7 @@ volumes:
       }
       if (/كاميرا|صور|وثيقة|عين ذكية/.test(lower)) {
         if (typeof openDocumentVisionModal === 'function') openDocumentVisionModal();
-        voiceEmpSay('حاضر خالد، الكاميرا واجدة باه تصور الوثيقة.', false); return;
+        voiceEmpSay('حاضر خالد، الكاميرا جاهزة لتصوير الوثيقة.', false); return;
       }
       if (/صفر|وضع صفري/.test(lower)) {
         if (typeof openZeroUIMode === 'function') openZeroUIMode();
@@ -15585,7 +15591,7 @@ ${digest}`;
         if (b) {
           b.onclick = openV73RadialBrainModal;
           b.title = 'غاما — العقل المركزي وكل شيء أطراف (V105)';
-          b.innerHTML = '<span>🧠</span><span>عقل غاما · V115</span>';
+          b.innerHTML = '<span>🧠</span><span>عقل غاما · V116</span>';
         }
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bind, 50));
@@ -15998,7 +16004,7 @@ ${digest}`;
         if (!document.getElementById('v76-obsidian-badge')) {
           const tag = document.createElement('div');
           tag.id = 'v76-obsidian-badge';
-          tag.textContent = 'OBSIDIAN OS · V115';
+          tag.textContent = 'OBSIDIAN OS · V116';
           document.body.appendChild(tag);
         }
       };
@@ -16793,34 +16799,34 @@ ${digest}`;
     </div>
   </div>
 
-  <script src="./v79-radar-addons.js?v=115" defer></script>
-  <script src="./gamma-v80-creative.js?v=115" defer></script>
-  <script src="./v81-portal-fix.js?v=115" defer></script>
-  <script src="./v82-voice-engine.js?v=115" defer></script>
-  <script src="./v84-rnfc-takwin-hub.js?v=115" defer></script>
-  <script src="./v85-cloud-search.js?v=115" defer></script>
-  <script src="./v86-security-shield.js?v=115"></script>
-  <script src="./v88-temp-links.js?v=115"></script>
-  <script src="./gamma-v90-omega.js?v=115"></script>
-  <script src="./gamma-v91-organism.js?v=115"></script>
-  <script src="./gamma-v92-ecg-pulse.js?v=115"></script>
-  <script src="./gamma-v94-neural-audit.js?v=115"></script>
-  <script src="./data/tiaret_offers_feb2027.js?v=115"></script>
-  <script src="./gamma-v95-sovereign-brain.js?v=115"></script>
-  <script src="./gamma-v95-oracle.js?v=115"></script>
-  <script src="./gamma-v96-all-apps-hub.js?v=115"></script>
-  <script src="./gamma-v97-genetic-optimizer.js?v=115"></script>
-  <script src="./gamma-v98-observatory.js?v=115"></script>
-  <script src="./gamma-v99-3-command-upgrade.js?v=115"></script>
-  <script src="./v99-4-ops-suite.js?v=115"></script>
-<script src="./gamma-v100-time-machine.js?v=115" defer></script>
-<script src="./gamma-v101-data-doctor.js?v=115" defer></script>
-<script src="./gamma-v102-autopilot.js?v=115" defer></script>
-  <script src="./gamma-v103-miracle-orchestrator.js?v=115" defer></script>
-  <script src="./gamma-v104-rnfc-cloud-fusion.js?v=115" defer></script>
-  <script src="./v107-voice-knowledge.js?v=115" defer></script>
-  <script src="./gamma-v109-living-mind.js?v=115" defer></script>
-  <script src="./gamma-v115-human-voice.js?v=115" defer></script>
+  <script src="./v79-radar-addons.js?v=116" defer></script>
+  <script src="./gamma-v80-creative.js?v=116" defer></script>
+  <script src="./v81-portal-fix.js?v=116" defer></script>
+  <script src="./v82-voice-engine.js?v=116" defer></script>
+  <script src="./v84-rnfc-takwin-hub.js?v=116" defer></script>
+  <script src="./v85-cloud-search.js?v=116" defer></script>
+  <script src="./v86-security-shield.js?v=116"></script>
+  <script src="./v88-temp-links.js?v=116"></script>
+  <script src="./gamma-v90-omega.js?v=116"></script>
+  <script src="./gamma-v91-organism.js?v=116"></script>
+  <script src="./gamma-v92-ecg-pulse.js?v=116"></script>
+  <script src="./gamma-v94-neural-audit.js?v=116"></script>
+  <script src="./data/tiaret_offers_feb2027.js?v=116"></script>
+  <script src="./gamma-v95-sovereign-brain.js?v=116"></script>
+  <script src="./gamma-v95-oracle.js?v=116"></script>
+  <script src="./gamma-v96-all-apps-hub.js?v=116"></script>
+  <script src="./gamma-v97-genetic-optimizer.js?v=116"></script>
+  <script src="./gamma-v98-observatory.js?v=116"></script>
+  <script src="./gamma-v99-3-command-upgrade.js?v=116"></script>
+  <script src="./v99-4-ops-suite.js?v=116"></script>
+<script src="./gamma-v100-time-machine.js?v=116" defer></script>
+<script src="./gamma-v101-data-doctor.js?v=116" defer></script>
+<script src="./gamma-v102-autopilot.js?v=116" defer></script>
+  <script src="./gamma-v103-miracle-orchestrator.js?v=116" defer></script>
+  <script src="./gamma-v104-rnfc-cloud-fusion.js?v=116" defer></script>
+  <script src="./v107-voice-knowledge.js?v=116" defer></script>
+  <script src="./gamma-v109-living-mind.js?v=116" defer></script>
+  <script src="./gamma-v116-human-voice.js?v=116" defer></script>
 <script>
   /* V114: Auto-reload once when a new Service Worker version takes control */
   if ('serviceWorker' in navigator) {
