@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v99';
+const CACHE_NAME = 'voctech-tiaret-pwa-v99-1';
 const ASSETS = [
   './',
   './index.html',
@@ -59,16 +59,32 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(event.request));
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetched = fetch(event.request).then((res) => {
+
+  const isCode = event.request.mode === 'navigate' || /\.(html|js|css|json)(\?.*)?$/i.test(url);
+  if (isCode) {
+    // Network-First so updates on GitHub Pages appear immediately on first load
+    event.respondWith(
+      fetch(event.request).then((res) => {
         if (res && res.ok && url.startsWith(self.location.origin)) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
         }
         return res;
-      }).catch(() => cached || caches.match('./index.html'));
-      return cached || fetched;
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((res) => {
+        if (res && res.ok && url.startsWith(self.location.origin)) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        }
+        return res;
+      });
     })
   );
 });
