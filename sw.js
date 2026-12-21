@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v87';
+const CACHE_NAME = 'voctech-tiaret-pwa-v94';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,11 @@ const ASSETS = [
   './v85-cloud-search.js',
   './v86-design-and-security.css',
   './v86-security-shield.js',
+  './v88-temp-links.js',
+  './gamma-v90-omega.js',
+  './gamma-v91-organism.js',
+  './gamma-v92-ecg-pulse.js',
+  './gamma-v94-neural-audit.js',
   './vendor/xlsx.full.min.js'
 ];
 
