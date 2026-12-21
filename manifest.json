@@ -1,6 +1,6 @@
 {
-  "name": "ADMIN INTELLIGENCE OS — تيارت 1400",
-  "short_name": "تيارت 1400",
+  "name": "VOCTECH — ADMIN INTELLIGENCE OS V106",
+  "short_name": "VOCTECH V106",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#060911",
@@ -8,8 +8,21 @@
   "dir": "rtl",
   "lang": "ar",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

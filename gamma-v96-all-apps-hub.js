@@ -1,4 +1,4 @@
-/* Gamma V96 — Unified All-Apps AI Hub inside Gamma Core (28 real verified apps V56–V99) */
+/* Gamma V96 — Unified All-Apps AI Hub inside Gamma Core (37 real verified apps V56–V107) */
 (() => {
   "use strict";
 
@@ -13,7 +13,16 @@
     { cat: "ai", icon: "🔊", title: "إعدادات الصوت العربي المزدوج", ver: "V56/V82", fn: "openV56VoiceSettingsModal", desc: "صوت محلي + بث عربي تلقائي احتياطي" },
 
     // Living Sector, Oracle & Analytics
-        { cat: "intel", icon: "🏛️", title: "المرصد PRO (غرفة القيادة)", ver: "V99", fn: "v98OpenObservatory", desc: "كريستالات + أمثلية جينية مدمجة + تراجع آمن + تنبؤ 180 يوم" },
+                    { cat: "mgmt", icon: "🏦", title: "نواة التسيير المترابطة (ERP)", ver: "V107", fn: "openV107ErpModal", desc: "متربصون · منح · أجور · ميزانية · تجهيزات · مواد + سجل تتبع وتشفير AES-GCM" },
+    { cat: "ai", icon: "🌐", title: "كتالوج RNFC وتكوين + السحابة", ver: "V105", fn: "openV104CatalogModal", desc: "183 عرضاً لتيارت + 678 تخصصاً وطنياً (فيفري 2027) + تصدير CSV ومزامنة سحابية" },
+    { cat: "ai", icon: "✨", title: "ملخّص القيادة الموحّد", ver: "V103", fn: "openV103BriefingModal", desc: "تقرير تنفيذي حيّ يجمع V100–V102 + نطق صوتي وتنزيل HTML" },
+    { cat: "intel", icon: "🛫", title: "الطيار الآلي الأسبوعي", ver: "V102", fn: "v103GoTab('dashboard')", desc: "خطة أسبوع مرتبة بالأولوية + مكاسب سريعة + رسائل رسمية" },
+    { cat: "sec", icon: "🩺", title: "طبيب البيانات (تنظيف آمن)", ver: "V101", fn: "v103GoTab('settings')", desc: "فحص التكرار والساعات الشاذة والأسماء + لقطة أمان وتراجع" },
+    { cat: "intel", icon: "⏳", title: "آلة الزمن (مقارنة اللقطات)", ver: "V100", fn: "v103GoTab('settings')", desc: "مقارنة أي لقطة محفوظة بالوضع الحالي + تصدير CSV" },
+    { cat: "sec", icon: "🩺", title: "صندوق الأعطال وتشخيص النظام", ver: "V99.4", fn: "openV994HealthModal", desc: "تنزيل تقرير تشخيص JSON + تتبع النسخ الاحتياطي والأعطال" },
+    { cat: "intel", icon: "🎯", title: "تحليل العجز حسب التخصص", ver: "V99.3", fn: "openV993SpecialtyGaps", desc: "كشف الفارق ونسبة الإنجاز لكل تخصص + تصدير CSV" },
+    { cat: "ai", icon: "⌘", title: "البحث والأوامر الشاملة (Ctrl+K)", ver: "V99.3", fn: "v993OpenCommandPalette", desc: "بحث فوري عبر 35 مؤسسة والأساتذة والجرائد الرسمية" },
+    { cat: "intel", icon: "🏛️", title: "المرصد PRO (غرفة القيادة)", ver: "V99.3", fn: "v98OpenObservatory", desc: "كريستالات + أمثلية جينية مدمجة + تراجع آمن + تنبؤ 180 يوم" },
     { cat: "intel", icon: "🧬", title: "رئيس الديوان (أمثلية جينية)", ver: "V97", fn: "v97OpenGA", desc: "خوارزمية جينية لأفضل توزيع أساتذة + تراجع آمن" },
     { cat: "intel", icon: "🔮", title: "العرّاف (مونت كارلو 180 يوم)", ver: "V95", fn: "v95OpenOracle", desc: "توقّع المسار ومقارنة 5 سيناريوهات قرار" },
     { cat: "intel", icon: "🧪", title: "عقل القطاع (تدقيق عصبي)", ver: "V94", fn: "v94OpenAudit", desc: "كشف العجز Z-Score والتكرار والتخصصات الحرجة" },
@@ -112,7 +121,7 @@
         <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-gradient-to-l from-[#e5b869]/15 to-transparent">
           <div>
             <div class="text-base font-extrabold text-[#f5d694]">🧠 نواة غاما الموحّدة — جميع تطبيقات الذكاء والنظام (V96)</div>
-            <div class="text-[10.5px] text-slate-300">28 تطبيقاً مدمجاً (من V56 إلى V99) • جاهزة للتشغيل بضغطة واحدة</div>
+            <div class="text-[10.5px] text-slate-300">37 تطبيقاً مدمجاً (من V56 إلى V107) • جاهزة للتشغيل بضغطة واحدة</div>
           </div>
           <button type="button" onclick="document.getElementById('v96-hub-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
         </div>

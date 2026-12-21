@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta name="application-version" content="106" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;" />
-  <title>ADMIN INTELLIGENCE OS — ولاية تيارت (V25)</title>
+  <title>VOCTECH — ADMIN INTELLIGENCE OS (V107)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1248,7 +1249,7 @@
                 <span id="hero-live-clock" class="px-2.5 py-0.5 rounded-full bg-white/10 font-mono" dir="ltr"></span>
               </div>
               <h2 id="hero-greeting" class="text-2xl md:text-3xl font-extrabold tracking-tight">مرحباً بك في نظام تسيير التكوين المهني</h2>
-              <p data-i18n="heroSubtitle" class="text-xs sm:text-sm text-teal-100/90 max-w-2xl">لوحة قيادة موحّدة تضم 36 مؤسسة تكوينية حقيقية لولاية تيارت مع مزامنة سحابية فورية وروابط خاصة للمديرين.</p>
+              <p data-i18n="heroSubtitle" class="text-xs sm:text-sm text-teal-100/90 max-w-2xl">لوحة قيادة موحّدة تضم 35 مؤسسة تكوينية حقيقية لولاية تيارت مع مزامنة سحابية فورية وروابط خاصة للمديرين.</p>
             </div>
             <div class="grid grid-cols-2 gap-2.5 shrink-0">
               <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-4 py-2.5 text-center">
@@ -1437,7 +1438,7 @@
             <span>🟢 عمل دون إنترنت مفعّل</span>
             <span>🔒 تشفير AES-GCM + PIN SHA-256</span>
             <span>☁️ مزامنة Firebase السحابية</span>
-            <span>🏫 36 مؤسسة حقيقية بولاية تيارت</span>
+            <span>🏫 35 مؤسسة حقيقية بولاية تيارت</span>
           </div>
         </div>
 
@@ -1498,7 +1499,7 @@
             <p data-i18n="instSubtitle" class="text-xs text-slate-500">إدارة المؤسسات التكوينية عبر 58 ولاية (الافتراضي: 14 تيارت) وتوليد روابط Token خاصة لكل مدير مؤسسة.</p>
           </div>
           <div class="flex gap-2">
-            <button type="button" data-write-only data-i18n="btnSeed36" onclick="seedTiaret36()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium">+ هيكل 36 مؤسسة</button>
+            <button type="button" data-write-only data-i18n="btnSeed36" onclick="seedTiaret36()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium">+ هيكل 35 مؤسسة</button>
             <button type="button" data-write-only data-i18n="btnAddInst" onclick="openInstitutionModal()" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-medium">+ إضافة مؤسسة</button>
           </div>
         </div>
@@ -1665,7 +1666,7 @@
         <!-- Tiaret 36 Capacity Analysis Chart -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-bold text-sm text-slate-800">5. تحليل السعة النظرية مقابل الحالية (مؤسسات ولاية تيارت الـ 36)</h3>
+            <h3 class="font-bold text-sm text-slate-800">5. تحليل السعة النظرية مقابل الحالية (مؤسسات ولاية تيارت الـ 35)</h3>
             <span id="tiaret-util-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold"></span>
           </div>
           <div class="relative h-64 w-full"><canvas id="tiaret-cap-chart"></canvas></div>
@@ -1904,7 +1905,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-sm text-slate-800">🗺️ الخريطة الجغرافية التفاعلية (36 مؤسسة بولاية تيارت)</h3>
+              <h3 class="font-bold text-sm text-slate-800">🗺️ الخريطة الجغرافية التفاعلية (35 مؤسسة بولاية تيارت)</h3>
               <button type="button" onclick="renderTiaretMap()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">إعادة توسيط</button>
             </div>
             <div id="tiaret-map" class="w-full h-72 rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 z-10"></div>
@@ -1913,7 +1914,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm flex flex-col justify-between">
             <div class="space-y-2">
               <h3 class="font-bold text-sm text-slate-800">⚡ المساعد التنفيذي (سلسلة مهام)</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">بضغطة واحدة يفحص النظام المؤسسات الـ 36، يجمع التي لم ترسل قوائم الأساتذة، ويجهّز لك مراسلة تذكير رسمية جاهزة للموافقة والأرشفة.</p>
+              <p class="text-xs text-slate-500 leading-relaxed">بضغطة واحدة يفحص النظام المؤسسات الـ 35، يجمع التي لم ترسل قوائم الأساتذة، ويجهّز لك مراسلة تذكير رسمية جاهزة للموافقة والأرشفة.</p>
               <button type="button" onclick="runMissingStaffTaskChain()" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800">⚡ تجهيز ملف المتأخرين + مراسلة تذكير</button>
             </div>
             <div class="pt-3 border-t border-slate-100 space-y-1.5">
@@ -1986,7 +1987,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="font-bold text-sm text-indigo-950">🧠 العقل الإداري المركزي والسكرتير الشخصي</h3>
-                <p class="text-xs text-slate-500">يربط المؤسسات الـ 36 بالأساتذة والأرشيف والمحاضر والقرارات، ويكتشف التناقضات، ويجيب عن الأسئلة المركّبة من عدة ملفات.</p>
+                <p class="text-xs text-slate-500">يربط المؤسسات الـ 35 بالأساتذة والأرشيف والمحاضر والقرارات، ويكتشف التناقضات، ويجيب عن الأسئلة المركّبة من عدة ملفات.</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="runBrainContradictions()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">⚠️ كشف التناقضات</button>
@@ -2381,7 +2382,7 @@
         hNotes: 'دفتر الملاحظات الذكي (الوحدة 13)',
         hSettings: 'إدارة المستخدمين، الأمان، والنسخ الاحتياطي (الوحدة 14 و 15)',
         heroProvince: 'ولاية تيارت (14)',
-        heroSubtitle: 'لوحة قيادة موحّدة تضم 36 مؤسسة تكوينية حقيقية لولاية تيارت مع مزامنة سحابية فورية وروابط خاصة للمديرين.',
+        heroSubtitle: 'لوحة قيادة موحّدة تضم 35 مؤسسة تكوينية حقيقية لولاية تيارت مع مزامنة سحابية فورية وروابط خاصة للمديرين.',
         heroCapLabel: 'السعة النظرية',
         heroOccLabel: 'نسبة الشغل',
         qaAddStaff: '+ إضافة أستاذ',
@@ -2400,7 +2401,7 @@
         recentEventsTitle: 'آخر العمليات والأحداث',
         btnDarkMode: '🌙 تبديل الوضع الليلي / النهاري',
         instSubtitle: 'إدارة المؤسسات التكوينية عبر 58 ولاية (الافتراضي: 14 تيارت) وتوليد روابط Token خاصة لكل مدير مؤسسة.',
-        btnSeed36: '+ هيكل 36 مؤسسة',
+        btnSeed36: '+ هيكل 35 مؤسسة',
         btnAddInst: '+ إضافة مؤسسة',
         optAllWilayas: 'كل الولايات (58)',
         hInspector: 'مركز المفتش الذكي والاجتماعات والتحليل الاستراتيجي',
@@ -2468,7 +2469,7 @@
         recentEventsTitle: 'Recent Activity & Events',
         btnDarkMode: '🌙 Toggle Dark / Light Mode',
         instSubtitle: 'Manage vocational institutes across 58 provinces (default: 14 Tiaret) and generate Token portal links for each director.',
-        btnSeed36: '+ Load 36 Institutes',
+        btnSeed36: '+ Load 35 Institutes',
         btnAddInst: '+ Add Institute',
         optAllWilayas: 'All Provinces (58)',
         hInspector: 'Smart Inspector, Meetings & Strategic Center',
@@ -2479,7 +2480,7 @@
     function getCleanDefaultState() {
       return {
         users: [
-          { username: 'admin', password: '123456', role: 'admin', active: true }
+          { username: 'admin', role: 'admin', active: true }
         ],
         settings: {
           orgHeader: 'مديرية التكوين والتعليم المهنيين لولاية تيارت',
@@ -2499,7 +2500,17 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.users) && parsed.users.length) return parsed;
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length) {
+            // V106 migration: never retain legacy plaintext credentials in app state.
+            parsed.users = parsed.users.map(u => {
+              if (!u || typeof u !== 'object') return u;
+              const clean = { ...u };
+              ['password', 'passwd', 'plainPassword', 'passwordPlain', 'credential'].forEach(k => delete clean[k]);
+              return clean;
+            });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (_) {}
+            return parsed;
+          }
         }
       } catch (e) {}
       return getCleanDefaultState();
@@ -2868,7 +2879,7 @@
 
     function seedTiaret36() {
       if (isReadOnly()) return;
-      openConfirm('استعادة المؤسسات الـ 36 الحقيقية لولاية تيارت', 'سيتم استرجاع بيانات المؤسسات الـ 36 الحقيقية المستوردة من ملف إكسل ولاية تيارت.', () => {
+      openConfirm('استعادة المؤسسات الـ 35 الحقيقية لولاية تيارت', 'سيتم استرجاع بيانات المؤسسات الـ 35 الحقيقية المستوردة من ملف إكسل ولاية تيارت.', () => {
         let added = 0;
         TIARET_36_REAL.forEach(item => {
           if (!state.institutions.some(i => i.code === item.code)) {
@@ -2979,7 +2990,7 @@
             </div>
           </div>
         </div>`;
-      }).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">${isEn ? 'No institutes yet. Click "+ Load 36 Institutes" or "+ Add Institute".' : 'لا توجد مؤسسات بعد. اضغط "+ هيكل 36 مؤسسة" أو "+ إضافة مؤسسة".'}</div>`;
+      }).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-sm">${isEn ? 'No institutes yet. Click "+ Load 35 Institutes" or "+ Add Institute".' : 'لا توجد مؤسسات بعد. اضغط "+ هيكل 35 مؤسسة" أو "+ إضافة مؤسسة".'}</div>`;
     }
 
     function openInstitutionModal(id = null) {
@@ -3836,6 +3847,16 @@ ${escapeHtml(state.settings.orgHeader)}
     function sanitizeStateForCloud(st) {
       const copy = JSON.parse(JSON.stringify(st));
       if (copy.settings) delete copy.settings.apiKey; // keep Gemini API key strictly local to device
+      // V106: exclude plaintext credentials and credential-like fields from every user record.
+      if (Array.isArray(copy.users)) {
+        copy.users = copy.users.map(u => {
+          if (!u || typeof u !== 'object') return u;
+          const clean = { ...u };
+          ['password', 'passwd', 'plainPassword', 'passwordPlain', 'credential', 'apiKey', 'token', 'refreshToken'].forEach(k => delete clean[k]);
+          return clean;
+        });
+      }
+      copy._schemaVersion = 106;
       copy._updatedAt = Date.now();
       return copy;
     }
@@ -3843,7 +3864,12 @@ ${escapeHtml(state.settings.orgHeader)}
     function applyCloudData(remote) {
       if (!remote || typeof remote !== 'object') return;
       const localApiKey = (state.settings && state.settings.apiKey) ? state.settings.apiKey : '';
-      if (Array.isArray(remote.users) && remote.users.length) state.users = remote.users;
+      if (Array.isArray(remote.users) && remote.users.length) state.users = remote.users.map(u => {
+        if (!u || typeof u !== 'object') return u;
+        const clean = { ...u };
+        ['password', 'passwd', 'plainPassword', 'passwordPlain', 'credential', 'apiKey', 'token', 'refreshToken'].forEach(k => delete clean[k]);
+        return clean;
+      });
       if (remote.settings && typeof remote.settings === 'object') {
         state.settings = Object.assign({}, state.settings, remote.settings, { apiKey: localApiKey });
       }
@@ -4087,7 +4113,7 @@ ${escapeHtml(state.settings.orgHeader)}
       const dEl = document.getElementById('hero-live-date');
       if (dEl) dEl.textContent = new Date().toLocaleDateString(isEn ? 'en-GB' : 'ar-DZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const sInp = document.getElementById('global-quick-search');
-      if (sInp) sInp.placeholder = isEn ? 'Instant search across 36 institutes, staff, archive, and notes...' : 'بحث فوري في المؤسسات الـ 36، الأساتذة، الأرشيف، والملاحظات...';
+      if (sInp) sInp.placeholder = isEn ? 'Instant search across 35 institutes, staff, archive, and notes...' : 'بحث فوري في المؤسسات الـ 35، الأساتذة، الأرشيف، والملاحظات...';
       // Align quick-action cards cleanly for RTL/LTR
       document.querySelectorAll('.quick-card').forEach(c => {
         c.classList.toggle('text-left', isEn);
@@ -7065,7 +7091,7 @@ volumes:
           <div class="rounded-2xl p-3 bg-gradient-to-l from-slate-900 via-sky-950 to-indigo-950 border border-sky-400/40 text-white flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-sm font-extrabold text-amber-300">امتداد لعقلك الإداري — قطاع التكوين المهني لولاية تيارت</div>
-              <div class="text-[11px] text-sky-200">36 مؤسسة حقيقية مرتبطة • ترتيب ذاتي التعلّم (${totalUses} استخدام مسجل) • كل الإجابات بأدلة</div>
+              <div class="text-[11px] text-sky-200">35 مؤسسة حقيقية مرتبطة • ترتيب ذاتي التعلّم (${totalUses} استخدام مسجل) • كل الإجابات بأدلة</div>
             </div>
             <button type="button" onclick="closeModal();openZeroUIMode();" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">🫧 افتح الوضع الصفري</button>
           </div>
@@ -7442,7 +7468,7 @@ volumes:
       trackAmbientUsage('anticipatory', 'تشغيل محرك الإنذار المبكر');
       const alerts = computeAnticipatoryAlerts();
       const highs = alerts.filter(a => a.level === 'عالي').length;
-      logProvenance('فحص الإنذار المبكر', `رصد ${alerts.length} تنبيهات (${highs} عالية الخطورة)`, ['كل المؤسسات الـ 36', 'سجل المراسلات']);
+      logProvenance('فحص الإنذار المبكر', `رصد ${alerts.length} تنبيهات (${highs} عالية الخطورة)`, ['كل المؤسسات الـ 35', 'سجل المراسلات']);
       openModal('🚨 محرك الإنذار المبكر — Anticipatory Engine', `
         <div class="space-y-3 text-right text-xs" dir="rtl">
           <div class="rounded-2xl p-3 bg-rose-500/15 border border-rose-400/40 flex items-center justify-between">
@@ -15558,8 +15584,8 @@ ${digest}`;
         const b = document.getElementById('v68-float-btn');
         if (b) {
           b.onclick = openV73RadialBrainModal;
-          b.title = 'غاما — العقل المركزي وكل شيء أطراف (V99)';
-          b.innerHTML = '<span>🧠</span><span>عقل غاما · V99</span>';
+          b.title = 'غاما — العقل المركزي وكل شيء أطراف (V105)';
+          b.innerHTML = '<span>🧠</span><span>عقل غاما · V105</span>';
         }
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bind, 50));
@@ -15972,7 +15998,7 @@ ${digest}`;
         if (!document.getElementById('v76-obsidian-badge')) {
           const tag = document.createElement('div');
           tag.id = 'v76-obsidian-badge';
-          tag.textContent = 'OBSIDIAN OS · V99';
+          tag.textContent = 'OBSIDIAN OS · V105';
           document.body.appendChild(tag);
         }
       };
@@ -16773,16 +16799,24 @@ ${digest}`;
   <script src="./v82-voice-engine.js" defer></script>
   <script src="./v84-rnfc-takwin-hub.js" defer></script>
   <script src="./v85-cloud-search.js" defer></script>
-  <script src="./v86-security-shield.js"></script>
+  <script src="./v86-security-shield.js?v=99.4"></script>
   <script src="./v88-temp-links.js"></script>
   <script src="./gamma-v90-omega.js"></script>
   <script src="./gamma-v91-organism.js"></script>
   <script src="./gamma-v92-ecg-pulse.js"></script>
   <script src="./gamma-v94-neural-audit.js"></script>
-  <script src="./gamma-v95-sovereign-brain.js"></script>
+  <script src="./gamma-v95-sovereign-brain.js?v=99.4"></script>
   <script src="./gamma-v95-oracle.js"></script>
-  <script src="./gamma-v96-all-apps-hub.js?v=99.1"></script>
+  <script src="./gamma-v96-all-apps-hub.js?v=99.4"></script>
   <script src="./gamma-v97-genetic-optimizer.js"></script>
-  <script src="./gamma-v98-observatory.js?v=99.1"></script>
+  <script src="./gamma-v98-observatory.js?v=99.4"></script>
+  <script src="./gamma-v99-3-command-upgrade.js?v=99.4"></script>
+  <script src="./v99-4-ops-suite.js?v=99.4"></script>
+<script src="./gamma-v100-time-machine.js" defer></script>
+<script src="./gamma-v101-data-doctor.js" defer></script>
+<script src="./gamma-v102-autopilot.js" defer></script>
+  <script src="./gamma-v103-miracle-orchestrator.js?v=103" defer></script>
+  <script src="./gamma-v104-rnfc-cloud-fusion.js?v=105" defer></script>
+  <script src="./v107-relational-erp.js?v=107" defer></script>
 </body>
 </html>

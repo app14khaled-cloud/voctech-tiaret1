@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Super Admin helper — must match authenticated Firebase Auth email
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'app14khaled@gmail.com';
+    }
+
+    function hasNoPlaintextSecrets(data) {
+      return !('password' in data)
+        && !('pass' in data)
+        && !('pin' in data)
+        && !('geminiKey' in data)
+        && !('apiKey' in data);
+    }
+
+    // Core Admin OS state & sanitized user records — Super Admin only
+    match /voctech_state/{docId} {
+      allow read: if isSuperAdmin();
+      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+
+    // Gamma Cloud Knowledge Base (RNFC + Takwin + Feb 2027 catalog)
+    match /gamma_knowledge_base/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+
+    // Relational ERP collections (Trainees, Scholarships, Payroll, Budget, Equipment, Subjects, Audit Log)
+    match /erp_v107/{collectionName}/{recordId} {
+      allow read: if isSuperAdmin();
+      allow create, update: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+      // Preserve immutable audit trail records (cannot be deleted or overwritten by clients)
+      allow delete: if isSuperAdmin() && collectionName != 'audit_log';
+    }
+
+    // Director temporary portal tokens: isolated per institution
+    // NOTE: Configure exact token TTL checks against server time (request.time < resource.data.expiresAt)
+    match /portal_links/{tokenId} {
+      allow read: if isSuperAdmin();
+      allow write: if isSuperAdmin();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

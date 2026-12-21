@@ -225,7 +225,7 @@ service cloud.firestore {
     const btn = document.createElement("button");
     btn.id = "v86-fab-shield";
     btn.type = "button";
-    btn.innerHTML = `<span>🛡️</span><span>درع الأمان · V86</span>`;
+    btn.innerHTML = `<span>🛡️</span><span>درع الأمان · V107</span>`;
     btn.onclick = window.openV86SecurityModal;
     document.body.appendChild(btn);
   }

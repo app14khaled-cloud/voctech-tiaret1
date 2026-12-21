@@ -1,6 +1,13 @@
 /* Gamma V95 — Sovereign Zero-Key Brain (يلغي رسالة مفتاح Gemini ويبحث مباشرةً في السحابة + RNFC + تكوين + تيارت) */
 (() => {
   "use strict";
+  let OFFICIAL_LAWS = [];
+  try {
+    fetch("./laws_sources.json")
+      .then(r => r.ok ? r.json() : [])
+      .then(arr => { if (Array.isArray(arr)) OFFICIAL_LAWS = arr; })
+      .catch(() => {});
+  } catch (_) {}
 
   const normAr = s => String(s ?? "")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
@@ -114,12 +121,23 @@
     const orig = window.handleVoiceEmployeeCommand;
     window.handleVoiceEmployeeCommand = async function (rawCmd) {
       const cmd = String(rawCmd || "").trim();
-      if (/عراف|تنبؤ|مونت كارلو|مستقبل|oracle/.test(normAr(cmd))) {
+      const nCmd = normAr(cmd);
+      if (/عراف|تنبؤ|مونت كارلو|مستقبل|oracle/.test(nCmd)) {
         if (typeof window.v95OpenOracle === "function") {
           window.v95OpenOracle();
           if (typeof voiceEmpSay === "function") voiceEmpSay("فتحتُ لك محرك العرّاف للتنبؤ الإحصائي يا خالد.", false);
           return;
         }
+      }
+      // V99.2: Directly answer RNFC / Takwin / Official Gazette questions BEFORE empty teacher search
+      if (/تكوين|takwin|rnfc|مدونه التخصصات|مدونة التخصصات|جريده رسميه|جرائد رسميه|مرسوم|قانون|تخصصات/.test(nCmd) && !/استاذ|أستاذ|ساعات|عجز|مؤسسه|مؤسسة/.test(nCmd)) {
+        let reply = window.v95SovereignAnswer(cmd);
+        if (/جريده|جرائد|مرسوم|قانون/.test(nCmd) && OFFICIAL_LAWS.length) {
+          reply = "المراجع الرسمية المفهرسة داخل التطبيق (laws_sources.json):\n• " +
+            OFFICIAL_LAWS.map(l => `${l.ref}: ${l.title}`).join("\n• ");
+        }
+        if (typeof voiceEmpSay === "function") voiceEmpSay(reply, false);
+        return;
       }
       // Run original navigation/tool commands first, EXCEPT if it falls back to the Gemini API nag
       const origSay = window.voiceEmpSay;

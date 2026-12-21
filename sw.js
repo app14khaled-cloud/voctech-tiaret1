@@ -1,9 +1,12 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v99-1';
+const CACHE_NAME = 'voctech-tiaret-pwa-v107';
 const ASSETS = [
   './',
   './index.html',
   './login-bg.jpg',
   './manifest.json',
+  './laws_sources.json',
+  './data/laws_db.json',
+  './data/rnfc_takwin_catalog.json',
   './icon-192.png',
   './icon-512.png',
   './maskable-512.png',
@@ -26,14 +29,26 @@ const ASSETS = [
   './gamma-v96-all-apps-hub.js',
   './gamma-v97-genetic-optimizer.js',
   './gamma-v98-observatory.js',
+  './gamma-v99-3-command-upgrade.js',
+  './v99-4-ops-suite.js',
+  './gamma-v100-time-machine.js',
+  './gamma-v101-data-doctor.js',
+  './gamma-v102-autopilot.js',
+  './gamma-v103-miracle-orchestrator.js',
+  './gamma-v104-rnfc-cloud-fusion.js',
+  './v107-relational-erp.js',
   './vendor/xlsx.full.min.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((c) => c.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        ASSETS.map((url) =>
+          fetch(url, { cache: 'reload' }).then((res) => (res && res.ok ? cache.put(url, res) : null)).catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -62,7 +77,6 @@ self.addEventListener('fetch', (event) => {
 
   const isCode = event.request.mode === 'navigate' || /\.(html|js|css|json)(\?.*)?$/i.test(url);
   if (isCode) {
-    // Network-First so updates on GitHub Pages appear immediately on first load
     event.respondWith(
       fetch(event.request).then((res) => {
         if (res && res.ok && url.startsWith(self.location.origin)) {
@@ -70,13 +84,13 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
         }
         return res;
-      }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((res) => {
         if (res && res.ok && url.startsWith(self.location.origin)) {
