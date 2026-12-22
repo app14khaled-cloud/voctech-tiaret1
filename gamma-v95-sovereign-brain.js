@@ -207,7 +207,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
     const cleanName = cleanInstName(grp.name, grp.code);
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V116.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V124.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -285,7 +285,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         }
         const groups = Array.from(byInst.values());
         const lines = groups.slice(0, 10).map((g) => `• ${g.name}: ${g.specs.slice(0, 3).join("، ")}${g.specs.length > 3 ? ` (+${g.specs.length - 3})` : ""}`);
-        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V116.` : "";
+        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V124.` : "";
         return `عروض دورة فيفري 2027 المطابقة (${bestRows.length} عرضاً في ${groups.length} مؤسسة):\n${lines.join("\n")}${more}`;
       }
     }
@@ -310,10 +310,45 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       return "أهلاً بك يا خالد. أنا جاهز للاستماع إليك — يمكنك قول اسم أي مركز أو شهيد أو تخصص أو سؤال عن نماذج المراسلات والقوانين.";
     }
     if (/(من انت|عرف بنفسك|ما اسمك|ماذا تستطيع|قدراتك|مساعده|ساعدني)/.test(q)) {
-      return "أنا غاما (النسخة V116) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
+      return "أنا غاما (النسخة V124) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
     }
     if (/^(شكرا|بارك الله|يعطيك الصحه|ممتاز|رائع|احسنت)/.test(q)) {
       return "على الرحب والسعة يا خالد. أنا هنا دائماً متى احتجتني.";
+    }
+
+    // 0.1. Sector Memory (V106 live hook — respects instScope & isPortal privacy guard!)
+    if (/(ذاكره القطاع|القطاع المزمن|المؤسسات المزمنه|المؤسسات المتراجعه|المتراجعه|المتحسنه|انذار مبكر|تراجع الانجاز)/.test(q)) {
+      const restricted = (typeof isPortal === "function" && isPortal()) || (typeof currentUser !== "undefined" && currentUser && currentUser.instScope);
+      if (restricted) {
+        return "عفواً، ملخص «ذاكرة القطاع» العام متاح فقط للحسابات الإدارية ذات الصلاحية الولائية.";
+      }
+      if (window.__v106 && typeof window.__v106.analyze === "function") {
+        const res = window.__v106.analyze();
+        if (!res || res.weeks < 3) {
+          return `ذاكرة القطاع محفوظ فيها حالياً ${res ? res.weeks : 0} قياس. تحتاج 3 قياسات أسبوعية على الأقل لرصد الاتجاهات — يمكنك الضغط على «📥 تعبئة من اللقطات» داخل لوحة التحكم للبدء فوراً.`;
+        }
+        if (!res.out.length) {
+          return `استناداً إلى ${res.weeks} قياسات محفوظة في ذاكرة القطاع، لا توجد مؤسسات مزمنة التأخر أو متراجعة بوضوح حالياً.`;
+        }
+        const label = (x) => x.trend === "declining" ? `متراجعة (المتوقع القادم ≈ ${x.next}%)` : x.chronic ? "مزمنة التأخر" : "متحسنة";
+        const rows = res.out.slice(0, 8).map((x) => `• ${cleanInstName(x.name, x.id)}: ${label(x)} — آخر نسبة ${x.last}%`);
+        return `تحليل ذاكرة القطاع (${res.weeks} قياسات محفوظة):\n${rows.join("\n")}`;
+      }
+      return "وحدة ذاكرة القطاع غير محمّلة حالياً. افتح لوحة التحكم للتأكد من تفعيلها.";
+    }
+
+    // 0.2. Autopilot Weekly Plan (V122 live hook — reads Sector-Memory-boosted plan!)
+    if (/(خطه الاسبوع|الطيار الالي|اولويه التدخل|المكاسب السريعه|مكاسب سريعه)/.test(q)) {
+      const restricted = (typeof isPortal === "function" && isPortal()) || (typeof currentUser !== "undefined" && currentUser && currentUser.instScope);
+      if (restricted) return "عفواً، خطة الطيار الآلي الولائية متاحة فقط للحسابات الإدارية ذات الصلاحية الولائية.";
+      if (window.__v102 && typeof window.__v102.plan === "function") {
+        const p = window.__v102.plan();
+        if (!p.items.length && !p.quick.length) return `خطة الأسبوع ${p.wk}: إنجاز القطاع ${p.pct}% ولا توجد مؤسسات تتجاوز عتبة التدخل حالياً.`;
+        const top = p.items.slice(0, 5).map((x) => `• [${x.kind} · أولوية ${x.score}] ${cleanInstName(x.inst, x.id)}`);
+        const qInfo = p.quick.length ? `\nومكاسب سريعة: ${p.quick.length} أستاذ تبقّت له ≤4 ساعات لإكمال النصاب.` : "";
+        return `خطة الطيار الآلي للأسبوع ${p.wk} (إنجاز القطاع ${p.pct}%):\n${top.join("\n")}${qInfo}`;
+      }
+      return "وحدة الطيار الآلي غير محمّلة حالياً.";
     }
 
     // 0. Correspondence templates (نماذج المراسلات الرسمية — verified from gamma-v80-creative.js + gamma-v90-omega.js)

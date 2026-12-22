@@ -365,14 +365,14 @@
         }
         if (tokens.length && matches.length > 0 && matches.length <= 25) {
           const lines = matches.slice(0, 12).map((o) => `• ${o.sa} (${o.sc}) — ${o.c} | ${o.m} | ${o.in}`).join("\n");
-          const more = matches.length > 12 ? `\n... و${matches.length - 12} عرضاً إضافياً داخل نافذة كتالوج V114.` : "";
+          const more = matches.length > 12 ? `\n... و${matches.length - 12} عرضاً إضافياً داخل نافذة كتالوج V124.` : "";
           return `عروض ولاية تيارت لدورة فيفري 2027 المطابقة لسؤالك (${matches.length} عرضاً):\n${lines}${more}`;
         }
         if (/(وطني|الوطن|الجزائر|كم عرض|كم تخصص)/.test(q)) {
           return `بحسب ملف عروض التكوين الرسمي لدورة فيفري 2027:\n• وطنياً: ${meta.nationalTotalOffers} عرضاً مفتوحاً في ${meta.nationalWilayas} ولاية، تشمل ${meta.nationalSpecialties} تخصصاً عبر ${meta.nationalBranches} شعبة.\n• ولاية تيارت (14): ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً مختلفاً)، تبدأ بتاريخ 2027-02-14.`;
         }
         if (matches.length === tiaret.length || matches.length > 25) {
-          return `لدينا في غاما (V114) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V114)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
+          return `لدينا في غاما (V124) القائمة الرسمية الكاملة لدورة فيفري 2027:\n• ولاية تيارت: ${meta.tiaretTotalOffers} عرضاً مفتوحاً في ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً).\n• وطنياً: ${meta.nationalTotalOffers} عرضاً (${meta.nationalSpecialties} تخصصاً).\nافتح «🌐 كتالوج RNFC وتكوين (V124)» للبحث والفلترة وتصدير CSV أو المزامنة للسحابة.`;
         }
       }
       return orig.apply(this, arguments);

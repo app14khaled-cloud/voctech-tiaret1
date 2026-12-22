@@ -1,0 +1,7 @@
+/* V118: ترتيب الأزرار العائمة في عمود واحد دون تراكب (كان nexus يغطي درع الأمان) */
+#nexus-core-launch{bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important}
+#v86-fab-shield{bottom:calc(58px + env(safe-area-inset-bottom,0px)) !important}
+#v99-fab-btn{bottom:calc(100px + env(safe-area-inset-bottom,0px)) !important}
+#v103-fab{bottom:calc(142px + env(safe-area-inset-bottom,0px)) !important}
+#v116-fab{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important}
+@media print{#nexus-core-launch,#v86-fab-shield,#v99-fab-btn,#v103-fab,#v116-fab{display:none !important}}

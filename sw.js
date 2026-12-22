@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v117';
+const CACHE_NAME = 'voctech-tiaret-pwa-v124';
 const ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,11 @@ const ASSETS = [
   './gamma-v100-time-machine.js',
   './gamma-v101-data-doctor.js',
   './gamma-v102-autopilot.js',
+  './gamma-v106-sector-memory.js',
+  './gamma-v121-version-guard.js',
+  './gamma-v116-human-voice.js',
+  './nexus-core.js',
+  './gamma-v118-fab-dock.css',
   './gamma-v103-miracle-orchestrator.js',
   './gamma-v104-rnfc-cloud-fusion.js',
   './v107-voice-knowledge.js',
@@ -65,6 +70,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url || '';
+  if (url.includes('/version.json')) return; // دائماً من الشبكة: هو مرجع صدق التحديث
   if (
     url.includes('firestore.googleapis.com') ||
     url.includes('firebase') ||

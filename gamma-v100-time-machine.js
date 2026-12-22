@@ -47,8 +47,10 @@
   document.head.appendChild(style);
 
   let sig = "";
+  const allowed = () => !(typeof isPortal === "function" && isPortal()) && !(typeof currentUser !== "undefined" && currentUser && currentUser.instScope);
   function card() {
     const host = $("#tab-settings"); if (!host) return;
+    if (!allowed()) { const o = $("#v100-tm"); if (o) o.remove(); sig = ""; return; }
     const L = snaps(), nsig = L.length + "|" + (L[0]?.time || ""); let c = $("#v100-tm");
     if (c && nsig === sig) return;
     if (!c) { c = document.createElement("section"); c.id = "v100-tm"; c.className = "v100-card"; host.prepend(c); c.addEventListener("click", onClick); }
@@ -56,7 +58,7 @@
     c.innerHTML = `<h3>⏱ آلة الزمن — ماذا تغيّر؟</h3><div class="v100-r">${L.length ? `<select id="v100-sel">${L.map((s, i) => `<option value="${i}">${esc(s.label)} — ${esc(s.time)}</option>`).join("")}</select> <button class="v100-b" data-a="cmp">قارن مع الوضع الحالي</button>` : "لا توجد لقطات بعد — احفظ لقطة لتتمكن من المقارنة لاحقاً."}<button class="v100-b" data-a="snap">📸 لقطة الآن</button></div><div id="v100-out"></div>`;
   }
   function onClick(e) {
-    const a = e.target.dataset.a; if (!a) return;
+    const a = e.target.dataset.a; if (!a || !allowed()) return;
     if (a === "snap") {
       if (snaps().length >= 8 && !confirm("اللقطات ممتلئة (8): ستُحذف أقدم لقطة. متابعة؟")) return;
       if (typeof saveManualSnapshot === "function") safe(() => saveManualSnapshot("لقطة يدوية " + new Date().toLocaleDateString("ar-DZ")));

@@ -284,7 +284,7 @@
       reply = `سمعتك يا خالد: «${q}». لم أجد سجلاً مطابقاً تماماً، لكن يمكنك ذكر اسم المركز أو الشهيد أو التخصص أو القوانين أو نماذج المراسلات وسأبحث لك فوراً.`;
     }
 
-    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · V116`;
+    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · V124`;
     addChatBubble("b", reply, who);
 
     // Sync with main screen text box too
@@ -397,7 +397,7 @@
     const fab = document.createElement("button");
     fab.id = "v116-fab";
     fab.type = "button";
-    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V116</span>`;
+    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V124</span>`;
     fab.onclick = () => {
       const m = document.getElementById("v116-studio-modal");
       if (m) { m.style.display = "flex"; renderChat(); renderVoiceSelectors(); }
@@ -410,7 +410,7 @@
       <div id="v116-studio">
         <div class="v116-hdr">
           <div>
-            <b>✦ غاما — الاستوديو الصوتي الفائق · V116</b>
+            <b>✦ غاما — الاستوديو الصوتي الفائق · V124</b>
             <small>استجابة فورية لكل عبارة · صوت رجل/امرأة · فصحى نقية</small>
           </div>
           <div style="display:flex;gap:5px">
@@ -439,6 +439,9 @@
           <button type="button" data-q="مراكز ومعاهد تيارت">مراكز تيارت</button>
           <button type="button" data-q="القوانين الرسمية">القوانين الرسمية</button>
           <button type="button" data-q="BTS">تخصصات BTS</button>
+          <button type="button" data-q="ذاكرة القطاع">ذاكرة القطاع</button>
+          <button type="button" data-q="خطة الأسبوع">خطة الأسبوع</button>
+          <button type="button" data-q="ذاكرة القطاع">ذاكرة القطاع</button>
         </div>
         <div id="v116-settings">
           <label>الصوت المثبّت على الجهاز:
