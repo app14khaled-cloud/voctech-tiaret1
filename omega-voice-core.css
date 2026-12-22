@@ -1,0 +1,10 @@
+/* Voice dock visual reset: one restrained surface, no layered glow collisions. */
+#voice-emp-dock{z-index:9000!important;isolation:isolate!important;backdrop-filter:blur(18px)!important;background:rgba(9,15,27,.96)!important;border:1px solid rgba(148,163,184,.24)!important;box-shadow:0 18px 55px rgba(0,0,0,.48)!important;color:#e8eef8!important}
+#voice-emp-dock *{text-shadow:none!important;filter:none!important;animation-duration:1.8s!important}
+#voice-emp-text{color:#e5edf8!important;line-height:1.75!important;overflow-wrap:anywhere!important}
+#voice-emp-mic{background:#0f766e!important;border:1px solid #5eead4!important;box-shadow:0 0 0 4px rgba(45,212,191,.10)!important}
+#voice-emp-mic.listening{background:#b45309!important;border-color:#fbbf24!important;box-shadow:0 0 0 5px rgba(251,191,36,.13)!important}
+#omega-security-console{background:#080d18!important;background-image:radial-gradient(ellipse at 12% 0%,rgba(14,116,144,.16),transparent 36%),radial-gradient(ellipse at 90% 100%,rgba(30,64,175,.12),transparent 38%)!important}
+.omega-card{background:#101a2a!important;border-color:rgba(148,163,184,.18)!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important}
+.omega-card button{background:#155e75!important;border-color:rgba(103,232,249,.28)!important}
+@media(prefers-reduced-motion:reduce){#voice-emp-mic.listening{animation:none!important}}
