@@ -1,0 +1,160 @@
+/* OMEGA FORGE LAB — Integrated into VOCTECH V129 Digital Sovereignty Center */
+.omega-forge-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(229, 184, 105, 0.24);
+}
+.omega-forge-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.omega-forge-banner h3 {
+  margin: 0;
+  color: #f5d694;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+.omega-forge-badge {
+  font-size: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 105, 0.4);
+  color: #f5d694;
+  background: rgba(229, 184, 105, 0.08);
+}
+.omega-forge-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.omega-forge-tab {
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.omega-forge-tab.is-active {
+  background: linear-gradient(135deg, #e5b869, #b98229);
+  color: #0b111b;
+  border-color: #f5d694;
+  font-weight: 700;
+}
+.omega-forge-pane {
+  display: none;
+  background: rgba(8, 14, 23, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+}
+.omega-forge-pane.is-active {
+  display: block;
+}
+.omega-forge-pane label {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 6px 0 4px;
+}
+.omega-forge-pane textarea,
+.omega-forge-pane input[type="password"] {
+  width: 100%;
+  background: #050811;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 8px;
+  color: #e8eef6;
+  padding: 9px;
+  font: 12px/1.6 Tahoma, Arial, sans-serif;
+  outline: none;
+  box-sizing: border-box;
+}
+.omega-forge-pane textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+.omega-forge-pane textarea:focus,
+.omega-forge-pane input[type="password"]:focus {
+  border-color: #e5b869;
+}
+.omega-forge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+.omega-forge-actions button {
+  background: linear-gradient(135deg, #e5b869, #c48d32);
+  color: #0b111b;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.omega-forge-actions button.alt {
+  background: #172334;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.omega-forge-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.omega-forge-out {
+  margin-top: 9px;
+  background: #04070f;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 210px;
+  overflow: auto;
+  font: 11px/1.65 Consolas, monospace;
+  color: #dbeafe;
+}
+.omega-forge-out.good { color: #35c78a; border-color: rgba(53, 199, 138, 0.35); }
+.omega-forge-out.bad { color: #ff6470; border-color: rgba(255, 100, 112, 0.35); }
+.omega-forge-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+.omega-forge-stat {
+  text-align: center;
+  background: #050811;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 8px;
+}
+.omega-forge-stat b {
+  display: block;
+  color: #f5d694;
+  font-size: 16px;
+}
+.omega-forge-stat span {
+  font-size: 10px;
+  color: #94a3b8;
+}
+.omega-forge-note {
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+html[data-v121-lock="1"] .omega-forge-section,
+html[data-v121-lock="1"] #omega-security-trigger,
+html[data-v121-lock="1"] #omega-security-console {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

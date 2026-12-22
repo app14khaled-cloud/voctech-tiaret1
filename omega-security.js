@@ -74,7 +74,7 @@
   }
   function scan() {
     const external=[...document.scripts].map(s=>s.src).filter(Boolean).filter(u=>new URL(u,location.href).origin!==location.origin);
-    const cloud=window.gammaV126AI?.getConfig?.();
+    const cloud=window.gammaV130AI?.getConfig?.();
     const items=[`<b>${keys().length}</b> مفتاحاً في localStorage (غير مشفر تلقائياً)`,`${external.length} موارد JavaScript خارجية محمّلة`,cloud?.mode==='cloud'?'محرك Gamma مضبوط على السحابة':'محرك Gamma مضبوط محلياً',`HTTPS: ${location.protocol==='https:'?'نعم':'لا'}`,`WebCrypto: ${!!(crypto?.subtle)}`];
     const el=$('omega-scan-result'); if(el) el.innerHTML=items.map(x=>`<div class="omega-risk">◇ ${x}</div>`).join('');
   }

@@ -1,6 +1,6 @@
 /* =====================================================================
- * GAMMA V126 — Real Cloud AI Engine (Puter.js · Zero API Key · Zero Server)
- * Author: Khaled Tiaret OS (V126)
+ * GAMMA V130 — Real Cloud AI Engine (Puter.js · Zero API Key · Zero Server)
+ * Author: Khaled Tiaret OS (V130)
  * Gives genuine LLM intelligence on static GitHub Pages without exposing
  * any API key in the public repository. Uses Puter's User-Pays model:
  * each user signs in once via a popup if they want Cloud AI, otherwise
@@ -35,6 +35,25 @@
     const next = Object.assign(loadCfg(), patch || {});
     try { localStorage.setItem(CFG_KEY, JSON.stringify(next)); } catch (_) {}
     return next;
+  }
+
+  let _puterLoading = null;
+  function loadPuter() {
+    if (hasPuter()) return Promise.resolve(true);
+    if (_puterLoading) return _puterLoading;
+    _puterLoading = new Promise((resolve) => {
+      try {
+        const s = document.createElement("script");
+        s.src = "https://js.puter.com/v2/";
+        s.async = true;
+        s.onload = () => resolve(hasPuter());
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+    return _puterLoading;
   }
 
   function hasPuter() {
@@ -130,6 +149,7 @@
     }
 
     // Cloud AI via Puter.js (Zero API key, Zero backend)
+    if (!hasPuter()) { await loadPuter(); }
     if (!hasPuter()) {
       return {
         text: localHit || `سمعتك يا خالد: «${q}». محرك الذكاء السحابي (Puter AI) غير متصل حالياً أو لم يكتمل تحميله. جرّب لاحقاً أو تحقق من الاتصال بالإنترنت.`,
@@ -197,7 +217,7 @@
     return window.puter.auth.signIn();
   }
 
-  window.gammaV126AI = {
+  window.gammaV130AI = {
     ask,
     buildContext,
     getLocalAnswer,
@@ -205,6 +225,7 @@
     setConfig: saveCfg,
     getModels: () => MODELS.slice(),
     hasPuter,
+    loadPuter,
     isSignedIn,
     signIn
   };

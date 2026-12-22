@@ -1,0 +1,105 @@
+/* OMEGA V2.0 Full-Screen Isolated Bridge — VOCTECH V130 */
+html[data-v121-lock="1"] #omega-v2-fab,
+html[data-v121-lock="1"] #omega-v2-modal,
+html[data-v121-lock="1"] #omega-v2-open-from-console {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#omega-v2-fab {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9994;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 105, 0.45);
+  background: linear-gradient(135deg, rgba(16, 25, 43, 0.96), rgba(7, 12, 22, 0.96));
+  color: #f5d694;
+  font: 700 12px system-ui, Tahoma, Arial, sans-serif;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(229, 184, 105, 0.12);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+#omega-v2-fab:hover {
+  transform: translateY(-2px);
+  border-color: #f5d694;
+}
+#omega-v2-fab .om-glyph {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f5d694, #c99237);
+  color: #0b0f18;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+#omega-v2-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(3, 6, 12, 0.88);
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+}
+#omega-v2-modal.open {
+  display: flex;
+}
+.omega-v2-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #0b111e;
+  border: 1px solid rgba(229, 184, 105, 0.28);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  color: #f1f5f9;
+  font: 700 13px system-ui, Tahoma, Arial, sans-serif;
+}
+.omega-v2-bar .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.omega-v2-bar a,
+.omega-v2-bar button {
+  all: unset;
+  cursor: pointer;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+.omega-v2-bar a:hover,
+.omega-v2-bar button:hover {
+  border-color: #e5b869;
+  color: #f5d694;
+}
+#omega-v2-frame {
+  flex: 1;
+  width: 100%;
+  border: 1px solid rgba(229, 184, 105, 0.28);
+  border-radius: 0 0 14px 14px;
+  background: #05080f;
+}
+@media (max-width: 720px) {
+  #omega-v2-modal { padding: 0; }
+  .omega-v2-bar { border-radius: 0; }
+  #omega-v2-frame { border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
+  #omega-v2-fab { bottom: 72px; left: 12px; padding: 8px 12px; font-size: 11px; }
+}

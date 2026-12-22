@@ -232,7 +232,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
     const cleanName = cleanInstName(grp.name, grp.code);
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V126.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V130.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -311,7 +311,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         }
         const groups = Array.from(byInst.values());
         const lines = groups.slice(0, 10).map((g) => `• ${g.name}: ${g.specs.slice(0, 3).join("، ")}${g.specs.length > 3 ? ` (+${g.specs.length - 3})` : ""}`);
-        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V126.` : "";
+        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V130.` : "";
         return `عروض دورة فيفري 2027 المطابقة (${bestRows.length} عرضاً في ${groups.length} مؤسسة):\n${lines.join("\n")}${more}`;
       }
     }
@@ -344,7 +344,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       return "أهلاً بك يا خالد. أنا جاهز للاستماع إليك — يمكنك قول اسم أي مركز أو شهيد أو تخصص أو سؤال عن نماذج المراسلات والقوانين.";
     }
     if (/(من انت|عرف بنفسك|ما اسمك|ماذا تستطيع|قدراتك|مساعده|ساعدني)/.test(q)) {
-      return "أنا غاما (النسخة V126) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
+      return "أنا غاما (النسخة V130) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
     }
     if (/^(شكرا|بارك الله|يعطيك الصحه|ممتاز|رائع|احسنت)/.test(q)) {
       return "على الرحب والسعة يا خالد. أنا هنا دائماً متى احتجتني.";

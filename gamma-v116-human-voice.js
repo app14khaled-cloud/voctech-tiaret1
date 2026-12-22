@@ -273,8 +273,8 @@
     let aiSource = "local";
     let aiModel = "";
     try {
-      if (window.gammaV126AI && typeof window.gammaV126AI.ask === "function") {
-        const res = await window.gammaV126AI.ask(q, HIST);
+      if (window.gammaV130AI && typeof window.gammaV130AI.ask === "function") {
+        const res = await window.gammaV130AI.ask(q, HIST);
         reply = (res && res.text) ? String(res.text).trim() : "";
         aiSource = (res && res.source) || "local";
         aiModel = (res && res.model) || "";
@@ -294,7 +294,7 @@
     const srcBadge = aiSource === "cloud"
       ? `🧠 ذكاء حقيقي (${String(aiModel).split("/").pop() || "AI"})`
       : "⚡ محلي فوري";
-    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · ${srcBadge} · V126`;
+    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · ${srcBadge} · V130`;
     addChatBubble("b", reply, who);
 
     // Sync with main screen text box too
@@ -407,7 +407,7 @@
     const fab = document.createElement("button");
     fab.id = "v116-fab";
     fab.type = "button";
-    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V126</span>`;
+    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V130</span>`;
     fab.onclick = () => {
       const m = document.getElementById("v116-studio-modal");
       if (m) { m.style.display = "flex"; renderChat(); renderVoiceSelectors(); }
@@ -420,7 +420,7 @@
       <div id="v116-studio">
         <div class="v116-hdr">
           <div>
-            <b>✦ غاما — الاستوديو الصوتي الفائق · V126</b>
+            <b>✦ غاما — الاستوديو الصوتي الفائق · V130</b>
             <small>استجابة فورية لكل عبارة · صوت رجل/امرأة · فصحى نقية</small>
           </div>
           <div style="display:flex;gap:5px">
@@ -494,20 +494,20 @@
     modal.querySelector("#v116-stop-voice").onclick = stopSpeaking;
     modal.querySelector("#v116-clear-chat").onclick = () => { HIST = []; saveHist(); renderChat(); };
     const syncAISettingsUI = () => {
-      if (!window.gammaV126AI) return;
-      const acfg = window.gammaV126AI.getConfig();
+      if (!window.gammaV130AI) return;
+      const acfg = window.gammaV130AI.getConfig();
       const modeEl = modal.querySelector("#v116-ai-mode");
       const modelEl = modal.querySelector("#v116-ai-model");
       const statusEl = modal.querySelector("#v116-ai-status");
       if (modeEl) modeEl.value = acfg.mode || "cloud";
       if (modelEl && !modelEl.options.length) {
-        modelEl.innerHTML = window.gammaV126AI.getModels()
+        modelEl.innerHTML = window.gammaV130AI.getModels()
           .map(m => `<option value="${m.id}">${m.label}</option>`).join("");
       }
       if (modelEl) modelEl.value = acfg.model || "google/gemini-3.8-flash";
       if (statusEl) {
-        if (!window.gammaV126AI.hasPuter()) statusEl.textContent = "غير متصل حالياً";
-        else statusEl.textContent = window.gammaV126AI.isSignedIn() ? "✅ متصل وجاهز" : "اضغط تفعيل عند الحاجة";
+        if (!window.gammaV130AI.hasPuter()) statusEl.textContent = "غير متصل حالياً";
+        else statusEl.textContent = window.gammaV130AI.isSignedIn() ? "✅ متصل وجاهز" : "اضغط تفعيل عند الحاجة";
       }
     };
     modal.querySelector("#v116-toggle-cfg").onclick = () => {
@@ -517,20 +517,20 @@
     };
     const aiModeEl = modal.querySelector("#v116-ai-mode");
     if (aiModeEl) aiModeEl.onchange = (e) => {
-      window.gammaV126AI?.setConfig({ mode: e.target.value });
+      window.gammaV130AI?.setConfig({ mode: e.target.value });
       syncAISettingsUI();
     };
     const aiModelEl = modal.querySelector("#v116-ai-model");
     if (aiModelEl) aiModelEl.onchange = (e) => {
-      window.gammaV126AI?.setConfig({ model: e.target.value });
+      window.gammaV130AI?.setConfig({ model: e.target.value });
       syncAISettingsUI();
     };
     const puterBtn = modal.querySelector("#v116-puter-login");
     if (puterBtn) puterBtn.onclick = async () => {
       try {
-        await window.gammaV126AI?.signIn();
+        await window.gammaV130AI?.signIn();
         syncAISettingsUI();
-        addChatBubble("b", "تم تفعيل الذكاء السحابي الحقيقي (Puter AI) بنجاح يا خالد. اسألني أي شيء بحرية!", "🧠 V126");
+        addChatBubble("b", "تم تفعيل الذكاء السحابي الحقيقي (Puter AI) بنجاح يا خالد. اسألني أي شيء بحرية!", "🧠 V130");
       } catch (err) {
         addChatBubble("b", "تعذر فتح نافذة تسجيل الدخول إلى Puter حالياً: " + (err?.message || "تحقق من الاتصال"), "تنبيه");
       }

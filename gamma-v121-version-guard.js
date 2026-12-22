@@ -1,7 +1,7 @@
 /* Gamma V121 — Version Guard: رقم إصدار واحد صادق + فحص التحديث من الخادم + تحديث إجباري + إخفاء أدوات الإدارة عن شاشة الدخول. */
 (() => {
   "use strict";
-  const VERSION = "127", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
+  const VERSION = "130", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
   window.VOCTECH_VERSION = VERSION; window.VOCTECH_BUILD = BUILD;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -12,9 +12,9 @@
     "v97-ga-overlay", "v993-gap-modal", "v993-cmd-modal", "v79-radar-modal", "v84-rnfc-modal", "v85-cloud-modal", "v86-security-modal", "v88-links-modal"];
 
   const style = document.createElement("style");
-  style.textContent = `${HIDE.map(i => `html[data-v121-lock="1"] #${i}`).join(",")},html[data-v121-lock="1"] [id$="-fab"],html[data-v121-lock="1"] [id$="-fab-btn"],html[data-v121-lock="1"] #nexus-core-launch,html[data-v121-lock="1"] #v116-studio-modal,html[data-v121-lock="1"] #v121-badge{display:none !important;visibility:hidden !important;pointer-events:none !important}
-  #v121-badge{position:fixed;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483000;font:700 10.5px/1 system-ui,Tahoma,sans-serif;color:#cbd5e1;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.4);border-radius:999px;padding:4px 11px;cursor:pointer;direction:ltr;backdrop-filter:blur(6px)}
-  #v121-badge.new{color:#111827;background:#fbbf24;border-color:#f59e0b;animation:v121p 1.4s infinite}@keyframes v121p{50%{box-shadow:0 0 0 6px rgba(251,191,36,.25)}}
+  style.textContent = `${HIDE.map(i => `html[data-v121-lock="1"] #${i}`).join(",")},html[data-v121-lock="1"] [id$="-fab"],html[data-v121-lock="1"] [id$="-fab-btn"],html[data-v121-lock="1"] #nexus-core-launch,html[data-v121-lock="1"] #v116-studio-modal,html[data-v121-lock="1"] #v121-badge, #omega-security-trigger, #omega-security-console, #omega-privacy-curtain, #omega-v2-fab, #omega-v2-modal{display:none !important;visibility:hidden !important;pointer-events:none !important}
+  #v121-badge, #omega-security-trigger, #omega-security-console, #omega-privacy-curtain, #omega-v2-fab, #omega-v2-modal{position:fixed;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483000;font:700 10.5px/1 system-ui,Tahoma,sans-serif;color:#cbd5e1;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.4);border-radius:999px;padding:4px 11px;cursor:pointer;direction:ltr;backdrop-filter:blur(6px)}
+  #v121-badge, #omega-security-trigger, #omega-security-console, #omega-privacy-curtain, #omega-v2-fab, #omega-v2-modal.new{color:#111827;background:#fbbf24;border-color:#f59e0b;animation:v121p 1.4s infinite}@keyframes v121p{50%{box-shadow:0 0 0 6px rgba(251,191,36,.25)}}
   #v121-panel{position:fixed;inset:0;background:rgba(2,6,23,.7);display:none;align-items:center;justify-content:center;z-index:2147483001;padding:14px}#v121-panel.open{display:flex}
   .v121-box{width:min(440px,100%);background:#0f172a;color:#e2e8f0;border:1px solid #38bdf8;border-radius:16px;padding:16px;direction:rtl;font:13px/1.9 system-ui,Tahoma,sans-serif;max-height:88vh;overflow:auto}
   .v121-box h3{margin:0 0 8px;font-size:16px}.v121-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #1e293b;padding:3px 0}.v121-row b{direction:ltr;text-align:left}

@@ -180,7 +180,7 @@
         <div id="v124-cmd-list"></div>
         <div class="v124-foot">
           <span>↑↓ للتنقّل · Enter للتنفيذ · ESC للإغلاق</span>
-          <span>OBSIDIAN COMMAND · V126</span>
+          <span>OBSIDIAN COMMAND · V130</span>
         </div>
       </div>`;
     document.body.appendChild(modal);

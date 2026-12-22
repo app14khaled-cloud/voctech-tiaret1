@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <title>OMEGA V2.0 — النظام السيادي المعاد بناؤه</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --surface: #0b111e;
+      --surface-2: #10192b;
+      --surface-3: #070c16;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(229, 184, 105, 0.34);
+      --gold: #e5b869;
+      --gold-soft: rgba(229, 184, 105, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.12);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(229, 184, 105, 0.10), transparent 60%),
+        radial-gradient(700px 420px at 10% 105%, rgba(56, 189, 248, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 16px;
+      background: rgba(8, 12, 22, 0.88);
+      backdrop-filter: blur(18px);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f5d694, #c99237);
+      color: #0b0f18;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(229, 184, 105, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav button {
+      all: unset;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .nav button:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .nav button.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-strong);
+    }
+    .nav .ico {
+      width: 22px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .pill-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+    }
+    .pill-live.bad { color: var(--err); }
+    .pill-live.bad::before { background: var(--err); box-shadow: 0 0 10px var(--err); }
+
+    /* Main Workspace */
+    .main {
+      padding: 28px 30px 44px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .topbar h2 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .topbar p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+    .ver-chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .metric b {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric b.gold { color: var(--gold); }
+    .metric b.ok { color: var(--ok); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card.full { grid-column: 1 / -1; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.35); background: var(--ok-soft); }
+    .badge.err { color: var(--err); border-color: rgba(251, 113, 133, 0.35); background: var(--err-soft); }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 11px 12px;
+      font: 13px/1.6 system-ui, Tahoma, Arial, sans-serif;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 105, 0.14);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 15px;
+      font: 700 12px system-ui, Tahoma, Arial, sans-serif;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary {
+      background: linear-gradient(135deg, #f5d694, #d49d3f);
+      color: #0b0f18;
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn.secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.danger {
+      background: var(--err-soft);
+      color: var(--err);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .console {
+      margin-top: 13px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 240px;
+      overflow: auto;
+    }
+    .console.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.05); }
+    .console.err { color: var(--err); border-color: rgba(251, 113, 133, 0.35); background: rgba(251, 113, 133, 0.05); }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Seed words */
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .word-cell {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .word-cell span {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 2px;
+    }
+
+    /* Identicon */
+    .ident-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ident-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ident-box svg { width: 100%; height: 100%; display: block; }
+
+    /* Sub-checklist on Overview */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+    }
+    .audit-item strong { display: block; font-size: 13px; color: var(--text); }
+    .audit-item small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    /* Meter bar */
+    .meter {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .meter > div {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    /* Mobile bottom nav */
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        height: auto;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        flex-direction: row;
+        gap: 0;
+      }
+      .brand, .sidebar-foot { display: none; }
+      .nav {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .nav button {
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 4px;
+        font-size: 10px;
+        text-align: center;
+      }
+      .main { padding: 18px 14px 96px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .words-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Ω</div>
+      <div>
+        <h1>OMEGA V2.0</h1>
+        <small>SOVEREIGN VAULT OS</small>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="active" data-view="overview"><span class="ico">◈</span><span>النظرة العامة</span></button>
+      <button type="button" data-view="vault"><span class="ico">🔒</span><span>الخزنة AES</span></button>
+      <button type="button" data-view="keys"><span class="ico">🧬</span><span>المفاتيح والتقسيم</span></button>
+      <button type="button" data-view="integrity"><span class="ico">✍️</span><span>التوثيق والفحص</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="pill-live" id="env-pill">جارٍ فحص البيئة</div>
+      <div>يعمل محلياً بالكامل عبر <code>Web Crypto API</code> دون أي إرسال شبكي أو خادم خارجي.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="view-title">النظرة العامة</h2>
+        <p id="view-desc">بنية نظيفة ومعزولة: تشفير حقيقي، تقسيم أسرار رياضي، وتوثيق رقمي — بلا فوضى ولا ادعاءات وهمية.</p>
+      </div>
+      <div class="ver-chip">OMEGA V2.0 · LOCAL-ONLY</div>
+    </div>
+
+    <!-- VIEW 1: OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="metrics">
+        <div class="metric"><span>خوارزمية التشفير</span><b class="gold">AES-256</b></div>
+        <div class="metric"><span>دورات PBKDF2</span><b>600K</b></div>
+        <div class="metric"><span>الاتصالات الخارجية</span><b class="ok">0</b></div>
+        <div class="metric"><span>تقسيم السر</span><b class="gold">2 / 3</b></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>ما أُبقي لأنه حقيقي هندسياً</h3>
+            <span class="badge ok">مُثبَت رياضياً</span>
+          </div>
+          <div class="audit-list">
+            <div class="audit-item"><div><strong>خزنة AES-256-GCM + AAD</strong><small>Salt عشوائي 128-bit وIV عشوائي 96-bit مع رفض أي تعديل في بايت واحد.</small></div><span class="badge ok">حقيقي</span></div>
+            <div class="audit-item"><div><strong>تقسيم شَمير (Shamir 2-of-3)</strong><small>حسابات متعددة الحدود فوق حقل <code>GF(2^8)</code>؛ أي حصتين تعيدان السر وحصة واحدة لا تكفي.</small></div><span class="badge ok">حقيقي</span></div>
+            <div class="audit-item"><div><strong>التوقيع الرقمي ECDSA P-256</strong><small>مفتاح خاص غير قابل للتصدير داخل الجلسة للتحقق من سلامة أي نص رسمي.</small></div><span class="badge ok">حقيقي</span></div>
+            <div class="audit-item"><div><strong>شجرة ميركل + سلسلة الهاش</strong><small>ربط SHA-256 لاكتشاف أي تعديل في السجلات، مع بصمة Identicon مرئية.</small></div><span class="badge ok">حقيقي</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>ما أُزيل بصراحة لأنه كان مضلِّلاً</h3>
+            <span class="badge err">تم التصحيح</span>
+          </div>
+          <div class="audit-list">
+            <div class="audit-item"><div><strong>إثبات ZK المبسّط القديم</strong><small>في المسودة السابقة كان التحقق يفحص <code>H(y||R)===c</code> فقط ولا يثبت معرفة السر فعلياً؛ حُذف منعاً للوهم الأمني.</small></div><span class="badge err">محذوف</span></div>
+            <div class="audit-item"><div><strong>القفل الزمني بـ Date.now()</strong><small>تغيير ساعة الجهاز أو تعديل الكود يكسره فوراً، لذا ليس قفلاً تشفيرياً حقيقياً.</small></div><span class="badge err">محذوف</span></div>
+            <div class="audit-item"><div><strong>انحياز Modulo في كلمات الاستعادة</strong><small>استُبدل بسحب رفضي غير منحاز (Rejection Sampling) مع استخراج مفاتيح عبر PBKDF2.</small></div><span class="badge ok">مُصلَح</span></div>
+            <div class="audit-item"><div><strong>الفوضى البصرية والأزرار المتراكبة</strong><small>أُعيد بناء الواجهة كاملة بنظام 4 شاشات هادئة متوافقة مع الهاتف والحاسوب.</small></div><span class="badge ok">مُصلَح</span></div>
+          </div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <h3>اختصارات فورية</h3>
+            <span class="badge">خطوة واحدة</span>
+          </div>
+          <div class="row" style="margin-top:0">
+            <button type="button" class="btn primary" data-jump="vault">🔒 فتح خزنة التشفير</button>
+            <button type="button" class="btn secondary" data-jump="keys">🧬 توليد عبارة استعادة + تقسيم سر</button>
+            <button type="button" class="btn secondary" data-jump="integrity">✍️ توقيع وثيقة / شجرة ميركل</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: VAULT -->
+    <section class="view" id="view-vault">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>خزنة البيانات المشفّرة</h3>
+            <span class="badge">AES-256-GCM</span>
+          </div>
+          <label for="v-plain">النص أو البيانات السرية</label>
+          <textarea id="v-plain" placeholder="اكتب النص السري هنا...">بيانات إدارية سرية — لا تغادر هذا الجهاز.</textarea>
+          <label for="v-pass">عبارة المرور (12 محرفاً على الأقل)</label>
+          <input id="v-pass" type="password" autocomplete="new-password" placeholder="أدخل عبارة مرور طويلة وفريدة" />
+          <div class="row">
+            <button type="button" class="btn primary" id="v-enc">تشفير وتنزيل .omega</button>
+            <button type="button" class="btn secondary" id="v-dec">فك التشفير</button>
+            <button type="button" class="btn secondary" id="v-open">فتح ملف خزنة</button>
+            <input type="file" id="v-file" accept=".omega,.json" hidden />
+          </div>
+          <div class="console" id="v-out">جاهز. كلمة المرور لا تُحفظ ولا تُرسل لأي مكان.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>اختبار العبث وقوة عبارة المرور</h3>
+            <span class="badge">تحقق فعلي</span>
+          </div>
+          <p class="hint" style="margin-top:0">يغيّر هذا الاختبار بايتاً واحداً من النص المشفّر داخل الذاكرة للتأكد من أن <code>AES-256-GCM</code> يرفض البيانات المعدّلة فوراً.</p>
+          <div class="row">
+            <button type="button" class="btn danger" id="v-tamper">تنفيذ اختبار العبث الآن</button>
+          </div>
+          <div class="console" id="v-tamper-out">أنشئ أو افتح خزنة أولاً لتنفيذ الاختبار.</div>
+
+          <label for="pw-check" style="margin-top:18px">فحص إنتروبيا كلمة المرور (بت حقيقي)</label>
+          <input id="pw-check" type="text" placeholder="اكتب كلمة اختبارية لمعرفة قوتها..." />
+          <div class="meter"><div id="pw-bar"></div></div>
+          <div class="console" id="pw-out">الإنتروبيا: —</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KEYS & SHAMIR -->
+    <section class="view" id="view-keys">
+      <div class="grid-2">
+        <div class="card full">
+          <div class="card-head">
+            <h3>عبارة الاستعادة (12 كلمة عربية) + بصمة Identicon</h3>
+            <span class="badge">CSPRNG غير منحاز</span>
+          </div>
+          <div class="ident-wrap">
+            <div class="ident-box" id="ident-box" aria-label="البصمة المرئية للمفتاح"></div>
+            <div style="flex:1;min-width:220px">
+              <div class="words-grid" id="words-grid"></div>
+              <div class="row">
+                <button type="button" class="btn primary" id="seed-gen">توليد عبارة جديدة</button>
+                <button type="button" class="btn secondary" id="seed-copy">نسخ الكلمات</button>
+                <button type="button" class="btn secondary" id="seed-derive">اشتقاق المفتاح الرئيسي</button>
+              </div>
+            </div>
+          </div>
+          <div class="console" id="seed-out">اضغط «توليد عبارة جديدة» للبدء.</div>
+          <p class="hint">ملاحظة دقيقة: القاموس العربي هنا يضم 128 كلمة (7 بت لكل كلمة ≈ 84 بت إجمالاً) مع سحب رفضي لمنع انحياز modulo. للاستعمال المالي الحرج استخدم BIP-39 القياسي (2048 كلمة / 128–256 بت).</p>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <h3>تقسيم السر — Shamir Secret Sharing (2 من 3)</h3>
+            <span class="badge ok">GF(2^8) حقيقي</span>
+          </div>
+          <label for="sh-secret">السر المراد تقسيمه</label>
+          <input id="sh-secret" type="text" placeholder="أدخل كلمة مرور أو نصاً سرياً..." value="مفتاح الخزنة الرئيسية" />
+          <div class="row">
+            <button type="button" class="btn primary" id="sh-split">تقسيم إلى 3 حصص</button>
+            <select id="sh-pair" style="width:auto;min-width:190px">
+              <option value="0,1">دمج الحصة 1 + الحصة 2</option>
+              <option value="0,2">دمج الحصة 1 + الحصة 3</option>
+              <option value="1,2">دمج الحصة 2 + الحصة 3</option>
+            </select>
+            <button type="button" class="btn secondary" id="sh-combine">إعادة بناء السر</button>
+          </div>
+          <div class="console" id="sh-out">قسّم السر أولاً لتوليد الحصص الثلاث، ثم جرّب أي زوج لإعادة بنائه.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTEGRITY & AUDIT -->
+    <section class="view" id="view-integrity">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>التوقيع الرقمي للجلسة</h3>
+            <span class="badge">ECDSA P-256</span>
+          </div>
+          <label for="ec-msg">نص الوثيقة أو المحضر</label>
+          <textarea id="ec-msg">أقرّ بصحة هذه الوثيقة ومحتواها الرسمي.</textarea>
+          <div class="row">
+            <button type="button" class="btn primary" id="ec-gen">توليد مفاتيح</button>
+            <button type="button" class="btn secondary" id="ec-sign">توقيع</button>
+            <button type="button" class="btn secondary" id="ec-verify">تحقق</button>
+          </div>
+          <div class="console" id="ec-out">المفتاح الخاص غير قابل للتصدير ويبقى في ذاكرة الجلسة فقط.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>شجرة ميركل (Merkle Root)</h3>
+            <span class="badge">SHA-256</span>
+          </div>
+          <label for="mk-in">سجل رسمي في كل سطر</label>
+          <textarea id="mk-in">سجل المؤسسة: 1401
+سجل المؤسسة: 1404
+سجل المؤسسة: 1418
+سجل المؤسسة: 1424</textarea>
+          <div class="row">
+            <button type="button" class="btn primary" id="mk-run">حساب الجذر</button>
+            <button type="button" class="btn secondary" id="mk-copy">نسخ الجذر</button>
+          </div>
+          <div class="console" id="mk-out">أدخل سطرين على الأقل لحساب الجذر.</div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <h3>سلسلة السلامة المحلية (Hash Chain)</h3>
+            <span class="badge">كشف العبث</span>
+          </div>
+          <label for="ch-in">حدث إداري في كل سطر</label>
+          <textarea id="ch-in">إنشاء سجل أولي
+مراجعة البيانات الرسمية
+اعتماد النسخة النهائية</textarea>
+          <div class="row">
+            <button type="button" class="btn primary" id="ch-build">بناء السلسلة</button>
+            <button type="button" class="btn secondary" id="ch-verify">فحص السلامة</button>
+            <button type="button" class="btn secondary" id="ch-export">تصدير JSON</button>
+            <button type="button" class="btn danger" id="ch-clear">مسح</button>
+          </div>
+          <div class="console" id="ch-out">لم تُبنَ سلسلة بعد.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const te = new TextEncoder();
+const td = new TextDecoder();
+
+const VIEW_META = {
+  overview: ["النظرة العامة", "بنية نظيفة ومعزولة: تشفير حقيقي، تقسيم أسرار رياضي، وتوثيق رقمي — بلا فوضى ولا ادعاءات وهمية."],
+  vault: ["الخزنة والتشفير", "تشفير AES-256-GCM مع PBKDF2-SHA-256 بعدد 600,000 دورة، واختبار رفض التعديل في بايت واحد."],
+  keys: ["المفاتيح والتقسيم", "عبارة استعادة بسحب غير منحاز، بصمة Identicon متماثلة، وتقسيم شَمير الرياضي 2 من 3."],
+  integrity: ["التوثيق والفحص", "توقيع رقمي ECDSA P-256، شجرة ميركل SHA-256، وسلسلة سلامة محلية قابلة للتصدير."]
+};
+
+function switchView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+  if (VIEW_META[name]) {
+    $("view-title").textContent = VIEW_META[name][0];
+    $("view-desc").textContent = VIEW_META[name][1];
+  }
+}
+document.querySelectorAll(".nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.jump)));
+
+const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+const unhex = (h) => {
+  if (typeof h !== "string" || h.length % 2 || !/^[0-9a-f]*$/i.test(h)) throw new Error("صيغة HEX غير صالحة");
+  return Uint8Array.from(h.match(/.{2}/g) || [], (x) => parseInt(x, 16));
+};
+const b64 = (b) => { let s = ""; new Uint8Array(b).forEach((x) => { s += String.fromCharCode(x); }); return btoa(s); };
+const ub64 = (s) => Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
+const setLog = (id, msg, cls) => {
+  const el = $(id);
+  el.textContent = msg;
+  el.className = "console" + (cls ? " " + cls : "");
+};
+const sha256 = async (bytes) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+const concatBytes = (a, b) => { const r = new Uint8Array(a.length + b.length); r.set(a, 0); r.set(b, a.length); return r; };
+
+function downloadText(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+
+/* ── Environment Check ── */
+const envPill = $("env-pill");
+if (!crypto?.subtle) {
+  envPill.textContent = "Web Crypto غير متاح";
+  envPill.classList.add("bad");
+} else if (!isSecureContext) {
+  envPill.textContent = "يتطلب HTTPS أو localhost";
+  envPill.classList.add("bad");
+} else {
+  envPill.textContent = "Web Crypto جاهز · محلي";
+}
+
+/* ── 1. AES-256-GCM Vault ── */
+let lastVault = null;
+const VAULT_AAD = te.encode("OMEGA-V2-VAULT:1");
+
+async function deriveAesKey(pass, salt) {
+  if (String(pass || "").length < 12) throw new Error("عبارة المرور يجب أن تكون 12 محرفاً على الأقل.");
+  const mat = await crypto.subtle.importKey("raw", te.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+    mat,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+function validateVault(v) {
+  if (!v || v.format !== "OMEGA-V2-VAULT" || v.version !== 1) throw new Error("ملف خزنة غير معروف.");
+  const salt = ub64(v.salt), iv = ub64(v.iv), ct = unhex(v.ciphertext);
+  if (salt.length !== 16 || iv.length !== 12 || ct.length < 16) throw new Error("بنية الخزنة غير صالحة.");
+  return { salt, iv, ct };
+}
+
+$("v-enc").onclick = async () => {
+  try {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveAesKey($("v-pass").value, salt);
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: VAULT_AAD }, key, te.encode($("v-plain").value));
+    lastVault = {
+      format: "OMEGA-V2-VAULT",
+      version: 1,
+      kdf: "PBKDF2-SHA-256",
+      iterations: 600000,
+      cipher: "AES-256-GCM",
+      salt: b64(salt),
+      iv: b64(iv),
+      ciphertext: hex(ct),
+      createdAt: new Date().toISOString()
+    };
+    downloadText("omega-v2.omega", JSON.stringify(lastVault, null, 2));
+    setLog("v-out", "✓ تم التشفير وتنزيل ملف omega-v2.omega.\nاحتفظ بعبارة المرور منفصلة عن الملف.", "ok");
+  } catch (e) { setLog("v-out", e.message, "err"); }
+};
+
+$("v-dec").onclick = async () => {
+  try {
+    if (!lastVault) throw new Error("شفّر نصاً أو افتح ملف خزنة أولاً.");
+    const { salt, iv, ct } = validateVault(lastVault);
+    const key = await deriveAesKey($("v-pass").value, salt);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv, additionalData: VAULT_AAD }, key, ct);
+    setLog("v-out", "✓ تم فك التشفير:\n\n" + td.decode(pt), "ok");
+  } catch (_) { setLog("v-out", "✗ فشل فك التشفير: عبارة المرور خاطئة أو الملف معدّل.", "err"); }
+};
+
+$("v-open").onclick = () => $("v-file").click();
+$("v-file").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const v = JSON.parse(await f.text());
+    validateVault(v);
+    lastVault = v;
+    setLog("v-out", "✓ تم تحميل الخزنة. أدخل عبارة المرور ثم اضغط «فك التشفير».", "ok");
+  } catch (err) {
+    lastVault = null;
+    setLog("v-out", "✗ تعذر فتح الملف: " + err.message, "err");
+  }
+  e.target.value = "";
+};
+
+$("v-tamper").onclick = async () => {
+  try {
+    if (!lastVault) throw new Error("أنشئ أو افتح خزنة أولاً.");
+    const { salt, iv, ct } = validateVault(lastVault);
+    const key = await deriveAesKey($("v-pass").value, salt);
+    const altered = ct.slice();
+    altered[altered.length - 1] ^= 1;
+    let rejected = false;
+    try {
+      await crypto.subtle.decrypt({ name: "AES-GCM", iv, additionalData: VAULT_AAD }, key, altered);
+    } catch (_) { rejected = true; }
+    setLog("v-tamper-out", rejected ? "✓ نجح الاختبار: AES-256-GCM رفض النص بعد تعديل بايت واحد." : "⚠ تحذير: لم يُرفض النص المعدّل.", rejected ? "ok" : "err");
+  } catch (e) { setLog("v-tamper-out", e.message, "err"); }
+};
+
+/* ── Password Entropy Meter ── */
+$("pw-check").addEventListener("input", (e) => {
+  const p = e.target.value || "";
+  if (!p) {
+    $("pw-bar").style.width = "0%";
+    setLog("pw-out", "الإنتروبيا: —", "");
+    return;
+  }
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool += 26;
+  if (/[A-Z]/.test(p)) pool += 26;
+  if (/[0-9]/.test(p)) pool += 10;
+  if (/[^a-zA-Z0-9\s]/.test(p)) pool += 32;
+  if (/[\u0600-\u06FF]/.test(p)) pool += 36;
+  const bits = Math.round(p.length * Math.log2(Math.max(pool, 2)));
+  const pct = Math.min(100, Math.round((bits / 100) * 100));
+  const bar = $("pw-bar");
+  bar.style.width = pct + "%";
+  const level = bits >= 80 ? ["قوية جداً", "#34d399", "ok"] : bits >= 56 ? ["مقبولة", "#e5b869", ""] : ["ضعيفة", "#fb7185", "err"];
+  bar.style.background = level[1];
+  setLog("pw-out", `الإنتروبيا التقريبية: ${bits} بت · التصنيف: ${level[0]}\n(لا تُخزّن ولا تُرسل هذه الكلمة — حساب محلي بحت.)`, level[2]);
+});
+
+/* ── 2. Unbiased 12-Word Arabic Seed + Symmetric SVG Identicon ── */
+const WORDS = [
+  "قمر","شمس","بحر","جبل","نهر","سماء","أرض","نجم","ريح","مطر","ثلج","نار","نور","ظل","ليل","فجر",
+  "صبح","مساء","وردة","شجر","عشب","زهر","ثمر","بذرة","طير","سمك","أسد","نمر","ذئب","ثعلب","أرنب","غزال",
+  "فيل","قرد","دب","نحل","نمل","فراش","صقر","نسر","بيت","باب","نافذة","سقف","جدار","غرفة","مطبخ","حديقة",
+  "شارع","طريق","جسر","مدينة","قرية","بلد","وطن","سفر","رحلة","حقيبة","تذكرة","خريطة","بوصلة","كتاب","قلم","ورقة",
+  "دفتر","رسالة","حكاية","قصة","شعر","لحن","صوت","صدى","كلمة","حرف","لغة","اسم","رقم","رمز","مفتاح","قفل",
+  "كنز","صندوق","ذهب","فضة","نحاس","حديد","حجر","زجاج","خشب","ورق","حرير","صوف","قطن","خبز","ماء","ملح",
+  "عسل","زيت","لبن","جبن","تفاح","عنب","تين","رمان","خوخ","مشمش","ليمون","بطيخ","كرز","موز","لوز","جوز",
+  "فستق","نخيل","زيتون","قمح","شعير","دواء","علم","حلم","أمل","عقل","صدق","عدل","سلم","أمان","ثقة","قوة"
+]; // 128 words exact (2^7 — zero modulo bias with byte & 127)
+
+let seedWords = [];
+let masterKey = null;
+
+function renderWords(list) {
+  const grid = $("words-grid");
+  grid.textContent = "";
+  list.forEach((w, i) => {
+    const cell = document.createElement("div");
+    cell.className = "word-cell";
+    const num = document.createElement("span");
+    num.textContent = String(i + 1);
+    cell.appendChild(num);
+    cell.appendChild(document.createTextNode(w));
+    grid.appendChild(cell);
+  });
+}
+
+async function renderIdenticon(seedStr) {
+  const hash = await sha256(te.encode("omega-v2-ident:" + seedStr));
+  const colors = ["#e5b869", "#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#fbbf24"];
+  const fg = colors[hash[0] % colors.length];
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  const bg = document.createElementNS(ns, "rect");
+  bg.setAttribute("width", "100"); bg.setAttribute("height", "100"); bg.setAttribute("fill", "#05080f");
+  svg.appendChild(bg);
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 3; c++) {
+      if ((hash[1 + r * 3 + c] & 1) === 1) {
+        const coords = c === 2 ? [2] : [c, 4 - c];
+        coords.forEach((cc) => {
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", String(8 + cc * 17));
+          rect.setAttribute("y", String(8 + r * 17));
+          rect.setAttribute("width", "15");
+          rect.setAttribute("height", "15");
+          rect.setAttribute("rx", "3");
+          rect.setAttribute("fill", fg);
+          svg.appendChild(rect);
+        });
+      }
+    }
+  }
+  const box = $("ident-box");
+  box.textContent = "";
+  box.appendChild(svg);
+}
+
+async function generateSeed() {
+  const rand = crypto.getRandomValues(new Uint8Array(12));
+  seedWords = Array.from(rand, (b) => WORDS[b & 127]); // exact power-of-2 mask (128)
+  masterKey = null;
+  renderWords(seedWords);
+  await renderIdenticon(seedWords.join(" "));
+  setLog("seed-out", "✓ تم توليد 12 كلمة (غير منحازة). احتفظ بها ورقياً فقط.", "ok");
+}
+$("seed-gen").onclick = generateSeed;
+$("seed-copy").onclick = async () => {
+  if (!seedWords.length) return;
+  try {
+    await navigator.clipboard.writeText(seedWords.join(" "));
+    setLog("seed-out", "✓ نُسخت الكلمات إلى الحافظة.", "ok");
+  } catch (_) { setLog("seed-out", "تعذر النسخ التلقائي؛ انسخ الكلمات يدوياً.", "err"); }
+};
+$("seed-derive").onclick = async () => {
+  if (!seedWords.length) return setLog("seed-out", "ولّد العبارة أولاً.", "err");
+  const km = await crypto.subtle.importKey("raw", te.encode(seedWords.join(" ")), "PBKDF2", false, ["deriveBits"]);
+  masterKey = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: te.encode("OMEGA-V2-SEED"), iterations: 200000, hash: "SHA-256" }, km, 256
+  ));
+  await renderIdenticon(hex(masterKey));
+  setLog("seed-out", "✓ تم اشتقاق المفتاح الرئيسي (SHA-256 / 200K دورات PBKDF2):\n" + hex(masterKey), "ok");
+};
+
+/* ── 3. Real Shamir Secret Sharing over GF(2^8) (2-of-3) ── */
+function gfMul(a, b) {
+  let r = 0;
+  for (let i = 0; i < 8; i++) {
+    if (b & 1) r ^= a;
+    const hi = a & 0x80;
+    a = (a << 1) & 0xff;
+    if (hi) a ^= 0x1b;
+    b >>= 1;
+  }
+  return r;
+}
+function gfInv(a) {
+  if (a === 0) throw new Error("Division by zero in GF(2^8)");
+  let r = 1;
+  for (let i = 0; i < 254; i++) r = gfMul(r, a);
+  return r;
+}
+function shamirSplitBytes(secret, k, n) {
+  const shares = Array.from({ length: n }, () => new Uint8Array(secret.length));
+  for (let bi = 0; bi < secret.length; bi++) {
+    const coeffs = [secret[bi]];
+    for (let j = 1; j < k; j++) coeffs.push(crypto.getRandomValues(new Uint8Array(1))[0]);
+    for (let x = 1; x <= n; x++) {
+      let y = coeffs[k - 1];
+      for (let j = k - 2; j >= 0; j--) y = gfMul(y, x) ^ coeffs[j];
+      shares[x - 1][bi] = y;
+    }
+  }
+  return shares;
+}
+function shamirCombine(pairs) {
+  const k = pairs.length;
+  const len = pairs[0].y.length;
+  const out = new Uint8Array(len);
+  for (let bi = 0; bi < len; bi++) {
+    let s = 0;
+    for (let i = 0; i < k; i++) {
+      let num = 1, den = 1;
+      for (let j = 0; j < k; j++) {
+        if (i === j) continue;
+        num = gfMul(num, pairs[j].x);
+        den = gfMul(den, pairs[i].x ^ pairs[j].x);
+      }
+      s ^= gfMul(pairs[i].y[bi], gfMul(num, gfInv(den)));
+    }
+    out[bi] = s;
+  }
+  return out;
+}
+
+let shamirShares = null;
+$("sh-split").onclick = () => {
+  const text = $("sh-secret").value;
+  if (!text) return setLog("sh-out", "أدخل سراً أولاً.", "err");
+  const raw = shamirSplitBytes(te.encode(text), 2, 3);
+  shamirShares = raw.map((y, i) => ({ x: i + 1, y }));
+  setLog("sh-out",
+    "✓ تم تقسيم السر إلى 3 حصص مستقلة:\n\n" +
+    `الحصة 1:\n${b64(raw[0])}\n\n` +
+    `الحصة 2:\n${b64(raw[1])}\n\n` +
+    `الحصة 3:\n${b64(raw[2])}\n\n` +
+    "اختر أي حصتين من القائمة أعلاه واضغط «إعادة بناء السر».", "ok");
+};
+$("sh-combine").onclick = () => {
+  if (!shamirShares) return setLog("sh-out", "قسّم السر أولاً.", "err");
+  const [a, b] = $("sh-pair").value.split(",").map(Number);
+  const rebuilt = td.decode(shamirCombine([shamirShares[a], shamirShares[b]]));
+  setLog("sh-out", `✓ تم إعادة بناء السر بنجاح من (الحصة ${a + 1} + الحصة ${b + 1}):\n\n${rebuilt}`, "ok");
+};
+
+/* ── 4. ECDSA P-256 + Merkle + Hash Chain ── */
+let ecKeys = null, ecSig = null, lastRoot = null, chain = [];
+
+$("ec-gen").onclick = async () => {
+  try {
+    ecKeys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
+    ecSig = null;
+    const pub = await crypto.subtle.exportKey("spki", ecKeys.publicKey);
+    setLog("ec-out", "✓ وُلّدت مفاتيح الجلسة.\nالمفتاح العام (SPKI HEX):\n" + hex(pub), "ok");
+  } catch (e) { setLog("ec-out", e.message, "err"); }
+};
+$("ec-sign").onclick = async () => {
+  try {
+    if (!ecKeys) throw new Error("ولّد المفاتيح أولاً.");
+    ecSig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, ecKeys.privateKey, te.encode($("ec-msg").value));
+    setLog("ec-out", "✓ التوقيع الرقمي HEX:\n" + hex(ecSig), "ok");
+  } catch (e) { setLog("ec-out", e.message, "err"); }
+};
+$("ec-verify").onclick = async () => {
+  try {
+    if (!ecKeys || !ecSig) throw new Error("لا يوجد توقيع للتحقق منه.");
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, ecKeys.publicKey, ecSig, te.encode($("ec-msg").value));
+    setLog("ec-out", ok ? "✓ التوقيع صحيح والنص مطابق تماماً." : "✗ التوقيع غير صالح؛ النص تم تعديله.", ok ? "ok" : "err");
+  } catch (e) { setLog("ec-out", e.message, "err"); }
+};
+
+$("mk-run").onclick = async () => {
+  try {
+    const lines = $("mk-in").value.split(/\r?\n/).filter((x) => x.trim());
+    if (lines.length < 2) throw new Error("أدخل سطرين على الأقل.");
+    let level = await Promise.all(lines.map((l) => sha256(te.encode(l))));
+    const levels = [level.map(hex)];
+    while (level.length > 1) {
+      const next = [];
+      for (let i = 0; i < level.length; i += 2) {
+        const right = level[i + 1] || level[i];
+        next.push(await sha256(concatBytes(level[i], right)));
+      }
+      level = next;
+      levels.push(level.map(hex));
+    }
+    lastRoot = levels[levels.length - 1][0];
+    setLog("mk-out", `✓ تم حساب الجذر (${lines.length} سجلات · ${levels.length} مستويات):\n\nMERKLE ROOT:\n${lastRoot}`, "ok");
+  } catch (e) { setLog("mk-out", e.message, "err"); }
+};
+$("mk-copy").onclick = async () => {
+  if (!lastRoot) return setLog("mk-out", "احسب الجذر أولاً.", "err");
+  try {
+    await navigator.clipboard.writeText(lastRoot);
+    setLog("mk-out", "✓ نُسخ الجذر:\n" + lastRoot, "ok");
+  } catch (_) { setLog("mk-out", "تعذر النسخ؛ انسخ يدوياً:\n" + lastRoot, "err"); }
+};
+
+$("ch-build").onclick = async () => {
+  try {
+    const lines = $("ch-in").value.split(/\r?\n/).filter((x) => x.trim());
+    if (!lines.length) throw new Error("أدخل حدثاً واحداً على الأقل.");
+    let prev = "0".repeat(64);
+    chain = [];
+    for (let i = 0; i < lines.length; i++) {
+      const data = lines[i];
+      const hash = hex(await sha256(te.encode(JSON.stringify({ index: i, previousHash: prev, data }))));
+      chain.push({ index: i, previousHash: prev, data, hash });
+      prev = hash;
+    }
+    setLog("ch-out", chain.map((b) => `BLOCK ${b.index} | ${b.data}\nPREV: ${b.previousHash}\nHASH: ${b.hash}`).join("\n\n"), "ok");
+  } catch (e) { setLog("ch-out", e.message, "err"); }
+};
+$("ch-verify").onclick = async () => {
+  if (!chain.length) return setLog("ch-out", "لا توجد سلسلة للفحص.", "err");
+  let prev = "0".repeat(64);
+  for (let i = 0; i < chain.length; i++) {
+    const b = chain[i];
+    if (b.index !== i || b.previousHash !== prev) return setLog("ch-out", `✗ انقطاع ربط عند الكتلة ${i}.`, "err");
+    const h = hex(await sha256(te.encode(JSON.stringify({ index: b.index, previousHash: b.previousHash, data: b.data }))));
+    if (h !== b.hash) return setLog("ch-out", `✗ تم اكتشاف تغيير في الكتلة ${i}.`, "err");
+    prev = b.hash;
+  }
+  setLog("ch-out", `✓ السلسلة سليمة بالكامل (${chain.length} كتل مترابطة).`, "ok");
+};
+$("ch-export").onclick = () => {
+  if (!chain.length) return setLog("ch-out", "ابنِ السلسلة أولاً.", "err");
+  downloadText("omega-v2-chain.json", JSON.stringify({ format: "OMEGA-HASH-CHAIN", version: 1, blocks: chain }, null, 2));
+  setLog("ch-out", `✓ تم تصدير ${chain.length} كتل إلى omega-v2-chain.json.`, "ok");
+};
+$("ch-clear").onclick = () => { chain = []; setLog("ch-out", "تم مسح السلسلة.", ""); };
+
+/* Init */
+if (crypto?.subtle && isSecureContext) {
+  generateSeed();
+}
+</script>
+</body>
+</html>
