@@ -11,9 +11,9 @@
 
   const CFG_KEY = "gamma_v126_ai_cfg";
   const DEFAULT_CFG = {
-    mode: "cloud", // "cloud" | "local"
+    mode: "local", // Privacy-first default: cloud requires explicit user configuration
     model: "google/gemini-3.8-flash",
-    sendContext: true
+    sendContext: false
   };
 
   const MODELS = [
@@ -121,6 +121,14 @@
       };
     }
 
+    // Privacy gate: every cloud request requires a fresh, explicit consent.
+    // The user must understand that the prompt (and optional context) leaves this device.
+    if (cfg.mode === "cloud") {
+      const contextNote = cfg.sendContext ? " وقد تُرسل مقتطفات من سياق النظام والذاكرة وسجل المحادثة." : " دون إرسال سجل المحادثة أو سياق النظام.";
+      const approved = window.confirm("تنبيه خصوصية GAMMA: هذا الطلب سيُرسل إلى مزود ذكاء اصطناعي خارجي." + contextNote + "\nهل توافق على إرسال نص طلبك الآن؟");
+      if (!approved) return { text: localHit || "تم إلغاء الإرسال السحابي حفاظاً على الخصوصية. يمكنك تفعيل الوضع المحلي.", source: "privacy-blocked", model: "local-v95" };
+    }
+
     // Cloud AI via Puter.js (Zero API key, Zero backend)
     if (!hasPuter()) {
       return {
@@ -135,7 +143,7 @@
       const sysPrompt = cfg.sendContext ? buildContext(q, localHit) : "أنت «غاما»، مساعد إداري ذكي يتحدث الفصحى الواضحة ويخاطب خالد بصيغة المذكر.";
       const messages = [{ role: "system", content: sysPrompt }];
 
-      if (Array.isArray(history)) {
+      if (cfg.sendContext && Array.isArray(history)) {
         history.slice(-6).forEach((m) => {
           if (!m || !m.text) return;
           messages.push({

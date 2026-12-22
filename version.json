@@ -1,1 +1,5 @@
-{"version": "126", "build": "2026-12-22", "notes": "Real Cloud AI via Puter.js (zero API key, zero server) with Tiaret RAG grounding and local fallback"}
+{
+  "version": "127",
+  "build": "2026-12-22",
+  "notes": "GAMMA OMEGA security console, local-first AI defaults, explicit per-request cloud consent, AES-256-GCM encrypted file vault and privacy curtain"
+}
