@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v124';
+const CACHE_NAME = 'voctech-tiaret-pwa-v126';
 const ASSETS = [
   './',
   './index.html',

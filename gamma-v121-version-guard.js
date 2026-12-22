@@ -1,7 +1,7 @@
 /* Gamma V121 — Version Guard: رقم إصدار واحد صادق + فحص التحديث من الخادم + تحديث إجباري + إخفاء أدوات الإدارة عن شاشة الدخول. */
 (() => {
   "use strict";
-  const VERSION = "124", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
+  const VERSION = "126", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
   window.VOCTECH_VERSION = VERSION; window.VOCTECH_BUILD = BUILD;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

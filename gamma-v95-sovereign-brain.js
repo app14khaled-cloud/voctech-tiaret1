@@ -70,7 +70,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     // Generic domain words
     "موجود", "موجوده", "موجودين", "مفتوح", "مفتوحه", "مفتوحين", "متاح", "متاحه", "متوفر", "متوفره",
     "مبرمج", "مبرمجه", "مقرر", "مقرره", "بها", "به", "فيه", "فيها",
-    "تخصص", "تخصصات", "تخصصاتها", "عرض", "عروض", "عروضها", "فرع", "فروع", "شعبه", "شعب",
+    "تخصص", "تخصصات", "تخصاصت", "تخصصاتها", "عرض", "عروض", "عرود", "عروضها", "موجودة", "موجده", "مفتوحه", "فرع", "فروع", "شعبه", "شعب",
     "تكوين", "التكوين", "المهني", "مهني", "التمهين", "تمهين", "الوطني", "وطني", "المتخصص", "متخصص",
     "مركز", "مراكز", "معهد", "معاهد", "مؤسسه", "المؤسسه", "ولايه", "تيارت",
     "دوره", "الدوره", "فيفري", "سبتمبر", "اكتوبر", "افريل", "جانفي", "2025", "2026", "2027",
@@ -129,43 +129,68 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     return Array.from(new Set(out));
   }
 
-  function tokenMatchesWord(tok, hayNorm, hayWords) {
-    if (hayNorm.includes(tok)) return true;
-    for (const w of hayWords) {
-      if (w === tok) return true;
-      if (tok.length >= 4 && w.length >= 4 && (w.includes(tok) || tok.includes(w))) return true;
+  // Full Levenshtein edit distance (works for ANY Arabic typo: 1 char on 4+, 2 chars on 6+!)
+  function editDist(a, b) {
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    let prev = new Array(n + 1);
+    let curr = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      curr[0] = i;
+      const ai = a.charCodeAt(i - 1);
+      for (let j = 1; j <= n; j++) {
+        const cost = ai === b.charCodeAt(j - 1) ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      }
+      const tmp = prev; prev = curr; curr = tmp;
     }
-    return false;
+    return prev[n];
   }
 
-  function levenshtein1(a, b) {
-    if (a === b) return true;
-    const la = a.length, lb = b.length;
-    if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 4) return false;
-    let i = 0, j = 0, diff = 0;
-    while (i < la && j < lb) {
-      if (a[i] === b[j]) { i++; j++; }
-      else {
-        diff++;
-        if (diff > 1) return false;
-        if (la > lb) i++;
-        else if (lb > la) j++;
-        else { i++; j++; }
+  function fuzzyWordMatch(tok, w) {
+    if (!tok || !w) return 0;
+    if (w === tok) return 1.0;
+    if (tok.length >= 4 && w.length >= 4 && (w.includes(tok) || tok.includes(w))) return 0.92;
+    const minL = Math.min(tok.length, w.length);
+    const maxL = Math.max(tok.length, w.length);
+    if (minL < 3 || Math.abs(tok.length - w.length) > 2) return 0;
+    const d = editDist(tok, w);
+    if (maxL >= 6 && d <= 2) return d === 1 ? 0.88 : 0.72;
+    if (maxL >= 4 && d <= 1) return 0.85;
+    if (minL === 3 && d === 1 && tok[0] === w[0]) return 0.7;
+    return 0;
+  }
+
+  function hasFuzzyWord(qNorm, targets) {
+    const ws = qNorm.split(/\s+/).map(stripAl).filter((x) => x.length >= 3);
+    for (const w of ws) {
+      for (const tgt of targets) {
+        if (fuzzyWordMatch(w, stripAl(normAr(tgt))) >= 0.7) return true;
       }
     }
-    return diff + (la - i) + (lb - j) <= 1;
+    return false;
   }
 
   function scoreHay(hay, tokens) {
     if (!tokens.length) return 0;
     const h = normAr(hay);
-    const words = h.split(" ").map(stripAl);
+    const words = h.split(/[\s|،,._\-()/]+/).map(stripAl).filter(Boolean);
     let score = 0;
     for (const t of tokens) {
-      if (tokenMatchesWord(t, h, words)) {
-        // Weight longer distinctive tokens slightly higher
-        score += t.length >= 5 ? 1.2 : 1.0;
+      if (h.includes(t)) {
+        score += t.length >= 5 ? 1.25 : 1.05;
+        continue;
       }
+      let best = 0;
+      for (const w of words) {
+        const m = fuzzyWordMatch(t, w);
+        if (m > best) best = m;
+        if (best >= 0.95) break;
+      }
+      if (best > 0) score += best * (t.length >= 5 ? 1.1 : 0.95);
     }
     return score;
   }
@@ -207,7 +232,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
     const cleanName = cleanInstName(grp.name, grp.code);
     const lines = uniqueSpecs.slice(0, 15).map((u) => `• ${u.sa} (${u.sc}) — ${u.c} · ${u.m}`).join("\n");
-    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V124.` : "";
+    const more = uniqueSpecs.length > 15 ? `\n... و${uniqueSpecs.length - 15} عرضاً إضافياً داخل كتالوج V126.` : "";
     return `التخصصات المفتوحة في ${cleanName} (${grp.code}) لدورة فيفري 2027 (${list.length} عرضاً):\n${lines}${more}`;
   }
 
@@ -243,7 +268,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
           // Strip common words from institution name for tighter precision
           const coreName = grp.name.replace(/(مركز|التكوين|المهني|و التمهين|والتمهين|المعهد|الوطني|المتخصص|في|الشهيد|الشهيدة|المجاهد|المتوفى)/g, " ");
           const sc = scoreHay(`${grp.code} ${coreName}`, instTokens);
-          if (sc > 0) {
+          if (sc >= 0.7) {
             // Bonus if exact token matches martyr surname or commune
             const bonus = instTokens.reduce((acc, t) => acc + (normAr(coreName).split(" ").includes(t) ? 1 : 0), 0);
             if (sc > bestScore || (sc === bestScore && bonus > bestLenBonus)) {
@@ -270,11 +295,12 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     if (tokens.length) {
       const scored = offers
         .map((o) => ({ o, s: scoreHay(`${o.sc} ${o.sa} ${o.sf} ${o.c} ${o.m} ${o.br} ${o.in} ${o.ic}`, tokens) }))
-        .filter((x) => x.s >= 1)
+        .filter((x) => x.s >= 1.0)
         .sort((a, b) => b.s - a.s);
       if (scored.length) {
         const topScore = scored[0].s;
-        const bestRows = scored.filter((x) => x.s >= Math.max(1, topScore - 0.5));
+        const bestRows = scored.filter((x) => x.s >= Math.max(0.95, topScore - 0.35));
+        if (!bestRows.length) return null;
         const byInst = new Map();
         for (const { o } of bestRows) {
           const ic = o.ic || "0000";
@@ -285,16 +311,24 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
         }
         const groups = Array.from(byInst.values());
         const lines = groups.slice(0, 10).map((g) => `• ${g.name}: ${g.specs.slice(0, 3).join("، ")}${g.specs.length > 3 ? ` (+${g.specs.length - 3})` : ""}`);
-        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V124.` : "";
+        const more = groups.length > 10 ? `\n... و${groups.length - 10} مؤسسات أخرى مطابقة في V126.` : "";
         return `عروض دورة فيفري 2027 المطابقة (${bestRows.length} عرضاً في ${groups.length} مؤسسة):\n${lines.join("\n")}${more}`;
       }
     }
 
-    // 5. STRICT Intent Gate: ONLY give wilaya-wide total when EXPLICITLY asked for count/availability!
-    const askedTotal = /(كم عرض|عدد العروض|كم تخصص|عدد التخصصات|احصاء العروض|مجموع العروض|خل تخصصات موجوده|هل تخصصات موجوده|هل التخصصات موجوده|هل توجد عروض|هل توجد تخصصات)/.test(qNorm);
-    if (askedTotal) {
+    // 5. General Offers/Specialties Question (e.g. "ماهي عروض موجودة", "ما هي العروض", "خل تخصصات موجودة")
+    const askedGeneralOffers =
+      /(كم عرض|عدد العروض|كم تخصص|عدد التخصصات|احصاء العروض|مجموع العروض|خل تخصصات موجوده|هل تخصصات موجوده|هل التخصصات موجوده|هل توجد عروض|هل توجد تخصصات|ماهي عروض|ما هي العروض|اعطني العروض|اعرض العروض|ماهي تخصصات|ما هي التخصصات|كل العروض|جميع العروض)/.test(qNorm) ||
+      (!tokens.length && (/(عروض|عرض|تخصص|تخصصات|موجود|مفتوح)/.test(qNorm) || hasFuzzyWord(qNorm, ["عروض", "تخصصات", "موجودة", "مفتوحة"])));
+    if (askedGeneralOffers) {
       const meta = cat.meta || {};
-      return `في ولاية تيارت لدورة فيفري 2027 يوجد ${meta.tiaretTotalOffers} عرضاً مفتوحاً عبر ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً فريداً).`;
+      const topBr = (Array.isArray(cat.branches) ? cat.branches : [])
+        .filter((b) => Number(b.t || 0) > 0)
+        .sort((a, b) => Number(b.t) - Number(a.t))
+        .slice(0, 6)
+        .map((b) => `• ${b.ar}: ${b.t} عرضاً`)
+        .join("\n");
+      return `في ولاية تيارت لدورة فيفري 2027 يوجد ${meta.tiaretTotalOffers} عرضاً مفتوحاً عبر ${meta.tiaretInstitutions} مؤسسة (${meta.tiaretUniqueSpecialties} تخصصاً فريداً).${topBr ? "\nأبرز الشعب:\n" + topBr : ""}\nاذكر اسم أي مؤسسة أو تخصص وسأسرد لك تفاصيله فوراً.`;
     }
     return null;
   }
@@ -310,7 +344,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
       return "أهلاً بك يا خالد. أنا جاهز للاستماع إليك — يمكنك قول اسم أي مركز أو شهيد أو تخصص أو سؤال عن نماذج المراسلات والقوانين.";
     }
     if (/(من انت|عرف بنفسك|ما اسمك|ماذا تستطيع|قدراتك|مساعده|ساعدني)/.test(q)) {
-      return "أنا غاما (النسخة V124) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
+      return "أنا غاما (النسخة V126) — مساعدك الإداري والصوتي لقطاع التكوين المهني بولاية تيارت. أجيب فوراً عن التخصصات والعروض المفتوحة لدورة فيفري 2027 لكل مؤسسة، وعدد نماذج المراسلات الرسمية، وفهرس القوانين الرسمية، وأسماء المؤسسات دون تكرار.";
     }
     if (/^(شكرا|بارك الله|يعطيك الصحه|ممتاز|رائع|احسنت)/.test(q)) {
       return "على الرحب والسعة يا خالد. أنا هنا دائماً متى احتجتني.";
@@ -352,7 +386,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
 
     // 0. Correspondence templates (نماذج المراسلات الرسمية — verified from gamma-v80-creative.js + gamma-v90-omega.js)
-    if (/(مراسل|نموذج|نماذج|قالب|قوالب|خطاب|استفسار اداري|اشعار بعجز|محضر اجتماع)/.test(q)) {
+    if (/(مراسل|نموذج|نماذج|قالب|قوالب|خطاب|استفسار اداري|اشعار بعجز|محضر اجتماع)/.test(q) || hasFuzzyWord(q, ["مراسلات", "مراسلة", "نماذج", "نموذج", "قوالب"])) {
       return [
         "يضم النظام 4 نماذج رسمية للمراسلات جاهزة للطباعة A4 والتصدير إلى Word داخل استوديو غاما (V80):",
         "• استفسار إداري",
@@ -384,7 +418,7 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     }
 
     // 1. Official decrees / laws
-    if (/(جريده|جرائد|مرسوم|مراسيم|قانون|قوانين|تشريع|joradp)/.test(q) && OFFICIAL_LAWS.length) {
+    if ((/(جريده|جرائد|مرسوم|مراسيم|قانون|قوانين|تشريع|joradp)/.test(q) || hasFuzzyWord(q, ["قوانين", "قانون", "مرسوم", "مراسيم", "الجريدة"])) && OFFICIAL_LAWS.length) {
       const lawHits = tokens.length
         ? OFFICIAL_LAWS.filter((l) => scoreHay(`${l.ref} ${l.title} ${(l.keywords || []).join(" ")} ${l.year}`, tokens) > 0)
         : OFFICIAL_LAWS;
@@ -415,13 +449,13 @@ window.__v104Catalog = window.__v104Catalog || {"meta":{"version":"V105","sessio
     if (tokens.length) {
       const instHits = insts
         .map((i) => ({ i, s: scoreHay(`${i.name || ""} ${i.code || ""} ${i.commune || ""} ${i.address || ""}`, tokens) }))
-        .filter((x) => x.s >= 1)
+        .filter((x) => x.s >= 1.0)
         .sort((a, b) => b.s - a.s)
         .slice(0, 3);
 
       const staffHits = staff
         .map((st) => ({ st, s: scoreHay(`${st.name || ""} ${st.specialty || ""} ${st.role || ""}`, tokens) }))
-        .filter((x) => x.s >= 1)
+        .filter((x) => x.s >= 1.0)
         .sort((a, b) => b.s - a.s)
         .slice(0, 4);
 

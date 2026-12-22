@@ -270,8 +270,15 @@
     setOrbState("thinking");
 
     let reply = "";
+    let aiSource = "local";
+    let aiModel = "";
     try {
-      if (typeof window.v95SovereignAnswer === "function") {
+      if (window.gammaV126AI && typeof window.gammaV126AI.ask === "function") {
+        const res = await window.gammaV126AI.ask(q, HIST);
+        reply = (res && res.text) ? String(res.text).trim() : "";
+        aiSource = (res && res.source) || "local";
+        aiModel = (res && res.model) || "";
+      } else if (typeof window.v95SovereignAnswer === "function") {
         reply = window.v95SovereignAnswer(q) || "";
       }
       if (!reply && typeof window.handleVoiceEmployeeCommand === "function") {
@@ -284,7 +291,10 @@
       reply = `سمعتك يا خالد: «${q}». لم أجد سجلاً مطابقاً تماماً، لكن يمكنك ذكر اسم المركز أو الشهيد أو التخصص أو القوانين أو نماذج المراسلات وسأبحث لك فوراً.`;
     }
 
-    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · V124`;
+    const srcBadge = aiSource === "cloud"
+      ? `🧠 ذكاء حقيقي (${String(aiModel).split("/").pop() || "AI"})`
+      : "⚡ محلي فوري";
+    const who = `${CFG.gender === "female" ? "👩" : "👨"} ${PERSONAS[CFG.persona]?.name || "الزميل"} · ${srcBadge} · V126`;
     addChatBubble("b", reply, who);
 
     // Sync with main screen text box too
@@ -397,7 +407,7 @@
     const fab = document.createElement("button");
     fab.id = "v116-fab";
     fab.type = "button";
-    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V124</span>`;
+    fab.innerHTML = `<span class="dot"></span><span>🎙️ استوديو غاما · V126</span>`;
     fab.onclick = () => {
       const m = document.getElementById("v116-studio-modal");
       if (m) { m.style.display = "flex"; renderChat(); renderVoiceSelectors(); }
@@ -410,7 +420,7 @@
       <div id="v116-studio">
         <div class="v116-hdr">
           <div>
-            <b>✦ غاما — الاستوديو الصوتي الفائق · V124</b>
+            <b>✦ غاما — الاستوديو الصوتي الفائق · V126</b>
             <small>استجابة فورية لكل عبارة · صوت رجل/امرأة · فصحى نقية</small>
           </div>
           <div style="display:flex;gap:5px">
@@ -441,9 +451,21 @@
           <button type="button" data-q="BTS">تخصصات BTS</button>
           <button type="button" data-q="ذاكرة القطاع">ذاكرة القطاع</button>
           <button type="button" data-q="خطة الأسبوع">خطة الأسبوع</button>
-          <button type="button" data-q="ذاكرة القطاع">ذاكرة القطاع</button>
         </div>
         <div id="v116-settings">
+          <label style="margin-bottom:6px">محرك الذكاء:
+            <select id="v116-ai-mode">
+              <option value="cloud">🧠 ذكاء سحابي حقيقي (Puter AI · بدون مفتاح API)</option>
+              <option value="local">⚡ محلي فوري (بدون إنترنت)</option>
+            </select>
+          </label>
+          <label style="margin-bottom:6px">النموذج الذكي:
+            <select id="v116-ai-model"></select>
+          </label>
+          <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+            <button type="button" class="v116-btn" id="v116-puter-login" style="font-size:11px;padding:6px 10px">🔐 تفعيل / تسجيل دخول Puter AI</button>
+            <span id="v116-ai-status" style="font-size:10px;color:#94a3b8"></span>
+          </div>
           <label>الصوت المثبّت على الجهاز:
             <select id="v116-voice-select"></select>
           </label>
@@ -471,10 +493,47 @@
     modal.querySelector("#v116-mic").onclick = startListening;
     modal.querySelector("#v116-stop-voice").onclick = stopSpeaking;
     modal.querySelector("#v116-clear-chat").onclick = () => { HIST = []; saveHist(); renderChat(); };
+    const syncAISettingsUI = () => {
+      if (!window.gammaV126AI) return;
+      const acfg = window.gammaV126AI.getConfig();
+      const modeEl = modal.querySelector("#v116-ai-mode");
+      const modelEl = modal.querySelector("#v116-ai-model");
+      const statusEl = modal.querySelector("#v116-ai-status");
+      if (modeEl) modeEl.value = acfg.mode || "cloud";
+      if (modelEl && !modelEl.options.length) {
+        modelEl.innerHTML = window.gammaV126AI.getModels()
+          .map(m => `<option value="${m.id}">${m.label}</option>`).join("");
+      }
+      if (modelEl) modelEl.value = acfg.model || "google/gemini-3.8-flash";
+      if (statusEl) {
+        if (!window.gammaV126AI.hasPuter()) statusEl.textContent = "غير متصل حالياً";
+        else statusEl.textContent = window.gammaV126AI.isSignedIn() ? "✅ متصل وجاهز" : "اضغط تفعيل عند الحاجة";
+      }
+    };
     modal.querySelector("#v116-toggle-cfg").onclick = () => {
       const s = modal.querySelector("#v116-settings");
       s.style.display = s.style.display === "block" ? "none" : "block";
-      if (s.style.display === "block") renderVoiceSelectors();
+      if (s.style.display === "block") { renderVoiceSelectors(); syncAISettingsUI(); }
+    };
+    const aiModeEl = modal.querySelector("#v116-ai-mode");
+    if (aiModeEl) aiModeEl.onchange = (e) => {
+      window.gammaV126AI?.setConfig({ mode: e.target.value });
+      syncAISettingsUI();
+    };
+    const aiModelEl = modal.querySelector("#v116-ai-model");
+    if (aiModelEl) aiModelEl.onchange = (e) => {
+      window.gammaV126AI?.setConfig({ model: e.target.value });
+      syncAISettingsUI();
+    };
+    const puterBtn = modal.querySelector("#v116-puter-login");
+    if (puterBtn) puterBtn.onclick = async () => {
+      try {
+        await window.gammaV126AI?.signIn();
+        syncAISettingsUI();
+        addChatBubble("b", "تم تفعيل الذكاء السحابي الحقيقي (Puter AI) بنجاح يا خالد. اسألني أي شيء بحرية!", "🧠 V126");
+      } catch (err) {
+        addChatBubble("b", "تعذر فتح نافذة تسجيل الدخول إلى Puter حالياً: " + (err?.message || "تحقق من الاتصال"), "تنبيه");
+      }
     };
     modal.querySelector("#v116-voice-select").onchange = (e) => {
       CFG.voiceMap[`${CFG.gender}:${CFG.persona}`] = e.target.value;
