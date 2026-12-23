@@ -1,7 +1,7 @@
 /* Gamma V121 — Version Guard: رقم إصدار واحد صادق + فحص التحديث من الخادم + تحديث إجباري + إخفاء أدوات الإدارة عن شاشة الدخول. */
 (() => {
   "use strict";
-  const VERSION = "130", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
+  const VERSION = "133", BUILD = "2026-12-22"; // تُحدَّث تلقائياً بـ tools/bump_version.py
   window.VOCTECH_VERSION = VERSION; window.VOCTECH_BUILD = BUILD;
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -38,8 +38,8 @@
     }
     FABS.forEach(id => { const el = document.getElementById(id); if (!el) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.replace(/\bV\d{3}\b/g, "V" + VERSION); if (t !== n.nodeValue) n.nodeValue = t; } });
   };
-  setInterval(() => safe(tick), 250); safe(tick);
-  try { new MutationObserver(() => safe(tick)).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] }); } catch (_) {}
+  setInterval(() => safe(tick), 2000); safe(tick);
+  try { const mo = new MutationObserver(() => safe(tick)), ls = document.getElementById("login-screen"); if (ls) mo.observe(ls, { attributes: true, attributeFilter: ["class", "style"] }); mo.observe(document.body, { childList: true }); } catch (_) {}
 
   // ---------- فحص الخادم ----------
   let server = { state: "checking" };

@@ -1,6 +1,6 @@
 /* =====================================================================
- * GAMMA V130 — Real Cloud AI Engine (Puter.js · Zero API Key · Zero Server)
- * Author: Khaled Tiaret OS (V130)
+ * GAMMA V133 — Real Cloud AI Engine (Puter.js · Zero API Key · Zero Server)
+ * Author: Khaled Tiaret OS (V133)
  * Gives genuine LLM intelligence on static GitHub Pages without exposing
  * any API key in the public repository. Uses Puter's User-Pays model:
  * each user signs in once via a popup if they want Cloud AI, otherwise
@@ -217,7 +217,7 @@
     return window.puter.auth.signIn();
   }
 
-  window.gammaV130AI = {
+  window.gammaV133AI = {
     ask,
     buildContext,
     getLocalAnswer,

@@ -1,1 +1,1 @@
-{"version": "130", "build": "2026-12-22", "notes": "OMEGA V2.0 integrated cleanly via sandboxed isolated bridge (omega-v2.html + omega-v2-bridge.js/css), offline PWA ready, zero pre-login leak"}
+{"version": "133", "build": "2026-12-22", "notes": "OMEGA CODEX V2 design system applied in omega-codex-v2.css and app-v133.html (Bento 12-col, gold top bars, black monospace .out, zero alert, zero innerHTML)"}

@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <title>تيارت OS — V132 Executive Rebirth</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --surface: #0b111e;
+      --surface-2: #10192b;
+      --surface-3: #070c16;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-gold: rgba(229, 184, 105, 0.36);
+      --gold: #e5b869;
+      --gold-soft: rgba(229, 184, 105, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --sky: #38bdf8;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 85% -12%, rgba(229, 184, 105, 0.10), transparent 60%),
+        radial-gradient(760px 460px at 8% 108%, rgba(56, 189, 248, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 16px;
+      background: rgba(8, 12, 22, 0.90);
+      backdrop-filter: blur(18px);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #f5d694, #c99237);
+      color: #0b0f18;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 19px;
+      box-shadow: 0 8px 24px rgba(229, 184, 105, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.9px;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav button {
+      all: unset;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav button:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .nav button.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .nav .ico {
+      width: 22px;
+      text-align: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .legacy-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .legacy-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .ver-foot {
+      font-size: 10.5px;
+      color: var(--subtle);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Main */
+    .main {
+      padding: 24px 30px 46px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-title h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .topbar-title p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      min-width: 240px;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      padding: 9px 15px;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 105, 0.14);
+    }
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 6px 12px;
+      letter-spacing: 0.7px;
+      white-space: nowrap;
+    }
+
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Grid */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi b {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+    }
+    .kpi b.gold { color: var(--gold); }
+    .kpi b.ok { color: var(--ok); }
+    .kpi small {
+      display: block;
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card.full { grid-column: 1 / -1; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      white-space: nowrap;
+    }
+    .chip.ok { color: var(--ok); background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.3); }
+
+    /* Bar chart */
+    .bars { display: flex; flex-direction: column; gap: 11px; }
+    .bar-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
+    .bar-label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .bar-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c99237, #f5d694); }
+    .bar-val { font-size: 12px; font-weight: 700; color: var(--muted); text-align: left; font-variant-numeric: tabular-nums; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-pill {
+      all: unset;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { border-color: var(--gold); color: var(--text); }
+    .filter-pill.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+
+    /* List Cards */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s;
+    }
+    .item-card:hover { border-color: var(--border-gold); }
+    .item-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .item-sub { font-size: 12px; color: var(--muted); }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .tag.gold { color: var(--gold); border-color: var(--border-gold); background: var(--gold-soft); }
+    .tag.sky { color: var(--sky); border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.09); }
+
+    /* Institutions accordion */
+    .inst-row {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 9px;
+      overflow: hidden;
+    }
+    .inst-head {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      color: var(--text);
+    }
+    .inst-head:hover { background: rgba(255, 255, 255, 0.025); }
+    .inst-name { font-size: 13px; font-weight: 700; }
+    .inst-code { font-size: 11px; color: var(--gold); font-weight: 700; margin-left: 6px; }
+    .inst-body {
+      display: none;
+      padding: 0 15px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .inst-row.open .inst-body { display: block; padding-top: 12px; }
+    .inst-offer {
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inst-offer:last-child { border-bottom: 0; }
+
+    /* Forms & Buttons */
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 10px 12px;
+      font: 13px/1.6 system-ui, Tahoma, Arial, sans-serif;
+      outline: none;
+    }
+    textarea { min-height: 210px; resize: vertical; }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font: 700 12px system-ui, Tahoma, Arial, sans-serif;
+      cursor: pointer;
+    }
+    .btn.primary { background: linear-gradient(135deg, #f5d694, #c99237); color: #0b0f18; }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn.secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    .law-link {
+      color: var(--sky);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .law-link:hover { text-decoration: underline; }
+
+    /* Embedded OMEGA V2.0 */
+    .omega-frame {
+      width: 100%;
+      height: calc(100vh - 150px);
+      min-height: 620px;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      background: #05080f;
+      box-shadow: var(--shadow);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 16px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        height: auto;
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        flex-direction: row;
+        gap: 0;
+      }
+      .brand, .sidebar-foot { display: none; }
+      .nav {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        gap: 3px;
+      }
+      .nav button {
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 3px;
+        font-size: 10px;
+        text-align: center;
+      }
+      .main { padding: 16px 13px 96px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .item-grid { grid-template-columns: 1fr; }
+      .search-box { min-width: 100%; }
+      .omega-frame { height: calc(100vh - 200px); min-height: 520px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">ت</div>
+      <div>
+        <h1>تيارت OS</h1>
+        <small>EXECUTIVE V132</small>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="الأقسام الرئيسية">
+      <button type="button" class="active" data-view="dashboard"><span class="ico">◈</span><span>القيادة</span></button>
+      <button type="button" data-view="offers"><span class="ico">📋</span><span>العروض</span></button>
+      <button type="button" data-view="institutions"><span class="ico">🏛</span><span>المؤسسات</span></button>
+      <button type="button" data-view="laws"><span class="ico">⚖️</span><span>القوانين والمراسلات</span></button>
+      <button type="button" data-view="omega"><span class="ico">Ω</span><span>السيادة V2.0</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="legacy-link" href="./index.html">↺ الوضع الكلاسيكي (Firebase)</a>
+      <div class="ver-foot">VOCTECH TIARET · V132<br />تصميم هادئ · محلي 100%</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="page-title">لوحة القيادة</h2>
+        <p id="page-desc">دورة فيفري 2027 — ولاية تيارت (14) · واجهة نظيفة موحدة خالية من الفوضى.</p>
+      </div>
+      <div class="topbar-tools">
+        <div class="search-box">
+          <input id="global-search" type="search" placeholder="ابحث في العروض أو المؤسسات أو القوانين..." />
+        </div>
+        <div class="ver-pill">V132</div>
+      </div>
+    </header>
+
+    <!-- 1. DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="kpis">
+        <div class="kpi"><span>عروض تيارت (فيفري 2027)</span><b class="gold" id="kpi-offers">—</b><small>بيانات رسمية مدمجة</small></div>
+        <div class="kpi"><span>المؤسسات التكوينية</span><b id="kpi-insts">—</b><small>استبعاد POF7A دائماً</small></div>
+        <div class="kpi"><span>التخصصات الفريدة</span><b class="ok" id="kpi-specs">—</b><small>شهادات BTS · BT · CMP · CAP</small></div>
+        <div class="kpi"><span>العروض الوطنية المفتوحة</span><b id="kpi-nat">—</b><small>58 ولاية · 24 شعبة</small></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>أبرز الشعب التكوينية في تيارت</h3>
+            <span class="chip">توزيع فعلي</span>
+          </div>
+          <div class="bars" id="branches-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>أكثر المؤسسات عروضاً</h3>
+            <span class="chip ok">ترتيب مباشر</span>
+          </div>
+          <div id="top-insts"></div>
+        </div>
+
+        <div class="card full">
+          <div class="card-head">
+            <h3>انتقال سريع</h3>
+            <span class="chip">دون أزرار عائمة</span>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <button type="button" class="btn primary" data-jump="offers">استعراض 183 عرضاً مفتوحاً</button>
+            <button type="button" class="btn secondary" data-jump="institutions">دليل المؤسسات (30)</button>
+            <button type="button" class="btn secondary" data-jump="laws">القوانين الرسمية + محرر المراسلات</button>
+            <button type="button" class="btn secondary" data-jump="omega">فتح مختبر OMEGA V2.0</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OFFERS -->
+    <section class="view" id="view-offers">
+      <div class="card">
+        <div class="card-head">
+          <h3>عروض التكوين المفتوحة — فيفري 2027</h3>
+          <span class="chip" id="offers-count">0 عرض</span>
+        </div>
+        <div class="filters" id="cert-filters"></div>
+        <div class="item-grid" id="offers-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. INSTITUTIONS -->
+    <section class="view" id="view-institutions">
+      <div class="card">
+        <div class="card-head">
+          <h3>دليل المؤسسات التكوينية — ولاية تيارت (14)</h3>
+          <span class="chip ok" id="insts-count">0 مؤسسة</span>
+        </div>
+        <div id="insts-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. LAWS & LETTERS -->
+    <section class="view" id="view-laws">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>المراجع القانونية الرسمية (JORADP)</h3>
+            <span class="chip" id="laws-count">0 نص</span>
+          </div>
+          <div id="laws-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>محرر المراسلات الرسمية (4 نماذج)</h3>
+            <span class="chip ok">نسخ + طباعة</span>
+          </div>
+          <label for="tpl-select">اختر النموذج الرسمي</label>
+          <select id="tpl-select">
+            <option value="inquiry">استفسار إداري رسمي</option>
+            <option value="deficit">إشعار بعجز بيداغوجي</option>
+            <option value="general">مراسلة إدارية عامة</option>
+            <option value="minutes">محضر اجتماع وتكليف</option>
+          </select>
+          <label for="tpl-inst">المؤسسة المعنية</label>
+          <input id="tpl-inst" type="text" placeholder="مثال: مركز التكوين المهني حمداني عدة — تيارت" />
+          <label for="tpl-body">نص المراسلة الجاهز للتعديل</label>
+          <textarea id="tpl-body"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="tpl-copy">نسخ المراسلة</button>
+            <button type="button" class="btn secondary" id="tpl-print">طباعة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OMEGA V2.0 -->
+    <section class="view" id="view-omega">
+      <iframe
+        id="omega-embed"
+        class="omega-frame"
+        title="OMEGA V2.0 Sovereign Vault"
+        sandbox="allow-scripts allow-downloads allow-modals"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </section>
+  </main>
+</div>
+
+<script src="./data/tiaret_offers_feb2027.js?v=132"></script>
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+const META = {
+  dashboard: ["لوحة القيادة", "دورة فيفري 2027 — ولاية تيارت (14) · واجهة تنفيذية نظيفة خالية من الفوضى."],
+  offers: ["عروض فيفري 2027", "بحث ذكي متسامح مع الأخطاء الإملائية في جميع العروض الرسمية المفتوحة."],
+  institutions: ["المؤسسات التكوينية", "دليل المؤسسات الحقيقية في ولاية تيارت مع استبعاد POF7A دائماً."],
+  laws: ["القوانين والمراسلات", "فهرس الجريدة الرسمية JORADP ومحرر المراسلات الإدارية الرسمية."],
+  omega: ["OMEGA V2.0 — السيادة الرقمية", "خزنة AES-256-GCM، تقسيم شَمير، عبارة استعادة، توقيع ECDSA، وشجرة ميركل."]
+};
+
+function normAr(s) {
+  return String(s || "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[إأآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .toLowerCase()
+    .trim();
+}
+
+function editDist(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function fuzzyMatch(hay, query) {
+  const q = normAr(query);
+  if (!q) return true;
+  const h = normAr(hay);
+  if (h.includes(q)) return true;
+  const hWords = h.split(/\s+/);
+  return q.split(/\s+/).every((tok) => {
+    if (h.includes(tok)) return true;
+    const maxD = tok.length >= 5 ? 2 : tok.length >= 3 ? 1 : 0;
+    return maxD > 0 && hWords.some((w) => editDist(tok, w) <= maxD);
+  });
+}
+
+function cleanInstName(name) {
+  return String(name || "")
+    .replace(/\s*\|\s*[^|]*تيارت_تيارت\s*$/g, "")
+    .replace(/تيارت_تيارت/g, "تيارت")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+/* Load embedded Tiaret catalog */
+const cat = window.__v104Catalog || { meta: {}, tiaretOffers: [] };
+const OFFERS = (cat.tiaretOffers || []).filter((o) => !String(o.ic || "").toUpperCase().includes("POF7A"));
+const CERT_FILTERS = ["الكل", "BTS", "BT", "CMP", "CAP", "CFP"];
+let activeCert = "الكل";
+let searchQuery = "";
+let LAWS = [];
+
+/* Group institutions */
+function buildInstitutions(list) {
+  const map = new Map();
+  list.forEach((o) => {
+    const key = String(o.ic || o.in);
+    if (!map.has(key)) {
+      map.set(key, { code: o.ic || "—", name: cleanInstName(o.in), type: o.it || "", offers: [] });
+    }
+    map.get(key).offers.push(o);
+  });
+  return Array.from(map.values()).sort((a, b) => b.offers.length - a.offers.length);
+}
+const ALL_INSTS = buildInstitutions(OFFERS);
+
+/* Switch views */
+let activeView = "dashboard";
+function switchView(name) {
+  activeView = name;
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+  if (META[name]) {
+    $("page-title").textContent = META[name][0];
+    $("page-desc").textContent = META[name][1];
+  }
+  if (name === "omega") {
+    const fr = $("omega-embed");
+    if (!fr.src) fr.src = "./omega-v2.html?v=132";
+  }
+}
+document.querySelectorAll(".nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.jump)));
+
+/* Render Dashboard */
+function renderDashboard() {
+  const uniqueSpecs = new Set(OFFERS.map((o) => o.sc || o.sa)).size;
+  $("kpi-offers").textContent = String(OFFERS.length);
+  $("kpi-insts").textContent = String(ALL_INSTS.length);
+  $("kpi-specs").textContent = String(uniqueSpecs);
+  $("kpi-nat").textContent = (cat.meta?.nationalTotalOffers || 12680).toLocaleString("en-US");
+
+  const brCounts = {};
+  OFFERS.forEach((o) => { const b = o.br || "أخرى"; brCounts[b] = (brCounts[b] || 0) + 1; });
+  const topBranches = Object.entries(brCounts).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const maxBr = topBranches[0]?.[1] || 1;
+  const chart = $("branches-chart");
+  chart.textContent = "";
+  topBranches.forEach(([br, count]) => {
+    const row = el("div", "bar-row");
+    row.appendChild(el("div", "bar-label", br));
+    const track = el("div", "bar-track");
+    const fill = el("div", "bar-fill");
+    fill.style.width = Math.max(8, Math.round((count / maxBr) * 100)) + "%";
+    track.appendChild(fill);
+    row.appendChild(track);
+    row.appendChild(el("div", "bar-val", String(count)));
+    chart.appendChild(row);
+  });
+
+  const topWrap = $("top-insts");
+  topWrap.textContent = "";
+  ALL_INSTS.slice(0, 5).forEach((inst) => {
+    const row = el("div", "inst-offer");
+    row.appendChild(el("span", "", `${inst.code} · ${inst.name}`));
+    row.appendChild(el("span", "tag gold", `${inst.offers.length} عرضاً`));
+    topWrap.appendChild(row);
+  });
+}
+
+/* Render Offers */
+function renderCertFilters() {
+  const wrap = $("cert-filters");
+  wrap.textContent = "";
+  CERT_FILTERS.forEach((c) => {
+    const b = el("button", "filter-pill" + (activeCert === c ? " active" : ""), c);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      activeCert = c;
+      renderCertFilters();
+      renderOffers();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function renderOffers() {
+  const list = OFFERS.filter((o) => {
+    if (activeCert !== "الكل" && String(o.c || "").toUpperCase() !== activeCert) return false;
+    return fuzzyMatch(`${o.sa} ${o.sf} ${o.sc} ${o.br} ${cleanInstName(o.in)} ${o.ic} ${o.m}`, searchQuery);
+  });
+  $("offers-count").textContent = `${list.length} عرض`;
+  const wrap = $("offers-list");
+  wrap.textContent = "";
+  if (!list.length) {
+    wrap.appendChild(el("div", "empty", "لا توجد عروض مطابقة لبحثك."));
+    return;
+  }
+  list.forEach((o) => {
+    const card = el("article", "item-card");
+    card.appendChild(el("div", "item-title", o.sa || o.sf || "تخصص"));
+    card.appendChild(el("div", "item-sub", cleanInstName(o.in)));
+    const meta = el("div", "item-meta");
+    if (o.c) meta.appendChild(el("span", "tag gold", o.c));
+    if (o.br) meta.appendChild(el("span", "tag sky", o.br));
+    if (o.m) meta.appendChild(el("span", "tag", o.m));
+    if (o.l) meta.appendChild(el("span", "tag", o.l));
+    card.appendChild(meta);
+    wrap.appendChild(card);
+  });
+}
+
+/* Render Institutions */
+function renderInstitutions() {
+  const list = ALL_INSTS.filter((inst) =>
+    fuzzyMatch(`${inst.code} ${inst.name} ${inst.offers.map((o) => o.sa).join(" ")}`, searchQuery)
+  );
+  $("insts-count").textContent = `${list.length} مؤسسة`;
+  const wrap = $("insts-list");
+  wrap.textContent = "";
+  if (!list.length) {
+    wrap.appendChild(el("div", "empty", "لا توجد مؤسسات مطابقة."));
+    return;
+  }
+  list.forEach((inst) => {
+    const row = el("div", "inst-row");
+    const head = el("button", "inst-head");
+    head.type = "button";
+    const left = el("div", "inst-name");
+    left.appendChild(el("span", "inst-code", inst.code));
+    left.appendChild(document.createTextNode(inst.name));
+    head.appendChild(left);
+    head.appendChild(el("span", "tag gold", `${inst.offers.length} عرضاً`));
+    head.addEventListener("click", () => row.classList.toggle("open"));
+
+    const body = el("div", "inst-body");
+    inst.offers.forEach((o) => {
+      const oRow = el("div", "inst-offer");
+      oRow.appendChild(el("span", "", o.sa || o.sf));
+      oRow.appendChild(el("span", "tag sky", `${o.c || ""} · ${o.m || ""}`));
+      body.appendChild(oRow);
+    });
+
+    row.appendChild(head);
+    row.appendChild(body);
+    wrap.appendChild(row);
+  });
+}
+
+/* Render Laws */
+function renderLaws() {
+  const list = LAWS.filter((d) =>
+    fuzzyMatch(`${d.ref} ${d.type} ${d.title} ${(d.keywords || []).join(" ")}`, searchQuery)
+  );
+  $("laws-count").textContent = `${list.length} نص`;
+  const wrap = $("laws-list");
+  wrap.textContent = "";
+  if (!list.length) {
+    wrap.appendChild(el("div", "empty", "لم يُعثر على نصوص قانونية مطابقة (افتح عبر HTTPS/localhost لتحميل ملف laws_db.json)."));
+    return;
+  }
+  list.forEach((d) => {
+    const card = el("div", "item-card");
+    card.style.marginBottom = "10px";
+    card.appendChild(el("div", "item-title", d.title || d.ref));
+    const meta = el("div", "item-meta");
+    if (d.type) meta.appendChild(el("span", "tag gold", d.type));
+    if (d.journal) meta.appendChild(el("span", "tag", `ج.ر ${d.journal}`));
+    card.appendChild(meta);
+    if (d.url && /^https:\/\//i.test(d.url)) {
+      const a = el("a", "law-link", "↗ فتح المصدر الرسمي (JORADP)");
+      a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      card.appendChild(a);
+    }
+    wrap.appendChild(card);
+  });
+}
+
+/* Correspondence Templates */
+const TEMPLATES = {
+  inquiry: (inst) => `الجمهورية الجزائرية الديمقراطية الشعبية\nوزارة التكوين والتعليم المهنيين\nمديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${inst}\nالموضوع: استفسار إداري رسمي.\n\nبعد التحية والتقدير، يشرفني أن أطلب منكم موافاتنا في أقرب الآجال بتوضيح مفصل حول الوضعية الإدارية والبيداغوجية المسجلة على مستوى مؤسستكم، مع إرفاق الوثائق الثبوتية اللازمة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير.`,
+  deficit: (inst) => `الجمهورية الجزائرية الديمقراطية الشعبية\nمديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${inst}\nالموضوع: إشعار بعجز بيداغوجي.\n\nتبعاً لمتابعة الحجم الساعي وتأطير الفروع المفتوحة، نعلمكم بتسجيل عجز في التأطير البيداغوجي يستدعي اتخاذ التدابير التنظيمية العاجلة وضمان استمرارية التكوين.\n\nيرجى موافاتنا بمقترح عملي خلال 48 ساعة.`,
+  general: (inst) => `الجمهورية الجزائرية الديمقراطية الشعبية\nمديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${inst}\nالموضوع: مراسلة إدارية رسمية.\n\nيشرفني أن أحيطكم علماً بـ [موضوع المراسلة]، وأطلب منكم السهر على تنفيذ الترتيبات المطلوبة وإعلامنا بما تم إنجازه.\n\nوتفضلوا بقبول أسمى عبارات التقدير.`,
+  minutes: (inst) => `محضر اجتماع وتكليف رسمي\n\nالمؤسسة: ${inst}\nالتاريخ: ${new Date().toLocaleDateString("ar-DZ")}\n\nجدول الأعمال:\n1. مراجعة وضعية عروض التكوين لدورة فيفري 2027.\n2. ضبط المهام والمسؤوليات.\n3. تحديد آجال التنفيذ والمتابعة.\n\nالتوصيات:\n- اعتماد خطة العمل المتفق عليها.\n- رفع تقرير متابعة دوري للمديرية.`
+};
+
+function updateTemplate() {
+  const kind = $("tpl-select").value;
+  const inst = $("tpl-inst").value.trim() || "مؤسسة التكوين المهني — ولاية تيارت";
+  $("tpl-body").value = (TEMPLATES[kind] || TEMPLATES.general)(inst);
+}
+$("tpl-select").addEventListener("change", updateTemplate);
+$("tpl-inst").addEventListener("input", updateTemplate);
+$("tpl-copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("tpl-body").value);
+    $("tpl-copy").textContent = "✓ تم النسخ";
+    setTimeout(() => { $("tpl-copy").textContent = "نسخ المراسلة"; }, 1400);
+  } catch (_) {}
+});
+$("tpl-print").addEventListener("click", () => window.print());
+
+/* Global Search */
+$("global-search").addEventListener("input", (e) => {
+  searchQuery = e.target.value || "";
+  renderOffers();
+  renderInstitutions();
+  renderLaws();
+  if (searchQuery.trim() && activeView === "dashboard") {
+    switchView("offers");
+  }
+});
+
+/* Init */
+renderDashboard();
+renderCertFilters();
+renderOffers();
+renderInstitutions();
+updateTemplate();
+
+fetch("./data/laws_db.json")
+  .then((r) => r.ok ? r.json() : null)
+  .then((d) => { if (d && Array.isArray(d.documents)) { LAWS = d.documents; renderLaws(); } })
+  .catch(() => { renderLaws(); });
+</script>
+</body>
+</html>

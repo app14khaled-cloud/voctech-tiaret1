@@ -1,5 +1,5 @@
 /* =====================================================================
- * OMEGA FORGE LAB — Integrated into VOCTECH V130 Digital Sovereignty OS
+ * OMEGA FORGE LAB — Integrated into VOCTECH V133 Digital Sovereignty OS
  * Real local Web Crypto API lab:
  *  - ECDSA P-256 Digital Signatures (non-exportable session private key)
  *  - SHA-256 Merkle Tree & Root calculation
@@ -100,7 +100,7 @@
       false,
       ["encrypt", "decrypt"]
     );
-    const aad = te.encode("OMEGA-FORGE-VAULT:V130");
+    const aad = te.encode("OMEGA-FORGE-VAULT:V133");
     const cipherBuf = await globalThis.crypto.subtle.encrypt(
       { name: "AES-GCM", iv, additionalData: aad },
       key,
@@ -154,7 +154,7 @@
 
     section.innerHTML = [
       '<div class="omega-forge-banner">',
-      '  <h3>Ω مختبر OMEGA FORGE للتوثيق وسلامة البيانات (V130)</h3>',
+      '  <h3>Ω مختبر OMEGA FORGE للتوثيق وسلامة البيانات (V133)</h3>',
       '  <span class="omega-forge-badge">Web Crypto محلي 100% · صفر إرسال</span>',
       '</div>',
       '<div class="omega-forge-tabs">',
@@ -341,7 +341,7 @@
       const btn = $("of-tamper-run");
       btn.disabled = true;
       try {
-        const res = await runTamperTest("OMEGA-V130-INTEGRITY-CHECK", $("of-tamper-pass").value);
+        const res = await runTamperTest("OMEGA-V133-INTEGRITY-CHECK", $("of-tamper-pass").value);
         if (res.ok && res.validRoundtrip) {
           setOut($("of-test-out"), "✓ نجح اختبار العبث: تم فك التشفير السليم، ثم رفض AES-256-GCM النص بعد تعديل بايت واحد.", "good");
         } else {

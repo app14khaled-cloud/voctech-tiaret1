@@ -1,12 +1,12 @@
 /* =====================================================================
- * OMEGA V2.0 Isolated Bridge — VOCTECH V130
+ * OMEGA V2.0 Isolated Bridge — VOCTECH V133
  * Opens ./omega-v2.html inside a sandboxed full-screen modal with ZERO
  * CSS/JS collision with the host app. Strictly hidden before login.
  * ===================================================================== */
 (function () {
   "use strict";
 
-  const V2_URL = "./omega-v2.html?v=130";
+  const V2_URL = "./omega-v2.html?v=133";
   let modalEl = null;
   let frameEl = null;
   let fabEl = null;
@@ -123,7 +123,7 @@
     mountFab();
     injectIntoConsole();
     if (typeof MutationObserver !== "undefined" && document.body) {
-      const obs = new MutationObserver(() => injectIntoConsole());
+      let _t = 0; const obs = new MutationObserver(() => { if (_t) return; _t = setTimeout(() => { _t = 0; injectIntoConsole(); }, 300); });
       obs.observe(document.body, { childList: true, subtree: true });
     }
   }

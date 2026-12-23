@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voctech-tiaret-pwa-v130';
+const CACHE_NAME = 'voctech-tiaret-pwa-v133';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,9 @@ const ASSETS = [
   './omega-forge-lab.css',
   './omega-forge-lab.js',
   './omega-v2.html',
+  './app-v132.html',
+  './omega-codex-v2.css',
+  './app-v133.html',
   './omega-v2-bridge.css',
   './omega-v2-bridge.js',
   './omega-security.css',
@@ -45,6 +48,8 @@ const ASSETS = [
   './gamma-v101-data-doctor.js',
   './gamma-v102-autopilot.js',
   './gamma-v106-sector-memory.js',
+  './gamma-v131-core.js',
+  './gamma-v124-command-center.js',
   './gamma-v121-version-guard.js',
   './gamma-v116-human-voice.js',
   './nexus-core.js',

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#04070d" />
+  <title>TIARET OS · V133 · OMEGA CODEX V2</title>
+  <link rel="stylesheet" href="./omega-codex-v2.css?v=133" />
+</head>
+<body>
+  <header class="codex-header">
+    <div class="codex-brand">
+      <div class="codex-logo">Ω</div>
+      <div>
+        <h1>تيارت OS — OMEGA CODEX</h1>
+        <div class="codex-sub">TIARET 14 · EXECUTIVE · V133</div>
+      </div>
+    </div>
+    <div class="codex-status">● جاهز · V133</div>
+  </header>
+
+  <nav class="codex-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="active" data-view="dashboard">◈ القيادة</button>
+    <button type="button" data-view="offers">📋 العروض</button>
+    <button type="button" data-view="insts">🏛 المؤسسات</button>
+    <button type="button" data-view="laws">⚖️ القوانين والمراسلات</button>
+    <button type="button" data-view="omega">🔐 OMEGA V2.0</button>
+    <button type="button" data-view="codex">⚡ CODEX</button>
+  </nav>
+
+  <!-- VIEW 1: DASHBOARD (BENTO 12-COL) -->
+  <section class="codex-view active" id="view-dashboard">
+    <main class="grid">
+      <div class="card col-3">
+        <div class="card-head"><h3>عروض تيارت</h3><span class="card-tag">FEB 2027</span></div>
+        <div class="kpi"><b id="k-offers">—</b><span>عرض تكوين مفتوح</span></div>
+      </div>
+      <div class="card col-3">
+        <div class="card-head"><h3>المؤسسات</h3><span class="card-tag">REAL</span></div>
+        <div class="kpi"><b id="k-insts">—</b><span>مؤسسة (دون POF7A)</span></div>
+      </div>
+      <div class="card col-3">
+        <div class="card-head"><h3>التخصصات</h3><span class="card-tag">UNIQUE</span></div>
+        <div class="kpi"><b id="k-specs">—</b><span>تخصص فريد</span></div>
+      </div>
+      <div class="card col-3">
+        <div class="card-head"><h3>المستوى الوطني</h3><span class="card-tag">58 WILAYA</span></div>
+        <div class="kpi"><b id="k-nat">—</b><span>عرض مفتوح وطنياً</span></div>
+      </div>
+
+      <div class="card col-8">
+        <div class="card-head"><h3>أبرز الشعب التكوينية في تيارت</h3><span class="card-tag">BRANCHES</span></div>
+        <div id="branches-bars"></div>
+        <div class="out good" id="dash-out">✓ البيانات مدمجة محلياً · صفر اتصالات خارجية عند التحميل.</div>
+      </div>
+
+      <div class="card col-4">
+        <div class="card-head"><h3>انتقال سريع</h3><span class="card-tag">V133</span></div>
+        <div class="actions" style="flex-direction:column;margin-top:0">
+          <button type="button" data-jump="offers">استعراض العروض المفتوحة</button>
+          <button type="button" class="alt" data-jump="insts">دليل المؤسسات الـ30</button>
+          <button type="button" class="alt" data-jump="laws">القوانين والمراسلات</button>
+          <button type="button" class="alt" data-jump="omega">مختبر OMEGA V2.0</button>
+          <button type="button" class="dark" id="go-legacy">الوضع الكلاسيكي (Firebase)</button>
+        </div>
+        <div class="out" id="sys-out">CODEX V2 · 20 قاعدة ذهبية مفعّلة.</div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>أكثر المؤسسات عروضاً (تيارت 14)</h3><span class="card-tag">TOP 6</span></div>
+        <div id="top-insts-grid" class="grid" style="padding:0"></div>
+        <div class="out" id="top-insts-out">اضغط على قسم «المؤسسات» لاستعراض القائمة الكاملة وتفاصيل كل مؤسسة.</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 2: OFFERS -->
+  <section class="codex-view" id="view-offers">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head"><h3>بحث ذكي في عروض فيفري 2027</h3><span class="card-tag" id="offers-tag">0 OFFER</span></div>
+        <label for="offer-search">ابحث بالاسم أو التخصص أو المؤسسة أو الشعبة (متسامح مع الأخطاء الإملائية)</label>
+        <input id="offer-search" type="search" placeholder="مثال: حمدنى عده · واد ليل · BTS · إعلام آلي..." />
+        <div class="actions" id="cert-pills"></div>
+        <div class="out good" id="offers-out">جاهز للبحث في 183 عرضاً رسمياً.</div>
+      </div>
+      <div class="card col-12">
+        <div class="card-head"><h3>النتائج المطابقة</h3><span class="card-tag">LOCAL</span></div>
+        <div id="offers-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 3: INSTITUTIONS -->
+  <section class="codex-view" id="view-insts">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head"><h3>دليل المؤسسات التكوينية — ولاية تيارت (14)</h3><span class="card-tag" id="insts-tag">0 INST</span></div>
+        <label for="inst-search">تصفية المؤسسات</label>
+        <input id="inst-search" type="search" placeholder="مثال: فرندة · مدروسة · 1401 · قادة بلقاسم..." />
+        <div class="out good" id="insts-out">استبعاد POF7A مفعل دائماً.</div>
+      </div>
+      <div class="card col-12">
+        <div id="insts-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 4: LAWS & LETTERS -->
+  <section class="codex-view" id="view-laws">
+    <main class="grid">
+      <div class="card col-6">
+        <div class="card-head"><h3>المراجع القانونية الرسمية</h3><span class="card-tag" id="laws-tag">JORADP</span></div>
+        <label for="law-search">بحث في النصوص القانونية</label>
+        <input id="law-search" type="search" placeholder="مثال: 09-93 · قانون أساسي · جريدة رسمية..." />
+        <div id="laws-list" style="margin-top:10px"></div>
+        <div class="out" id="laws-out">المصدر: data/laws_db.json</div>
+      </div>
+      <div class="card col-6">
+        <div class="card-head"><h3>محرر المراسلات الرسمية (4 نماذج)</h3><span class="card-tag">TEMPLATES</span></div>
+        <label for="tpl-kind">النموذج الرسمي</label>
+        <select id="tpl-kind">
+          <option value="inquiry">استفسار إداري رسمي</option>
+          <option value="deficit">إشعار بعجز بيداغوجي</option>
+          <option value="general">مراسلة إدارية عامة</option>
+          <option value="minutes">محضر اجتماع وتكليف</option>
+        </select>
+        <label for="tpl-inst">المؤسسة المعنية</label>
+        <input id="tpl-inst" type="text" placeholder="مثال: مركز التكوين المهني حمداني عدة — تيارت" />
+        <label for="tpl-body">نص المراسلة</label>
+        <textarea id="tpl-body" style="min-height:190px"></textarea>
+        <div class="actions">
+          <button type="button" id="tpl-copy">نسخ المراسلة</button>
+          <button type="button" class="alt" id="tpl-print">طباعة</button>
+        </div>
+        <div class="out" id="tpl-out">اختر النموذج واضغط نسخ.</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 5: OMEGA V2.0 -->
+  <section class="codex-view" id="view-omega">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head"><h3>مختبر السيادة الرقمية — OMEGA V2.0</h3><span class="card-tag">SANDBOXED</span></div>
+        <iframe
+          id="omega-frame"
+          title="OMEGA V2.0"
+          sandbox="allow-scripts allow-downloads allow-modals"
+          referrerpolicy="no-referrer"
+          style="width:100%;height:72vh;min-height:520px;border:1px solid var(--line-strong);border-radius:10px;background:#04070d"
+        ></iframe>
+        <div class="out good">✓ معزول داخل sandbox بدون اتصالات خارجية · AES-256-GCM · Shamir 2-of-3 · ECDSA P-256 · Merkle SHA-256.</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 6: OMEGA CODEX V2 -->
+  <section class="codex-view" id="view-codex">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head"><h3>⚡ OMEGA CODEX V2 · 2026 — دستور التصميم</h3><span class="card-tag">20 RULES</span></div>
+        <div class="actions" style="margin-top:0;margin-bottom:8px">
+          <button type="button" id="codex-copy">نسخ الدستور كاملاً</button>
+        </div>
+        <pre class="out" id="codex-text" style="max-height:60vh;color:var(--text-dim)">OMEGA CODEX · V2 · 2026 — القواعد الذهبية العشرون
+1. بطاقة واحدة = مهمة واحدة — لا تخلط وظيفتين
+2. زر واحد ذهبي في كل منطقة — الباقي Alt
+3. صندوق نتيجة أسود — للتقنية فقط
+4. 3 ألوان حالة فقط (أخضر/برتقالي/أحمر)
+5. الحدود رفيعة 1px — لا 2px أبداً
+6. حركة واحدة كحد أقصى لكل عنصر
+7. الشريط الذهبي العلوي على كل بطاقة (2px)
+8. كل زر معه: Hover + Active + Disabled
+9. Toast للإشعارات — لا alert()
+10. النتائج تظهر في .out — لا في modal
+11. كل نموذج معه label واضح
+12. الأرقام monospace دائماً مع tabular-nums
+13. الخلفية: تدرج شعاعي هادئ
+14. الهوية الذهبية موحّدة (#e5b869)
+15. الفراغ 8px بين العناصر
+16. لا انيميشن على النصوص
+17. الأخطاء: صندوق أحمر + سبب
+18. النجاح: صندوق أخضر + ✓
+19. direction: rtl على html فقط
+20. كل بطاقة تنتهي بمخرج نصي .out
+
+الألوان الرسمية:
+--bg: #04070d | --surf: #0e1624 | --surf-2: #141f33 | --line: #1c2a3f
+--gold: #e5b869 | --green: #34d399 | --amber: #f59e0b | --red: #fb7185 | --blue: #38bdf8</pre>
+      </div>
+    </main>
+  </section>
+
+  <footer class="codex-footer">VOCTECH TIARET OS · V133 · OMEGA CODEX V2 · 2026 · ZERO ALERT · ZERO INNERHTML</footer>
+
+  <script src="./data/tiaret_offers_feb2027.js?v=133"></script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = String(text);
+      return n;
+    }
+
+    function toast(msg, type) {
+      const colors = { info: "#38bdf8", good: "#34d399", warn: "#f59e0b", bad: "#fb7185" };
+      const t = el("div", "toast", msg);
+      t.style.background = colors[type || "good"] || colors.info;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2400);
+    }
+
+    function normAr(s) {
+      return String(s || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[إأآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .toLowerCase()
+        .trim();
+    }
+
+    function editDist(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function fuzzyMatch(hay, query) {
+      const q = normAr(query);
+      if (!q) return true;
+      const h = normAr(hay);
+      if (h.includes(q)) return true;
+      const words = h.split(/\s+/);
+      return q.split(/\s+/).every((tok) => {
+        if (h.includes(tok)) return true;
+        const maxD = tok.length >= 5 ? 2 : tok.length >= 3 ? 1 : 0;
+        return maxD > 0 && words.some((w) => editDist(tok, w) <= maxD);
+      });
+    }
+
+    function cleanInstName(name) {
+      return String(name || "")
+        .replace(/\s*\|\s*[^|]*تيارت_تيارت\s*$/g, "")
+        .replace(/تيارت_تيارت/g, "تيارت")
+        .replace(/_/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const cat = window.__v104Catalog || { meta: {}, tiaretOffers: [] };
+    const OFFERS = (cat.tiaretOffers || []).filter((o) => !String(o.ic || "").toUpperCase().includes("POF7A"));
+    const INST_MAP = new Map();
+    OFFERS.forEach((o) => {
+      const k = String(o.ic || o.in);
+      if (!INST_MAP.has(k)) INST_MAP.set(k, { code: o.ic || "—", name: cleanInstName(o.in), offers: [] });
+      INST_MAP.get(k).offers.push(o);
+    });
+    const INSTS = Array.from(INST_MAP.values()).sort((a, b) => b.offers.length - a.offers.length);
+    const UNIQUE_SPECS = new Set(OFFERS.map((o) => o.sc || o.sa)).size;
+    let activeCert = "الكل";
+    let LAWS = [];
+
+    function switchView(name) {
+      document.querySelectorAll(".codex-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
+      document.querySelectorAll(".codex-nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      if (name === "omega") {
+        const fr = $("omega-frame");
+        if (!fr.src) fr.src = "./omega-v2.html?v=133";
+      }
+    }
+    document.querySelectorAll(".codex-nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+    document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.jump)));
+    $("go-legacy").addEventListener("click", () => { location.href = "./index.html"; });
+
+    /* Dashboard */
+    $("k-offers").textContent = String(OFFERS.length);
+    $("k-insts").textContent = String(INSTS.length);
+    $("k-specs").textContent = String(UNIQUE_SPECS);
+    $("k-nat").textContent = String(cat.meta?.nationalTotalOffers || 12680);
+
+    const brMap = {};
+    OFFERS.forEach((o) => { const b = o.br || "OTHER"; brMap[b] = (brMap[b] || 0) + 1; });
+    const topBr = Object.entries(brMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const maxBr = topBr[0]?.[1] || 1;
+    const barsWrap = $("branches-bars");
+    topBr.forEach(([br, n]) => {
+      const row = el("div", "bar-row");
+      row.appendChild(el("div", "mono", br));
+      const track = el("div", "bar-track");
+      const fill = el("div", "bar-fill");
+      fill.style.width = Math.max(8, Math.round((n / maxBr) * 100)) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("div", "mono", String(n)));
+      barsWrap.appendChild(row);
+    });
+
+    const topGrid = $("top-insts-grid");
+    INSTS.slice(0, 6).forEach((inst) => {
+      const box = el("div", "kpi col-4");
+      box.style.textAlign = "right";
+      box.appendChild(el("b", "", String(inst.offers.length)));
+      box.appendChild(el("span", "", `${inst.code} · ${inst.name}`));
+      topGrid.appendChild(box);
+    });
+
+    /* Offers */
+    const certs = ["الكل", "BTS", "BT", "CMP", "CAP", "CFP"];
+    function renderCerts() {
+      const w = $("cert-pills");
+      w.textContent = "";
+      certs.forEach((c) => {
+        const b = el("button", activeCert === c ? "" : "dark", c);
+        b.type = "button";
+        b.addEventListener("click", () => { activeCert = c; renderCerts(); renderOffers(); });
+        w.appendChild(b);
+      });
+    }
+
+    function renderOffers() {
+      const q = $("offer-search").value || "";
+      const list = OFFERS.filter((o) => {
+        if (activeCert !== "الكل" && String(o.c || "").toUpperCase() !== activeCert) return false;
+        return fuzzyMatch(`${o.sa} ${o.sf} ${o.sc} ${o.br} ${cleanInstName(o.in)} ${o.ic} ${o.m}`, q);
+      });
+      $("offers-tag").textContent = `${list.length} OFFER`;
+      $("offers-out").textContent = list.length
+        ? `✓ تم العثور على ${list.length} عرضاً مطابقاً (الشهادة: ${activeCert}).`
+        : "✗ لا توجد عروض مطابقة — جرّب كلمة أخرى أو غيّر الشهادة.";
+      $("offers-out").className = "out " + (list.length ? "good" : "bad");
+
+      const wrap = $("offers-list");
+      wrap.textContent = "";
+      list.slice(0, 120).forEach((o) => {
+        const item = el("div", "offer-item");
+        item.appendChild(el("b", "", o.sa || o.sf || "تخصص"));
+        item.appendChild(el("small", "", cleanInstName(o.in)));
+        const meta = el("div", "offer-meta");
+        if (o.c) meta.appendChild(el("span", "pill gold", o.c));
+        if (o.br) meta.appendChild(el("span", "pill blue", o.br));
+        if (o.m) meta.appendChild(el("span", "pill", o.m));
+        item.appendChild(meta);
+        wrap.appendChild(item);
+      });
+    }
+    $("offer-search").addEventListener("input", renderOffers);
+    renderCerts();
+    renderOffers();
+
+    /* Institutions */
+    function renderInsts() {
+      const q = $("inst-search").value || "";
+      const list = INSTS.filter((i) => fuzzyMatch(`${i.code} ${i.name} ${i.offers.map((o) => o.sa).join(" ")}`, q));
+      $("insts-tag").textContent = `${list.length} INST`;
+      $("insts-out").textContent = `✓ عرض ${list.length} مؤسسة حقيقية من أصل ${INSTS.length} (POF7A مستبعد).`;
+      const wrap = $("insts-list");
+      wrap.textContent = "";
+      list.forEach((inst) => {
+        const card = el("div", "offer-item");
+        const head = el("div", "");
+        head.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer";
+        head.appendChild(el("b", "", `${inst.code} · ${inst.name}`));
+        head.appendChild(el("span", "pill gold", `${inst.offers.length} عرض`));
+        const details = el("div", "");
+        details.style.cssText = "display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)";
+        inst.offers.forEach((o) => details.appendChild(el("small", "", `• ${o.sa} (${o.c || ""} — ${o.m || ""})`)));
+        head.addEventListener("click", () => { details.style.display = details.style.display === "none" ? "block" : "none"; });
+        card.appendChild(head);
+        card.appendChild(details);
+        wrap.appendChild(card);
+      });
+    }
+    $("inst-search").addEventListener("input", renderInsts);
+    renderInsts();
+
+    /* Laws */
+    function renderLaws() {
+      const q = $("law-search").value || "";
+      const list = LAWS.filter((d) => fuzzyMatch(`${d.ref} ${d.type} ${d.title} ${(d.keywords || []).join(" ")}`, q));
+      $("laws-tag").textContent = `${list.length} LAW`;
+      $("laws-out").textContent = list.length ? `✓ ${list.length} مرجع قانوني رسمي.` : "افتح عبر HTTPS أو localhost لتحميل data/laws_db.json.";
+      $("laws-out").className = "out " + (list.length ? "good" : "warn");
+      const wrap = $("laws-list");
+      wrap.textContent = "";
+      list.forEach((d) => {
+        const item = el("div", "offer-item");
+        item.appendChild(el("b", "", d.title || d.ref));
+        const meta = el("div", "offer-meta");
+        if (d.type) meta.appendChild(el("span", "pill gold", d.type));
+        if (d.journal) meta.appendChild(el("span", "pill", d.journal));
+        item.appendChild(meta);
+        if (d.url && /^https:\/\//i.test(d.url)) {
+          const a = el("a", "", "↗ JORADP");
+          a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.style.cssText = "color:var(--blue);font-size:11px;font-weight:700;display:inline-block;margin-top:6px";
+          item.appendChild(a);
+        }
+        wrap.appendChild(item);
+      });
+    }
+    $("law-search").addEventListener("input", renderLaws);
+    fetch("./data/laws_db.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && Array.isArray(d.documents)) LAWS = d.documents; renderLaws(); })
+      .catch(() => renderLaws());
+
+    /* Correspondence Templates */
+    const TPLS = {
+      inquiry: (i) => `الجمهورية الجزائرية الديمقراطية الشعبية\nمديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${i}\nالموضوع: استفسار إداري رسمي.\n\nبعد التحية والتقدير، يرجى موافاتنا بتوضيح مفصل حول الوضعية المسجلة مع الوثائق الثبوتية اللازمة في أقرب الآجال.`,
+      deficit: (i) => `مديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${i}\nالموضوع: إشعار بعجز بيداغوجي.\n\nتبعاً لمتابعة الحجم الساعي والتأطير، نسجّل عجزاً بيداغوجياً يستدعي اقتراح حل تنظيمي خلال 48 ساعة.`,
+      general: (i) => `مديرية التكوين والتعليم المهنيين لولاية تيارت\n\nإلى السيد مدير: ${i}\nالموضوع: مراسلة رسمية.\n\nيشرفني إعلامكم بـ [الموضوع] واتخاذ الإجراءات التنظيمية المطلوبة.`,
+      minutes: (i) => `محضر اجتماع وتكليف رسمي\nالمؤسسة: ${i}\nالتاريخ: ${new Date().toLocaleDateString("ar-DZ")}\n\n1. مراجعة عروض فيفري 2027.\n2. ضبط المسؤوليات.\n3. متابعة التنفيذ.`
+    };
+    function syncTpl() {
+      const i = $("tpl-inst").value.trim() || "مؤسسة التكوين المهني — تيارت";
+      $("tpl-body").value = (TPLS[$("tpl-kind").value] || TPLS.general)(i);
+    }
+    $("tpl-kind").addEventListener("change", syncTpl);
+    $("tpl-inst").addEventListener("input", syncTpl);
+    syncTpl();
+
+    $("tpl-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("tpl-body").value);
+        $("tpl-out").textContent = "✓ تم نسخ المراسلة إلى الحافظة.";
+        $("tpl-out").className = "out good";
+        toast("✓ تم نسخ المراسلة", "good");
+      } catch (_) {
+        $("tpl-out").textContent = "✗ تعذر النسخ التلقائي.";
+        $("tpl-out").className = "out bad";
+        toast("تعذر النسخ التلقائي", "bad");
+      }
+    });
+    $("tpl-print").addEventListener("click", () => window.print());
+
+    $("codex-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("codex-text").textContent);
+        toast("✓ تم نسخ OMEGA CODEX V2", "good");
+      } catch (_) {
+        toast("تعذر النسخ التلقائي", "bad");
+      }
+    });
+  </script>
+</body>
+</html>
