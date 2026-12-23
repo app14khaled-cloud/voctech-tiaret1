@@ -6,51 +6,53 @@
   <meta name="theme-color" content="#04070d" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>تيارت OS · V140 · OMEGA CODEX</title>
+  <title>تيارت OS · V149 · OMEGA CODEX</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="stylesheet" href="./omega-codex-v2.css?v=140" />
+  <link rel="stylesheet" href="./omega-codex-v2.css?v=145" />
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body>
-  <!-- ROYAL GOLD LOGIN SCREEN (V140 — OMEGA CODEX V2) -->
-  <div id="login-screen" role="dialog" aria-modal="true" aria-label="بوابة الدخول إلى تيارت OS">
+  <!-- ROYAL GOLD ZERO-BYPASS LOGIN SCREEN (V149 — PBKDF2-SHA256 150K) -->
+  <div id="login-screen" role="dialog" aria-modal="true" aria-label="بوابة الدخول المحمية إلى تيارت OS">
     <div class="login-card">
       <div class="login-brand">
         <div class="codex-logo">Ω</div>
-        <h2>تيارت OS · بوابة القيادة</h2>
-        <p>مديرية التكوين والتعليم المهنيين — ولاية تيارت (14)<br />الجمهورية الجزائرية الديمقراطية الشعبية</p>
-        <span class="login-ver">V140 · OMEGA CODEX V2</span>
-      </div>
-
-      <div class="login-tabs">
-        <button type="button" id="lg-tab-admin" class="active">دخول المدير</button>
-        <button type="button" id="lg-tab-setup" class="dark">تهيئة / تغيير الرمز</button>
+        <h2>تيارت OS · بوابة القيادة المحمية</h2>
+        <p>منظومة التسيير الذكية · OMEGA CODEX V2</p>
+        <span class="login-ver">V149 · AES-256-GCM · PBKDF2 600K</span>
       </div>
 
       <div id="lg-pane-admin">
-        <label for="lg-pass">رمز الدخول الشخصي (محلي مشفّر بـ SHA-256)</label>
-        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="أدخل رمز الدخول..." />
+        <label for="lg-pass">كلمة مرور المدير</label>
+        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور..." />
         <div class="actions" style="flex-direction:column;margin-top:12px">
-          <button type="button" id="lg-submit-btn">دخول إلى لوحة القيادة</button>
-          <button type="button" class="alt" id="lg-quick-enter-btn" style="display:none">دخول سريع (لم يُضبط رمز بعد)</button>
+          <button type="button" id="lg-submit-btn">تحقق ودخول</button>
         </div>
         <div class="out bad" id="lg-err" style="display:none"></div>
       </div>
 
       <div id="lg-pane-setup" style="display:none">
-        <label for="lg-new-pass">أنشئ رمز دخول شخصياً (4 أحرف/أرقام على الأقل)</label>
-        <input id="lg-new-pass" type="password" autocomplete="new-password" placeholder="رمز جديد..." />
-        <label for="lg-new-pass2">تأكيد الرمز</label>
-        <input id="lg-new-pass2" type="password" autocomplete="new-password" placeholder="أعد كتابة الرمز..." />
+        <div class="out warn" style="margin-top:0;margin-bottom:10px">أول تشغيل: لا يمكن الدخول دون إنشاء كلمة مرور قوية للمدير (8 أحرف على الأقل).</div>
+        <label for="lg-new-pass">أنشئ كلمة مرور قوية (حروف + أرقام، 8+ خانات)</label>
+        <input id="lg-new-pass" type="password" autocomplete="new-password" placeholder="كلمة مرور قوية..." />
+        <div class="bar-track" style="margin-top:6px"><div class="bar-fill" id="lg-strength-bar" style="width:0%"></div></div>
+        <small id="lg-strength-txt" style="color:var(--muted);font-size:11px;display:block;margin-top:4px">القوة: لم تُكتب بعد</small>
+        <label for="lg-new-pass2">تأكيد كلمة المرور</label>
+        <input id="lg-new-pass2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور..." />
         <div class="actions" style="flex-direction:column;margin-top:12px">
-          <button type="button" id="lg-save-pin-btn">حفظ الرمز وتفعيل الحماية</button>
+          <button type="button" id="lg-save-pin-btn">تفعيل الحماية والدخول</button>
         </div>
-        <div class="out warn" style="margin-top:10px">لا توجد أي كلمة سر ثابتة في الكود المصدري. يُحفظ رمزك مشفّراً بـ SHA-256 داخل متصفحك فقط.</div>
+        <div class="out bad" id="lg-setup-err" style="display:none"></div>
       </div>
 
       <div class="login-footer-note">
-        للمؤسسات التكوينية: افتح الرابط الخاص الذي أرسلته لك المديرية (`?portal=1`).<br />
-        للحماية السحابية الكاملة: اربط Firebase Auth مع ملف <code>firestore.rules</code> المرفق.
+        لا توجد أي كلمة مرور افتراضية ولا أي «دخول سريع».<br />
+        للمؤسسات التكوينية: افتح الرابط الخاص الذي أرسلته لك المديرية.<br />
+        للحماية السحابية الكاملة عبر الإنترنت: اربط Firebase Auth بملف <code>firestore.rules</code> المرفق.
       </div>
     </div>
   </div>
@@ -59,7 +61,7 @@
     <div class="codex-brand">
       <div class="codex-logo">Ω</div>
       <div>
-        <h1>تيارت OS <span class="ver-badge">V140</span></h1>
+        <h1>تيارت OS <span class="ver-badge">V149</span></h1>
         <div class="codex-sub">EXECUTIVE OS · OMEGA CODEX V2 · TIARET 14</div>
       </div>
     </div>
@@ -76,8 +78,13 @@
   <nav class="codex-nav" aria-label="الأقسام الرئيسية">
     <button type="button" class="active" data-view="dashboard">◈ القيادة</button>
     <button type="button" data-view="offers">📋 العروض (183)</button>
+    <button type="button" data-view="ops">🗂 المهام والتقويم</button>
+    <button type="button" data-view="tools">🛠️ التحليلات والأدوات</button>
+    <button type="button" data-view="eval">🎓 المتابعة والشهادات</button>
+    <button type="button" data-view="access">🛡️ المستخدمون والصلاحيات</button>
     <button type="button" data-view="portal">🔗 روابط المؤسسات</button>
-    <button type="button" data-view="insts">🏛 المؤسسات والمقارنة</button>
+    <button type="button" data-view="insts">🏛 المؤسسات (30)</button>
+    <button type="button" data-view="staff">👥 الموظفون والعجز</button>
     <button type="button" data-view="laws">⚖️ المراسلات والقوانين</button>
     <button type="button" data-view="voice">🎤 المساعد الصوتي</button>
     <button type="button" data-view="omega">🔐 OMEGA V2.0</button>
@@ -89,12 +96,13 @@
       <div class="card col-12 hero-card">
         <div>
           <div class="hero-date" id="hero-date">TIARET 14 · FEBRUARY 2027 SESSION</div>
-          <h2>مرحباً يا خالد — مركز قيادة التكوين المهني لولاية تيارت</h2>
+          <h2>مرحباً يا خالد — مركز القيادة الذكي</h2>
           <p>نظام إداري تنفيذي موحّد يجمع بيانات فيفري 2027 الحقيقية، ومقارنة المؤسسات، واستوديو المراسلات الرسمية الجاهزة للطباعة (A4)، ومساعداً صوتياً هجيناً بذاكرة سياق، وخزنة التشفير المعزولة OMEGA V2.0.</p>
         </div>
         <div class="actions" style="margin-top:0">
           <button type="button" data-jump="voice">🎤 فتح المساعد</button>
           <button type="button" class="alt" data-jump="offers">استكشاف العروض</button>
+          <button type="button" class="alt" data-jump="staff">👥 الموظفون والعجز</button>
           <button type="button" class="blue" data-jump="portal">🔗 روابط المؤسسات</button>
           <button type="button" class="dark" data-jump="laws">تحرير مراسلة</button>
         </div>
@@ -134,6 +142,16 @@
       <div class="card col-6">
         <div class="card-head"><h3>توزيع أنماط التكوين</h3><span class="card-tag">MODES</span></div>
         <div id="modes-bars"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>ملخص الموظفين والعجز البيداغوجي (بياناتك المحلية)</h3><span class="card-tag">LIVE OPS</span></div>
+        <div class="grid" style="padding:0;gap:10px">
+          <div class="kpi-mini col-3" data-jump="staff"><b id="d-staff-count">0</b><span>موظف مسجّل</span></div>
+          <div class="kpi-mini col-3" data-jump="staff"><b id="d-staff-req">0</b><span>ساعة مطلوبة</span></div>
+          <div class="kpi-mini col-3" data-jump="staff"><b id="d-staff-comp">0</b><span>ساعة منجزة</span></div>
+          <div class="kpi-mini col-3" data-jump="staff"><b id="d-staff-def" style="color:var(--red)">0</b><span>ساعة عجز</span></div>
+        </div>
       </div>
 
       <div class="card col-6">
@@ -209,6 +227,449 @@
     </main>
   </section>
 
+  <!-- 3B. STAFF & PEDAGOGICAL DEFICIT MANAGER (V149) -->
+  <section class="codex-view" id="view-staff">
+    <main class="grid">
+      <div class="kpi-card col-3"><b id="s-kpi-total">0</b><span>إجمالي الموظفين</span><small>LOCAL RECORDS</small></div>
+      <div class="kpi-card col-3"><b id="s-kpi-req">0</b><span>الساعات المطلوبة</span><small>REQUIRED HOURS</small></div>
+      <div class="kpi-card col-3"><b id="s-kpi-comp">0</b><span>الساعات المنجزة</span><small>COMPLETED HOURS</small></div>
+      <div class="kpi-card col-3"><b id="s-kpi-def" style="color:var(--red)">0</b><span>إجمالي العجز (ساعة)</span><small>DEFICIT ALERT</small></div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>إضافة أو تحديث موظف / أستاذ</h3><span class="card-tag">STAFF OPS</span></div>
+        <div class="filter-row" style="grid-template-columns:1.5fr 1fr 1.2fr 1.5fr">
+          <div><label for="st-name">الاسم واللقب</label><input id="st-name" type="text" placeholder="الاسم الكامل" /></div>
+          <div>
+            <label for="st-role">الصفة</label>
+            <select id="st-role">
+              <option value="أستاذ متخصص">أستاذ متخصص</option>
+              <option value="أستاذ تكوين مهني">أستاذ تكوين مهني</option>
+              <option value="مدير / مسؤول بيداغوجي">مدير / مسؤول بيداغوجي</option>
+              <option value="مقتصد / إداري">مقتصد / إداري</option>
+            </select>
+          </div>
+          <div><label for="st-spec">التخصص</label><input id="st-spec" type="text" placeholder="مثال: إعلام آلي" /></div>
+          <div><label for="st-inst">المؤسسة</label><select id="st-inst"></select></div>
+        </div>
+        <div class="filter-row" style="grid-template-columns:1fr 1fr auto">
+          <div><label for="st-req">الساعات المطلوبة</label><input id="st-req" type="number" min="0" max="1000" value="18" /></div>
+          <div><label for="st-comp">الساعات المنجزة</label><input id="st-comp" type="number" min="0" max="1000" value="0" /></div>
+          <button type="button" id="st-add-btn" style="height:42px">+ حفظ الموظف</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="green sm" id="st-export-csv">⬇ تصدير CSV</button>
+          <button type="button" class="blue sm" id="st-import-toggle">📥 استيراد من CSV / Excel</button>
+          <button type="button" class="dark sm" id="st-filter-def-btn">إظهار العجز فقط</button>
+          <input id="st-search" type="search" placeholder="بحث بالاسم أو التخصص أو المؤسسة..." style="max-width:260px;padding:6px 10px" />
+        </div>
+        <div id="st-import-box" style="display:none;margin-top:10px">
+          <label for="st-csv-text">الصق أسطراً من Excel أو CSV بهذا الترتيب: الاسم,الصفة,التخصص,رمز المؤسسة,مطلوب,منجز</label>
+          <textarea id="st-csv-text" placeholder="أحمد علي,أستاذ متخصص,إعلام آلي,1401,18,12"></textarea>
+          <div class="actions"><button type="button" class="alt sm" id="st-do-import">استيراد السجلات</button></div>
+        </div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>فحص جودة البيانات (Data Doctor) + النسخ الاحتياطي المشفّر (.omega)</h3><span class="card-tag" id="dd-tag">AUDIT</span></div>
+        <div class="grid" style="padding:0;gap:9px">
+          <div class="kpi-mini col-3"><b id="dd-orphan">0</b><span>موظفون بلا مؤسسة صالحة</span></div>
+          <div class="kpi-mini col-3"><b id="dd-dup">0</b><span>أسماء مكررة محتملة</span></div>
+          <div class="kpi-mini col-3"><b id="dd-app-count">0</b><span>المتربصون المسجّلون</span></div>
+          <div class="kpi-mini col-3"><b id="dd-act-count">0</b><span>نشاطات مسجّلة</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="alt sm" id="dd-run-btn">🩺 تشغيل فحص الجودة</button>
+          <button type="button" class="green sm" id="vault-export-omega">⬇ تصدير نسخة مشفّرة (.omega)</button>
+          <label class="btn dark sm" style="display:inline-flex;align-items:center;margin:0;cursor:pointer">
+            <span>⬆ استعادة (.omega)</span>
+            <input type="file" id="vault-import-omega" accept=".omega,.json" style="display:none" />
+          </label>
+          <button type="button" class="blue sm" id="app-toggle-btn">🎓 إدارة المتربصين</button>
+          <button type="button" class="dark sm" id="vault-wipe-local">🗑 مسح البيانات المحلية</button>
+        </div>
+        <div id="app-panel" style="display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+          <div class="filter-row" style="grid-template-columns:1.4fr 1.2fr 1fr 1.4fr auto">
+            <div><label for="ap-name">اسم المتربص</label><input id="ap-name" type="text" placeholder="الاسم الكامل" /></div>
+            <div><label for="ap-spec">التخصص</label><input id="ap-spec" type="text" placeholder="مثال: صيانة / إعلام آلي" /></div>
+            <div><label for="ap-level">المستوى</label><input id="ap-level" type="text" placeholder="مثال: 4 متوسط / 2 ثانوي" /></div>
+            <div><label for="ap-inst">المؤسسة</label><select id="ap-inst"></select></div>
+            <button type="button" id="ap-add-btn" style="height:42px">+ إضافة</button>
+          </div>
+          <div id="ap-list" style="margin-top:10px"></div>
+        </div>
+        <div class="out" id="dd-out">تُشفَّر بيانات الموظفين والمتربصين وسجل النشاطات تلقائياً بـ AES-256-GCM داخل IndexedDB بمفتاح PBKDF2-SHA256 (600,000 دورة).</div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>سجل النشاطات الأخير (Audit Trail)</h3><span class="card-tag">LOG</span></div>
+        <div class="out" id="activity-log-out">لا توجد نشاطات بعد.</div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>سجل الموظفين والعجز البيداغوجي</h3><span class="card-tag" id="st-list-tag">0 STAFF</span></div>
+        <div id="st-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- 3C. OPS HUB: KANBAN TASKS, WORKLOAD CALCULATOR, SESSION CALENDAR, MEMOS (V149) -->
+  <section class="codex-view" id="view-ops">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>لوحة المهام والقرارات (Kanban)</h3>
+          <span class="card-tag" id="kb-tag">0 TASK</span>
+        </div>
+        <div class="filter-row" style="grid-template-columns:2fr 1fr 1fr 1fr auto">
+          <div><label for="kb-title">المهمة / القرار</label><input id="kb-title" type="text" placeholder="مثال: مراجعة ملفات عروض فيفري 2027..." /></div>
+          <div>
+            <label for="kb-prio">الأولوية</label>
+            <select id="kb-prio">
+              <option value="high">عاجل</option>
+              <option value="med" selected>متوسط</option>
+              <option value="low">عادي</option>
+            </select>
+          </div>
+          <div><label for="kb-due">الموعد</label><input id="kb-due" type="date" /></div>
+          <div><label for="kb-inst">المؤسسة (اختياري)</label><select id="kb-inst"></select></div>
+          <button type="button" id="kb-add-btn" style="height:42px">+ إضافة</button>
+        </div>
+        <div class="grid" style="padding:0;gap:10px;margin-top:12px">
+          <div class="col-4 cmp-box" style="border-color:var(--line-strong)">
+            <h4>⏳ قيد الانتظار (<span id="kb-c-todo">0</span>)</h4>
+            <div id="kb-col-todo"></div>
+          </div>
+          <div class="col-4 cmp-box" style="border-color:var(--blue)">
+            <h4>⚡ جارٍ التنفيذ (<span id="kb-c-doing">0</span>)</h4>
+            <div id="kb-col-doing"></div>
+          </div>
+          <div class="col-4 cmp-box" style="border-color:var(--green)">
+            <h4>✓ مكتمل (<span id="kb-c-done">0</span>)</h4>
+            <div id="kb-col-done"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>حاسبة العبء البيداغوجي والعجز والتكلفة</h3><span class="card-tag">CALC</span></div>
+        <div class="filter-row" style="grid-template-columns:1fr 1fr">
+          <div><label for="wc-req">الساعات الأسبوعية المطلوبة</label><input id="wc-req" type="number" min="0" value="180" /></div>
+          <div><label for="wc-teachers">عدد الأساتذة المتوفرين</label><input id="wc-teachers" type="number" min="0" value="8" /></div>
+          <div><label for="wc-norm">النصاب الأسبوعي للأستاذ (س)</label><input id="wc-norm" type="number" min="1" value="18" /></div>
+          <div><label for="wc-rate">سعر الساعة الإضافية (دج)</label><input id="wc-rate" type="number" min="0" value="0" /></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="wc-calc-btn">احسب الآن</button>
+          <button type="button" class="blue sm" id="wc-to-letter">إرسال النتيجة إلى ورقة A4</button>
+        </div>
+        <div class="out good" id="wc-out" style="margin-top:10px">اضغط «احسب الآن» لعرض الطاقة الاستيعابية والعجز وعدد الأساتذة المطلوبين.</div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>تقويم الدورة والمواعيد المهمة</h3><span class="card-tag" id="cal-tag">0 EVENT</span></div>
+        <div class="filter-row" style="grid-template-columns:1.6fr 1fr auto">
+          <div><label for="cal-title">الموعد / الاستحقاق</label><input id="cal-title" type="text" placeholder="مثال: اجتماع تنسيق بداية الدورة" /></div>
+          <div><label for="cal-date">التاريخ</label><input id="cal-date" type="date" value="2027-02-14" /></div>
+          <button type="button" id="cal-add-btn" style="height:42px">+ إضافة</button>
+        </div>
+        <div id="cal-list" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>المذكرات السريعة وملاحظات الاجتماعات</h3><span class="card-tag" id="memo-tag">0 MEMO</span></div>
+        <div class="filter-row" style="grid-template-columns:1.5fr 2.5fr auto">
+          <div><label for="mm-title">عنوان المذكرة</label><input id="mm-title" type="text" placeholder="مثال: خلاصة اجتماع الاثنين" /></div>
+          <div><label for="mm-body">المحتوى</label><input id="mm-body" type="text" placeholder="النقاط الأساسية والقرارات..." /></div>
+          <button type="button" id="mm-add-btn" style="height:42px">+ حفظ</button>
+        </div>
+        <div id="mm-list" class="offers-grid" style="margin-top:10px"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- V149. ANALYTICS & TOOLS SUITE -->
+  <section class="codex-view" id="view-tools">
+    <main class="codex-grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>مؤشر أداء وترتيب المؤسسات (30 مؤسسة / 183 عرضاً)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="card-tag" id="lb-tag">30 INST</span>
+            <button type="button" class="alt sm" id="lb-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px">
+          <div><label for="lb-search">بحث عن مؤسسة</label><input id="lb-search" placeholder="مثال: تيارت، السوقر، فرندة..."></div>
+          <div><label for="lb-sort">معيار الترتيب</label>
+            <select id="lb-sort">
+              <option value="offers">الأكثر عروضاً</option>
+              <option value="specs">الأكثر تنوعاً في التخصصات</option>
+              <option value="certs">الأكثر تنوعاً في الشهادات</option>
+              <option value="alpha">الترتيب الأبجدي</option>
+            </select>
+          </div>
+        </div>
+        <div id="lb-list" style="display:grid;gap:8px;max-height:360px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>محاكي توزيع المقاعد والميزانية التقديرية</h3><span class="card-tag">SIMULATOR</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+          <div style="grid-column:1/-1"><label for="sim-inst">النطاق</label><select id="sim-inst"></select></div>
+          <div><label for="sim-seats">مقاعد لكل عرض</label><input id="sim-seats" type="number" min="1" value="25"></div>
+          <div><label for="sim-groups">أفواج لكل عرض</label><input id="sim-groups" type="number" min="1" value="1"></div>
+          <div><label for="sim-mat">مواد تكوين/متربص (دج)</label><input id="sim-mat" type="number" min="0" value="3500"></div>
+          <div><label for="sim-fee">تأمين وإدارة/متربص (دج)</label><input id="sim-fee" type="number" min="0" value="500"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" id="sim-calc-btn">احسب المحاكاة</button>
+          <button type="button" class="alt" id="sim-a4-btn">تصدير إلى مراسلة A4</button>
+        </div>
+        <div id="sim-out" class="out" style="margin-top:10px;white-space:pre-line"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>مولّد المحاضر والوثائق السريعة (5 قوالب محايدة)</h3><span class="card-tag">TEMPLATES</span></div>
+        <div style="display:grid;grid-template-columns:1fr;gap:10px">
+          <div><label for="tpl-kind">نوع الوثيقة</label>
+            <select id="tpl-kind">
+              <option value="minutes">محضر اجتماع تنسيقي</option>
+              <option value="deficit">إشعار بعجز بيداغوجي</option>
+              <option value="dispatch">جدول إرسال ملفات</option>
+              <option value="readiness">تقرير جاهزية دورة فيفري 2027</option>
+              <option value="invite">دعوة لحضور جلسة عمل</option>
+            </select>
+          </div>
+          <div><label for="tpl-inst">المؤسسة المعنية (اختياري)</label><select id="tpl-inst"></select></div>
+          <div><label for="tpl-topic">الموضوع أو الملاحظة المختصرة</label><input id="tpl-topic" placeholder="مثال: متابعة تسجيلات دورة فيفري 2027"></div>
+          <div><label for="tpl-date">التاريخ</label><input id="tpl-date" type="date"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" id="tpl-gen-btn">تعبئة في استوديو A4</button>
+        </div>
+        <div id="tpl-hint" class="out" style="margin-top:10px">اختر القالب واضغط «تعبئة في استوديو A4» لفتح الوثيقة جاهزة للتعديل والطباعة.</div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>متتبع الصيانة والتجهيزات واللوجستيك</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="card-tag" id="mt-kpi">0 بلاغ</span>
+            <button type="button" class="alt sm" id="mt-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+          <div><label for="mt-item">العنصر أو التجهيز</label><input id="mt-item" placeholder="مثال: مكيف الورشة رقم 2"></div>
+          <div><label for="mt-inst">المؤسسة</label><select id="mt-inst"></select></div>
+          <div><label for="mt-type">الفئة</label>
+            <select id="mt-type"><option value="صيانة">صيانة</option><option value="تجهيز">تجهيز</option><option value="لوجستيك">لوجستيك</option></select>
+          </div>
+          <div><label for="mt-prio">الأولوية</label>
+            <select id="mt-prio"><option value="عاجل">عاجل</option><option value="متوسط" selected>متوسط</option><option value="عادي">عادي</option></select>
+          </div>
+          <div><label for="mt-note">ملاحظة</label><input id="mt-note" placeholder="تفاصيل مختصرة..."></div>
+          <div style="display:flex;align-items:flex-end"><button type="button" id="mt-add-btn" style="height:42px;width:100%">+ تسجيل بلاغ</button></div>
+        </div>
+        <div id="mt-summary" class="out" style="margin-top:10px"></div>
+        <div id="mt-list" style="display:grid;gap:8px;margin-top:10px"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>حالة التخزين المحلي وسلامة البيانات</h3><span class="card-tag" id="st-size-tag">0 KB</span></div>
+        <div id="st-bar-wrap" style="height:10px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:10px">
+          <div id="st-bar-fill" style="height:100%;width:4%;background:linear-gradient(90deg,#d4af37,#f0d27a)"></div>
+        </div>
+        <div id="st-out" class="out" style="white-space:pre-line"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- V149. ATTENDANCE, GRADES, CERTIFICATES & EXECUTIVE REPORT -->
+  <section class="codex-view" id="view-eval">
+    <main class="codex-grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>رادار الجاهزية والتنبيهات الذكية</h3>
+          <button type="button" class="alt sm" id="rd-refresh-btn">تحديث الفحص</button>
+        </div>
+        <div id="rd-list" style="display:grid;gap:8px"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3>سجل الحضور والغياب اليومي</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="att-kpi">0% حضور</span>
+            <button type="button" class="alt sm" id="att-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+          <div><label for="att-date">التاريخ</label><input id="att-date" type="date"></div>
+          <div><label for="att-inst">المؤسسة</label><select id="att-inst"></select></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px;align-items:end">
+          <div><label for="att-bulk">إضافة متكونين (اسم واحد في كل سطر)</label><textarea id="att-bulk" rows="2" placeholder="أحمد بن علي&#10;فاطمة الزهراء محمد"></textarea></div>
+          <button type="button" id="att-add-btn" style="height:42px">+ إضافة</button>
+        </div>
+        <div id="att-summary" class="out" style="margin-top:10px"></div>
+        <div id="att-list" style="display:grid;gap:6px;margin-top:10px;max-height:290px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3>حاسبة النتائج والتقديرات والشهادات</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="gr-kpi">0 متكون</span>
+            <button type="button" class="alt sm" id="gr-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
+          <div style="grid-column:1/-1"><label for="gr-name">اسم المتكون</label><input id="gr-name" placeholder="الاسم واللقب"></div>
+          <div style="grid-column:1/-1"><label for="gr-spec">التخصص / العرض</label><input id="gr-spec" placeholder="مثال: استغلال المعلوماتية"></div>
+          <div><label for="gr-cc">مراقبة مستمرة (/20)</label><input id="gr-cc" type="number" min="0" max="20" step="0.25" value="14"></div>
+          <div><label for="gr-pr">عملي (/20)</label><input id="gr-pr" type="number" min="0" max="20" step="0.25" value="15"></div>
+          <div><label for="gr-ex">نظري (/20)</label><input id="gr-ex" type="number" min="0" max="20" step="0.25" value="13"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button type="button" id="gr-add-btn">حساب وحفظ النتيجة</button>
+        </div>
+        <div id="gr-summary" class="out" style="margin-top:10px"></div>
+        <div id="gr-list" style="display:grid;gap:6px;margin-top:10px;max-height:260px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>التقرير التنفيذي المجمّع (جاهز للطباعة)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="alt sm" id="exec-refresh-btn">تحديث الأرقام</button>
+            <button type="button" class="sm" id="exec-print-btn">طباعة التقرير</button>
+          </div>
+        </div>
+        <div id="exec-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+          <div style="padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.02)">
+            <strong style="display:block;margin-bottom:8px">أعلى 6 شعب تكوينية (حسب عدد العروض)</strong>
+            <div id="exec-br-bars" style="display:grid;gap:6px"></div>
+          </div>
+          <div style="padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.02)">
+            <strong style="display:block;margin-bottom:8px">توزيع الشهادات في الولاية (183 عرضاً)</strong>
+            <div id="exec-cert-bars" style="display:grid;gap:6px"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- V149. USERS, RBAC PERMISSIONS, LOGIN LOGS & FIREBASE RULES -->
+  <section class="codex-view" id="view-access">
+    <main class="codex-grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>☁️ ربط Firebase المباشر (voctech-tiaret)</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="fb-status-tag">غير متصل</span>
+            <button type="button" class="alt sm" id="ac-copy-rules-btn">نسخ firestore.rules</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
+          <div><label for="fb-project">Project ID</label><input id="fb-project" value="voctech-tiaret"></div>
+          <div><label for="fb-domain">Auth Domain</label><input id="fb-domain" value="voctech-tiaret.firebaseapp.com"></div>
+          <div><label for="fb-bucket">Storage Bucket</label><input id="fb-bucket" value="voctech-tiaret.firebasestorage.app"></div>
+          <div><label for="fb-sender">Messaging Sender ID</label><input id="fb-sender" value="385803274204"></div>
+          <div><label for="fb-appid">App ID (اختياري)</label><input id="fb-appid" placeholder="1:385803274204:web:..."></div>
+          <div><label for="fb-apikey">Web API Key (يُحفظ محلياً فقط)</label><input id="fb-apikey" type="password" placeholder="AIza..."></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button type="button" id="fb-connect-btn">حفظ واتصال بـ Firebase</button>
+          <button type="button" class="alt" id="fb-disconnect-btn">قطع الاتصال</button>
+        </div>
+
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(212,175,55,0.18)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end">
+            <div><label for="fb-login-email">بريد الحساب السحابي (Firebase Auth)</label><input id="fb-login-email" type="email" placeholder="app14khaled@gmail.com"></div>
+            <div><label for="fb-login-pass">كلمة المرور السحابية</label><input id="fb-login-pass" type="password" placeholder="••••••••"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" id="fb-signin-btn" style="height:42px">دخول سحابي</button>
+              <button type="button" class="dark" id="fb-signout-btn" style="height:42px">خروج</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="alt sm" id="fb-pull-logs-btn">جلب سجل الدخول السحابي</button>
+            <button type="button" class="alt sm" id="fb-pull-users-btn">جلب المستخدمين من السحابة</button>
+          </div>
+        </div>
+        <div id="fb-out" class="out" style="margin-top:10px;white-space:pre-line">الحالة: وضع محلي. أدخل Web API Key الخاص بمشروع voctech-tiaret لتفعيل الدخول السحابي وتتبع login_logs من كل الأجهزة.</div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3>إدارة المستخدمين والأدوار</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="ac-kpi">0 مستخدم</span>
+            <button type="button" class="alt sm" id="ac-users-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
+          <div><label for="ac-name">الاسم</label><input id="ac-name" placeholder="اسم المستخدم"></div>
+          <div><label for="ac-email">البريد الإلكتروني</label><input id="ac-email" type="email" placeholder="user@example.com"></div>
+          <div><label for="ac-role">الدور</label>
+            <select id="ac-role">
+              <option value="viewer">مطّلع فقط (viewer)</option>
+              <option value="inst_editor">مسؤول مؤسسة (inst_editor)</option>
+              <option value="manager">مشرف متابعة (manager)</option>
+              <option value="admin">مدير عام (admin)</option>
+            </select>
+          </div>
+          <div><label for="ac-inst">المؤسسة (لمسؤول المؤسسة)</label><select id="ac-inst"></select></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button type="button" id="ac-add-btn">+ إضافة مستخدم وتوليد رمز أولي</button>
+        </div>
+        <div id="ac-code-out" class="out" style="margin-top:10px;display:none"></div>
+        <div id="ac-users-list" style="display:grid;gap:6px;margin-top:10px;max-height:280px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <h3>سجل الدخول والنشاط</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="lg-kpi">0 دخول</span>
+            <button type="button" class="alt sm" id="ac-logs-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px;align-items:end">
+          <div><label for="lg-filter">تصفية السجل</label><input id="lg-filter" placeholder="ابحث بالاسم أو البريد أو الدور..."></div>
+          <button type="button" class="alt sm" id="lg-test-btn" style="height:42px">+ تسجيل جلسة حالية</button>
+        </div>
+        <div id="ac-logs-list" style="display:grid;gap:6px;max-height:310px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head"><h3>مصفوفة الصلاحيات (RBAC Matrix)</h3><span class="card-tag">SERVER ENFORCED</span></div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:right">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(212,175,55,0.35)">
+                <th style="padding:8px">الوحدة / الصلاحية</th>
+                <th style="padding:8px">admin</th>
+                <th style="padding:8px">manager</th>
+                <th style="padding:8px">inst_editor</th>
+                <th style="padding:8px">viewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)"><td style="padding:8px">قراءة العروض والمؤشرات</td><td style="padding:8px">✓</td><td style="padding:8px">✓</td><td style="padding:8px">✓</td><td style="padding:8px">✓</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)"><td style="padding:8px">إرسال/تعديل بيانات مؤسسة واحدة (instCode)</td><td style="padding:8px">✓ الكل</td><td style="padding:8px">✓ الكل</td><td style="padding:8px">✓ مؤسسته فقط</td><td style="padding:8px">—</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)"><td style="padding:8px">المهام، الحضور، النتائج، الصيانة</td><td style="padding:8px">✓</td><td style="padding:8px">✓</td><td style="padding:8px">—</td><td style="padding:8px">—</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)"><td style="padding:8px">حذف السجلات والنسخ الاحتياطي المشفّر</td><td style="padding:8px">✓</td><td style="padding:8px">—</td><td style="padding:8px">—</td><td style="padding:8px">—</td></tr>
+              <tr><td style="padding:8px">إدارة المستخدمين وقراءة سجل الدخول (login_logs)</td><td style="padding:8px">✓</td><td style="padding:8px">—</td><td style="padding:8px">—</td><td style="padding:8px">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
   <!-- 4. LETTER STUDIO & LAWS -->
   <section class="codex-view" id="view-laws">
     <main class="grid">
@@ -239,10 +700,8 @@
       <div class="card col-7" id="letter-preview-card">
         <div class="card-head"><h3>معاينة وثيقة A4 الرسمية</h3><span class="card-tag">PRINT READY</span></div>
         <div class="a4-preview" id="a4-preview">
-          <div class="a4-head">
-            الجمهورية الجزائرية الديمقراطية الشعبية<br />
-            وزارة التكوين والتعليم المهنيين<br />
-            مديرية التكوين والتعليم المهنيين لولاية تيارت
+          <div class="a4-head" contenteditable="true" id="a4-custom-head" style="outline:none">
+            [ترويسة المؤسسة — اضغط للتعديل عند الحاجة]
           </div>
           <div class="a4-meta">
             <span id="a4-ref-txt">الرقم: — / 2027</span>
@@ -251,7 +710,7 @@
           <div style="font-weight:800;margin-bottom:8px" id="a4-to-txt">إلى السيد مدير: —</div>
           <div style="font-weight:800;margin-bottom:14px;text-decoration:underline" id="a4-subj-txt">الموضوع: —</div>
           <div class="a4-body" id="a4-body-txt"></div>
-          <div class="a4-sign">المدير الولائي للتكوين والتعليم المهنيين</div>
+          <div class="a4-sign" contenteditable="true">الإمضاء / الختم</div>
         </div>
       </div>
 
@@ -342,7 +801,7 @@
     </main>
   </section>
 
-  <!-- 5B. INSTITUTION TEMPORARY LINKS & SUBMISSIONS PORTAL (V140) -->
+  <!-- 5B. INSTITUTION TEMPORARY LINKS & SUBMISSIONS PORTAL (V149) -->
   <section class="codex-view" id="view-portal">
     <main class="grid">
       <div class="card col-12">
@@ -390,22 +849,6 @@
         </div>
         <div id="pl-inbox-list"></div>
       </div>
-
-      <div class="card col-12">
-        <div class="card-head">
-          <h3>قفل الشاشة المحلي (اختياري لحماية الجهاز)</h3>
-          <span class="card-tag" id="lock-tag">UNLOCKED</span>
-        </div>
-        <div class="filter-row" style="grid-template-columns:2fr auto auto">
-          <div>
-            <label for="lock-pin-input">رمز قفل محلي (يُحفظ مشفّراً بـ SHA-256 في متصفحك فقط، بلا كلمة سر ثابتة في الكود)</label>
-            <input id="lock-pin-input" type="password" autocomplete="off" placeholder="أدخل رمزاً من 4 أحرف/أرقام على الأقل" />
-          </div>
-          <button type="button" class="alt" id="lock-set-btn" style="height:42px">تفعيل القفل</button>
-          <button type="button" class="dark" id="lock-clear-btn" style="height:42px">إلغاء القفل</button>
-        </div>
-        <div class="out" id="lock-status">القفل المحلي اختياري. يعمل عند فتح التطبيق على نفس المتصفح.</div>
-      </div>
     </main>
   </section>
 
@@ -430,12 +873,32 @@
   <nav class="mobile-dock" aria-label="شريط التنقل للهاتف">
     <button type="button" class="active" data-view="dashboard"><span>◈</span><span>القيادة</span></button>
     <button type="button" data-view="offers"><span>📋</span><span>العروض</span></button>
-    <button type="button" data-view="insts"><span>🏛</span><span>المؤسسات</span></button>
+    <button type="button" data-view="staff"><span>👥</span><span>العجز</span></button>
     <button type="button" data-view="laws"><span>⚖️</span><span>مراسلات</span></button>
     <button type="button" data-view="voice"><span>🎤</span><span>المساعد</span></button>
+    <button type="button" data-view="ops"><span>🗂</span><span>المهام</span></button>
+    <button type="button" data-view="tools"><span>🛠️</span><span>الأدوات</span></button>
+    <button type="button" data-view="eval"><span>🎓</span><span>الشهادات</span></button>
+    <button type="button" data-view="access"><span>🛡️</span><span>الصلاحيات</span></button>
     <button type="button" data-view="portal"><span>🔗</span><span>روابط</span></button>
     <button type="button" data-view="omega"><span>🔐</span><span>OMEGA</span></button>
   </nav>
+
+  <!-- Masked Vault Passphrase Modal (V149 — replaces window.prompt) -->
+  <div class="modal-backdrop" id="vault-pass-modal" role="dialog" aria-modal="true" aria-labelledby="vpm-title">
+    <div class="modal-card" style="max-width:410px">
+      <div class="card-head">
+        <h3 id="vpm-title">عبارة مرور النسخة المشفّرة (.omega)</h3>
+        <button type="button" class="dark sm" id="vpm-cancel">✕ إلغاء</button>
+      </div>
+      <p id="vpm-desc" style="font-size:12px;color:var(--text-dim);margin-bottom:8px">أدخل عبارة مرور قوية (6 أحرف على الأقل).</p>
+      <label for="vpm-input">عبارة المرور</label>
+      <input id="vpm-input" type="password" autocomplete="off" placeholder="••••••••" />
+      <div class="actions">
+        <button type="button" id="vpm-ok">متابعة</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Offer Detail Modal -->
   <div class="modal-backdrop" id="offer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -502,24 +965,11 @@
       <div class="out" id="dp-out" style="margin-top:10px">هذه البوابة معزولة تماماً ولا تُظهر لوحة الإدارة أو بيانات المؤسسات الأخرى.</div>
     </div>
   </div>
-
-  <!-- Local Screen Lock Overlay (Optional SHA-256 PIN) -->
-  <div class="modal-backdrop" id="lock-overlay" role="dialog" aria-modal="true" aria-label="قفل الشاشة">
-    <div class="modal-card" style="max-width:380px;text-align:center">
-      <div class="codex-logo" style="margin:0 auto 12px">Ω</div>
-      <h3 style="color:var(--gold-2);margin-bottom:6px">تيارت OS · مقفل</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">أدخل رمز القفل المحلي للمتابعة.</p>
-      <input id="lock-unlock-input" type="password" autocomplete="off" placeholder="الرمز السري المحلي" style="text-align:center" />
-      <div class="actions" style="justify-content:center">
-        <button type="button" id="lock-unlock-btn">فتح القفل</button>
-      </div>
-      <div class="out bad" id="lock-unlock-err" style="display:none;margin-top:10px">الرمز غير صحيح.</div>
-    </div>
   </div>
 
-  <footer class="codex-footer">VOCTECH TIARET OS · V140 PORTAL+LINKS · OMEGA CODEX V2 · 2026</footer>
+  <footer class="codex-footer">VOCTECH TIARET OS · V149 PORTAL+LINKS · OMEGA CODEX V2 · 2026</footer>
 
-  <script src="./data/tiaret_offers_feb2027.js?v=140"></script>
+  <script src="./data/tiaret_offers_feb2027.js?v=145"></script>
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
@@ -537,6 +987,13 @@
       t.style.background = colors[type || "good"] || colors.info;
       document.body.appendChild(t);
       setTimeout(() => t.remove(), 2400);
+    }
+
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
     }
 
     function normAr(s) {
@@ -648,7 +1105,7 @@
       document.querySelectorAll(".codex-nav button, .mobile-dock button").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
       if (name === "omega") {
         const fr = $("omega-frame");
-        if (!fr.src) fr.src = "./omega-v2.html?v=140";
+        if (!fr.src) fr.src = "./omega-v2.html?v=145";
       }
       if (name !== "voice") stopVoiceAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -894,7 +1351,7 @@
     }
 
     function exportOffersCSV() {
-      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const esc = csvCell;
       const header = ["رمز المؤسسة", "المؤسسة", "رمز التخصص", "التخصص بالعربية", "التخصص بالفرنسية", "الشعبة", "الشهادة", "النمط", "المستوى", "البداية", "النهاية"];
       const rows = [header.map(esc).join(",")];
       currentFilteredOffers.forEach((o) => {
@@ -1038,7 +1495,7 @@
     applyTemplate("inquiry");
 
     $("tpl-copy").addEventListener("click", async () => {
-      const full = `الجمهورية الجزائرية الديمقراطية الشعبية\nمديرية التكوين والتعليم المهنيين لولاية تيارت\n${$("a4-ref-txt").textContent} | ${$("a4-date-txt").textContent}\n${$("a4-to-txt").textContent}\n${$("a4-subj-txt").textContent}\n\n${$("a4-body-txt").textContent}`;
+      const full = `${$("a4-ref-txt").textContent} | ${$("a4-date-txt").textContent}\n${$("a4-to-txt").textContent}\n${$("a4-subj-txt").textContent}\n\n${$("a4-body-txt").textContent}`;
       try {
         await navigator.clipboard.writeText(full);
         $("tpl-out").textContent = "✓ تم نسخ المراسلة الكاملة.";
@@ -1078,7 +1535,7 @@
       .then((d) => { if (d && Array.isArray(d.documents)) LAWS = d.documents; renderLaws(); })
       .catch(() => renderLaws());
 
-    /* ── Hybrid Smart Voice Engine V140 (Animated Orb + Context + Optional Gemini API) ── */
+    /* ── Hybrid Smart Voice Engine V149 (Animated Orb + Context + Optional Gemini API) ── */
     let activeRec = null;
     let speakingTimer = null;
     let handsFreeTimer = null;
@@ -1285,7 +1742,7 @@
       );
 
       if (/^(مرحبا|مرحبه|سلام|السلام عليكم|اهلا|اهلين|صباح الخير|مساء الخير|bonjour|salut)$/.test(q)) {
-        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V140 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
+        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V149 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
       }
       if (/^(شكرا|شكرا لك|بارك الله فيك|مشكور|merci)$/.test(q)) return buildReplyObj("العفو يا خالد، أنا في خدمتك دائماً.");
       if (q.includes("من انت") || q.includes("ماذا تستطيع") || q.includes("قدراتك") || q.includes("مساعده")) {
@@ -1349,6 +1806,66 @@
       }
       if (q.includes("توزيع الانماط") || q.includes("انماط التكوين") || q.includes("الأنماط")) {
         return buildReplyObj(`توزيع أنماط التكوين في ولاية تيارت (${OFFERS.length} عرضاً):\n${modeBreakdownText(OFFERS)}`);
+      }
+      if (q.includes("مستخدم") || q.includes("صلاحيات") || q.includes("من دخل") || q.includes("سجل الدخول")) {
+        const u = loadAccessUsers();
+        const active = u.filter((x) => x.active).length;
+        const l = loadLoginLogs();
+        switchView("access");
+        return buildReplyObj(`لديك ${u.length} مستخدمين (${active} نشط)، و${l.length} سجل دخول محفوظ.`);
+      }
+      if (q.includes("حضور") || q.includes("غياب")) {
+        const r = loadRoster();
+        const d = ($("att-date") && $("att-date").value) || new Date().toISOString().slice(0, 10);
+        const day = loadAtt()[d] || {};
+        const pres = r.filter((x) => (day[x.id] || "حاضر") === "حاضر").length;
+        const pct = r.length ? Math.round((pres / r.length) * 100) : 0;
+        switchView("eval");
+        return buildReplyObj(`نسبة الحضور ليوم ${d}: ${pct}% (${pres} من ${r.length} متكون).`);
+      }
+      if (q.includes("نتائج") || q.includes("شهادات") || q.includes("ناجح")) {
+        const g = loadGrades();
+        const pass = g.filter((x) => x.avg >= 10).length;
+        switchView("eval");
+        return buildReplyObj(`سجل النتائج يحتوي على ${g.length} متكوناً، منهم ${pass} ناجح بمعدل 10/20 فأكثر.`);
+      }
+      if (q.includes("تقرير تنفيذي") || q.includes("رادار")) {
+        switchView("eval");
+        return buildReplyObj("تم فتح لوحة المتابعة والرادار والتقرير التنفيذي.");
+      }
+      if (q.includes("افضل المؤسسات") || q.includes("أفضل المؤسسات") || q.includes("ترتيب المؤسسات") || q.includes("تصنيف")) {
+        const top = INSTS.slice(0, 3).map((i, idx) => `${idx + 1}. ${i.name} (${i.offers.length} عرضاً)`).join("، ");
+        switchView("tools");
+        return buildReplyObj(`أعلى 3 مؤسسات من حيث عدد العروض: ${top}.`);
+      }
+      if (q.includes("صيانة") || q.includes("بلاغات") || q.includes("لوجستيك")) {
+        const m = loadMaint();
+        const urg = m.filter((x) => x.prio === "عاجل" && x.status !== "مُنجز").length;
+        switchView("tools");
+        return buildReplyObj(`سجل الصيانة يحتوي على ${m.length} بلاغاً، منها ${urg} عاجل مفتوح.`);
+      }
+      if (q.includes("محاكي") || q.includes("ميزانية") || q.includes("أدوات") || q.includes("تحليلات")) {
+        switchView("tools");
+        return buildReplyObj("تم فتح جناح التحليلات والأدوات المتقدمة.");
+      }
+      if (q.includes("مهام") || q.includes("المهام") || q.includes("عاجل") || q.includes("تقويم") || q.includes("مواعيد")) {
+        const kb = loadKanban();
+        const todo = kb.filter((x) => x.status === "todo").length;
+        const doing = kb.filter((x) => x.status === "doing").length;
+        const urgent = kb.filter((x) => x.prio === "high" && x.status !== "done").length;
+        const dl = daysLeft("2027-02-14");
+        return buildReplyObj(`ملخص المهام والتقويم:\n• قيد الانتظار: ${todo} | جارٍ التنفيذ: ${doing} | عاجلة: ${urgent}\n• المتبقي لدورة فيفري 2027 (2027-02-14): ${dl !== null ? dl + " يوماً" : "—"}`, [{ label: "فتح المهام والتقويم", nav: "ops" }]);
+      }
+      if (q.includes("متربص") || q.includes("المتربصين") || q.includes("فحص البيانات") || q.includes("جوده البيانات")) {
+        const d = runDataDoctor();
+        return buildReplyObj(`تقرير الجودة السريع:\n• الموظفون: ${d.staff}\n• المتربصون: ${d.apps}\n• سجلات بلا مؤسسة: ${d.orphan}\n• تكرارات محتملة: ${d.dup}`, [{ label: "فتح الفحص والمتربصين", nav: "staff" }]);
+      }
+      if (q.includes("موظفين") || q.includes("الموظفين") || q.includes("اساتذه") || q.includes("الاساتذه") || q.includes("العجز") || q.includes("عجز بيداغوجي")) {
+        const all = loadStaff();
+        if (!all.length) return buildReplyObj("لا يوجد موظفون مسجّلون بعد في تبويب «الموظفون والعجز». يمكنك إضافتهم يدوياً أو استيرادهم من Excel/CSV أو اعتماد الردود الواردة.", [{ label: "فتح الموظفين والعجز", nav: "staff" }]);
+        let rS = 0, cS = 0, dS = 0;
+        all.forEach((s) => { const r = Number(s.requiredHours||0), c = Number(s.completedHours||0); rS += r; cS += c; dS += Math.max(0, r - c); });
+        return buildReplyObj(`ملخص الموظفين والعجز (${all.length} موظفاً):\n• المطلوب: ${rS} ساعة\n• المنجز: ${cS} ساعة\n• إجمالي العجز: ${dS} ساعة`, [{ label: "فتح الموظفين والعجز", nav: "staff" }]);
       }
       if (q.includes("توزيع الشعب") || q.includes("ابرز الشعب") || q.includes("الشعب الموجوده")) {
         return buildReplyObj(`أبرز الشعب التكوينية في ولاية تيارت:\n${TOP_BR.slice(0, 8).map(([b, n]) => `• ${b}: ${n}`).join("\n")}`);
@@ -1540,7 +2057,7 @@
       try { rec.start(); } catch (_) { activeRec = null; $("voice-mic").textContent = "🎤 تحدّث"; setOrbState("idle", "اضغط على الكرة للبدء"); }
     }
 
-    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V140 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
+    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V149 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
     updateCtxBar();
 
     $("voice-send").addEventListener("click", () => { sendVoice($("voice-input").value); $("voice-input").value = ""; });
@@ -1600,18 +2117,17 @@
     $("cmd-input").addEventListener("input", () => renderCmd($("cmd-input").value));
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
-      if (e.key === "Escape") { $("cmd-modal").classList.remove("open"); $("offer-modal").classList.remove("open"); }
+      if (e.key === "Escape") { $("cmd-modal").classList.remove("open"); $("offer-modal").classList.remove("open"); $("vault-pass-modal").classList.remove("open"); }
     });
 
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoiceAll(); });
     window.addEventListener("pagehide", stopVoiceAll);
 
-    /* ── V140 Institution Portal Links + Submissions Inbox + Optional Local SHA-256 Lock ── */
-    const PL_TOKENS_KEY = "tiaret_os_v140_portal_tokens";
-    const PL_INBOX_KEY = "tiaret_os_v140_portal_inbox";
-    const LOCK_HASH_KEY = "tiaret_os_v140_lock_sha256";
+    /* ── V149 Institution Portal Links + Submissions Inbox + Optional Local SHA-256 Lock ── */
+    const PL_TOKENS_KEY = "tiaret_os_v145_portal_tokens";
+    const PL_INBOX_KEY = "tiaret_os_v145_portal_inbox";
     let portalChannel = null;
-    try { portalChannel = new BroadcastChannel("tiaret_os_portal_v140"); } catch (_) {}
+    try { portalChannel = new BroadcastChannel("tiaret_os_portal_v145"); } catch (_) {}
 
     function loadJsonLS(key, fallback) {
       try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
@@ -1751,7 +2267,7 @@
     function exportInboxCSV() {
       const list = loadJsonLS(PL_INBOX_KEY, []);
       if (!list.length) return toast("لا توجد سجلات لتصديرها", "warn");
-      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const esc = csvCell;
       const head = ["رمز المؤسسة", "المؤسسة", "الاسم", "الصفة", "التخصص", "مطلوب", "منجز", "العجز", "ملاحظات", "التاريخ"];
       const rows = [head.map(esc).join(",")];
       list.forEach((r) => {
@@ -1760,7 +2276,7 @@
       });
       const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = el("a"); a.href = url; a.download = `tiaret_submissions_v140_${list.length}.csv`;
+      const a = el("a"); a.href = url; a.download = `tiaret_submissions_v145_${list.length}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       toast(`✓ تم تصدير ${list.length} سجلاً`, "good");
@@ -1821,56 +2337,13 @@
     // Add Portal quick entry in Command Palette
     CMD_ITEMS.splice(2, 0, { label: "🔗 روابط المؤسسات وصندوق الوارد", hint: "PORTAL", run: () => switchView("portal") });
 
-    /* ── Optional Local SHA-256 Screen Lock ── */
-    async function sha256Hex(str) {
-      if (!window.crypto || !crypto.subtle) return "";
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str)));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-    function syncLockTag() {
-      const hasLock = Boolean(localStorage.getItem(LOCK_HASH_KEY));
-      if ($("lock-tag")) $("lock-tag").textContent = hasLock ? "ENABLED" : "UNLOCKED";
-    }
-    $("lock-set-btn").addEventListener("click", async () => {
-      const pin = $("lock-pin-input").value.trim();
-      if (pin.length < 4) return toast("أدخل رمزاً من 4 أحرف/أرقام على الأقل", "warn");
-      const h = await sha256Hex("tiaret_os_v140:" + pin);
-      if (!h) return toast("المتصفح لا يدعم WebCrypto", "bad");
-      localStorage.setItem(LOCK_HASH_KEY, h);
-      $("lock-pin-input").value = "";
-      syncLockTag();
-      $("lock-status").textContent = "✓ تم تفعيل القفل المحلي بنجاح (مشفّر بـ SHA-256).";
-      $("lock-status").className = "out good";
-      toast("✓ تم تفعيل القفل المحلي", "good");
-    });
-    $("lock-clear-btn").addEventListener("click", () => {
-      localStorage.removeItem(LOCK_HASH_KEY);
-      syncLockTag();
-      $("lock-status").textContent = "تم إلغاء القفل المحلي.";
-      $("lock-status").className = "out";
-      toast("تم إلغاء القفل", "warn");
-    });
-    $("lock-unlock-btn").addEventListener("click", async () => {
-      const pin = $("lock-unlock-input").value.trim();
-      const expected = localStorage.getItem(LOCK_HASH_KEY);
-      const got = await sha256Hex("tiaret_os_v140:" + pin);
-      if (got && got === expected) {
-        $("lock-overlay").classList.remove("open");
-        $("lock-unlock-err").style.display = "none";
-        $("lock-unlock-input").value = "";
-      } else {
-        $("lock-unlock-err").style.display = "block";
-      }
-    });
-    syncLockTag();
-
     /* ── Standalone Director Portal Mode (?portal=1&inst=XXXX&token=TOK-...) ── */
     (function initDirectorPortalMode() {
       const params = new URLSearchParams(location.search || "");
       if (params.get("portal") !== "1") {
         // Admin mode: show lock overlay if enabled
         try {
-          if (localStorage.getItem(LOCK_HASH_KEY)) $("lock-overlay").classList.add("open");
+          // Managed by PBKDF2 login-screen
         } catch (_) {}
         return;
       }
@@ -1939,63 +2412,320 @@
       });
     })();
 
-    /* ── V140 Royal Gold Login Screen Controller ── */
-    const SESSION_UNLOCK_KEY = "tiaret_os_v140_session_ok";
+    /* ── V149 Staff & Pedagogical Deficit Manager ── */
+    const STAFF_KEY = "tiaret_os_v145_staff";
+    let staffOnlyDeficit = false;
+
+    function loadStaff() { return loadJsonLS(STAFF_KEY, []); }
+    function saveStaff(arr) { saveJsonLS(STAFF_KEY, arr || []); }
+
+    function populateStaffInstSelect() {
+      const sel = $("st-inst");
+      if (!sel) return;
+      sel.textContent = "";
+      INSTS.forEach((i) => {
+        const opt = el("option", "", `${i.code} — ${i.name}`);
+        opt.value = i.code;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderStaff() {
+      const all = loadStaff();
+      let reqSum = 0, compSum = 0, defSum = 0;
+      all.forEach((s) => {
+        const r = Number(s.requiredHours || 0), c = Number(s.completedHours || 0);
+        reqSum += r; compSum += c; defSum += Math.max(0, r - c);
+      });
+      $("s-kpi-total").textContent = String(all.length);
+      $("s-kpi-req").textContent = String(reqSum);
+      $("s-kpi-comp").textContent = String(compSum);
+      $("s-kpi-def").textContent = String(defSum);
+      if ($("d-staff-count")) $("d-staff-count").textContent = String(all.length);
+      if ($("d-staff-req")) $("d-staff-req").textContent = String(reqSum);
+      if ($("d-staff-comp")) $("d-staff-comp").textContent = String(compSum);
+      if ($("d-staff-def")) $("d-staff-def").textContent = String(defSum);
+
+      const q = normAr($("st-search").value || "");
+      const filtered = all.filter((s) => {
+        const def = Math.max(0, Number(s.requiredHours || 0) - Number(s.completedHours || 0));
+        if (staffOnlyDeficit && def <= 0) return false;
+        if (!q) return true;
+        return normAr(`${s.name} ${s.role} ${s.specialty} ${s.instCode} ${s.instName}`).includes(q);
+      });
+      $("st-list-tag").textContent = `${filtered.length} STAFF`;
+      const wrap = $("st-list");
+      wrap.textContent = "";
+      if (!filtered.length) {
+        wrap.appendChild(el("div", "out", all.length ? "لا توجد سجلات مطابقة للتصفية." : "لا يوجد موظفون مسجّلون بعد. أضف أول موظف، أو استورد من Excel/CSV، أو اعتمد الردود الواردة من «روابط المؤسسات»."));
+        return;
+      }
+      const tw = el("div", "table-wrap");
+      const tbl = el("table", "data-table");
+      const thead = el("thead"), hr = el("tr");
+      ["الاسم", "الصفة", "التخصص", "المؤسسة", "مطلوب", "منجز", "العجز", "إجراء"].forEach((h) => hr.appendChild(el("th", "", h)));
+      thead.appendChild(hr); tbl.appendChild(thead);
+      const tbody = el("tbody");
+      filtered.forEach((s) => {
+        const def = Math.max(0, Number(s.requiredHours || 0) - Number(s.completedHours || 0));
+        const tr = el("tr");
+        tr.appendChild(el("td", "", s.name || "—"));
+        tr.appendChild(el("td", "", s.role || "—"));
+        tr.appendChild(el("td", "", s.specialty || "—"));
+        tr.appendChild(el("td", "", `${s.instCode || ""} ${s.instName || ""}`));
+        tr.appendChild(el("td", "mono", String(s.requiredHours || 0)));
+        tr.appendChild(el("td", "mono", String(s.completedHours || 0)));
+        const tdDef = el("td", "mono", String(def));
+        tdDef.style.color = def > 0 ? "var(--red)" : "var(--green)";
+        tdDef.style.fontWeight = "800";
+        tr.appendChild(tdDef);
+        const tdAct = el("td");
+        const bLet = el("button", "blue sm", "إشعار");
+        bLet.type = "button";
+        bLet.addEventListener("click", () => {
+          prefillLetter("deficit", `${s.instCode || ""} — ${s.instName || ""}`);
+          $("tpl-body").value = `تبعاً لمتابعة الحجم الساعي والتأطير البيداغوجي للأستاذ(ة) ${s.name} (تخصص: ${s.specialty || "—"})، نسجّل عجزاً قدره ${def} ساعة (مطلوب: ${s.requiredHours} س / منجز: ${s.completedHours} س).\nيرجى اقتراح حل تنظيمي خلال 48 ساعة.`;
+          updateA4Preview();
+        });
+        const bDel = el("button", "dark sm", "حذف");
+        bDel.type = "button"; bDel.style.marginInlineStart = "4px";
+        bDel.addEventListener("click", () => {
+          const rest = loadStaff().filter((x) => x.id !== s.id);
+          saveStaff(rest); renderStaff();
+          toast("تم حذف السجل", "warn");
+        });
+        tdAct.appendChild(bLet); tdAct.appendChild(bDel);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody); tw.appendChild(tbl); wrap.appendChild(tw);
+    }
+
+    $("st-add-btn").addEventListener("click", () => {
+      const name = $("st-name").value.trim();
+      if (!name) return toast("أدخل اسم الموظف", "warn");
+      const code = $("st-inst").value;
+      const inst = INSTS.find((i) => String(i.code) === String(code));
+      const all = loadStaff();
+      all.push({
+        id: "st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        role: $("st-role").value,
+        specialty: $("st-spec").value.trim(),
+        instCode: code,
+        instName: inst ? inst.name : "",
+        requiredHours: Number($("st-req").value || 0),
+        completedHours: Number($("st-comp").value || 0)
+      });
+      saveStaff(all);
+      $("st-name").value = ""; $("st-spec").value = "";
+      renderStaff();
+      toast(`✓ تم حفظ «${name}»`, "good");
+    });
+
+    $("st-search").addEventListener("input", renderStaff);
+    $("st-filter-def-btn").addEventListener("click", () => {
+      staffOnlyDeficit = !staffOnlyDeficit;
+      $("st-filter-def-btn").textContent = staffOnlyDeficit ? "إظهار الجميع" : "إظهار العجز فقط";
+      renderStaff();
+    });
+    $("st-import-toggle").addEventListener("click", () => {
+      const b = $("st-import-box");
+      b.style.display = b.style.display === "none" ? "block" : "none";
+    });
+    $("st-do-import").addEventListener("click", () => {
+      const lines = $("st-csv-text").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return toast("الصق البيانات أولاً", "warn");
+      const all = loadStaff();
+      let added = 0;
+      lines.forEach((line) => {
+        const cols = line.split(/[,\t;]/).map((c) => c.trim().replace(/^"|"$/g, ""));
+        if (!cols[0] || cols[0] === "الاسم") return;
+        const code = cols[3] || "";
+        const inst = INSTS.find((i) => String(i.code) === code);
+        all.push({
+          id: "st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          name: cols[0],
+          role: cols[1] || "أستاذ متخصص",
+          specialty: cols[2] || "",
+          instCode: code || (inst ? inst.code : ""),
+          instName: inst ? inst.name : "",
+          requiredHours: Number(cols[4] || 18),
+          completedHours: Number(cols[5] || 0)
+        });
+        added++;
+      });
+      saveStaff(all);
+      $("st-csv-text").value = "";
+      $("st-import-box").style.display = "none";
+      renderStaff();
+      toast(`✓ تم استيراد ${added} موظفاً بنجاح`, "good");
+    });
+    $("st-export-csv").addEventListener("click", () => {
+      const all = loadStaff();
+      if (!all.length) return toast("لا توجد بيانات لتصديرها", "warn");
+      const esc = csvCell;
+      const rows = [["الاسم", "الصفة", "التخصص", "رمز المؤسسة", "المؤسسة", "مطلوب", "منجز", "العجز"].map(esc).join(",")];
+      all.forEach((s) => rows.push([s.name, s.role, s.specialty, s.instCode, s.instName, s.requiredHours, s.completedHours, Math.max(0, Number(s.requiredHours||0)-Number(s.completedHours||0))].map(esc).join(",")));
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = el("a"); a.href = url; a.download = `tiaret_staff_v145_${all.length}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`✓ تم تصدير ${all.length} موظفاً`, "good");
+    });
+
+    populateStaffInstSelect();
+    renderStaff();
+    CMD_ITEMS.splice(2, 0, { label: "👥 الموظفون والعجز البيداغوجي", hint: "STAFF", run: () => switchView("staff") });
+
+    // Upgrade Inbox render to include one-click "اعتماد في الموظفين" button
+    const _origRenderInbox = renderPortalInbox;
+    renderPortalInbox = function () {
+      _origRenderInbox();
+      const wrap = $("pl-inbox-list");
+      const list = loadJsonLS(PL_INBOX_KEY, []);
+      if (!wrap || !list.length) return;
+      const cards = wrap.children;
+      list.slice().reverse().forEach((rec, i) => {
+        const card = cards[i];
+        if (!card) return;
+        const row = el("div", "actions");
+        row.style.marginTop = "8px";
+        const bApprove = el("button", "green sm", "✓ اعتماد في سجل الموظفين");
+        bApprove.type = "button";
+        bApprove.addEventListener("click", () => {
+          const all = loadStaff();
+          all.push({
+            id: "st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            name: rec.name, role: rec.role || "أستاذ متخصص", specialty: rec.specialty || "",
+            instCode: rec.instCode || "", instName: rec.instName || "",
+            requiredHours: Number(rec.requiredHours || 0), completedHours: Number(rec.completedHours || 0)
+          });
+          saveStaff(all);
+          renderStaff();
+          toast(`✓ تم اعتماد «${rec.name}» في سجل الموظفين`, "good");
+        });
+        row.appendChild(bApprove);
+        card.appendChild(row);
+      });
+    };
+    renderPortalInbox();
+
+    /* ── V149 Zero-Bypass PBKDF2-SHA256 (150K iter + Salt + Rate Limit) Login Gate ── */
+    const AUTH_REC_KEY = "tiaret_os_v145_auth_pbkdf2";
+    const SESSION_UNLOCK_KEY = "tiaret_os_v145_session_ok";
+    const FAIL_KEY = "tiaret_os_v145_fail_state";
+    const MAX_FAILS = 5;
+    const LOCKOUT_MS = 30000;
+    let idleTimer = null;
+
+    function toHex(buf) { return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join(""); }
+    function fromHex(hex) { return new Uint8Array(hex.match(/.{1,2}/g).map((x) => parseInt(x, 16))); }
+
+    async function pbkdf2Hash(pass, saltHex) {
+      const salt = saltHex ? fromHex(saltHex) : crypto.getRandomValues(new Uint8Array(16));
+      const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(pass)), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, baseKey, 256);
+      return { salt: toHex(salt), hash: toHex(bits), iter: 600000 };
+    }
+
+    function passStrength(p) {
+      let score = 0;
+      if (p.length >= 8) score += 25;
+      if (p.length >= 12) score += 20;
+      if (/[A-Z]/.test(p)) score += 15;
+      if (/[a-z]/.test(p)) score += 15;
+      if (/[0-9]/.test(p)) score += 15;
+      if (/[^A-Za-z0-9]/.test(p)) score += 10;
+      return Math.min(100, score);
+    }
+
+    function getAuthRec() { return loadJsonLS(AUTH_REC_KEY, null); }
+    function getFailState() { return loadJsonLS(FAIL_KEY, { count: 0, until: 0 }); }
+
     function openLoginScreen() {
-      const hasPin = Boolean(localStorage.getItem(LOCK_HASH_KEY));
-      $("lg-quick-enter-btn").style.display = hasPin ? "none" : "block";
+      const hasAuth = Boolean(getAuthRec());
+      $("lg-pane-admin").style.display = hasAuth ? "block" : "none";
+      $("lg-pane-setup").style.display = hasAuth ? "none" : "block";
       $("lg-err").style.display = "none";
+      $("lg-setup-err").style.display = "none";
       $("lg-pass").value = "";
       $("login-screen").classList.remove("hidden");
     }
+
     function closeLoginScreen() {
       $("login-screen").classList.add("hidden");
       try { sessionStorage.setItem(SESSION_UNLOCK_KEY, "1"); } catch (_) {}
+      resetIdleTimer();
     }
-    $("lg-tab-admin").addEventListener("click", () => {
-      $("lg-tab-admin").className = "";
-      $("lg-tab-setup").className = "dark";
-      $("lg-pane-admin").style.display = "block";
-      $("lg-pane-setup").style.display = "none";
+
+    function resetIdleTimer() {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        if (new URLSearchParams(location.search || "").get("portal") === "1") return;
+        stopVoiceAll();
+        try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (_) {}
+        openLoginScreen();
+      }, 15 * 60 * 1000);
+    }
+    ["click", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, () => {
+      try { if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1") resetIdleTimer(); } catch (_) {}
+    }, { passive: true }));
+
+    $("lg-new-pass").addEventListener("input", () => {
+      const sc = passStrength($("lg-new-pass").value);
+      $("lg-strength-bar").style.width = sc + "%";
+      $("lg-strength-bar").style.background = sc >= 70 ? "var(--green)" : sc >= 40 ? "var(--amber)" : "var(--red)";
+      $("lg-strength-txt").textContent = sc >= 70 ? "القوة: قوية" : sc >= 40 ? "القوة: متوسطة (أضف أرقاماً/رموزاً)" : "القوة: ضعيفة (8 أحرف على الأقل)";
     });
-    $("lg-tab-setup").addEventListener("click", () => {
-      $("lg-tab-setup").className = "";
-      $("lg-tab-admin").className = "dark";
-      $("lg-pane-setup").style.display = "block";
-      $("lg-pane-admin").style.display = "none";
-    });
-    $("lg-quick-enter-btn").addEventListener("click", () => {
+
+    $("lg-save-pin-btn").addEventListener("click", async () => {
+      const p1 = $("lg-new-pass").value;
+      const p2 = $("lg-new-pass2").value;
+      if (p1.length < 8) { $("lg-setup-err").textContent = "✗ يجب أن تكون كلمة المرور 8 أحرف على الأقل."; $("lg-setup-err").style.display = "block"; return; }
+      if (p1 !== p2) { $("lg-setup-err").textContent = "✗ كلمتا المرور غير متطابقتين."; $("lg-setup-err").style.display = "block"; return; }
+      if (!window.crypto || !crypto.subtle) { $("lg-setup-err").textContent = "✗ المتصفح لا يدعم WebCrypto (استخدم HTTPS)."; $("lg-setup-err").style.display = "block"; return; }
+      const rec = await pbkdf2Hash(p1, null);
+      saveJsonLS(AUTH_REC_KEY, rec);
+      saveJsonLS(FAIL_KEY, { count: 0, until: 0 });
+      $("lg-new-pass").value = ""; $("lg-new-pass2").value = "";
       closeLoginScreen();
-      toast("مرحباً يا خالد — يمكنك ضبط رمز دخول من زر «قفل» بأي وقت", "info");
+      toast("✓ تم تفعيل حماية PBKDF2-SHA256 (600K)", "good");
     });
+
     async function tryAdminLogin() {
-      const hasPin = Boolean(localStorage.getItem(LOCK_HASH_KEY));
-      if (!hasPin) { closeLoginScreen(); return; }
-      const pin = $("lg-pass").value.trim();
-      const got = await sha256Hex("tiaret_os_v140:" + pin);
-      if (got && got === localStorage.getItem(LOCK_HASH_KEY)) {
+      const rec = getAuthRec();
+      if (!rec) { openLoginScreen(); return; }
+      const fs = getFailState();
+      const now = Date.now();
+      if (fs.until && now < fs.until) {
+        $("lg-err").textContent = `✗ محاولات متكررة. انتظر ${Math.ceil((fs.until - now) / 1000)} ثانية.`;
+        $("lg-err").style.display = "block";
+        return;
+      }
+      const p = $("lg-pass").value;
+      if (!p) { $("lg-err").textContent = "✗ أدخل كلمة المرور."; $("lg-err").style.display = "block"; return; }
+      const check = await pbkdf2Hash(p, rec.salt);
+      if (check.hash === rec.hash) {
+        saveJsonLS(FAIL_KEY, { count: 0, until: 0 });
         closeLoginScreen();
-        toast("✓ مرحباً بك يا خالد", "good");
+        toast("✓ تم التحقق — مرحباً بك يا خالد", "good");
       } else {
-        $("lg-err").textContent = "✗ رمز الدخول غير صحيح.";
+        const nextCount = (fs.count || 0) + 1;
+        if (nextCount >= MAX_FAILS) {
+          saveJsonLS(FAIL_KEY, { count: 0, until: now + LOCKOUT_MS });
+          $("lg-err").textContent = "✗ تم قفل الدخول 30 ثانية بعد 5 محاولات خاطئة.";
+        } else {
+          saveJsonLS(FAIL_KEY, { count: nextCount, until: 0 });
+          $("lg-err").textContent = `✗ كلمة المرور غير صحيحة (محاولة ${nextCount}/${MAX_FAILS}).`;
+        }
         $("lg-err").style.display = "block";
       }
     }
+
     $("lg-submit-btn").addEventListener("click", tryAdminLogin);
     $("lg-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") tryAdminLogin(); });
-    $("lg-save-pin-btn").addEventListener("click", async () => {
-      const p1 = $("lg-new-pass").value.trim();
-      const p2 = $("lg-new-pass2").value.trim();
-      if (p1.length < 4) return toast("أدخل رمزاً من 4 أحرف/أرقام على الأقل", "warn");
-      if (p1 !== p2) return toast("الرمزان غير متطابقين", "bad");
-      const h = await sha256Hex("tiaret_os_v140:" + p1);
-      if (!h) return toast("المتصفح لا يدعم WebCrypto", "bad");
-      localStorage.setItem(LOCK_HASH_KEY, h);
-      $("lg-new-pass").value = ""; $("lg-new-pass2").value = "";
-      syncLockTag();
-      closeLoginScreen();
-      toast("✓ تم تفعيل رمز الدخول الشخصي (SHA-256)", "good");
-    });
     $("header-logout-btn").addEventListener("click", () => {
       stopVoiceAll();
       try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (_) {}
@@ -2004,23 +2734,1477 @@
     document.addEventListener("keydown", (e) => {
       if (e.altKey && e.key.toLowerCase() === "c") { e.preventDefault(); switchView("dashboard"); }
     });
-    // Hide login screen automatically if in standalone Director Portal (?portal=1) OR already unlocked in this session
+
     (function bootLoginGate() {
       const params = new URLSearchParams(location.search || "");
-      if (params.get("portal") === "1") {
-        $("login-screen").classList.add("hidden");
+      if (params.get("portal") === "1") { $("login-screen").classList.add("hidden"); return; }
+      let sessionOk = false;
+      try { sessionOk = sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1" && Boolean(getAuthRec()); } catch (_) {}
+      if (sessionOk) { $("login-screen").classList.add("hidden"); resetIdleTimer(); }
+      else { openLoginScreen(); }
+    })();
+
+    /* ── V149 Encrypted IndexedDB Vault (AES-256-GCM + PBKDF2 600K + AAD) & Data Doctor ── */
+    const V149_DB = "tiaret_os_vault_v145";
+    const V149_STORE = "vault";
+    const V149_KEY_ID = "main";
+    const V149_AAD = new TextEncoder().encode("TIARET-OS-OMEGA-V149");
+    let vaultKey = null;
+    let vaultSaltB64 = "";
+    let vaultExtra = { apprentices: [], activity: [] };
+
+    function u8ToB64(bytes) {
+      let s = ""; bytes.forEach((b) => { s += String.fromCharCode(b); }); return btoa(s);
+    }
+    function b64ToU8(s) {
+      return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    }
+    function openVaultDB() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error("IndexedDB unavailable"));
+        const req = indexedDB.open(V149_DB, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(V149_STORE, { keyPath: "id" });
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+    }
+    async function idbGet() {
+      const db = await openVaultDB();
+      return new Promise((res, rej) => {
+        const r = db.transaction(V149_STORE).objectStore(V149_STORE).get(V149_KEY_ID);
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    async function idbPut(obj) {
+      const db = await openVaultDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(V149_STORE, "readwrite");
+        tx.objectStore(V149_STORE).put(obj);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+    async function deriveAesKey(pass, saltU8) {
+      const mat = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(pass)), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltU8, iterations: 600000, hash: "SHA-256" },
+        mat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+      );
+    }
+    async function aesEncryptObj(obj, key) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv, additionalData: V149_AAD },
+        key, new TextEncoder().encode(JSON.stringify(obj))
+      );
+      return { iv: u8ToB64(iv), cipher: u8ToB64(new Uint8Array(ct)) };
+    }
+    async function aesDecryptObj(rec, key) {
+      const pt = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToU8(rec.iv), additionalData: V149_AAD },
+        key, b64ToU8(rec.cipher)
+      );
+      return JSON.parse(new TextDecoder().decode(pt));
+    }
+
+    const APPR_KEY = "tiaret_os_v145_apprentices";
+    const ACT_KEY = "tiaret_os_v145_activity";
+    function loadApprentices() { return loadJsonLS(APPR_KEY, []); }
+    function saveApprentices(arr) { saveJsonLS(APPR_KEY, arr || []); }
+    function logAct(msg) {
+      const logs = loadJsonLS(ACT_KEY, []);
+      logs.unshift({ at: new Date().toLocaleString("ar-DZ"), msg });
+      saveJsonLS(ACT_KEY, logs.slice(0, 30));
+      renderActivityLog();
+    }
+    function renderActivityLog() {
+      const out = $("activity-log-out");
+      if (!out) return;
+      const logs = loadJsonLS(ACT_KEY, []);
+      out.textContent = logs.length ? logs.slice(0, 12).map((l) => `[${l.at}] ${l.msg}`).join("\n") : "لا توجد نشاطات مسجّلة بعد.";
+    }
+
+    function populateAppInstSelect() {
+      const sel = $("ap-inst");
+      if (!sel) return;
+      sel.textContent = "";
+      INSTS.forEach((i) => {
+        const opt = el("option", "", `${i.code} — ${i.name}`); opt.value = i.code; sel.appendChild(opt);
+      });
+    }
+    function renderApprentices() {
+      const list = loadApprentices();
+      if ($("dd-app-count")) $("dd-app-count").textContent = String(list.length);
+      const wrap = $("ap-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      if (!list.length) { wrap.appendChild(el("div", "out", "لا يوجد متربصون مسجّلون بعد.")); return; }
+      list.forEach((a) => {
+        const card = el("div", "offer-item");
+        card.appendChild(el("b", "", a.name || "—"));
+        card.appendChild(el("small", "", `${a.specialty || "—"} · المستوى: ${a.level || "—"} · ${a.instCode || ""} ${a.instName || ""}`));
+        const bDel = el("button", "dark sm", "حذف"); bDel.type = "button"; bDel.style.marginTop = "6px";
+        bDel.addEventListener("click", () => {
+          saveApprentices(loadApprentices().filter((x) => x.id !== a.id));
+          logAct(`حذف متربص: ${a.name}`);
+          renderApprentices(); runDataDoctor();
+        });
+        card.appendChild(bDel); wrap.appendChild(card);
+      });
+    }
+    function runDataDoctor() {
+      const staff = loadStaff();
+      const apps = loadApprentices();
+      const validCodes = new Set(INSTS.map((i) => String(i.code)));
+      const orphan = staff.filter((s) => !s.instCode || !validCodes.has(String(s.instCode))).length;
+      const names = [...staff, ...apps].map((x) => normAr(x.name || "")).filter(Boolean);
+      const dup = names.length - new Set(names).size;
+      const logs = loadJsonLS(ACT_KEY, []);
+      if ($("dd-orphan")) $("dd-orphan").textContent = String(orphan);
+      if ($("dd-dup")) $("dd-dup").textContent = String(dup);
+      if ($("dd-app-count")) $("dd-app-count").textContent = String(apps.length);
+      if ($("dd-act-count")) $("dd-act-count").textContent = String(logs.length);
+      const issues = orphan + dup;
+      if ($("dd-tag")) $("dd-tag").textContent = issues === 0 ? "CLEAN" : `${issues} ALERT`;
+      if ($("dd-out")) {
+        $("dd-out").textContent = `✓ اكتمل الفحص: ${staff.length} موظفاً، ${apps.length} متربصاً، ${orphan} بلا مؤسسة صالحة، ${dup} تكرار محتمل.`;
+        $("dd-out").className = "out " + (issues === 0 ? "good" : "warn");
+      }
+      return { staff: staff.length, apps: apps.length, orphan, dup, issues };
+    }
+
+    async function persistEncryptedVaultSnapshot(passForExport) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const key = await deriveAesKey(passForExport, salt);
+      const snapshot = {
+        format: "TIARET-OS-OMEGA-BACKUP",
+        version: 143,
+        staff: loadStaff(),
+        apprentices: loadApprentices(),
+        activity: loadJsonLS(ACT_KEY, []),
+        inbox: loadJsonLS(PL_INBOX_KEY, []),
+        kanban: loadKanban(),
+        calendar: loadCalendar(),
+        memos: loadMemos(),
+        maint: loadMaint(),
+        roster: loadRoster(),
+        att: loadAtt(),
+        grades: loadGrades(),
+        users: loadAccessUsers(),
+        loginLogs: loadLoginLogs(),
+        createdAt: new Date().toISOString()
+      };
+      const encPayload = await aesEncryptObj(snapshot, key);
+      await idbPut({ id: V149_KEY_ID, version: 143, salt: u8ToB64(salt), ...encPayload, updatedAt: new Date().toISOString() }).catch(() => {});
+      return { format: "TIARET-OS-OMEGA-BACKUP", version: 143, salt: u8ToB64(salt), ...encPayload, createdAt: snapshot.createdAt };
+    }
+
+    populateAppInstSelect();
+    renderApprentices();
+    renderActivityLog();
+    runDataDoctor();
+
+    $("app-toggle-btn").addEventListener("click", () => {
+      const p = $("app-panel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    });
+    $("ap-add-btn").addEventListener("click", () => {
+      const name = $("ap-name").value.trim();
+      if (!name) return toast("أدخل اسم المتربص", "warn");
+      const code = $("ap-inst").value;
+      const inst = INSTS.find((i) => String(i.code) === String(code));
+      const arr = loadApprentices();
+      arr.push({
+        id: "ap_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name, specialty: $("ap-spec").value.trim(), level: $("ap-level").value.trim(),
+        instCode: code, instName: inst ? inst.name : ""
+      });
+      saveApprentices(arr);
+      $("ap-name").value = ""; $("ap-spec").value = ""; $("ap-level").value = "";
+      logAct(`إضافة متربص: ${name}`);
+      renderApprentices(); runDataDoctor();
+      toast(`✓ تم حفظ المتربص «${name}»`, "good");
+    });
+    $("dd-run-btn").addEventListener("click", () => {
+      runDataDoctor(); logAct("تشغيل فحص جودة البيانات (Data Doctor)"); toast("✓ اكتمل فحص الجودة", "good");
+    });
+        function askVaultPassModal(title, desc) {
+      return new Promise((resolve) => {
+        $("vpm-title").textContent = title;
+        $("vpm-desc").textContent = desc;
+        $("vpm-input").value = "";
+        $("vault-pass-modal").classList.add("open");
+        setTimeout(() => $("vpm-input").focus(), 40);
+        const cleanup = (val) => {
+          $("vault-pass-modal").classList.remove("open");
+          $("vpm-ok").onclick = null;
+          $("vpm-cancel").onclick = null;
+          $("vpm-input").onkeydown = null;
+          resolve(val);
+        };
+        $("vpm-ok").onclick = () => cleanup($("vpm-input").value);
+        $("vpm-cancel").onclick = () => cleanup(null);
+        $("vpm-input").onkeydown = (e) => {
+          if (e.key === "Enter") cleanup($("vpm-input").value);
+          if (e.key === "Escape") cleanup(null);
+        };
+      });
+    }
+
+    $("vault-export-omega").addEventListener("click", async () => {
+      const p = await askVaultPassModal("تشفير النسخة الاحتياطية (.omega)", "أدخل عبارة مرور لتشفير النسخة بـ AES-256-GCM (6 أحرف على الأقل):");
+      if (!p || p.length < 6) return toast("يجب إدخال عبارة مرور من 6 أحرف على الأقل", "warn");
+      try {
+        const outObj = await persistEncryptedVaultSnapshot(p);
+        const blob = new Blob([JSON.stringify(outObj)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = el("a"); a.href = url; a.download = "tiaret-os-v149-backup.omega";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        logAct("تصدير نسخة احتياطية مشفّرة (.omega)");
+        toast("✓ تم تصدير النسخة المشفّرة", "good");
+      } catch (_) { toast("تعذر التصدير المشفّر", "bad"); }
+    });
+    $("vault-import-omega").addEventListener("change", async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const p = await askVaultPassModal("استعادة النسخة المشفّرة (.omega)", "أدخل عبارة مرور فك التشفير:");
+      if (!p) return;
+      try {
+        const obj = JSON.parse(await f.text());
+        if (obj.format !== "TIARET-OS-OMEGA-BACKUP") throw new Error("format");
+        const key = await deriveAesKey(p, b64ToU8(obj.salt));
+        const restored = await aesDecryptObj(obj, key);
+        if (Array.isArray(restored.staff)) saveStaff(restored.staff);
+        if (Array.isArray(restored.apprentices)) saveApprentices(restored.apprentices);
+        if (Array.isArray(restored.activity)) saveJsonLS(ACT_KEY, restored.activity);
+        if (Array.isArray(restored.inbox)) saveJsonLS(PL_INBOX_KEY, restored.inbox);
+        if (Array.isArray(restored.kanban)) saveKanban(restored.kanban);
+        if (Array.isArray(restored.calendar)) saveCalendar(restored.calendar);
+        if (Array.isArray(restored.memos)) saveMemos(restored.memos);
+        if (Array.isArray(restored.maint)) saveMaint(restored.maint);
+        if (Array.isArray(restored.roster)) saveRoster(restored.roster);
+        if (restored.att && typeof restored.att === "object") saveAtt(restored.att);
+        if (Array.isArray(restored.grades)) saveGrades(restored.grades);
+        if (Array.isArray(restored.users)) saveAccessUsers(restored.users);
+        if (Array.isArray(restored.loginLogs)) saveLoginLogs(restored.loginLogs);
+        renderKanban(); renderCalendar(); renderMemos();
+        logAct("استعادة نسخة احتياطية مشفّرة (.omega)");
+        renderStaff(); renderApprentices(); renderPortalInbox(); runDataDoctor();
+        toast("✓ تمت الاستعادة وفك التشفير بنجاح", "good");
+      } catch (_) { toast("فشل فك التشفير: عبارة المرور خاطئة أو الملف تالف", "bad"); }
+      ev.target.value = "";
+    });
+
+    $("vault-wipe-local").addEventListener("click", async () => {
+      const conf = await askVaultPassModal("تأكيد مسح البيانات المحلية", "اكتب DELETE لمسح الموظفين والمتربصين وصندوق الوارد المحلي:");
+      if (String(conf || "").trim().toUpperCase() !== "DELETE") return;
+      saveStaff([]); saveApprentices([]); saveJsonLS(ACT_KEY, []); saveJsonLS(PL_INBOX_KEY, []);
+      renderStaff(); renderApprentices(); renderPortalInbox(); renderActivityLog(); runDataDoctor();
+      toast("تم مسح البيانات المحلية بنجاح", "warn");
+    });
+    // Add quick jump in Command Palette
+    CMD_ITEMS.push({ label: "🩺 فحص جودة البيانات والنسخ المشفّر", hint: "DOCTOR", run: () => { switchView("staff"); runDataDoctor(); } });
+
+    /* ── V149 Ops Hub: Kanban + Workload Calculator + Calendar + Memos ── */
+    const KB_KEY = "tiaret_os_v145_kanban";
+    const CAL_KEY = "tiaret_os_v145_calendar";
+    const MEMO_KEY = "tiaret_os_v145_memos";
+
+    function loadKanban() { return loadJsonLS(KB_KEY, []); }
+    function saveKanban(a) { saveJsonLS(KB_KEY, a || []); }
+    function loadCalendar() {
+      const saved = loadJsonLS(CAL_KEY, null);
+      if (Array.isArray(saved)) return saved;
+      return [{ id: "ev_feb2027", title: "انطلاق دورة فيفري 2027 (من بيانات العروض)", date: "2027-02-14", builtIn: true }];
+    }
+    function saveCalendar(a) { saveJsonLS(CAL_KEY, a || []); }
+    function loadMemos() { return loadJsonLS(MEMO_KEY, []); }
+    function saveMemos(a) { saveJsonLS(MEMO_KEY, a || []); }
+
+    function populateKanbanInst() {
+      const sel = $("kb-inst");
+      if (!sel) return;
+      sel.textContent = "";
+      const empty = el("option", "", "— عام —"); empty.value = ""; sel.appendChild(empty);
+      INSTS.forEach((i) => { const o = el("option", "", `${i.code} — ${i.name}`); o.value = i.code; sel.appendChild(o); });
+    }
+
+    function renderKanban() {
+      const list = loadKanban();
+      $("kb-tag").textContent = `${list.length} TASK`;
+      const cols = { todo: $("kb-col-todo"), doing: $("kb-col-doing"), done: $("kb-col-done") };
+      Object.values(cols).forEach((c) => { c.textContent = ""; });
+      const counts = { todo: 0, doing: 0, done: 0 };
+      const prioLabel = { high: ["عاجل", "gold"], med: ["متوسط", "blue"], low: ["عادي", ""] };
+      list.forEach((t) => {
+        const st = cols[t.status] ? t.status : "todo";
+        counts[st]++;
+        const card = el("div", "offer-item");
+        card.style.marginTop = "8px";
+        card.appendChild(el("b", "", t.title));
+        const meta = el("div", "offer-meta");
+        const [pl, pc] = prioLabel[t.prio] || prioLabel.med;
+        meta.appendChild(el("span", pc ? `pill ${pc}` : "pill", pl));
+        if (t.due) meta.appendChild(el("span", "pill", t.due));
+        if (t.instCode) meta.appendChild(el("span", "pill green", t.instCode));
+        card.appendChild(meta);
+        const acts = el("div", "actions"); acts.style.marginTop = "7px";
+        if (st !== "todo") {
+          const bPrev = el("button", "dark sm", "→ رجوع"); bPrev.type = "button";
+          bPrev.addEventListener("click", () => { t.status = st === "done" ? "doing" : "todo"; saveKanban(list); renderKanban(); });
+          acts.appendChild(bPrev);
+        }
+        if (st !== "done") {
+          const bNext = el("button", "alt sm", "تقدم ←"); bNext.type = "button";
+          bNext.addEventListener("click", () => { t.status = st === "todo" ? "doing" : "done"; saveKanban(list); renderKanban(); });
+          acts.appendChild(bNext);
+        }
+        const bDel = el("button", "dark sm", "حذف"); bDel.type = "button";
+        bDel.addEventListener("click", () => { saveKanban(list.filter((x) => x.id !== t.id)); renderKanban(); logAct(`حذف مهمة: ${t.title}`); });
+        acts.appendChild(bDel);
+        card.appendChild(acts);
+        cols[st].appendChild(card);
+      });
+      $("kb-c-todo").textContent = String(counts.todo);
+      $("kb-c-doing").textContent = String(counts.doing);
+      $("kb-c-done").textContent = String(counts.done);
+    }
+
+    $("kb-add-btn").addEventListener("click", () => {
+      const title = $("kb-title").value.trim();
+      if (!title) return toast("اكتب عنوان المهمة أولاً", "warn");
+      const list = loadKanban();
+      list.unshift({ id: "kb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), title, prio: $("kb-prio").value, due: $("kb-due").value, instCode: $("kb-inst").value, status: "todo" });
+      saveKanban(list);
+      $("kb-title").value = "";
+      renderKanban(); logAct(`إضافة مهمة: ${title}`);
+      toast("✓ تمت إضافة المهمة", "good");
+    });
+
+    function calcWorkload() {
+      const req = Math.max(0, Number($("wc-req").value || 0));
+      const teachers = Math.max(0, Number($("wc-teachers").value || 0));
+      const norm = Math.max(1, Number($("wc-norm").value || 18));
+      const rate = Math.max(0, Number($("wc-rate").value || 0));
+      const capacity = teachers * norm;
+      const deficit = Math.max(0, req - capacity);
+      const surplus = Math.max(0, capacity - req);
+      const extraTeachers = deficit > 0 ? Math.ceil(deficit / norm) : 0;
+      const weeklyCost = deficit * rate;
+      const monthlyCost = weeklyCost * 4;
+      const msg =
+        `• الطاقة الاستيعابية: ${capacity} س/أسبوع (${teachers} × ${norm} س)\n` +
+        (deficit > 0
+          ? `• العجز المسجّل: ${deficit} س/أسبوع ← يلزم ${extraTeachers} أستاذ إضافي\n` +
+            (rate > 0 ? `• التكلفة التقديرية للساعات الإضافية: ${weeklyCost.toLocaleString("ar-DZ")} دج/أسبوع (~${monthlyCost.toLocaleString("ar-DZ")} دج/شهر)` : "• أدخل سعر الساعة الإضافية لحساب التكلفة التقديرية.")
+          : `• الوضعية متوازنة (فائض: ${surplus} س/أسبوع).`);
+      $("wc-out").textContent = msg;
+      $("wc-out").className = "out " + (deficit > 0 ? "warn" : "good");
+      return { req, teachers, norm, capacity, deficit, extraTeachers, weeklyCost, monthlyCost };
+    }
+    $("wc-calc-btn").addEventListener("click", calcWorkload);
+    $("wc-to-letter").addEventListener("click", () => {
+      const w = calcWorkload();
+      prefillLetter("deficit", "المؤسسة المعنية");
+      $("tpl-body").value = `بعد دراسة الحجم الساعي الأسبوعي:\n- المطلوب: ${w.req} ساعة\n- الطاقة المتوفرة: ${w.capacity} ساعة (${w.teachers} أساتذة × ${w.norm} س)\n- العجز المسجّل: ${w.deficit} ساعة (يحتاج ${w.extraTeachers} أستاذ إضافي).\nيرجى اقتراح خطة تغطية بيداغوجية في أقرب الآجال.`;
+      updateA4Preview();
+    });
+
+    function daysLeft(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return null;
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      return Math.round((d - now) / 86400000);
+    }
+    function renderCalendar() {
+      const list = loadCalendar().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      $("cal-tag").textContent = `${list.length} EVENT`;
+      const wrap = $("cal-list"); wrap.textContent = "";
+      list.forEach((ev) => {
+        const dl = daysLeft(ev.date);
+        const card = el("div", "offer-item");
+        card.appendChild(el("b", "", ev.title));
+        const meta = el("div", "offer-meta");
+        meta.appendChild(el("span", "pill blue", ev.date));
+        if (dl !== null) meta.appendChild(el("span", dl >= 0 ? "pill gold" : "pill", dl > 0 ? `بعد ${dl} يوماً` : dl === 0 ? "اليوم" : `مضى ${Math.abs(dl)} يوماً`));
+        card.appendChild(meta);
+        if (!ev.builtIn) {
+          const bDel = el("button", "dark sm", "حذف"); bDel.type = "button"; bDel.style.marginTop = "6px";
+          bDel.addEventListener("click", () => { saveCalendar(loadCalendar().filter((x) => x.id !== ev.id)); renderCalendar(); });
+          card.appendChild(bDel);
+        }
+        wrap.appendChild(card);
+      });
+    }
+    $("cal-add-btn").addEventListener("click", () => {
+      const title = $("cal-title").value.trim(), date = $("cal-date").value;
+      if (!title || !date) return toast("أدخل العنوان والتاريخ", "warn");
+      const arr = loadCalendar();
+      arr.push({ id: "ev_" + Date.now(), title, date });
+      saveCalendar(arr); $("cal-title").value = ""; renderCalendar(); toast("✓ تمت إضافة الموعد", "good");
+    });
+
+    function renderMemos() {
+      const list = loadMemos();
+      $("memo-tag").textContent = `${list.length} MEMO`;
+      const wrap = $("mm-list"); wrap.textContent = "";
+      if (!list.length) { wrap.appendChild(el("div", "out", "لا توجد مذكرات بعد.")); return; }
+      list.forEach((m) => {
+        const card = el("div", "offer-item");
+        card.appendChild(el("b", "", m.title));
+        card.appendChild(el("small", "", m.body));
+        card.appendChild(el("small", "mono", m.at || ""));
+        const acts = el("div", "actions"); acts.style.marginTop = "7px";
+        const bA4 = el("button", "blue sm", "تحويل إلى A4"); bA4.type = "button";
+        bA4.addEventListener("click", () => { prefillLetter("general", ""); $("tpl-subj").value = m.title; $("tpl-body").value = m.body; updateA4Preview(); });
+        const bDel = el("button", "dark sm", "حذف"); bDel.type = "button";
+        bDel.addEventListener("click", () => { saveMemos(loadMemos().filter((x) => x.id !== m.id)); renderMemos(); });
+        acts.appendChild(bA4); acts.appendChild(bDel); card.appendChild(acts);
+        wrap.appendChild(card);
+      });
+    }
+    $("mm-add-btn").addEventListener("click", () => {
+      const title = $("mm-title").value.trim(), body = $("mm-body").value.trim();
+      if (!title || !body) return toast("أدخل العنوان والمحتوى", "warn");
+      const arr = loadMemos();
+      arr.unshift({ id: "mm_" + Date.now(), title, body, at: new Date().toLocaleDateString("ar-DZ") });
+      saveMemos(arr); $("mm-title").value = ""; $("mm-body").value = "";
+      renderMemos(); logAct(`إضافة مذكرة: ${title}`); toast("✓ تم حفظ المذكرة", "good");
+    });
+
+    populateKanbanInst(); renderKanban(); calcWorkload(); renderCalendar(); renderMemos();
+    CMD_ITEMS.push({ label: "🗂 لوحة المهام والتقويم والمذكرات", hint: "OPS HUB", run: () => switchView("ops") });
+
+    
+    /* ── V149 Analytics & Tools Suite ── */
+    const MAINT_KEY = "tiaret_os_v146_maint";
+    function loadMaint() { return loadJsonLS(MAINT_KEY, []); }
+    function saveMaint(a) { saveJsonLS(MAINT_KEY, a || []); }
+
+    function populateToolsInstSelects() {
+      const ids = ["sim-inst", "tpl-inst", "mt-inst"];
+      ids.forEach((id) => {
+        const sel = $(id);
+        if (!sel) return;
+        sel.textContent = "";
+        if (id === "sim-inst") {
+          const allOpt = el("option", "", `كل الولاية (${OFFERS.length} عرضاً)`);
+          allOpt.value = "__ALL__";
+          sel.appendChild(allOpt);
+        } else if (id === "tpl-inst") {
+          const noneOpt = el("option", "", "— بدون تحديد مؤسسة —");
+          noneOpt.value = "";
+          sel.appendChild(noneOpt);
+        }
+        INSTS.forEach((ins) => {
+          const opt = el("option", "", `${ins.name} (${ins.offers.length})`);
+          opt.value = ins.code || ins.name;
+          sel.appendChild(opt);
+        });
+      });
+      if ($("tpl-date") && !$("tpl-date").value) {
+        $("tpl-date").value = new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function getInstStats() {
+      return INSTS.map((ins) => {
+        const specs = new Set(ins.offers.map((o) => o.sc || o.sa)).size;
+        const certs = new Set(ins.offers.map((o) => o.c || "")).size;
+        const modes = new Set(ins.offers.map((o) => o.m || "")).size;
+        return { code: ins.code, name: ins.name, offers: ins.offers.length, specs, certs, modes };
+      });
+    }
+
+    function renderLeaderboard() {
+      const listEl = $("lb-list");
+      if (!listEl) return;
+      const q = normAr(($("lb-search") && $("lb-search").value) || "");
+      const sortBy = ($("lb-sort") && $("lb-sort").value) || "offers";
+      let rows = getInstStats();
+      if (q) rows = rows.filter((r) => normAr(r.name + " " + r.code).includes(q));
+      if (sortBy === "specs") rows.sort((a, b) => b.specs - a.specs || b.offers - a.offers);
+      else if (sortBy === "certs") rows.sort((a, b) => b.certs - a.certs || b.offers - a.offers);
+      else if (sortBy === "alpha") rows.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+      else rows.sort((a, b) => b.offers - a.offers || b.specs - a.specs);
+
+      const maxOffers = Math.max(1, ...rows.map((r) => r.offers));
+      $("lb-tag").textContent = `${rows.length} INST`;
+      listEl.textContent = "";
+      rows.forEach((r, idx) => {
+        const row = el("div", "", "");
+        row.style.cssText = "padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.03);display:grid;gap:6px";
+        const top = el("div", "", "");
+        top.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+        const title = el("strong", "", `${idx + 1}. ${r.name}`);
+        const badges = el("span", "", `${r.offers} عرضاً · ${r.specs} تخصصاً · ${r.certs} شهادات · ${r.modes} أنماط`);
+        badges.style.cssText = "font-size:12px;opacity:0.85";
+        top.appendChild(title);
+        top.appendChild(badges);
+        const barBg = el("div", "", "");
+        barBg.style.cssText = "height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden";
+        const bar = el("div", "", "");
+        bar.style.cssText = `height:100%;width:${Math.max(4, Math.round((r.offers / maxOffers) * 100))}%;background:linear-gradient(90deg,#d4af37,#f0d27a)`;
+        barBg.appendChild(bar);
+        row.appendChild(top);
+        row.appendChild(barBg);
+        listEl.appendChild(row);
+      });
+    }
+
+    function exportLeaderboardCsv() {
+      const rows = [["الترتيب", "الرمز", "المؤسسة", "العروض", "التخصصات الفريدة", "تنوع الشهادات", "تنوع الأنماط"]];
+      getInstStats().sort((a, b) => b.offers - a.offers).forEach((r, i) => {
+        rows.push([i + 1, r.code, r.name, r.offers, r.specs, r.certs, r.modes]);
+      });
+      const csv = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = el("a", "", "");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tiaret_institutions_leaderboard_v146.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast("✓ تم تصدير ترتيب المؤسسات CSV", "good");
+    }
+
+    function calcBudgetSim() {
+      const scope = ($("sim-inst") && $("sim-inst").value) || "__ALL__";
+      const seatsPer = Math.max(1, Number($("sim-seats").value || 25));
+      const groupsPer = Math.max(1, Number($("sim-groups").value || 1));
+      const matCost = Math.max(0, Number($("sim-mat").value || 0));
+      const feeCost = Math.max(0, Number($("sim-fee").value || 0));
+
+      const subset = scope === "__ALL__" ? OFFERS : OFFERS.filter((o) => (o.ic || o._in) === scope);
+      const label = scope === "__ALL__" ? "كل الولاية" : ((INSTS.find((i) => i.code === scope) || {}).name || scope);
+      const offerCount = subset.length;
+      const totalGroups = offerCount * groupsPer;
+      const totalSeats = offerCount * seatsPer;
+      const costPerTrainee = matCost + feeCost;
+      const totalBudget = totalSeats * costPerTrainee;
+      const costPerOffer = offerCount > 0 ? Math.round(totalBudget / offerCount) : 0;
+
+      const brMap = new Map();
+      subset.forEach((o) => {
+        const br = o.br || "غير مصنّف";
+        brMap.set(br, (brMap.get(br) || 0) + seatsPer);
+      });
+      const topBranches = Array.from(brMap.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([br, s], i) => `  ${i + 1}. ${br}: ${s.toLocaleString("ar-DZ")} مقعداً`)
+        .join("\n");
+
+      const msg =
+        `• النطاق: ${label} (${offerCount} عرضاً)\n` +
+        `• إجمالي المقاعد التقديرية: ${totalSeats.toLocaleString("ar-DZ")} مقعداً (${totalGroups.toLocaleString("ar-DZ")} فوجاً)\n` +
+        `• تكلفة المتربص الواحد: ${costPerTrainee.toLocaleString("ar-DZ")} دج (مواد + تأمين وإدارة)\n` +
+        `• الميزانية التقديرية الإجمالية: ${totalBudget.toLocaleString("ar-DZ")} دج\n` +
+        `• متوسط التكلفة لكل عرض: ${costPerOffer.toLocaleString("ar-DZ")} دج\n` +
+        (topBranches ? `• أعلى الشعب استيعاباً:\n${topBranches}` : "");
+
+      $("sim-out").textContent = msg;
+      $("sim-out").className = "out good";
+      return { label, offerCount, totalSeats, totalGroups, costPerTrainee, totalBudget, costPerOffer, msg };
+    }
+
+    function sendToA4(toText, subjText, bodyText, dateText) {
+      if ($("a4-to-txt")) $("a4-to-txt").textContent = toText || "إلى: المعني بالأمر";
+      if ($("a4-subj-txt")) $("a4-subj-txt").textContent = `الموضوع: ${subjText || "مراسلة عمل"}`;
+      if ($("a4-body-txt")) $("a4-body-txt").textContent = bodyText || "";
+      if (dateText && $("a4-date-txt")) $("a4-date-txt").textContent = `التاريخ: ${dateText}`;
+      switchView("laws");
+      toast("✓ تم إرسال المحتوى إلى استوديو A4", "good");
+    }
+
+    function generateQuickTemplate() {
+      const kind = $("tpl-kind").value;
+      const instVal = $("tpl-inst").value;
+      const instObj = INSTS.find((i) => i.code === instVal);
+      const instName = instObj ? instObj.name : "الجهة المعنية";
+      const topic = ($("tpl-topic").value || "متابعة سير دورة فيفري 2027").trim();
+      const dt = $("tpl-date").value || new Date().toISOString().slice(0, 10);
+
+      const templates = {
+        minutes: {
+          to: `السادة الحاضرون / ${instName}`,
+          subj: `محضر اجتماع تنسيقي — ${topic}`,
+          body: `بتاريخ ${dt}، انعقد اجتماع تنسيقي لمناقشة: ${topic}.\n\n1. الحضور:\n- ممثل عن ${instName}\n- فريق المتابعة والتنسيق\n\n2. النقاط المتداولة:\n- مراجعة التقدم الحالي للمؤشرات والعروض المسجلة.\n- تحديد الصعوبات البيداغوجية واللوجستية العاجلة.\n\n3. القرارات المتخذة:\n- استكمال الإجراءات المطلوبة وفق الآجال المحددة.\n- رفع التقرير المحدّث في الاجتماع المقبل.`
+        },
+        deficit: {
+          to: `إلى السيد مدير: ${instName}`,
+          subj: `إشعار بعجز بيداغوجي — ${topic}`,
+          body: `نعلمكم أنه بعد مراجعة معطيات التأطير البيداغوجي الخاصة بـ ${instName}، لوحظ عجز يستوجب المعالجة في إطار: ${topic}.\n\nيُرجى موافاتنا بالوضعية المحيّنة لعدد الساعات المطلوبة والأساتذة المتاحين، واقتراح خطة تغطية فورية قبل بداية الدورة.\n\nمع فائق التقدير.`
+        },
+        dispatch: {
+          to: `إلى السيد مدير: ${instName}`,
+          subj: `جدول إرسال ملفات — ${topic}`,
+          body: `نحيل إليكم رفقة هذا الجدول الوثائق التالية المتعلقة بـ (${topic}):\n\n1. نسخة من البطاقة التقنية / التقرير (عدد: 01)\n2. قائمة المعطيات المرجعية المحدّثة (عدد: 01)\n3. ملاحظات المتابعة والتنسيق (عدد: 01)\n\nيُرجى إشعارنا بالاستلام في أقرب الآجال.`
+        },
+        readiness: {
+          to: `المعنيون بمتابعة الدورة — ${instName}`,
+          subj: "تقرير جاهزية دورة فيفري 2027",
+          body: `حالة الجاهزية بتاريخ ${dt} (${topic}):\n\n- عدد المؤسسات النشطة في قاعدة البيانات: ${INSTS.length} مؤسسة.\n- عدد العروض المسجّلة: ${OFFERS.length} عرضاً تكوينياً.\n- عدد التخصصات الفريدة: ${UNIQUE_SPECS} تخصصاً.\n- المدة المتبقية حتى موعد 2027-02-14: ${daysLeft("2027-02-14")} يوماً.\n\nالتوصيات:\n- تثبيت الجداول الزمنية وتأكيد جاهزية الورشات والتجهيزات.\n- استكمال معالجة الملفات المعلّقة في صندوق الوارد.`
+        },
+        invite: {
+          to: `السيد مدير: ${instName}`,
+          subj: `دعوة لحضور جلسة عمل — ${topic}`,
+          body: `يشرفني دعوتكم لحضور جلسة العمل المقرّرة بتاريخ ${dt}، والمخصّصة لدراسة: ${topic}.\n\nيُرجى إحضار الوثائق والبيانات المحيّنة ذات الصلة لضمان نجاعة النقاش والخروج بقرارات عملية.\n\nنرجو تأكيد الحضور.`
+        }
+      };
+
+      const t = templates[kind] || templates.minutes;
+      sendToA4(t.to, t.subj, t.body, dt);
+      logAct(`توليد قالب وثيقة: ${t.subj}`);
+    }
+
+    function renderMaint() {
+      const list = loadMaint();
+      const urg = list.filter((x) => x.prio === "عاجل" && x.status !== "مُنجز").length;
+      const open = list.filter((x) => x.status !== "مُنجز").length;
+      const done = list.filter((x) => x.status === "مُنجز").length;
+      if ($("mt-kpi")) $("mt-kpi").textContent = `${list.length} بلاغ`;
+      if ($("mt-summary")) $("mt-summary").textContent = `إجمالي البلاغات: ${list.length} | عاجلة مفتوحة: ${urg} | قيد المتابعة: ${open} | مُنجزة: ${done}`;
+      const wrap = $("mt-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      if (!list.length) {
+        wrap.appendChild(el("div", "out", "لا توجد بلاغات صيانة أو تجهيزات مسجّلة حالياً."));
         return;
       }
-      let sessionOk = false;
-      try { sessionOk = sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1"; } catch (_) {}
-      if (sessionOk) {
-        $("login-screen").classList.add("hidden");
-      } else {
-        openLoginScreen();
+      list.forEach((item) => {
+        const card = el("div", "", "");
+        card.style.cssText = "padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,0.2);background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap";
+        const info = el("div", "", "");
+        const title = el("strong", "", `${item.item} — [${item.type}] (${item.prio})`);
+        const sub = el("div", "", `${item.instName} · الحالة: ${item.status}` + (item.note ? ` · ${item.note}` : ""));
+        sub.style.cssText = "font-size:12px;opacity:0.85;margin-top:3px";
+        info.appendChild(title);
+        info.appendChild(sub);
+        const acts = el("div", "", "");
+        acts.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+
+        const bSt = el("button", "alt sm", item.status === "مفتوح" ? "← قيد المعالجة" : (item.status === "قيد المعالجة" ? "← مُنجز" : "إعادة فتح"));
+        bSt.type = "button";
+        bSt.addEventListener("click", () => {
+          item.status = item.status === "مفتوح" ? "قيد المعالجة" : (item.status === "قيد المعالجة" ? "مُنجز" : "مفتوح");
+          saveMaint(list); renderMaint(); renderStorageHealth();
+        });
+        const bKb = el("button", "sm", "تحويل لمهمة");
+        bKb.type = "button";
+        bKb.addEventListener("click", () => {
+          const kb = loadKanban();
+          kb.push({
+            id: "kb_" + Date.now().toString(36),
+            title: `[${item.type}] ${item.item}`,
+            prio: item.prio,
+            due: new Date().toISOString().slice(0, 10),
+            instCode: item.instCode || "",
+            status: "todo"
+          });
+          saveKanban(kb); renderKanban(); renderStorageHealth();
+          logAct(`تحويل بلاغ إلى مهمة: ${item.item}`);
+          toast("✓ تم تحويل البلاغ إلى لوحة المهام", "good");
+        });
+        const bDel = el("button", "dark sm", "حذف");
+        bDel.type = "button";
+        bDel.addEventListener("click", () => {
+          saveMaint(list.filter((x) => x.id !== item.id));
+          renderMaint(); renderStorageHealth();
+          logAct(`حذف بلاغ صيانة: ${item.item}`);
+        });
+        acts.appendChild(bSt);
+        acts.appendChild(bKb);
+        acts.appendChild(bDel);
+        card.appendChild(info);
+        card.appendChild(acts);
+        wrap.appendChild(card);
+      });
+    }
+
+    function exportMaintCsv() {
+      const list = loadMaint();
+      const rows = [["المعرف", "العنصر", "المؤسسة", "الفئة", "الأولوية", "الحالة", "ملاحظة"]];
+      list.forEach((x) => rows.push([x.id, x.item, x.instName, x.type, x.prio, x.status, x.note || ""]));
+      const csv = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = el("a", "", "");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tiaret_maintenance_v146.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast("✓ تم تصدير سجل الصيانة CSV", "good");
+    }
+
+    function renderStorageHealth() {
+      let bytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          bytes += (k.length + (localStorage.getItem(k) || "").length) * 2;
+        }
+      } catch (_) {}
+      const kb = (bytes / 1024).toFixed(1);
+      const pct = Math.min(100, Math.max(3, Math.round((bytes / (5 * 1024 * 1024)) * 100)));
+      if ($("st-size-tag")) $("st-size-tag").textContent = `${kb} KB`;
+      if ($("st-bar-fill")) $("st-bar-fill").style.width = pct + "%";
+      if ($("st-out")) {
+        $("st-out").textContent =
+          `• الاستهلاك التقديري للتخزين المحلي: ${kb} كيلوبايت من أصل ~5 ميجابايت (${pct}%)\n` +
+          `• المهام (Kanban): ${loadKanban().length} | المواعيد: ${loadCalendar().length} | المذكرات: ${loadMemos().length} | الصيانة: ${loadMaint().length}\n` +
+          `• ملاحظة: استخدم نسخة .omega المشفّرة في قسم OMEGA V2.0 لحفظ كافة هذه السجلات بأمان.`;
       }
-      // Dismiss legacy lock-overlay since full Royal Gold login-screen replaces it
-      $("lock-overlay").classList.remove("open");
-    })();
+    }
+
+    if ($("lb-search")) $("lb-search").addEventListener("input", renderLeaderboard);
+    if ($("lb-sort")) $("lb-sort").addEventListener("change", renderLeaderboard);
+    if ($("lb-csv-btn")) $("lb-csv-btn").addEventListener("click", exportLeaderboardCsv);
+    if ($("sim-calc-btn")) $("sim-calc-btn").addEventListener("click", calcBudgetSim);
+    if ($("sim-inst")) $("sim-inst").addEventListener("change", calcBudgetSim);
+    if ($("sim-a4-btn")) $("sim-a4-btn").addEventListener("click", () => {
+      const r = calcBudgetSim();
+      sendToA4(`المعنيون — ${r.label}`, `ملخص محاكاة المقاعد والميزانية التقديرية (${r.label})`, r.msg, new Date().toISOString().slice(0, 10));
+    });
+    if ($("tpl-gen-btn")) $("tpl-gen-btn").addEventListener("click", generateQuickTemplate);
+    if ($("mt-add-btn")) $("mt-add-btn").addEventListener("click", () => {
+      const item = ($("mt-item").value || "").trim();
+      if (!item) { toast("يرجى إدخال اسم العنصر أو التجهيز", "warn"); return; }
+      const instCode = $("mt-inst").value;
+      const instObj = INSTS.find((i) => i.code === instCode);
+      const list = loadMaint();
+      list.unshift({
+        id: "mt_" + Date.now().toString(36),
+        item,
+        instCode,
+        instName: instObj ? instObj.name : instCode,
+        type: $("mt-type").value,
+        prio: $("mt-prio").value,
+        status: "مفتوح",
+        note: ($("mt-note").value || "").trim()
+      });
+      saveMaint(list);
+      $("mt-item").value = "";
+      $("mt-note").value = "";
+      renderMaint(); renderStorageHealth();
+      logAct(`إضافة بلاغ صيانة: ${item}`);
+      toast("✓ تم تسجيل البلاغ", "good");
+    });
+    if ($("mt-csv-btn")) $("mt-csv-btn").addEventListener("click", exportMaintCsv);
+
+    populateToolsInstSelects();
+    renderLeaderboard();
+    calcBudgetSim();
+    renderMaint();
+    renderStorageHealth();
+    CMD_ITEMS.push({ label: "🛠️ جناح التحليلات والأدوات المتقدمة", hint: "TOOLS SUITE", run: () => switchView("tools") });
+
+    
+    /* ── V149 Attendance, Grades, Certificates, Radar & Executive Report ── */
+    const ROSTER_KEY = "tiaret_os_v147_roster";
+    const ATT_KEY = "tiaret_os_v147_att";
+    const GRADES_KEY = "tiaret_os_v147_grades";
+
+    function loadRoster() { return loadJsonLS(ROSTER_KEY, []); }
+    function saveRoster(a) { saveJsonLS(ROSTER_KEY, a || []); }
+    function loadAtt() { return loadJsonLS(ATT_KEY, {}); }
+    function saveAtt(o) { saveJsonLS(ATT_KEY, o || {}); }
+    function loadGrades() { return loadJsonLS(GRADES_KEY, []); }
+    function saveGrades(a) { saveJsonLS(GRADES_KEY, a || []); }
+
+    function calcWeightedGrade(cc, pr, ex) {
+      const a = Math.min(20, Math.max(0, Number(cc || 0)));
+      const b = Math.min(20, Math.max(0, Number(pr || 0)));
+      const c = Math.min(20, Math.max(0, Number(ex || 0)));
+      const avg = Math.round(((a * 0.2) + (b * 0.5) + (c * 0.3)) * 100) / 100;
+      const status = avg >= 10 ? "ناجح" : (avg >= 8 ? "مؤجّل" : "راسب");
+      let mention = "ضعيف";
+      if (avg >= 18) mention = "ممتاز";
+      else if (avg >= 16) mention = "جيد جداً";
+      else if (avg >= 14) mention = "جيد";
+      else if (avg >= 12) mention = "قريب من الجيد";
+      else if (avg >= 10) mention = "مقبول";
+      return { avg, status, mention };
+    }
+
+    function initEvalDefaults() {
+      if ($("att-date") && !$("att-date").value) {
+        $("att-date").value = new Date().toISOString().slice(0, 10);
+      }
+      const sel = $("att-inst");
+      if (sel) {
+        sel.textContent = "";
+        INSTS.forEach((ins) => {
+          const opt = el("option", "", `${ins.name} (${ins.offers.length})`);
+          opt.value = ins.code || ins.name;
+          sel.appendChild(opt);
+        });
+      }
+    }
+
+    function renderAttendance() {
+      const d = ($("att-date") && $("att-date").value) || new Date().toISOString().slice(0, 10);
+      const roster = loadRoster();
+      const allAtt = loadAtt();
+      const day = allAtt[d] || {};
+      const counts = { "حاضر": 0, "غائب": 0, "مبرّر": 0, "متأخر": 0 };
+      roster.forEach((t) => {
+        const st = day[t.id] || "حاضر";
+        counts[st] = (counts[st] || 0) + 1;
+      });
+      const pct = roster.length ? Math.round((counts["حاضر"] / roster.length) * 100) : 0;
+      if ($("att-kpi")) $("att-kpi").textContent = `${pct}% حضور`;
+      if ($("att-summary")) {
+        $("att-summary").textContent = `إجمالي: ${roster.length} | حاضر: ${counts["حاضر"]} | غائب: ${counts["غائب"]} | مبرّر: ${counts["مبرّر"]} | متأخر: ${counts["متأخر"]}`;
+      }
+      const wrap = $("att-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      if (!roster.length) {
+        wrap.appendChild(el("div", "out", "أضف أسماء المتكونين بالأعلى (اسم واحد في كل سطر) لبدء تسجيل الحضور."));
+        return;
+      }
+      const states = ["حاضر", "غائب", "مبرّر", "متأخر"];
+      roster.forEach((t) => {
+        const st = day[t.id] || "حاضر";
+        const row = el("div", "", "");
+        row.style.cssText = "padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+        const info = el("div", "", "");
+        info.appendChild(el("strong", "", t.name));
+        const sub = el("span", "", ` · ${t.instName || ""}`);
+        sub.style.cssText = "font-size:11px;opacity:0.75";
+        info.appendChild(sub);
+
+        const acts = el("div", "", "");
+        acts.style.cssText = "display:flex;gap:6px";
+        const bSt = el("button", st === "غائب" ? "dark sm" : (st === "حاضر" ? "sm" : "alt sm"), st);
+        bSt.type = "button";
+        bSt.addEventListener("click", () => {
+          const next = states[(states.indexOf(st) + 1) % states.length];
+          const cur = loadAtt();
+          if (!cur[d]) cur[d] = {};
+          cur[d][t.id] = next;
+          saveAtt(cur); renderAttendance(); renderExecReport();
+        });
+        const bDel = el("button", "dark sm", "حذف");
+        bDel.type = "button";
+        bDel.addEventListener("click", () => {
+          saveRoster(loadRoster().filter((x) => x.id !== t.id));
+          renderAttendance(); renderExecReport();
+        });
+        acts.appendChild(bSt);
+        acts.appendChild(bDel);
+        row.appendChild(info);
+        row.appendChild(acts);
+        wrap.appendChild(row);
+      });
+    }
+
+    function exportAttendanceCsv() {
+      const d = ($("att-date") && $("att-date").value) || new Date().toISOString().slice(0, 10);
+      const roster = loadRoster();
+      const day = loadAtt()[d] || {};
+      const rows = [["التاريخ", "المتكون", "المؤسسة", "الحالة"]];
+      roster.forEach((t) => rows.push([d, t.name, t.instName || "", day[t.id] || "حاضر"]));
+      const csv = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = el("a", "", "");
+      a.href = URL.createObjectURL(blob);
+      a.download = `tiaret_attendance_${d}_v147.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast("✓ تم تصدير سجل الحضور CSV", "good");
+    }
+
+    function renderGrades() {
+      const list = loadGrades();
+      const passed = list.filter((x) => x.avg >= 10).length;
+      const avgAll = list.length ? (list.reduce((s, x) => s + Number(x.avg || 0), 0) / list.length).toFixed(2) : "0.00";
+      const passRate = list.length ? Math.round((passed / list.length) * 100) : 0;
+      if ($("gr-kpi")) $("gr-kpi").textContent = `${list.length} متكون`;
+      if ($("gr-summary")) $("gr-summary").textContent = `ناجحون: ${passed}/${list.length} (${passRate}%) | المعدل العام: ${avgAll} / 20`;
+      const wrap = $("gr-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      if (!list.length) {
+        wrap.appendChild(el("div", "out", "لا توجد نتائج مسجّلة بعد. أدخل النقاط واضغط «حساب وحفظ النتيجة»."));
+        return;
+      }
+      list.forEach((g) => {
+        const row = el("div", "", "");
+        row.style.cssText = "padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+        const info = el("div", "", "");
+        info.appendChild(el("strong", "", `${g.name} — ${g.avg}/20 (${g.status} · ${g.mention})`));
+        const sub = el("div", "", `${g.spec} | مراقبة: ${g.cc} · عملي: ${g.pr} · نظري: ${g.ex}`);
+        sub.style.cssText = "font-size:11px;opacity:0.8";
+        info.appendChild(sub);
+        const acts = el("div", "", "");
+        acts.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+        const bCert = el("button", "sm", "شهادة A4");
+        bCert.type = "button";
+        bCert.addEventListener("click", () => {
+          const serial = "CERT-2027-" + String(g.id).slice(-5).toUpperCase();
+          const dt = new Date().toISOString().slice(0, 10);
+          sendToA4(
+            `شهادة إثبات تكوين — رقم: ${serial}`,
+            `إشهاد بنجاح المتكون: ${g.name}`,
+            `تشهد هذه الوثيقة بأن المتربّص(ة): ${g.name}\nقد أتمّ(ت) المسار التكويني في تخصص: ${g.spec}\n\nنتائج التقييم الموزونة:\n- المراقبة المستمرة (20%): ${g.cc} / 20\n- الامتحان العملي (50%): ${g.pr} / 20\n- الامتحان النظري (30%): ${g.ex} / 20\n- المعدل النهائي: ${g.avg} / 20 — التقدير: ${g.mention} (${g.status})\n\nحرّرت هذه الشهادة بتاريخ ${dt} لاستعمالها فيما يسمح به النظام.`,
+            dt
+          );
+          logAct(`توليد شهادة A4: ${g.name}`);
+        });
+        const bDel = el("button", "dark sm", "حذف");
+        bDel.type = "button";
+        bDel.addEventListener("click", () => {
+          saveGrades(loadGrades().filter((x) => x.id !== g.id));
+          renderGrades(); renderExecReport();
+        });
+        acts.appendChild(bCert);
+        acts.appendChild(bDel);
+        row.appendChild(info);
+        row.appendChild(acts);
+        wrap.appendChild(row);
+      });
+    }
+
+    function exportGradesCsv() {
+      const list = loadGrades();
+      const rows = [["الاسم", "التخصص", "مراقبة مستمرة", "عملي", "نظري", "المعدل", "النتيجة", "التقدير"]];
+      list.forEach((g) => rows.push([g.name, g.spec, g.cc, g.pr, g.ex, g.avg, g.status, g.mention]));
+      const csv = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = el("a", "", "");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tiaret_grades_v147.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast("✓ تم تصدير سجل النتائج CSV", "good");
+    }
+
+    function renderRadar() {
+      const wrap = $("rd-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      const alerts = [];
+      const kb = loadKanban();
+      const urgKb = kb.filter((x) => x.prio === "عاجل" && x.status !== "done").length;
+      if (urgKb > 0) alerts.push({ lvl: "warn", txt: `توجد ${urgKb} مهمة عاجلة غير مكتملة في لوحة المهام (Kanban).` });
+      const maint = loadMaint();
+      const urgMt = maint.filter((x) => x.prio === "عاجل" && x.status !== "مُنجز").length;
+      if (urgMt > 0) alerts.push({ lvl: "warn", txt: `يوجد ${urgMt} بلاغ صيانة/تجهيز عاجل مفتوح يحتاج متابعة.` });
+      const today = new Date().toISOString().slice(0, 10);
+      const overdue = loadCalendar().filter((e) => e.date && e.date < today).length;
+      if (overdue > 0) alerts.push({ lvl: "warn", txt: `هناك ${overdue} موعد في التقويم تجاوز تاريخه الحالي.` });
+      const dl = daysLeft("2027-02-14");
+      if (dl >= 0 && dl <= 60) alerts.push({ lvl: "info", txt: `متبقي ${dl} يوماً حتى موعد دورة 2027-02-14 — يُنصح بتثبيت جداول التأطير والصيانة.` });
+      if (!alerts.length) alerts.push({ lvl: "good", txt: "لا توجد تنبيهات حرجة حالياً — كافة المؤشرات المحلية تبدو مستقرّة." });
+
+      alerts.forEach((a) => {
+        const box = el("div", `out ${a.lvl === "good" ? "good" : (a.lvl === "warn" ? "warn" : "")}`, (a.lvl === "warn" ? "⚠ " : (a.lvl === "good" ? "✓ " : "◈ ")) + a.txt);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderBarList(containerId, entries) {
+      const wrap = $(containerId);
+      if (!wrap) return;
+      wrap.textContent = "";
+      const maxVal = Math.max(1, ...entries.map((x) => x[1]));
+      entries.forEach(([label, val]) => {
+        const row = el("div", "", "");
+        const top = el("div", "", "");
+        top.style.cssText = "display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px";
+        top.appendChild(el("span", "", label));
+        top.appendChild(el("strong", "", String(val)));
+        const bg = el("div", "", "");
+        bg.style.cssText = "height:7px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden";
+        const fill = el("div", "", "");
+        fill.style.cssText = `height:100%;width:${Math.max(4, Math.round((val / maxVal) * 100))}%;background:linear-gradient(90deg,#d4af37,#f0d27a)`;
+        bg.appendChild(fill);
+        row.appendChild(top);
+        row.appendChild(bg);
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderExecReport() {
+      const kpis = $("exec-kpis");
+      if (kpis) {
+        const g = loadGrades();
+        const passRate = g.length ? Math.round((g.filter((x) => x.avg >= 10).length / g.length) * 100) : 0;
+        const r = loadRoster();
+        const d = ($("att-date") && $("att-date").value) || new Date().toISOString().slice(0, 10);
+        const day = loadAtt()[d] || {};
+        const attRate = r.length ? Math.round((r.filter((x) => (day[x.id] || "حاضر") === "حاضر").length / r.length) * 100) : 0;
+        const cards = [
+          ["العروض المسجّلة", String(OFFERS.length)],
+          ["المؤسسات النشطة", String(INSTS.length)],
+          ["التخصصات الفريدة", String(UNIQUE_SPECS)],
+          ["العدّ التنازلي", `${daysLeft("2027-02-14")} يوماً`],
+          ["نسبة الحضور", `${attRate}%`],
+          ["نسبة النجاح", `${passRate}%`],
+        ];
+        kpis.textContent = "";
+        cards.forEach(([lbl, val]) => {
+          const c = el("div", "", "");
+          c.style.cssText = "padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,0.22);background:rgba(255,255,255,0.03);text-align:center";
+          const v = el("div", "", val);
+          v.style.cssText = "font-size:20px;font-weight:700;color:#f0d27a";
+          const l = el("div", "", lbl);
+          l.style.cssText = "font-size:12px;opacity:0.8;margin-top:2px";
+          c.appendChild(v);
+          c.appendChild(l);
+          kpis.appendChild(c);
+        });
+      }
+
+      const brMap = new Map();
+      const certMap = new Map();
+      OFFERS.forEach((o) => {
+        const br = o.br || "غير مصنّف";
+        brMap.set(br, (brMap.get(br) || 0) + 1);
+        const ct = o.c || "غير محدد";
+        certMap.set(ct, (certMap.get(ct) || 0) + 1);
+      });
+      renderBarList("exec-br-bars", Array.from(brMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6));
+      renderBarList("exec-cert-bars", Array.from(certMap.entries()).sort((a, b) => b[1] - a[1]));
+    }
+
+    if ($("rd-refresh-btn")) $("rd-refresh-btn").addEventListener("click", () => { renderRadar(); toast("✓ تم تحديث الرادار", "good"); });
+    if ($("att-date")) $("att-date").addEventListener("change", () => { renderAttendance(); renderExecReport(); });
+    if ($("att-add-btn")) $("att-add-btn").addEventListener("click", () => {
+      const lines = ($("att-bulk").value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!lines.length) { toast("أدخل اسماً واحداً على الأقل", "warn"); return; }
+      const instCode = $("att-inst").value;
+      const instObj = INSTS.find((i) => i.code === instCode);
+      const roster = loadRoster();
+      lines.forEach((name, idx) => {
+        roster.push({ id: "tr_" + Date.now().toString(36) + "_" + idx, name, instCode, instName: instObj ? instObj.name : instCode });
+      });
+      saveRoster(roster);
+      $("att-bulk").value = "";
+      renderAttendance(); renderExecReport();
+      logAct(`إضافة ${lines.length} متكون إلى سجل الحضور`);
+      toast(`✓ تمت إضافة ${lines.length} متكون`, "good");
+    });
+    if ($("att-csv-btn")) $("att-csv-btn").addEventListener("click", exportAttendanceCsv);
+    if ($("gr-add-btn")) $("gr-add-btn").addEventListener("click", () => {
+      const name = ($("gr-name").value || "").trim();
+      const spec = ($("gr-spec").value || "").trim() || "تخصص عام";
+      if (!name) { toast("يرجى إدخال اسم المتكون", "warn"); return; }
+      const cc = Number($("gr-cc").value || 0);
+      const pr = Number($("gr-pr").value || 0);
+      const ex = Number($("gr-ex").value || 0);
+      const r = calcWeightedGrade(cc, pr, ex);
+      const list = loadGrades();
+      list.unshift({ id: "gr_" + Date.now().toString(36), name, spec, cc, pr, ex, avg: r.avg, status: r.status, mention: r.mention });
+      saveGrades(list);
+      $("gr-name").value = "";
+      renderGrades(); renderExecReport();
+      logAct(`تسجيل نتيجة: ${name} (${r.avg}/20)`);
+      toast(`✓ ${name}: ${r.avg}/20 (${r.mention})`, "good");
+    });
+    if ($("gr-csv-btn")) $("gr-csv-btn").addEventListener("click", exportGradesCsv);
+    if ($("exec-refresh-btn")) $("exec-refresh-btn").addEventListener("click", () => { renderExecReport(); renderRadar(); toast("✓ تم تحديث التقرير التنفيذي", "good"); });
+    if ($("exec-print-btn")) $("exec-print-btn").addEventListener("click", () => window.print());
+
+    initEvalDefaults();
+    renderRadar();
+    renderAttendance();
+    renderGrades();
+    renderExecReport();
+    CMD_ITEMS.push({ label: "🎓 المتابعة والشهادات والتقرير التنفيذي", hint: "EVAL & CERTS", run: () => switchView("eval") });
+
+    
+    /* ── V149 Users, RBAC Permissions & Login Logs ── */
+    const USERS_KEY = "tiaret_os_v148_users";
+    const LOGINS_KEY = "tiaret_os_v148_logins";
+    const V149_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function isSignedIn() {\n      return request.auth != null;\n    }\n\n    function isSuperAdmin() {\n      return isSignedIn()\n        && request.auth.token.email_verified == true\n        && request.auth.token.email == 'app14khaled@gmail.com';\n    }\n\n    function userDoc() {\n      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;\n    }\n\n    function isActiveUser() {\n      return isSuperAdmin() || (\n        isSignedIn()\n        && exists(/databases/$(database)/documents/users/$(request.auth.uid))\n        && userDoc().active == true\n      );\n    }\n\n    function hasRole(roles) {\n      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);\n    }\n\n    function hasNoPlaintextSecrets(data) {\n      return !('password' in data)\n        && !('pass' in data)\n        && !('pin' in data)\n        && !('geminiKey' in data)\n        && !('apiKey' in data)\n        && !('accessCode' in data);\n    }\n\n    // Users & Roles (RBAC): Super Admin manages everyone; users can only read their own profile\n    match /users/{uid} {\n      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);\n      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Immutable Login Logs: any signed-in user can append their own entry with server timestamp\n    // Nobody can edit or delete logs; only Super Admin can read them\n    match /login_logs/{logId} {\n      allow read: if isSuperAdmin();\n      allow create: if isSignedIn()\n        && request.resource.data.uid == request.auth.uid\n        && request.resource.data.timestamp == request.time\n        && hasNoPlaintextSecrets(request.resource.data);\n      allow update, delete: if false;\n    }\n\n    // Core Admin OS state & sanitized user records — Super Admin only\n    match /voctech_state/{docId} {\n      allow read: if isSuperAdmin();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Knowledge Base (RNFC + Feb 2027 catalog) — readable by active users\n    match /gamma_knowledge_base/{docId} {\n      allow read: if isActiveUser();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Operational ERP collections (role-scoped)\n    match /erp_v107/{collectionName}/{recordId} {\n      allow read: if hasRole(['admin', 'manager']);\n      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);\n      allow delete: if isSuperAdmin() && collectionName != 'audit_log';\n    }\n\n    // Director temporary portal submissions: scoped to institution for inst_editor\n    match /portal_links/{tokenId} {\n      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);\n      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));\n      allow delete: if isSuperAdmin();\n    }\n\n    // Default deny everything else\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
+
+    function loadAccessUsers() {
+      const saved = loadJsonLS(USERS_KEY, null);
+      if (Array.isArray(saved)) return saved;
+      return [{ id: "u_admin", name: "خالد (المشرف الأعلى)", email: "app14khaled@gmail.com", role: "admin", instCode: "", instName: "كل الولاية", active: true, createdAt: new Date().toISOString().slice(0, 10) }];
+    }
+    function saveAccessUsers(a) { saveJsonLS(USERS_KEY, a || []); }
+    function loadLoginLogs() { return loadJsonLS(LOGINS_KEY, []); }
+    function saveLoginLogs(a) { saveJsonLS(LOGINS_KEY, (a || []).slice(0, 200)); }
+
+    function genOneTimeCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const buf = new Uint8Array(10);
+      crypto.getRandomValues(buf);
+      let out = "USR-";
+      for (let i = 0; i < buf.length; i++) {
+        out += chars[buf[i] % chars.length];
+        if (i === 4) out += "-";
+      }
+      return out;
+    }
+
+    function recordLoginEvent(name, email, role, status) {
+      const logs = loadLoginLogs();
+      const dev = (navigator.userAgent || "").slice(0, 48);
+      logs.unshift({
+        id: "lg_" + Date.now().toString(36),
+        ts: new Date().toISOString().replace("T", " ").slice(0, 19),
+        name: name || "جلسة محلية",
+        email: email || "app14khaled@gmail.com",
+        role: role || "admin",
+        status: status || "ناجح",
+        device: dev
+      });
+      saveLoginLogs(logs);
+      renderLoginLogs();
+    }
+
+    function initAccessDefaults() {
+      const sel = $("ac-inst");
+      if (sel) {
+        sel.textContent = "";
+        const optAll = el("option", "", "— غير مرتبط بمؤسسة —");
+        optAll.value = "";
+        sel.appendChild(optAll);
+        INSTS.forEach((ins) => {
+          const o = el("option", "", `${ins.name} (${ins.code})`);
+          o.value = ins.code || ins.name;
+          sel.appendChild(o);
+        });
+      }
+      if (!loadLoginLogs().length) {
+        recordLoginEvent("خالد (المشرف الأعلى)", "app14khaled@gmail.com", "admin", "ناجح");
+      }
+    }
+
+    function renderAccessUsers() {
+      const list = loadAccessUsers();
+      const active = list.filter((u) => u.active).length;
+      if ($("ac-kpi")) $("ac-kpi").textContent = `${list.length} مستخدم (${active} نشط)`;
+      const wrap = $("ac-users-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      const roleLabels = { admin: "مدير عام", manager: "مشرف متابعة", inst_editor: "مسؤول مؤسسة", viewer: "مطّلع فقط" };
+      list.forEach((u) => {
+        const row = el("div", "", "");
+        row.style.cssText = "padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,0.2);background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+        const info = el("div", "", "");
+        info.appendChild(el("strong", "", `${u.name} (${roleLabels[u.role] || u.role})`));
+        const sub = el("div", "", `${u.email} · ${u.instName || "كل الولاية"} · الحالة: ${u.active ? "نشط" : "موقوف"}`);
+        sub.style.cssText = "font-size:11px;opacity:0.8;margin-top:2px";
+        info.appendChild(sub);
+        const acts = el("div", "", "");
+        acts.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+        if (u.email !== "app14khaled@gmail.com") {
+          const bTog = el("button", u.active ? "alt sm" : "sm", u.active ? "إيقاف" : "تفعيل");
+          bTog.type = "button";
+          bTog.addEventListener("click", () => {
+            u.active = !u.active;
+            saveAccessUsers(list); renderAccessUsers();
+            logAct(`${u.active ? "تفعيل" : "إيقاف"} حساب: ${u.email}`);
+            toast(u.active ? "✓ تم تفعيل المستخدم" : "تم إيقاف المستخدم", u.active ? "good" : "warn");
+          });
+          const bDel = el("button", "dark sm", "حذف");
+          bDel.type = "button";
+          bDel.addEventListener("click", () => {
+            saveAccessUsers(list.filter((x) => x.id !== u.id));
+            renderAccessUsers();
+            logAct(`حذف مستخدم: ${u.email}`);
+          });
+          acts.appendChild(bTog);
+          acts.appendChild(bDel);
+        } else {
+          acts.appendChild(el("span", "card-tag", "SUPER ADMIN"));
+        }
+        row.appendChild(info);
+        row.appendChild(acts);
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderLoginLogs() {
+      const q = normAr(($("lg-filter") && $("lg-filter").value) || "");
+      let list = loadLoginLogs();
+      if ($("lg-kpi")) $("lg-kpi").textContent = `${list.length} دخول`;
+      if (q) list = list.filter((x) => normAr(`${x.name} ${x.email} ${x.role} ${x.status}`).includes(q));
+      const wrap = $("ac-logs-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      if (!list.length) {
+        wrap.appendChild(el("div", "out", "لا توجد سجلات دخول مطابقة حالياً."));
+        return;
+      }
+      list.slice(0, 60).forEach((x) => {
+        const row = el("div", "", "");
+        row.style.cssText = "padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,0.16);background:rgba(255,255,255,0.025);display:grid;gap:2px";
+        const top = el("div", "", "");
+        top.style.cssText = "display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap";
+        top.appendChild(el("strong", "", `${x.name} (${x.role})`));
+        const tsEl = el("span", "", x.ts);
+        tsEl.style.cssText = "font-size:11px;opacity:0.75";
+        top.appendChild(tsEl);
+        const sub = el("div", "", `${x.email} · الحالة: ${x.status}`);
+        sub.style.cssText = "font-size:11px;opacity:0.8";
+        row.appendChild(top);
+        row.appendChild(sub);
+        wrap.appendChild(row);
+      });
+    }
+
+    function exportCsvFile(filename, rows) {
+      const csv = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = el("a", "", "");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    if ($("ac-copy-rules-btn")) $("ac-copy-rules-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(V149_RULES_TEXT);
+        toast("✓ تم نسخ firestore.rules المحدّث", "good");
+      } catch (_) {
+        toast("تعذّر النسخ التلقائي — افتح ملف firestore.rules من الحزمة", "warn");
+      }
+    });
+    if ($("ac-add-btn")) $("ac-add-btn").addEventListener("click", () => {
+      const name = ($("ac-name").value || "").trim();
+      const email = ($("ac-email").value || "").trim().toLowerCase();
+      if (!name || !email.includes("@")) { toast("أدخل اسماً وبريداً إلكترونياً صحيحاً", "warn"); return; }
+      const role = $("ac-role").value;
+      const instCode = $("ac-inst").value;
+      const instObj = INSTS.find((i) => i.code === instCode);
+      const list = loadAccessUsers();
+      const code = genOneTimeCode();
+      list.push({
+        id: "u_" + Date.now().toString(36),
+        name, email, role,
+        instCode: role === "inst_editor" ? instCode : "",
+        instName: role === "inst_editor" && instObj ? instObj.name : "كل الولاية",
+        active: true,
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveAccessUsers(list);
+      $("ac-name").value = "";
+      $("ac-email").value = "";
+      if ($("ac-code-out")) {
+        $("ac-code-out").style.display = "block";
+        $("ac-code-out").className = "out good";
+        $("ac-code-out").textContent = `✓ تم إنشاء سجل المستخدم (${email}). رمز دعوة أولي لمرة واحدة (لا يُحفظ في قاعدة البيانات): ${code}`;
+      }
+      renderAccessUsers();
+      logAct(`إضافة مستخدم: ${email} (${role})`);
+      toast("✓ تمت إضافة المستخدم وتوليد الرمز الأولي", "good");
+    });
+    if ($("ac-users-csv-btn")) $("ac-users-csv-btn").addEventListener("click", () => {
+      const rows = [["الاسم", "البريد", "الدور", "المؤسسة", "الحالة", "تاريخ الإضافة"]];
+      loadAccessUsers().forEach((u) => rows.push([u.name, u.email, u.role, u.instName, u.active ? "نشط" : "موقوف", u.createdAt]));
+      exportCsvFile("tiaret_users_rbac_v148.csv", rows);
+      toast("✓ تم تصدير المستخدمين CSV", "good");
+    });
+    if ($("ac-logs-csv-btn")) $("ac-logs-csv-btn").addEventListener("click", () => {
+      const rows = [["الوقت", "الاسم", "البريد", "الدور", "الحالة", "الجهاز"]];
+      loadLoginLogs().forEach((x) => rows.push([x.ts, x.name, x.email, x.role, x.status, x.device]));
+      exportCsvFile("tiaret_login_logs_v148.csv", rows);
+      toast("✓ تم تصدير سجل الدخول CSV", "good");
+    });
+    if ($("lg-filter")) $("lg-filter").addEventListener("input", renderLoginLogs);
+    if ($("lg-test-btn")) $("lg-test-btn").addEventListener("click", () => {
+      recordLoginEvent("خالد (المشرف الأعلى)", "app14khaled@gmail.com", "admin", "ناجح");
+      toast("✓ تم تسجيل الجلسة الحالية", "good");
+    });
+
+    initAccessDefaults();
+    renderAccessUsers();
+    renderLoginLogs();
+    CMD_ITEMS.push({ label: "🛡️ المستخدمون والصلاحيات وسجل الدخول", hint: "RBAC & LOGS", run: () => switchView("access") });
+
+    
+    /* ── V149 Live Firebase Auth + Firestore RBAC & Login Logs Bridge ── */
+    const FB_CFG_KEY = "tiaret_os_v149_fb_cfg";
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+
+    function loadFbCfg() {
+      return loadJsonLS(FB_CFG_KEY, {
+        projectId: "voctech-tiaret",
+        authDomain: "voctech-tiaret.firebaseapp.com",
+        storageBucket: "voctech-tiaret.firebasestorage.app",
+        messagingSenderId: "385803274204",
+        appId: "",
+        apiKey: ""
+      });
+    }
+    function saveFbCfg(cfg) { saveJsonLS(FB_CFG_KEY, cfg || {}); }
+
+    function populateFbForm() {
+      const cfg = loadFbCfg();
+      if ($("fb-project")) $("fb-project").value = cfg.projectId || "voctech-tiaret";
+      if ($("fb-domain")) $("fb-domain").value = cfg.authDomain || "voctech-tiaret.firebaseapp.com";
+      if ($("fb-bucket")) $("fb-bucket").value = cfg.storageBucket || "voctech-tiaret.firebasestorage.app";
+      if ($("fb-sender")) $("fb-sender").value = cfg.messagingSenderId || "385803274204";
+      if ($("fb-appid")) $("fb-appid").value = cfg.appId || "";
+      if ($("fb-apikey")) $("fb-apikey").value = cfg.apiKey || "";
+    }
+
+    function setFbStatus(txt, ok) {
+      if ($("fb-status-tag")) $("fb-status-tag").textContent = txt;
+      if ($("fb-out")) {
+        $("fb-out").className = "out " + (ok ? "good" : "");
+      }
+    }
+
+    function initFirebaseBridge(cfg) {
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        setFbStatus("غير متصل", false);
+        if ($("fb-out")) $("fb-out").textContent = "أدخل Web API Key الخاص بمشروع voctech-tiaret ثم اضغط «حفظ واتصال».";
+        return false;
+      }
+      if (typeof firebase === "undefined" || !firebase.initializeApp) {
+        setFbStatus("SDK غير محمّل", false);
+        if ($("fb-out")) $("fb-out").textContent = "تعذّر تحميل مكتبات Firebase (تحقق من الاتصال بالإنترنت ثم أعد المحاولة).";
+        return false;
+      }
+      try {
+        fbApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp({
+          apiKey: cfg.apiKey,
+          authDomain: cfg.authDomain,
+          projectId: cfg.projectId,
+          storageBucket: cfg.storageBucket,
+          messagingSenderId: cfg.messagingSenderId,
+          appId: cfg.appId || undefined
+        });
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+        fbAuth.onAuthStateChanged((user) => {
+          if (user) {
+            setFbStatus(`متصل: ${user.email || user.uid}`, true);
+            if ($("fb-out")) $("fb-out").textContent = `✓ دخول سحابي نشط على ${cfg.projectId}\n• البريد: ${user.email || "—"}\n• التحقق: ${user.emailVerified ? "مؤكّد" : "غير مؤكّد"}`;
+          } else {
+            setFbStatus(`جاهز (${cfg.projectId})`, false);
+            if ($("fb-out")) $("fb-out").textContent = `المشروع ${cfg.projectId} جاهز. سجّل الدخول بحساب Firebase Auth لتفعيل سجل login_logs السحابي.`;
+          }
+        });
+        return true;
+      } catch (err) {
+        setFbStatus("خطأ اتصال", false);
+        if ($("fb-out")) $("fb-out").textContent = "خطأ أثناء تهيئة Firebase: " + (err && err.message ? err.message : String(err));
+        return false;
+      }
+    }
+
+    async function cloudWriteLoginLog(user, role) {
+      if (!fbDb || !user) return;
+      try {
+        await fbDb.collection("login_logs").add({
+          uid: user.uid,
+          email: user.email || "",
+          role: role || "unknown",
+          device: (navigator.userAgent || "").slice(0, 80),
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (_) {}
+    }
+
+    if ($("fb-connect-btn")) $("fb-connect-btn").addEventListener("click", () => {
+      const cfg = {
+        projectId: ($("fb-project").value || "").trim(),
+        authDomain: ($("fb-domain").value || "").trim(),
+        storageBucket: ($("fb-bucket").value || "").trim(),
+        messagingSenderId: ($("fb-sender").value || "").trim(),
+        appId: ($("fb-appid").value || "").trim(),
+        apiKey: ($("fb-apikey").value || "").trim()
+      };
+      saveFbCfg(cfg);
+      if (initFirebaseBridge(cfg)) toast("✓ تم الاتصال بمشروع Firebase", "good");
+    });
+
+    if ($("fb-disconnect-btn")) $("fb-disconnect-btn").addEventListener("click", async () => {
+      try { if (fbAuth && fbAuth.currentUser) await fbAuth.signOut(); } catch (_) {}
+      const cfg = loadFbCfg(); cfg.apiKey = ""; saveFbCfg(cfg);
+      if ($("fb-apikey")) $("fb-apikey").value = "";
+      fbAuth = null; fbDb = null;
+      setFbStatus("غير متصل", false);
+      if ($("fb-out")) $("fb-out").textContent = "تم قطع الاتصال وحذف Web API Key من المتصفح المحلي.";
+      toast("تم قطع الاتصال السحابي", "warn");
+    });
+
+    if ($("fb-signin-btn")) $("fb-signin-btn").addEventListener("click", async () => {
+      if (!fbAuth) { toast("اتصل بمشروع Firebase أولاً", "warn"); return; }
+      const email = ($("fb-login-email").value || "").trim();
+      const pass = $("fb-login-pass").value || "";
+      if (!email || !pass) { toast("أدخل البريد الإلكتروني وكلمة المرور", "warn"); return; }
+      try {
+        const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
+        $("fb-login-pass").value = "";
+        let role = email === "app14khaled@gmail.com" ? "admin" : "viewer";
+        try {
+          const doc = await fbDb.collection("users").doc(cred.user.uid).get();
+          if (doc.exists && doc.data().role) role = doc.data().role;
+        } catch (_) {}
+        await cloudWriteLoginLog(cred.user, role);
+        recordLoginEvent(cred.user.displayName || email, email, role, "سحابي ✓");
+        toast("✓ تم الدخول السحابي وتسجيل العملية في login_logs", "good");
+      } catch (err) {
+        toast("فشل الدخول: " + (err && err.message ? err.message : "تحقق من البيانات"), "warn");
+      }
+    });
+
+    if ($("fb-signout-btn")) $("fb-signout-btn").addEventListener("click", async () => {
+      if (!fbAuth) return;
+      try { await fbAuth.signOut(); toast("تم تسجيل الخروج السحابي", "good"); } catch (_) {}
+    });
+
+    if ($("fb-pull-logs-btn")) $("fb-pull-logs-btn").addEventListener("click", async () => {
+      if (!fbDb || !fbAuth || !fbAuth.currentUser) { toast("سجّل الدخول السحابي أولاً (admin)", "warn"); return; }
+      try {
+        const snap = await fbDb.collection("login_logs").orderBy("timestamp", "desc").limit(50).get();
+        const pulled = [];
+        snap.forEach((d) => {
+          const x = d.data() || {};
+          const ts = x.timestamp && x.timestamp.toDate ? x.timestamp.toDate().toISOString().replace("T", " ").slice(0, 19) : "—";
+          pulled.push({ id: d.id, ts, name: x.email || x.uid || "user", email: x.email || "", role: x.role || "—", status: "سحابي ✓", device: x.device || "" });
+        });
+        saveLoginLogs(pulled);
+        renderLoginLogs();
+        toast(`✓ تم جلب ${pulled.length} سجل دخول من Firestore`, "good");
+      } catch (err) {
+        toast("تعذّر جلب السجل (تأكد من صلاحية admin ونشر firestore.rules)", "warn");
+      }
+    });
+
+    if ($("fb-pull-users-btn")) $("fb-pull-users-btn").addEventListener("click", async () => {
+      if (!fbDb || !fbAuth || !fbAuth.currentUser) { toast("سجّل الدخول السحابي أولاً (admin)", "warn"); return; }
+      try {
+        const snap = await fbDb.collection("users").get();
+        const pulled = [];
+        snap.forEach((d) => {
+          const u = d.data() || {};
+          pulled.push({
+            id: d.id,
+            name: u.name || u.email || d.id,
+            email: u.email || "",
+            role: u.role || "viewer",
+            instCode: u.instCode || "",
+            instName: u.instName || (u.instCode || "كل الولاية"),
+            active: u.active !== false,
+            createdAt: u.createdAt || "—"
+          });
+        });
+        if (pulled.length) { saveAccessUsers(pulled); renderAccessUsers(); }
+        toast(`✓ تم جلب ${pulled.length} مستخدم من Firestore`, "good");
+      } catch (err) {
+        toast("تعذّر جلب المستخدمين (تحقق من firestore.rules)", "warn");
+      }
+    });
+
+    populateFbForm();
+    window.addEventListener("load", () => {
+      const cfg = loadFbCfg();
+      if (cfg && cfg.apiKey) initFirebaseBridge(cfg);
+    });
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {

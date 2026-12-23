@@ -2,7 +2,6 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Super Admin helper — must match authenticated Firebase Auth email
     function isSignedIn() {
       return request.auth != null;
     }
@@ -13,12 +12,46 @@ service cloud.firestore {
         && request.auth.token.email == 'app14khaled@gmail.com';
     }
 
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return isSuperAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().active == true
+      );
+    }
+
+    function hasRole(roles) {
+      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);
+    }
+
     function hasNoPlaintextSecrets(data) {
       return !('password' in data)
         && !('pass' in data)
         && !('pin' in data)
         && !('geminiKey' in data)
-        && !('apiKey' in data);
+        && !('apiKey' in data)
+        && !('accessCode' in data);
+    }
+
+    // Users & Roles (RBAC): Super Admin manages everyone; users can only read their own profile
+    match /users/{uid} {
+      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+
+    // Immutable Login Logs: any signed-in user can append their own entry with server timestamp
+    // Nobody can edit or delete logs; only Super Admin can read them
+    match /login_logs/{logId} {
+      allow read: if isSuperAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.timestamp == request.time
+        && hasNoPlaintextSecrets(request.resource.data);
+      allow update, delete: if false;
     }
 
     // Core Admin OS state & sanitized user records — Super Admin only
@@ -27,25 +60,24 @@ service cloud.firestore {
       allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
     }
 
-    // Gamma Cloud Knowledge Base (RNFC + Takwin + Feb 2027 catalog)
+    // Knowledge Base (RNFC + Feb 2027 catalog) — readable by active users
     match /gamma_knowledge_base/{docId} {
-      allow read: if isSignedIn();
+      allow read: if isActiveUser();
       allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
     }
 
-    // Relational ERP collections (Trainees, Scholarships, Payroll, Budget, Equipment, Subjects, Audit Log)
+    // Operational ERP collections (role-scoped)
     match /erp_v107/{collectionName}/{recordId} {
-      allow read: if isSuperAdmin();
-      allow create, update: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
-      // Preserve immutable audit trail records (cannot be deleted or overwritten by clients)
+      allow read: if hasRole(['admin', 'manager']);
+      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);
       allow delete: if isSuperAdmin() && collectionName != 'audit_log';
     }
 
-    // Director temporary portal tokens: isolated per institution
-    // NOTE: Configure exact token TTL checks against server time (request.time < resource.data.expiresAt)
+    // Director temporary portal submissions: scoped to institution for inst_editor
     match /portal_links/{tokenId} {
-      allow read: if isSuperAdmin();
-      allow write: if isSuperAdmin();
+      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);
+      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));
+      allow delete: if isSuperAdmin();
     }
 
     // Default deny everything else
