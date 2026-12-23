@@ -1,7 +1,7 @@
 {
-  "version": "153",
+  "version": "158",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "All-in-One unified package: Tiaret OS V153 PWA (13 views, Legal Mind, OmegaGuard, RNFC, SVG Donut, Firebase bridge) + backend/firebase (Cloud Functions v2 + Zero-Trust firestore.rules) + agent_core (tiaret_agent_core.py + llm_loop.py).",
-  "label": "V153"
+  "notes": "Integrated local multi-step OmegaAgent orchestrator (Plan → 6 live tools → Critic → SHA-256 Audit + 10-turn sliding memory) inside view-voice, working 100% offline with zero API keys.",
+  "label": "V158"
 }

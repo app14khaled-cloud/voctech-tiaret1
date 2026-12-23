@@ -340,9 +340,7 @@
 
   async function loadLibrary() {
     try {
-      const res = await fetch("./laws-library.json");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      const data = window.__EMBEDDED_LAWS_LIB || (await (await fetch("./laws-library.json")).json());
       STATE.laws = Array.isArray(data.laws) ? data.laws : [];
       STATE.loaded = true;
       renderLibrary();
