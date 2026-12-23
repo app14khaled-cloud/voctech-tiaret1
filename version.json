@@ -1,1 +1,6 @@
-{"version": "133", "build": "2026-12-22", "notes": "OMEGA CODEX V2 design system applied in omega-codex-v2.css and app-v133.html (Bento 12-col, gold top bars, black monospace .out, zero alert, zero innerHTML)"}
+{
+  "version": "138",
+  "build": "2026-12-23",
+  "codename": "EXECUTIVE COMMAND — OMEGA CODEX V2",
+  "notes": "Executive redesign of Tiaret OS on OMEGA CODEX V2: interactive SVG donut chart, clickable branch/mode bars, Grid/Table Offers Explorer with CSV export and detail modal, visual side-by-side Institution Comparison, printable A4 official Algerian letter studio, animated Voice Orb stage with hybrid local-context + optional user-key Gemini API engine, Ctrl+K Command Palette, mobile bottom dock, and sandboxed OMEGA V2.0 vault."
+}
