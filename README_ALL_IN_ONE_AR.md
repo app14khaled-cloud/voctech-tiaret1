@@ -1,22 +1,11 @@
-# تيارت OS V153 — الحزمة الموحّدة الكاملة
+# حزمة تيارت OS الشاملة (V160 — All-in-One)
 
-تجمع هذه الحزمة **كل الطبقات الثلاث** في مكان واحد جاهز للرفع والتشغيل:
-
-## 1. الواجهة الأمامية (جذر الحزمة — جاهزة لـ GitHub Pages)
-- **`index.html`** + **`omega-codex-v2.css`** + **`sw.js`** (`tiaret-os-v153`) — `13` قسماً متكاملاً.
-- **`laws-library.json`** + **`laws-module.js`** (`OMEGA LEGAL MIND V1` الآمن).
-- **`omega-guard.js`** (حوكمة المتصفّح + `RBAC` + `Rate Limit` + سلسلة تدقيق `SHA-256`).
-- **`data/`** (`183` عرضاً لتيارت + `678` تخصصاً في `RNFC` + `11` قانوناً من الجريدة الرسمية).
-
-## 2. الخادم السحابي (`backend/firebase/`)
-- **`firestore.rules`** (Zero-Trust) و**`functions/index.js`** (`Cloud Functions v2`: `recordLogin`, `agentQuery`, `adminSetUserRole`, `adminListLogs`).
-- مربوط مسبقاً بمشروع **`voctech-tiaret`**. راجع `backend/firebase/DEPLOY_AR.md`.
-
-## 3. نواة الوكيل الذكي (`agent_core/`)
-- **`tiaret_agent_core.py`**: استرجاع عربي (`TF-IDF`) + تخطيط + أدوات بصلاحيات `RBAC` + سلسلة تدقيق `SHA-256`.
-- **`llm_loop.py`**: حلقة استدعاء أدوات (`ReAct`) متصلة بأي نموذج لغوي عبر متغيّر البيئة `GEMINI_API_KEY` فقط (دون أي مفاتيح مدمجة).
-
-## اختبار سريع
-```bash
-python3 agent_core/tiaret_agent_core.py
-```
+تجمع هذه الحزمة كل مكونات النظام في مكان واحد:
+1. **واجهة PWA الكاملة (`index.html`)** — تعمل محلياً وعبر GitHub Pages بكل البيانات الحقيقية مدمجة داخلياً (`183` عرضاً، `30` مؤسسة، `678` تخصص RNFC، `24` شعبة، `11` قانوناً، `5` مراسيم).
+2. **محرك النماذج العصبية الحقيقية (`llm_kit/`)**:
+   - `dataset_tiaret_sft.jsonl`: **374** مثال تدريب حقيقي جاهز لتدريب `Qwen2.5`.
+   - `train_lora_colab.py`: شيفرة تدريب حقيقية بتقنية **QLoRA 4-bit** على **Google Colab**.
+   - `Modelfile` و `server_ollama_fastapi.py`: خادم **Ollama + FastAPI + RAG عربي** متصل مباشرة بواجهة **V160**.
+   - `DEPLOY_COLAB_AR.md`: خطوات التشغيل والتدريب.
+3. **خلفية Firebase (`backend/firebase/`)**: قواعد `firestore.rules` + Cloud Functions v2.
+4. **النواة التحليلية (`agent_core/` + `algorithms-engine.js` + `omega-guard.js`)**.

@@ -1,7 +1,7 @@
 {
-  "version": "158",
+  "version": "V161",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "Integrated local multi-step OmegaAgent orchestrator (Plan → 6 live tools → Critic → SHA-256 Audit + 10-turn sliding memory) inside view-voice, working 100% offline with zero API keys.",
-  "label": "V158"
+  "notes": "Added Institution Type & Direct Picker dropdowns (CFPA 23, INSFP 6, Private 1, Annex 0) + Colab .ipynb & HuggingFace Space deployment files.",
+  "label": "V159"
 }
