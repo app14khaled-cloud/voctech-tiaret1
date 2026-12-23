@@ -1,6 +1,6 @@
 {
-  "version": "138",
+  "version": "140",
   "build": "2026-12-23",
-  "codename": "EXECUTIVE COMMAND — OMEGA CODEX V2",
-  "notes": "Executive redesign of Tiaret OS on OMEGA CODEX V2: interactive SVG donut chart, clickable branch/mode bars, Grid/Table Offers Explorer with CSV export and detail modal, visual side-by-side Institution Comparison, printable A4 official Algerian letter studio, animated Voice Orb stage with hybrid local-context + optional user-key Gemini API engine, Ctrl+K Command Palette, mobile bottom dock, and sandboxed OMEGA V2.0 vault."
+  "codename": "ROYAL GOLD LOGIN + PORTAL + HYBRID VOICE",
+  "notes": "Added full-screen Royal Gold Login Gate (#login-screen) using optimized login-bg.jpg with SHA-256 local passphrase setup/unlock + header Lock button, moved Gemini API key to x-goog-api-key header per V131 notes, added Alt+C dashboard shortcut, kept Institution Portal Links (?portal=1), Submissions Inbox, firestore.rules, Offers (183) with CSV/SVG charts, A4 Letter Studio, animated Voice Orb, and sandboxed OMEGA V2.0 vault."
 }

@@ -6,17 +6,60 @@
   <meta name="theme-color" content="#04070d" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>تيارت OS · V138 · OMEGA CODEX</title>
+  <title>تيارت OS · V140 · OMEGA CODEX</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="stylesheet" href="./omega-codex-v2.css?v=138" />
+  <link rel="stylesheet" href="./omega-codex-v2.css?v=140" />
 </head>
 <body>
+  <!-- ROYAL GOLD LOGIN SCREEN (V140 — OMEGA CODEX V2) -->
+  <div id="login-screen" role="dialog" aria-modal="true" aria-label="بوابة الدخول إلى تيارت OS">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="codex-logo">Ω</div>
+        <h2>تيارت OS · بوابة القيادة</h2>
+        <p>مديرية التكوين والتعليم المهنيين — ولاية تيارت (14)<br />الجمهورية الجزائرية الديمقراطية الشعبية</p>
+        <span class="login-ver">V140 · OMEGA CODEX V2</span>
+      </div>
+
+      <div class="login-tabs">
+        <button type="button" id="lg-tab-admin" class="active">دخول المدير</button>
+        <button type="button" id="lg-tab-setup" class="dark">تهيئة / تغيير الرمز</button>
+      </div>
+
+      <div id="lg-pane-admin">
+        <label for="lg-pass">رمز الدخول الشخصي (محلي مشفّر بـ SHA-256)</label>
+        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="أدخل رمز الدخول..." />
+        <div class="actions" style="flex-direction:column;margin-top:12px">
+          <button type="button" id="lg-submit-btn">دخول إلى لوحة القيادة</button>
+          <button type="button" class="alt" id="lg-quick-enter-btn" style="display:none">دخول سريع (لم يُضبط رمز بعد)</button>
+        </div>
+        <div class="out bad" id="lg-err" style="display:none"></div>
+      </div>
+
+      <div id="lg-pane-setup" style="display:none">
+        <label for="lg-new-pass">أنشئ رمز دخول شخصياً (4 أحرف/أرقام على الأقل)</label>
+        <input id="lg-new-pass" type="password" autocomplete="new-password" placeholder="رمز جديد..." />
+        <label for="lg-new-pass2">تأكيد الرمز</label>
+        <input id="lg-new-pass2" type="password" autocomplete="new-password" placeholder="أعد كتابة الرمز..." />
+        <div class="actions" style="flex-direction:column;margin-top:12px">
+          <button type="button" id="lg-save-pin-btn">حفظ الرمز وتفعيل الحماية</button>
+        </div>
+        <div class="out warn" style="margin-top:10px">لا توجد أي كلمة سر ثابتة في الكود المصدري. يُحفظ رمزك مشفّراً بـ SHA-256 داخل متصفحك فقط.</div>
+      </div>
+
+      <div class="login-footer-note">
+        للمؤسسات التكوينية: افتح الرابط الخاص الذي أرسلته لك المديرية (`?portal=1`).<br />
+        للحماية السحابية الكاملة: اربط Firebase Auth مع ملف <code>firestore.rules</code> المرفق.
+      </div>
+    </div>
+  </div>
+
   <header class="codex-header">
     <div class="codex-brand">
       <div class="codex-logo">Ω</div>
       <div>
-        <h1>تيارت OS <span class="ver-badge">V138</span></h1>
+        <h1>تيارت OS <span class="ver-badge">V140</span></h1>
         <div class="codex-sub">EXECUTIVE OS · OMEGA CODEX V2 · TIARET 14</div>
       </div>
     </div>
@@ -25,13 +68,15 @@
         <span>⌘ بحث سريع</span>
         <span class="kbd">Ctrl+K</span>
       </button>
+      <button type="button" class="logout-btn" id="header-logout-btn" title="قفل الشاشة والعودة لواجهة الدخول">🔒 قفل</button>
       <div class="codex-status" id="header-status">جاهز · محلي 100%</div>
     </div>
   </header>
 
   <nav class="codex-nav" aria-label="الأقسام الرئيسية">
     <button type="button" class="active" data-view="dashboard">◈ القيادة</button>
-    <button type="button" data-view="offers">📋 العروض</button>
+    <button type="button" data-view="offers">📋 العروض (183)</button>
+    <button type="button" data-view="portal">🔗 روابط المؤسسات</button>
     <button type="button" data-view="insts">🏛 المؤسسات والمقارنة</button>
     <button type="button" data-view="laws">⚖️ المراسلات والقوانين</button>
     <button type="button" data-view="voice">🎤 المساعد الصوتي</button>
@@ -50,11 +95,12 @@
         <div class="actions" style="margin-top:0">
           <button type="button" data-jump="voice">🎤 فتح المساعد</button>
           <button type="button" class="alt" data-jump="offers">استكشاف العروض</button>
+          <button type="button" class="blue" data-jump="portal">🔗 روابط المؤسسات</button>
           <button type="button" class="dark" data-jump="laws">تحرير مراسلة</button>
         </div>
       </div>
 
-      <div class="kpi-card col-3">
+      <div class="kpi-card col-3" style="cursor:pointer" data-jump="offers" title="اضغط لعرض الـ 183 عرضاً">
         <b id="k-offers">—</b>
         <span>عروض تيارت المفتوحة</span>
         <small>SESSION FEB 2027</small>
@@ -296,6 +342,73 @@
     </main>
   </section>
 
+  <!-- 5B. INSTITUTION TEMPORARY LINKS & SUBMISSIONS PORTAL (V140) -->
+  <section class="codex-view" id="view-portal">
+    <main class="grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>مولّد روابط المؤسسات المؤقتة (لإدخال البيانات عن بُعد)</h3>
+          <span class="card-tag">CRYPTO TOKENS</span>
+        </div>
+        <div class="out warn" style="margin-top:0;margin-bottom:10px">⚠️ تنبيه أمني صريح: ملفات GitHub Pages العامة يمكن قراءتها من المستودع لمن يملك الرابط. للحماية الحقيقية لبيانات الموظفين والمؤسسات استخدم Firebase Auth + ملف firestore.rules المرفق (يسمح بالقراءة/الكتابة لحساب app14khaled@gmail.com فقط). أما قفل الشاشة أدناه فيحمي جهازك عند تركه مفتوحاً فقط.</div>
+        <div class="filter-row" style="grid-template-columns:2fr 1fr auto">
+          <div>
+            <label for="pl-inst">اختر المؤسسة التكوينية (دون POF7A)</label>
+            <select id="pl-inst"></select>
+          </div>
+          <div>
+            <label for="pl-hours">مدة صلاحية الرابط</label>
+            <select id="pl-hours">
+              <option value="2">ساعتان (2h)</option>
+              <option value="3">3 ساعات</option>
+              <option value="12">12 ساعة</option>
+              <option value="24" selected>24 ساعة</option>
+              <option value="72">3 أيام</option>
+              <option value="168">7 أيام</option>
+            </select>
+          </div>
+          <button type="button" id="pl-create-btn" style="height:42px">+ توليد رابط</button>
+        </div>
+        <div class="out good" id="pl-status">اختر المؤسسة والمدة ثم اضغط «توليد رابط». يمكنك إرساله عبر واتساب أو نسخه مباشرة.</div>
+        <div id="pl-links-list" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>صندوق الوارد من المؤسسات (البيانات المُرسَلة)</h3>
+          <span class="card-tag" id="pl-inbox-tag">0 RECORD</span>
+        </div>
+        <div class="actions" style="margin-top:0;margin-bottom:8px">
+          <button type="button" class="green sm" id="pl-export-csv">⬇ تصدير الوارد CSV</button>
+          <button type="button" class="blue sm" id="pl-import-json-btn">📥 استيراد رد (JSON)</button>
+          <button type="button" class="dark sm" id="pl-clear-inbox">🗑 مسح الوارد المحلي</button>
+        </div>
+        <div id="pl-import-box" style="display:none;margin-bottom:10px">
+          <label for="pl-import-text">الصق نص الاستجابة JSON الذي أرسلته المؤسسة عبر واتساب أو البريد</label>
+          <textarea id="pl-import-text" placeholder='{"instCode":"1401","name":"...","role":"...","specialty":"...","requiredHours":18,"completedHours":14}'></textarea>
+          <div class="actions"><button type="button" class="alt sm" id="pl-do-import">استيراد الآن</button></div>
+        </div>
+        <div id="pl-inbox-list"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>قفل الشاشة المحلي (اختياري لحماية الجهاز)</h3>
+          <span class="card-tag" id="lock-tag">UNLOCKED</span>
+        </div>
+        <div class="filter-row" style="grid-template-columns:2fr auto auto">
+          <div>
+            <label for="lock-pin-input">رمز قفل محلي (يُحفظ مشفّراً بـ SHA-256 في متصفحك فقط، بلا كلمة سر ثابتة في الكود)</label>
+            <input id="lock-pin-input" type="password" autocomplete="off" placeholder="أدخل رمزاً من 4 أحرف/أرقام على الأقل" />
+          </div>
+          <button type="button" class="alt" id="lock-set-btn" style="height:42px">تفعيل القفل</button>
+          <button type="button" class="dark" id="lock-clear-btn" style="height:42px">إلغاء القفل</button>
+        </div>
+        <div class="out" id="lock-status">القفل المحلي اختياري. يعمل عند فتح التطبيق على نفس المتصفح.</div>
+      </div>
+    </main>
+  </section>
+
   <!-- 6. OMEGA V2.0 SOVEREIGN VAULT -->
   <section class="codex-view" id="view-omega">
     <main class="grid">
@@ -320,6 +433,7 @@
     <button type="button" data-view="insts"><span>🏛</span><span>المؤسسات</span></button>
     <button type="button" data-view="laws"><span>⚖️</span><span>مراسلات</span></button>
     <button type="button" data-view="voice"><span>🎤</span><span>المساعد</span></button>
+    <button type="button" data-view="portal"><span>🔗</span><span>روابط</span></button>
     <button type="button" data-view="omega"><span>🔐</span><span>OMEGA</span></button>
   </nav>
 
@@ -347,9 +461,65 @@
     </div>
   </div>
 
-  <footer class="codex-footer">VOCTECH TIARET OS · V138 EXECUTIVE · OMEGA CODEX V2 · 2026</footer>
+  <!-- STANDALONE DIRECTOR SUBMISSION PORTAL (Shown ONLY when ?portal=1) -->
+  <div id="director-portal-root" style="display:none;max-width:680px;margin:20px auto;padding:14px">
+    <div class="card">
+      <div class="card-head">
+        <h3>بوابة إدخال بيانات المؤسسة — ولاية تيارت (14)</h3>
+        <span class="card-tag" id="dp-token-tag">PORTAL</span>
+      </div>
+      <div class="out good" id="dp-inst-banner">جاري التحقق من الرابط...</div>
+      <form id="dp-form" autocomplete="off" style="margin-top:10px">
+        <label for="dp-name">الاسم واللقب (أستاذ / مسؤول / إطار)</label>
+        <input id="dp-name" type="text" required placeholder="الاسم الكامل" />
+        <label for="dp-role">الصفة / المنصب</label>
+        <select id="dp-role">
+          <option value="أستاذ متخصص">أستاذ متخصص</option>
+          <option value="أستاذ تكوين مهني">أستاذ تكوين مهني</option>
+          <option value="مدير / مسؤول بيداغوجي">مدير / مسؤول بيداغوجي</option>
+          <option value="مقتصد / إداري">مقتصد / إداري</option>
+        </select>
+        <label for="dp-spec">التخصص / الشعبة</label>
+        <input id="dp-spec" type="text" required placeholder="مثال: إعلام آلي / صيانة / فندقة" />
+        <div class="filter-row" style="grid-template-columns:1fr 1fr">
+          <div>
+            <label for="dp-req-h">الحجم الساعي المطلوب</label>
+            <input id="dp-req-h" type="number" min="0" max="1000" value="18" />
+          </div>
+          <div>
+            <label for="dp-comp-h">الحجم الساعي المنجز</label>
+            <input id="dp-comp-h" type="number" min="0" max="1000" value="0" />
+          </div>
+        </div>
+        <label for="dp-notes">ملاحظات أو عروض جديدة / عجز بيداغوجي</label>
+        <textarea id="dp-notes" placeholder="اكتب أي تفاصيل إضافية..."></textarea>
+        <div class="actions">
+          <button type="submit">✓ حفظ وإرسال البيانات</button>
+          <button type="button" class="green" id="dp-wa-btn">إرسال عبر واتساب</button>
+          <button type="button" class="dark" id="dp-copy-json">نسخ JSON</button>
+        </div>
+      </form>
+      <div class="out" id="dp-out" style="margin-top:10px">هذه البوابة معزولة تماماً ولا تُظهر لوحة الإدارة أو بيانات المؤسسات الأخرى.</div>
+    </div>
+  </div>
 
-  <script src="./data/tiaret_offers_feb2027.js?v=138"></script>
+  <!-- Local Screen Lock Overlay (Optional SHA-256 PIN) -->
+  <div class="modal-backdrop" id="lock-overlay" role="dialog" aria-modal="true" aria-label="قفل الشاشة">
+    <div class="modal-card" style="max-width:380px;text-align:center">
+      <div class="codex-logo" style="margin:0 auto 12px">Ω</div>
+      <h3 style="color:var(--gold-2);margin-bottom:6px">تيارت OS · مقفل</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">أدخل رمز القفل المحلي للمتابعة.</p>
+      <input id="lock-unlock-input" type="password" autocomplete="off" placeholder="الرمز السري المحلي" style="text-align:center" />
+      <div class="actions" style="justify-content:center">
+        <button type="button" id="lock-unlock-btn">فتح القفل</button>
+      </div>
+      <div class="out bad" id="lock-unlock-err" style="display:none;margin-top:10px">الرمز غير صحيح.</div>
+    </div>
+  </div>
+
+  <footer class="codex-footer">VOCTECH TIARET OS · V140 PORTAL+LINKS · OMEGA CODEX V2 · 2026</footer>
+
+  <script src="./data/tiaret_offers_feb2027.js?v=140"></script>
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
@@ -478,7 +648,7 @@
       document.querySelectorAll(".codex-nav button, .mobile-dock button").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
       if (name === "omega") {
         const fr = $("omega-frame");
-        if (!fr.src) fr.src = "./omega-v2.html?v=138";
+        if (!fr.src) fr.src = "./omega-v2.html?v=140";
       }
       if (name !== "voice") stopVoiceAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -908,7 +1078,7 @@
       .then((d) => { if (d && Array.isArray(d.documents)) LAWS = d.documents; renderLaws(); })
       .catch(() => renderLaws());
 
-    /* ── Hybrid Smart Voice Engine V138 (Animated Orb + Context + Optional Gemini API) ── */
+    /* ── Hybrid Smart Voice Engine V140 (Animated Orb + Context + Optional Gemini API) ── */
     let activeRec = null;
     let speakingTimer = null;
     let handsFreeTimer = null;
@@ -1115,7 +1285,7 @@
       );
 
       if (/^(مرحبا|مرحبه|سلام|السلام عليكم|اهلا|اهلين|صباح الخير|مساء الخير|bonjour|salut)$/.test(q)) {
-        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V138 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
+        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V140 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
       }
       if (/^(شكرا|شكرا لك|بارك الله فيك|مشكور|merci)$/.test(q)) return buildReplyObj("العفو يا خالد، أنا في خدمتك دائماً.");
       if (q.includes("من انت") || q.includes("ماذا تستطيع") || q.includes("قدراتك") || q.includes("مساعده")) {
@@ -1294,8 +1464,8 @@
         const sys = `أنت المساعد الإداري الذكي في تيارت OS (ولاية تيارت 14). خاطب خالد بالعربية الفصحى بصيغة المذكر. البيانات الحقيقية: ${OFFERS.length} عرض فيفري 2027 في ${INSTS.length} مؤسسة حقيقية (${UNIQUE_SPECS} تخصصاً، دون POF7A). توزيع الشهادات: ${certBreakdownText(OFFERS)}. المرجع المحلي:\n${localHint.text}`;
         const contents = vCtx.history.slice(-6).map((h) => ({ role: h.role === "u" ? "user" : "model", parts: [{ text: h.text }] }));
         contents.push({ role: "user", parts: [{ text: userText }] });
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 500 } }),
           signal: controller.signal
         });
@@ -1370,7 +1540,7 @@
       try { rec.start(); } catch (_) { activeRec = null; $("voice-mic").textContent = "🎤 تحدّث"; setOrbState("idle", "اضغط على الكرة للبدء"); }
     }
 
-    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V138 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
+    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V140 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
     updateCtxBar();
 
     $("voice-send").addEventListener("click", () => { sendVoice($("voice-input").value); $("voice-input").value = ""; });
@@ -1435,6 +1605,422 @@
 
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoiceAll(); });
     window.addEventListener("pagehide", stopVoiceAll);
+
+    /* ── V140 Institution Portal Links + Submissions Inbox + Optional Local SHA-256 Lock ── */
+    const PL_TOKENS_KEY = "tiaret_os_v140_portal_tokens";
+    const PL_INBOX_KEY = "tiaret_os_v140_portal_inbox";
+    const LOCK_HASH_KEY = "tiaret_os_v140_lock_sha256";
+    let portalChannel = null;
+    try { portalChannel = new BroadcastChannel("tiaret_os_portal_v140"); } catch (_) {}
+
+    function loadJsonLS(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
+    }
+    function saveJsonLS(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function genPortalToken() {
+      const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(10);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) s += abc[bytes[i] % abc.length];
+      return `TOK-${s.slice(0, 5)}-${s.slice(5)}`;
+    }
+
+    function getPortalBaseUrl() {
+      if (typeof location !== "undefined" && location.origin && location.origin !== "null" && /^https?:/i.test(location.origin)) {
+        return location.origin + location.pathname;
+      }
+      return "https://app14khaled-cloud.github.io/voctech-tiaret1/";
+    }
+
+    function fmtLeft(ms) {
+      if (ms <= 0) return "منتهي الصلاحية";
+      const h = Math.floor(ms / 3600000);
+      const m = Math.floor((ms % 3600000) / 60000);
+      return `${h} س ${m} د`;
+    }
+
+    function populatePortalSelect() {
+      const sel = $("pl-inst");
+      if (!sel) return;
+      sel.textContent = "";
+      INSTS.forEach((i) => {
+        const opt = el("option", "", `${i.code} — ${i.name}`);
+        opt.value = i.code;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderPortalLinks() {
+      const wrap = $("pl-links-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      const map = loadJsonLS(PL_TOKENS_KEY, {});
+      const entries = Object.values(map).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!entries.length) {
+        wrap.appendChild(el("div", "out", "لا توجد روابط مُولّدة بعد. اختر مؤسسة واضغط «توليد رابط»."));
+        return;
+      }
+      entries.forEach((item) => {
+        const left = (item.expiresAt || 0) - Date.now();
+        const active = !item.revoked && left > 0;
+        const card = el("div", "offer-item");
+        card.appendChild(el("b", "", `${item.instCode} — ${item.instName}`));
+        card.appendChild(el("small", "mono", item.url));
+        const meta = el("div", "offer-meta");
+        meta.appendChild(el("span", active ? "pill green" : "pill", active ? `نشط · متبقٍ ${fmtLeft(left)}` : (item.revoked ? "ملغى" : "منتهي")));
+        meta.appendChild(el("span", "pill gold", item.token));
+        card.appendChild(meta);
+        const acts = el("div", "actions");
+        const bCopy = el("button", "alt sm", "نسخ الرابط");
+        bCopy.type = "button";
+        bCopy.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(item.url); toast("✓ تم نسخ رابط المؤسسة", "good"); }
+          catch (_) { toast("تعذر النسخ التلقائي", "bad"); }
+        });
+        const bWa = el("button", "green sm", "إرسال واتساب");
+        bWa.type = "button";
+        bWa.addEventListener("click", () => {
+          const msg = `السلام عليكم، إليكم رابط بوابة إدخال بيانات مؤسسة ${item.instName} (${item.instCode}) — صالح لمدة ${item.hours} ساعة:\n${item.url}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        });
+        const bOpen = el("button", "blue sm", "معاينة البوابة");
+        bOpen.type = "button";
+        bOpen.addEventListener("click", () => window.open(item.url, "_blank", "noopener,noreferrer"));
+        const bRev = el("button", "dark sm", "إلغاء الرابط");
+        bRev.type = "button";
+        bRev.addEventListener("click", () => {
+          const m = loadJsonLS(PL_TOKENS_KEY, {});
+          if (m[item.instCode]) { m[item.instCode].revoked = true; saveJsonLS(PL_TOKENS_KEY, m); }
+          renderPortalLinks();
+          toast("✓ تم إلغاء الرابط", "warn");
+        });
+        acts.appendChild(bCopy); acts.appendChild(bWa); acts.appendChild(bOpen); acts.appendChild(bRev);
+        card.appendChild(acts);
+        wrap.appendChild(card);
+      });
+    }
+
+    function createPortalLink() {
+      const code = $("pl-inst").value;
+      const hours = Number($("pl-hours").value) || 24;
+      const inst = INSTS.find((i) => String(i.code) === String(code));
+      if (!inst) return;
+      const token = genPortalToken();
+      const now = Date.now();
+      const url = `${getPortalBaseUrl()}?portal=1&inst=${encodeURIComponent(inst.code)}&token=${encodeURIComponent(token)}`;
+      const map = loadJsonLS(PL_TOKENS_KEY, {});
+      map[inst.code] = { instCode: inst.code, instName: inst.name, token, hours, createdAt: now, expiresAt: now + hours * 3600000, revoked: false, url };
+      saveJsonLS(PL_TOKENS_KEY, map);
+      $("pl-status").textContent = `✓ تم توليد رابط جديد للمؤسسة ${inst.code} (${hours} ساعة) — جاهز للنسخ أو الإرسال عبر واتساب.`;
+      $("pl-status").className = "out good";
+      renderPortalLinks();
+      toast("✓ تم توليد رابط المؤسسة", "good");
+    }
+
+    function renderPortalInbox() {
+      const wrap = $("pl-inbox-list");
+      const tag = $("pl-inbox-tag");
+      if (!wrap) return;
+      const list = loadJsonLS(PL_INBOX_KEY, []);
+      if (tag) tag.textContent = `${list.length} RECORD`;
+      wrap.textContent = "";
+      if (!list.length) {
+        wrap.appendChild(el("div", "out", "لا توجد بيانات واردة بعد. يمكنك معاينة أي رابط مؤسسة وإرسال نموذج تجريبي، أو استيراد رد JSON."));
+        return;
+      }
+      list.slice().reverse().forEach((rec, idx) => {
+        const deficit = Math.max(0, Number(rec.requiredHours || 0) - Number(rec.completedHours || 0));
+        const card = el("div", "offer-item");
+        card.appendChild(el("b", "", `${rec.name || "—"} · ${rec.role || ""}`));
+        card.appendChild(el("small", "", `${rec.instCode || ""} — ${rec.instName || ""} | التخصص: ${rec.specialty || "—"}`));
+        const meta = el("div", "offer-meta");
+        meta.appendChild(el("span", "pill blue", `مطلوب: ${rec.requiredHours || 0} س`));
+        meta.appendChild(el("span", "pill green", `منجز: ${rec.completedHours || 0} س`));
+        meta.appendChild(el("span", deficit > 0 ? "pill gold" : "pill", `العجز: ${deficit} س`));
+        card.appendChild(meta);
+        if (rec.notes) card.appendChild(el("small", "", `ملاحظات: ${rec.notes}`));
+        wrap.appendChild(card);
+      });
+    }
+
+    function exportInboxCSV() {
+      const list = loadJsonLS(PL_INBOX_KEY, []);
+      if (!list.length) return toast("لا توجد سجلات لتصديرها", "warn");
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const head = ["رمز المؤسسة", "المؤسسة", "الاسم", "الصفة", "التخصص", "مطلوب", "منجز", "العجز", "ملاحظات", "التاريخ"];
+      const rows = [head.map(esc).join(",")];
+      list.forEach((r) => {
+        const def = Math.max(0, Number(r.requiredHours || 0) - Number(r.completedHours || 0));
+        rows.push([r.instCode, r.instName, r.name, r.role, r.specialty, r.requiredHours, r.completedHours, def, r.notes, r.submittedAt].map(esc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = el("a"); a.href = url; a.download = `tiaret_submissions_v140_${list.length}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`✓ تم تصدير ${list.length} سجلاً`, "good");
+    }
+
+    populatePortalSelect();
+    renderPortalLinks();
+    renderPortalInbox();
+    $("pl-create-btn").addEventListener("click", createPortalLink);
+    $("pl-export-csv").addEventListener("click", exportInboxCSV);
+    $("pl-import-json-btn").addEventListener("click", () => {
+      const b = $("pl-import-box");
+      b.style.display = b.style.display === "none" ? "block" : "none";
+    });
+    $("pl-do-import").addEventListener("click", () => {
+      try {
+        const raw = $("pl-import-text").value.trim();
+        const parsed = JSON.parse(raw);
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        const inbox = loadJsonLS(PL_INBOX_KEY, []);
+        let added = 0;
+        items.forEach((it) => {
+          if (it && String(it.name || "").trim()) {
+            const inst = INSTS.find((i) => String(i.code) === String(it.instCode || ""));
+            inbox.push({
+              instCode: String(it.instCode || (inst ? inst.code : "—")),
+              instName: String(it.instName || (inst ? inst.name : "—")),
+              name: String(it.name).trim(),
+              role: String(it.role || "أستاذ متخصص"),
+              specialty: String(it.specialty || ""),
+              requiredHours: Number(it.requiredHours || 0),
+              completedHours: Number(it.completedHours || 0),
+              notes: String(it.notes || ""),
+              submittedAt: it.submittedAt || new Date().toISOString()
+            });
+            added++;
+          }
+        });
+        saveJsonLS(PL_INBOX_KEY, inbox);
+        $("pl-import-text").value = "";
+        $("pl-import-box").style.display = "none";
+        renderPortalInbox();
+        toast(`✓ تم استيراد ${added} سجلاً بنجاح`, "good");
+      } catch (_) { toast("صيغة JSON غير صالحة", "bad"); }
+    });
+    $("pl-clear-inbox").addEventListener("click", () => {
+      saveJsonLS(PL_INBOX_KEY, []);
+      renderPortalInbox();
+      toast("تم مسح الوارد المحلي", "warn");
+    });
+
+    if (portalChannel) {
+      portalChannel.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === "submission") renderPortalInbox();
+      };
+    }
+
+    // Add Portal quick entry in Command Palette
+    CMD_ITEMS.splice(2, 0, { label: "🔗 روابط المؤسسات وصندوق الوارد", hint: "PORTAL", run: () => switchView("portal") });
+
+    /* ── Optional Local SHA-256 Screen Lock ── */
+    async function sha256Hex(str) {
+      if (!window.crypto || !crypto.subtle) return "";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str)));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    function syncLockTag() {
+      const hasLock = Boolean(localStorage.getItem(LOCK_HASH_KEY));
+      if ($("lock-tag")) $("lock-tag").textContent = hasLock ? "ENABLED" : "UNLOCKED";
+    }
+    $("lock-set-btn").addEventListener("click", async () => {
+      const pin = $("lock-pin-input").value.trim();
+      if (pin.length < 4) return toast("أدخل رمزاً من 4 أحرف/أرقام على الأقل", "warn");
+      const h = await sha256Hex("tiaret_os_v140:" + pin);
+      if (!h) return toast("المتصفح لا يدعم WebCrypto", "bad");
+      localStorage.setItem(LOCK_HASH_KEY, h);
+      $("lock-pin-input").value = "";
+      syncLockTag();
+      $("lock-status").textContent = "✓ تم تفعيل القفل المحلي بنجاح (مشفّر بـ SHA-256).";
+      $("lock-status").className = "out good";
+      toast("✓ تم تفعيل القفل المحلي", "good");
+    });
+    $("lock-clear-btn").addEventListener("click", () => {
+      localStorage.removeItem(LOCK_HASH_KEY);
+      syncLockTag();
+      $("lock-status").textContent = "تم إلغاء القفل المحلي.";
+      $("lock-status").className = "out";
+      toast("تم إلغاء القفل", "warn");
+    });
+    $("lock-unlock-btn").addEventListener("click", async () => {
+      const pin = $("lock-unlock-input").value.trim();
+      const expected = localStorage.getItem(LOCK_HASH_KEY);
+      const got = await sha256Hex("tiaret_os_v140:" + pin);
+      if (got && got === expected) {
+        $("lock-overlay").classList.remove("open");
+        $("lock-unlock-err").style.display = "none";
+        $("lock-unlock-input").value = "";
+      } else {
+        $("lock-unlock-err").style.display = "block";
+      }
+    });
+    syncLockTag();
+
+    /* ── Standalone Director Portal Mode (?portal=1&inst=XXXX&token=TOK-...) ── */
+    (function initDirectorPortalMode() {
+      const params = new URLSearchParams(location.search || "");
+      if (params.get("portal") !== "1") {
+        // Admin mode: show lock overlay if enabled
+        try {
+          if (localStorage.getItem(LOCK_HASH_KEY)) $("lock-overlay").classList.add("open");
+        } catch (_) {}
+        return;
+      }
+      const instCode = String(params.get("inst") || "").trim();
+      const token = String(params.get("token") || "").trim();
+      const inst = INSTS.find((i) => String(i.code) === instCode);
+      const tokensMap = loadJsonLS(PL_TOKENS_KEY, {});
+      const tokRec = tokensMap[instCode];
+      const expired = tokRec && (tokRec.revoked || Date.now() > (tokRec.expiresAt || 0));
+
+      // Hide admin shell completely
+      document.querySelectorAll(".codex-view, .codex-nav, .mobile-dock, .cmd-trigger, #header-status").forEach((n) => { n.style.display = "none"; });
+      $("director-portal-root").style.display = "block";
+      $("dp-token-tag").textContent = token ? token : "NO TOKEN";
+
+      const instName = inst ? inst.name : (tokRec ? tokRec.instName : "مؤسسة غير محددة");
+      if (expired) {
+        $("dp-inst-banner").textContent = `✗ هذا الرابط منتهي الصلاحية أو ملغى (${instCode}). اطلب رابطاً جديداً من المديرية.`;
+        $("dp-inst-banner").className = "out bad";
+      } else {
+        $("dp-inst-banner").textContent = `✓ بوابة المؤسسة: ${instCode || "—"} — ${instName}`;
+        $("dp-inst-banner").className = "out good";
+      }
+
+      function buildPayload() {
+        return {
+          instCode: instCode || "—",
+          instName,
+          token,
+          name: $("dp-name").value.trim(),
+          role: $("dp-role").value,
+          specialty: $("dp-spec").value.trim(),
+          requiredHours: Number($("dp-req-h").value || 0),
+          completedHours: Number($("dp-comp-h").value || 0),
+          notes: $("dp-notes").value.trim(),
+          submittedAt: new Date().toISOString()
+        };
+      }
+
+      $("dp-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (expired) return toast("الرابط منتهي الصلاحية", "bad");
+        const rec = buildPayload();
+        if (!rec.name) return toast("أدخل الاسم الكامل", "warn");
+        const inbox = loadJsonLS(PL_INBOX_KEY, []);
+        inbox.push(rec);
+        saveJsonLS(PL_INBOX_KEY, inbox);
+        if (portalChannel) { try { portalChannel.postMessage({ type: "submission", rec }); } catch (_) {} }
+        $("dp-out").textContent = `✓ تم حفظ بيانات «${rec.name}» بنجاح. لإرسالها للمديرية من جهاز آخر اضغط «إرسال عبر واتساب» أو «نسخ JSON».`;
+        $("dp-out").className = "out good";
+        $("dp-name").value = ""; $("dp-spec").value = ""; $("dp-notes").value = "";
+        toast("✓ تم حفظ البيانات", "good");
+      });
+
+      $("dp-copy-json").addEventListener("click", async () => {
+        const rec = buildPayload();
+        try { await navigator.clipboard.writeText(JSON.stringify(rec)); toast("✓ تم نسخ JSON", "good"); }
+        catch (_) { toast("تعذر النسخ", "bad"); }
+      });
+
+      $("dp-wa-btn").addEventListener("click", () => {
+        const rec = buildPayload();
+        const def = Math.max(0, rec.requiredHours - rec.completedHours);
+        const msg = `رد بوابة مؤسسة ${rec.instName} (${rec.instCode})\nالاسم: ${rec.name}\nالصفة: ${rec.role}\nالتخصص: ${rec.specialty}\nمطلوب: ${rec.requiredHours} س | منجز: ${rec.completedHours} س | العجز: ${def} س\nملاحظات: ${rec.notes || "—"}\nJSON:\n${JSON.stringify(rec)}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    })();
+
+    /* ── V140 Royal Gold Login Screen Controller ── */
+    const SESSION_UNLOCK_KEY = "tiaret_os_v140_session_ok";
+    function openLoginScreen() {
+      const hasPin = Boolean(localStorage.getItem(LOCK_HASH_KEY));
+      $("lg-quick-enter-btn").style.display = hasPin ? "none" : "block";
+      $("lg-err").style.display = "none";
+      $("lg-pass").value = "";
+      $("login-screen").classList.remove("hidden");
+    }
+    function closeLoginScreen() {
+      $("login-screen").classList.add("hidden");
+      try { sessionStorage.setItem(SESSION_UNLOCK_KEY, "1"); } catch (_) {}
+    }
+    $("lg-tab-admin").addEventListener("click", () => {
+      $("lg-tab-admin").className = "";
+      $("lg-tab-setup").className = "dark";
+      $("lg-pane-admin").style.display = "block";
+      $("lg-pane-setup").style.display = "none";
+    });
+    $("lg-tab-setup").addEventListener("click", () => {
+      $("lg-tab-setup").className = "";
+      $("lg-tab-admin").className = "dark";
+      $("lg-pane-setup").style.display = "block";
+      $("lg-pane-admin").style.display = "none";
+    });
+    $("lg-quick-enter-btn").addEventListener("click", () => {
+      closeLoginScreen();
+      toast("مرحباً يا خالد — يمكنك ضبط رمز دخول من زر «قفل» بأي وقت", "info");
+    });
+    async function tryAdminLogin() {
+      const hasPin = Boolean(localStorage.getItem(LOCK_HASH_KEY));
+      if (!hasPin) { closeLoginScreen(); return; }
+      const pin = $("lg-pass").value.trim();
+      const got = await sha256Hex("tiaret_os_v140:" + pin);
+      if (got && got === localStorage.getItem(LOCK_HASH_KEY)) {
+        closeLoginScreen();
+        toast("✓ مرحباً بك يا خالد", "good");
+      } else {
+        $("lg-err").textContent = "✗ رمز الدخول غير صحيح.";
+        $("lg-err").style.display = "block";
+      }
+    }
+    $("lg-submit-btn").addEventListener("click", tryAdminLogin);
+    $("lg-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") tryAdminLogin(); });
+    $("lg-save-pin-btn").addEventListener("click", async () => {
+      const p1 = $("lg-new-pass").value.trim();
+      const p2 = $("lg-new-pass2").value.trim();
+      if (p1.length < 4) return toast("أدخل رمزاً من 4 أحرف/أرقام على الأقل", "warn");
+      if (p1 !== p2) return toast("الرمزان غير متطابقين", "bad");
+      const h = await sha256Hex("tiaret_os_v140:" + p1);
+      if (!h) return toast("المتصفح لا يدعم WebCrypto", "bad");
+      localStorage.setItem(LOCK_HASH_KEY, h);
+      $("lg-new-pass").value = ""; $("lg-new-pass2").value = "";
+      syncLockTag();
+      closeLoginScreen();
+      toast("✓ تم تفعيل رمز الدخول الشخصي (SHA-256)", "good");
+    });
+    $("header-logout-btn").addEventListener("click", () => {
+      stopVoiceAll();
+      try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (_) {}
+      openLoginScreen();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey && e.key.toLowerCase() === "c") { e.preventDefault(); switchView("dashboard"); }
+    });
+    // Hide login screen automatically if in standalone Director Portal (?portal=1) OR already unlocked in this session
+    (function bootLoginGate() {
+      const params = new URLSearchParams(location.search || "");
+      if (params.get("portal") === "1") {
+        $("login-screen").classList.add("hidden");
+        return;
+      }
+      let sessionOk = false;
+      try { sessionOk = sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1"; } catch (_) {}
+      if (sessionOk) {
+        $("login-screen").classList.add("hidden");
+      } else {
+        openLoginScreen();
+      }
+      // Dismiss legacy lock-overlay since full Royal Gold login-screen replaces it
+      $("lock-overlay").classList.remove("open");
+    })();
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
