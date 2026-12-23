@@ -1,7 +1,7 @@
 {
-  "version": "149",
+  "version": "153",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "Connected live Firebase Auth + Firestore compat SDK (10.12.5) for voctech-tiaret with zero hardcoded API keys, cloud login, immutable server login_logs push/pull, and RBAC users pull.",
-  "label": "V149"
+  "notes": "All-in-One unified package: Tiaret OS V153 PWA (13 views, Legal Mind, OmegaGuard, RNFC, SVG Donut, Firebase bridge) + backend/firebase (Cloud Functions v2 + Zero-Trust firestore.rules) + agent_core (tiaret_agent_core.py + llm_loop.py).",
+  "label": "V153"
 }

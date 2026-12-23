@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#04070d" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>تيارت OS · V149 · OMEGA CODEX</title>
+  <title>تيارت OS · V153 · OMEGA CODEX</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="stylesheet" href="./omega-codex-v2.css?v=145" />
@@ -14,16 +14,18 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script defer src="./laws-module.js"></script>
+  <script defer src="./omega-guard.js"></script>
 </head>
 <body>
-  <!-- ROYAL GOLD ZERO-BYPASS LOGIN SCREEN (V149 — PBKDF2-SHA256 150K) -->
+  <!-- ROYAL GOLD ZERO-BYPASS LOGIN SCREEN (V153 — PBKDF2-SHA256 150K) -->
   <div id="login-screen" role="dialog" aria-modal="true" aria-label="بوابة الدخول المحمية إلى تيارت OS">
     <div class="login-card">
       <div class="login-brand">
         <div class="codex-logo">Ω</div>
         <h2>تيارت OS · بوابة القيادة المحمية</h2>
         <p>منظومة التسيير الذكية · OMEGA CODEX V2</p>
-        <span class="login-ver">V149 · AES-256-GCM · PBKDF2 600K</span>
+        <span class="login-ver">V153 · AES-256-GCM · PBKDF2 600K</span>
       </div>
 
       <div id="lg-pane-admin">
@@ -61,7 +63,7 @@
     <div class="codex-brand">
       <div class="codex-logo">Ω</div>
       <div>
-        <h1>تيارت OS <span class="ver-badge">V149</span></h1>
+        <h1>تيارت OS <span class="ver-badge">V153</span></h1>
         <div class="codex-sub">EXECUTIVE OS · OMEGA CODEX V2 · TIARET 14</div>
       </div>
     </div>
@@ -82,6 +84,7 @@
     <button type="button" data-view="tools">🛠️ التحليلات والأدوات</button>
     <button type="button" data-view="eval">🎓 المتابعة والشهادات</button>
     <button type="button" data-view="access">🛡️ المستخدمون والصلاحيات</button>
+    <button type="button" data-view="rnfc">📚 الدليل الوطني</button>
     <button type="button" data-view="portal">🔗 روابط المؤسسات</button>
     <button type="button" data-view="insts">🏛 المؤسسات (30)</button>
     <button type="button" data-view="staff">👥 الموظفون والعجز</button>
@@ -227,7 +230,7 @@
     </main>
   </section>
 
-  <!-- 3B. STAFF & PEDAGOGICAL DEFICIT MANAGER (V149) -->
+  <!-- 3B. STAFF & PEDAGOGICAL DEFICIT MANAGER (V153) -->
   <section class="codex-view" id="view-staff">
     <main class="grid">
       <div class="kpi-card col-3"><b id="s-kpi-total">0</b><span>إجمالي الموظفين</span><small>LOCAL RECORDS</small></div>
@@ -237,6 +240,7 @@
 
       <div class="card col-12">
         <div class="card-head"><h3>إضافة أو تحديث موظف / أستاذ</h3><span class="card-tag">STAFF OPS</span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="alt sm" id="stf-dup-btn">🔍 فحص تكرار الموظفين</button><span id="stf-dup-out" style="font-size:12px;opacity:0.9"></span></div>
         <div class="filter-row" style="grid-template-columns:1.5fr 1fr 1.2fr 1.5fr">
           <div><label for="st-name">الاسم واللقب</label><input id="st-name" type="text" placeholder="الاسم الكامل" /></div>
           <div>
@@ -312,7 +316,7 @@
     </main>
   </section>
 
-  <!-- 3C. OPS HUB: KANBAN TASKS, WORKLOAD CALCULATOR, SESSION CALENDAR, MEMOS (V149) -->
+  <!-- 3C. OPS HUB: KANBAN TASKS, WORKLOAD CALCULATOR, SESSION CALENDAR, MEMOS (V153) -->
   <section class="codex-view" id="view-ops">
     <main class="grid">
       <div class="card col-12">
@@ -387,7 +391,7 @@
     </main>
   </section>
 
-  <!-- V149. ANALYTICS & TOOLS SUITE -->
+  <!-- V153. ANALYTICS & TOOLS SUITE -->
   <section class="codex-view" id="view-tools">
     <main class="codex-grid">
       <div class="card col-12">
@@ -484,7 +488,7 @@
     </main>
   </section>
 
-  <!-- V149. ATTENDANCE, GRADES, CERTIFICATES & EXECUTIVE REPORT -->
+  <!-- V153. ATTENDANCE, GRADES, CERTIFICATES & EXECUTIVE REPORT -->
   <section class="codex-view" id="view-eval">
     <main class="codex-grid">
       <div class="card col-12">
@@ -553,6 +557,7 @@
           </div>
           <div style="padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,0.18);background:rgba(255,255,255,0.02)">
             <strong style="display:block;margin-bottom:8px">توزيع الشهادات في الولاية (183 عرضاً)</strong>
+            <div id="exec-cert-donut" style="display:flex;justify-content:center;align-items:center;margin-bottom:10px"></div>
             <div id="exec-cert-bars" style="display:grid;gap:6px"></div>
           </div>
         </div>
@@ -560,7 +565,7 @@
     </main>
   </section>
 
-  <!-- V149. USERS, RBAC PERMISSIONS, LOGIN LOGS & FIREBASE RULES -->
+  <!-- V153. USERS, RBAC PERMISSIONS, LOGIN LOGS & FIREBASE RULES -->
   <section class="codex-view" id="view-access">
     <main class="codex-grid">
       <div class="card col-12">
@@ -666,6 +671,57 @@
             </tbody>
           </table>
         </div>
+      </div>
+    
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>🛡️ حارس الأمان والحوكمة (OMEGA GUARD — SHA-256)</h3>
+          <span class="card-tag" id="og-status-tag">نشط</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button type="button" id="og-verify-btn">فحص سلامة سجل التدقيق (SHA-256)</button>
+          <button type="button" class="alt" id="og-rbac-test-btn">اختبار محرك الصلاحيات (RBAC)</button>
+          <button type="button" class="alt" id="og-redact-test-btn">اختبار حجب الأسرار</button>
+        </div>
+        <div id="og-out" class="out" style="white-space:pre-line">جاهز. يراقب OmegaGuard الصلاحيات، ومعدل الطلبات، وحجب الأسرار، وسلسلة التدقيق SHA-256.</div>
+      </div>
+</main>
+  </section>
+
+  <!-- V153. NATIONAL RNFC CATALOG & EXPANSION OPPORTUNITIES -->
+  <section class="codex-view" id="view-rnfc">
+    <main class="codex-grid">
+      <div class="card col-12">
+        <div class="card-head">
+          <h3>📚 الدليل الوطني للتخصصات والشعب (RNFC — 678 تخصصاً / 24 شعبة)</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="card-tag" id="rnfc-kpi">جاهز للتحميل</span>
+            <button type="button" class="alt sm" id="rnfc-csv-btn">تصدير CSV</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
+          <div><label for="rnfc-q">بحث عربي / فرنسي / رمز</label><input id="rnfc-q" placeholder="مثال: إعلام، BTP، خياطة، كهرباء..."></div>
+          <div><label for="rnfc-br">الشعبة (24)</label><select id="rnfc-br"><option value="">كل الشعب</option></select></div>
+          <div><label for="rnfc-scope">التوفر في تيارت</label>
+            <select id="rnfc-scope">
+              <option value="all">كل التخصصات الوطنية (678)</option>
+              <option value="open">مفتوحة في تيارت (t &gt; 0)</option>
+              <option value="gap">فرص توسّع — غير مفتوحة في تيارت (t = 0)</option>
+            </select>
+          </div>
+        </div>
+        <div id="rnfc-summary" class="out" style="margin-bottom:10px">اضغط على هذا القسم أو ابحث لعرض نتائج الكتالوج الوطني RNFC ومقارنتها بتيارت.</div>
+        <div id="rnfc-list" style="display:grid;gap:8px;max-height:420px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>القطاعات الاقتصادية (16 قطاعاً)</h3><span class="card-tag">SECTORS</span></div>
+        <div id="rnfc-sectors" style="display:grid;gap:6px;max-height:260px;overflow:auto"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head"><h3>مكوّنات البرنامج البيداغوجي والبرامج المرجعية</h3><span class="card-tag">LIBRARY</span></div>
+        <div id="rnfc-programs" style="display:grid;gap:6px;max-height:260px;overflow:auto"></div>
       </div>
     </main>
   </section>
@@ -801,7 +857,7 @@
     </main>
   </section>
 
-  <!-- 5B. INSTITUTION TEMPORARY LINKS & SUBMISSIONS PORTAL (V149) -->
+  <!-- 5B. INSTITUTION TEMPORARY LINKS & SUBMISSIONS PORTAL (V153) -->
   <section class="codex-view" id="view-portal">
     <main class="grid">
       <div class="card col-12">
@@ -880,11 +936,12 @@
     <button type="button" data-view="tools"><span>🛠️</span><span>الأدوات</span></button>
     <button type="button" data-view="eval"><span>🎓</span><span>الشهادات</span></button>
     <button type="button" data-view="access"><span>🛡️</span><span>الصلاحيات</span></button>
+    <button type="button" data-view="rnfc"><span>📚</span><span>RNFC</span></button>
     <button type="button" data-view="portal"><span>🔗</span><span>روابط</span></button>
     <button type="button" data-view="omega"><span>🔐</span><span>OMEGA</span></button>
   </nav>
 
-  <!-- Masked Vault Passphrase Modal (V149 — replaces window.prompt) -->
+  <!-- Masked Vault Passphrase Modal (V153 — replaces window.prompt) -->
   <div class="modal-backdrop" id="vault-pass-modal" role="dialog" aria-modal="true" aria-labelledby="vpm-title">
     <div class="modal-card" style="max-width:410px">
       <div class="card-head">
@@ -967,7 +1024,7 @@
   </div>
   </div>
 
-  <footer class="codex-footer">VOCTECH TIARET OS · V149 PORTAL+LINKS · OMEGA CODEX V2 · 2026</footer>
+  <footer class="codex-footer">VOCTECH TIARET OS · V153 PORTAL+LINKS · OMEGA CODEX V2 · 2026</footer>
 
   <script src="./data/tiaret_offers_feb2027.js?v=145"></script>
   <script>
@@ -1535,7 +1592,7 @@
       .then((d) => { if (d && Array.isArray(d.documents)) LAWS = d.documents; renderLaws(); })
       .catch(() => renderLaws());
 
-    /* ── Hybrid Smart Voice Engine V149 (Animated Orb + Context + Optional Gemini API) ── */
+    /* ── Hybrid Smart Voice Engine V153 (Animated Orb + Context + Optional Gemini API) ── */
     let activeRec = null;
     let speakingTimer = null;
     let handsFreeTimer = null;
@@ -1742,7 +1799,7 @@
       );
 
       if (/^(مرحبا|مرحبه|سلام|السلام عليكم|اهلا|اهلين|صباح الخير|مساء الخير|bonjour|salut)$/.test(q)) {
-        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V149 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
+        return buildReplyObj("أهلاً بك يا خالد. أنا مساعدك الذكي في V153 بذاكرة سياق محلية. اسألني عن العروض، المقارنات، الشهادات، الأنماط، القوانين، أو اطلب مني تحرير مراسلة مباشرة.");
       }
       if (/^(شكرا|شكرا لك|بارك الله فيك|مشكور|merci)$/.test(q)) return buildReplyObj("العفو يا خالد، أنا في خدمتك دائماً.");
       if (q.includes("من انت") || q.includes("ماذا تستطيع") || q.includes("قدراتك") || q.includes("مساعده")) {
@@ -1806,6 +1863,28 @@
       }
       if (q.includes("توزيع الانماط") || q.includes("انماط التكوين") || q.includes("الأنماط")) {
         return buildReplyObj(`توزيع أنماط التكوين في ولاية تيارت (${OFFERS.length} عرضاً):\n${modeBreakdownText(OFFERS)}`);
+      }
+      if (window.LegalMind && typeof window.LegalMind.suggest === "function") {
+        const ls = window.LegalMind.suggest(q);
+        if (ls.length && /قانون|مرسوم|استشهد|ترقية|توظيف|متواصل|مؤسسة خاصة|سند/.test(q)) {
+          switchView("laws");
+          return buildReplyObj(`أقترح عليك الاستشهاد بـ ${ls[0].law.ref} — ${ls[0].law.title} (${ls[0].reason}).`);
+        }
+      }
+      if (q.includes("الدليل الوطني") || q.includes("rnfc") || q.includes("فرص التوسع") || q.includes("غير مفتوح")) {
+        ensureRnfcLoaded();
+        switchView("rnfc");
+        if (q.includes("فرص") || q.includes("غير مفتوح")) {
+          if ($("rnfc-scope")) $("rnfc-scope").value = "gap";
+          renderRnfcList();
+          return buildReplyObj("تم فتح الدليل الوطني RNFC على فلتر فرص التوسّع غير المفتوحة في تيارت.");
+        }
+        return buildReplyObj("تم فتح الدليل الوطني RNFC (678 تخصصاً وطنياً و24 شعبة).");
+      }
+      if (q.includes("تكرار") && q.includes("موظف")) {
+        switchView("staff");
+        const dups = detectStaffDuplicates();
+        return buildReplyObj(dups.length ? `تم رصد ${dups.length} سجل مكرّر في قائمة الموظفين.` : "لا توجد سجلات مكرّرة في قائمة الموظفين.");
       }
       if (q.includes("مستخدم") || q.includes("صلاحيات") || q.includes("من دخل") || q.includes("سجل الدخول")) {
         const u = loadAccessUsers();
@@ -2057,7 +2136,7 @@
       try { rec.start(); } catch (_) { activeRec = null; $("voice-mic").textContent = "🎤 تحدّث"; setOrbState("idle", "اضغط على الكرة للبدء"); }
     }
 
-    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V149 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
+    addMsg("b", "أهلاً يا خالد. أنا المساعد الصوتي الذكي في V153 — اضغط على الكرة الذهبية أو اكتب سؤالك.\nجرّب: «عروض BTS في حمداني عدة»، «قارن بين حمداني عدة وواد ليلي»، أو «اكتب محضر اجتماع لها».", [{ label: "ملخص تيارت", q: "ملخص عروض تيارت" }, { label: "ماذا تستطيع؟", q: "قدراتك" }], "محلي 100%");
     updateCtxBar();
 
     $("voice-send").addEventListener("click", () => { sendVoice($("voice-input").value); $("voice-input").value = ""; });
@@ -2123,7 +2202,7 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoiceAll(); });
     window.addEventListener("pagehide", stopVoiceAll);
 
-    /* ── V149 Institution Portal Links + Submissions Inbox + Optional Local SHA-256 Lock ── */
+    /* ── V153 Institution Portal Links + Submissions Inbox + Optional Local SHA-256 Lock ── */
     const PL_TOKENS_KEY = "tiaret_os_v145_portal_tokens";
     const PL_INBOX_KEY = "tiaret_os_v145_portal_inbox";
     let portalChannel = null;
@@ -2412,7 +2491,7 @@
       });
     })();
 
-    /* ── V149 Staff & Pedagogical Deficit Manager ── */
+    /* ── V153 Staff & Pedagogical Deficit Manager ── */
     const STAFF_KEY = "tiaret_os_v145_staff";
     let staffOnlyDeficit = false;
 
@@ -2612,7 +2691,7 @@
     };
     renderPortalInbox();
 
-    /* ── V149 Zero-Bypass PBKDF2-SHA256 (150K iter + Salt + Rate Limit) Login Gate ── */
+    /* ── V153 Zero-Bypass PBKDF2-SHA256 (150K iter + Salt + Rate Limit) Login Gate ── */
     const AUTH_REC_KEY = "tiaret_os_v145_auth_pbkdf2";
     const SESSION_UNLOCK_KEY = "tiaret_os_v145_session_ok";
     const FAIL_KEY = "tiaret_os_v145_fail_state";
@@ -2744,11 +2823,11 @@
       else { openLoginScreen(); }
     })();
 
-    /* ── V149 Encrypted IndexedDB Vault (AES-256-GCM + PBKDF2 600K + AAD) & Data Doctor ── */
-    const V149_DB = "tiaret_os_vault_v145";
-    const V149_STORE = "vault";
-    const V149_KEY_ID = "main";
-    const V149_AAD = new TextEncoder().encode("TIARET-OS-OMEGA-V149");
+    /* ── V153 Encrypted IndexedDB Vault (AES-256-GCM + PBKDF2 600K + AAD) & Data Doctor ── */
+    const V153_DB = "tiaret_os_vault_v145";
+    const V153_STORE = "vault";
+    const V153_KEY_ID = "main";
+    const V153_AAD = new TextEncoder().encode("TIARET-OS-OMEGA-V153");
     let vaultKey = null;
     let vaultSaltB64 = "";
     let vaultExtra = { apprentices: [], activity: [] };
@@ -2762,8 +2841,8 @@
     function openVaultDB() {
       return new Promise((res, rej) => {
         if (!window.indexedDB) return rej(new Error("IndexedDB unavailable"));
-        const req = indexedDB.open(V149_DB, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(V149_STORE, { keyPath: "id" });
+        const req = indexedDB.open(V153_DB, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(V153_STORE, { keyPath: "id" });
         req.onsuccess = () => res(req.result);
         req.onerror = () => rej(req.error);
       });
@@ -2771,7 +2850,7 @@
     async function idbGet() {
       const db = await openVaultDB();
       return new Promise((res, rej) => {
-        const r = db.transaction(V149_STORE).objectStore(V149_STORE).get(V149_KEY_ID);
+        const r = db.transaction(V153_STORE).objectStore(V153_STORE).get(V153_KEY_ID);
         r.onsuccess = () => res(r.result || null);
         r.onerror = () => rej(r.error);
       });
@@ -2779,8 +2858,8 @@
     async function idbPut(obj) {
       const db = await openVaultDB();
       return new Promise((res, rej) => {
-        const tx = db.transaction(V149_STORE, "readwrite");
-        tx.objectStore(V149_STORE).put(obj);
+        const tx = db.transaction(V153_STORE, "readwrite");
+        tx.objectStore(V153_STORE).put(obj);
         tx.oncomplete = () => res();
         tx.onerror = () => rej(tx.error);
       });
@@ -2795,14 +2874,14 @@
     async function aesEncryptObj(obj, key) {
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const ct = await crypto.subtle.encrypt(
-        { name: "AES-GCM", iv, additionalData: V149_AAD },
+        { name: "AES-GCM", iv, additionalData: V153_AAD },
         key, new TextEncoder().encode(JSON.stringify(obj))
       );
       return { iv: u8ToB64(iv), cipher: u8ToB64(new Uint8Array(ct)) };
     }
     async function aesDecryptObj(rec, key) {
       const pt = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: b64ToU8(rec.iv), additionalData: V149_AAD },
+        { name: "AES-GCM", iv: b64ToU8(rec.iv), additionalData: V153_AAD },
         key, b64ToU8(rec.cipher)
       );
       return JSON.parse(new TextDecoder().decode(pt));
@@ -2896,7 +2975,7 @@
         createdAt: new Date().toISOString()
       };
       const encPayload = await aesEncryptObj(snapshot, key);
-      await idbPut({ id: V149_KEY_ID, version: 143, salt: u8ToB64(salt), ...encPayload, updatedAt: new Date().toISOString() }).catch(() => {});
+      await idbPut({ id: V153_KEY_ID, version: 143, salt: u8ToB64(salt), ...encPayload, updatedAt: new Date().toISOString() }).catch(() => {});
       return { format: "TIARET-OS-OMEGA-BACKUP", version: 143, salt: u8ToB64(salt), ...encPayload, createdAt: snapshot.createdAt };
     }
 
@@ -2959,7 +3038,7 @@
         const outObj = await persistEncryptedVaultSnapshot(p);
         const blob = new Blob([JSON.stringify(outObj)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
-        const a = el("a"); a.href = url; a.download = "tiaret-os-v149-backup.omega";
+        const a = el("a"); a.href = url; a.download = "tiaret-os-v153-backup.omega";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         logAct("تصدير نسخة احتياطية مشفّرة (.omega)");
@@ -3007,7 +3086,7 @@
     // Add quick jump in Command Palette
     CMD_ITEMS.push({ label: "🩺 فحص جودة البيانات والنسخ المشفّر", hint: "DOCTOR", run: () => { switchView("staff"); runDataDoctor(); } });
 
-    /* ── V149 Ops Hub: Kanban + Workload Calculator + Calendar + Memos ── */
+    /* ── V153 Ops Hub: Kanban + Workload Calculator + Calendar + Memos ── */
     const KB_KEY = "tiaret_os_v145_kanban";
     const CAL_KEY = "tiaret_os_v145_calendar";
     const MEMO_KEY = "tiaret_os_v145_memos";
@@ -3178,7 +3257,7 @@
     CMD_ITEMS.push({ label: "🗂 لوحة المهام والتقويم والمذكرات", hint: "OPS HUB", run: () => switchView("ops") });
 
     
-    /* ── V149 Analytics & Tools Suite ── */
+    /* ── V153 Analytics & Tools Suite ── */
     const MAINT_KEY = "tiaret_os_v146_maint";
     function loadMaint() { return loadJsonLS(MAINT_KEY, []); }
     function saveMaint(a) { saveJsonLS(MAINT_KEY, a || []); }
@@ -3500,7 +3579,7 @@
     CMD_ITEMS.push({ label: "🛠️ جناح التحليلات والأدوات المتقدمة", hint: "TOOLS SUITE", run: () => switchView("tools") });
 
     
-    /* ── V149 Attendance, Grades, Certificates, Radar & Executive Report ── */
+    /* ── V153 Attendance, Grades, Certificates, Radar & Executive Report ── */
     const ROSTER_KEY = "tiaret_os_v147_roster";
     const ATT_KEY = "tiaret_os_v147_att";
     const GRADES_KEY = "tiaret_os_v147_grades";
@@ -3816,10 +3895,10 @@
     CMD_ITEMS.push({ label: "🎓 المتابعة والشهادات والتقرير التنفيذي", hint: "EVAL & CERTS", run: () => switchView("eval") });
 
     
-    /* ── V149 Users, RBAC Permissions & Login Logs ── */
+    /* ── V153 Users, RBAC Permissions & Login Logs ── */
     const USERS_KEY = "tiaret_os_v148_users";
     const LOGINS_KEY = "tiaret_os_v148_logins";
-    const V149_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function isSignedIn() {\n      return request.auth != null;\n    }\n\n    function isSuperAdmin() {\n      return isSignedIn()\n        && request.auth.token.email_verified == true\n        && request.auth.token.email == 'app14khaled@gmail.com';\n    }\n\n    function userDoc() {\n      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;\n    }\n\n    function isActiveUser() {\n      return isSuperAdmin() || (\n        isSignedIn()\n        && exists(/databases/$(database)/documents/users/$(request.auth.uid))\n        && userDoc().active == true\n      );\n    }\n\n    function hasRole(roles) {\n      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);\n    }\n\n    function hasNoPlaintextSecrets(data) {\n      return !('password' in data)\n        && !('pass' in data)\n        && !('pin' in data)\n        && !('geminiKey' in data)\n        && !('apiKey' in data)\n        && !('accessCode' in data);\n    }\n\n    // Users & Roles (RBAC): Super Admin manages everyone; users can only read their own profile\n    match /users/{uid} {\n      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);\n      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Immutable Login Logs: any signed-in user can append their own entry with server timestamp\n    // Nobody can edit or delete logs; only Super Admin can read them\n    match /login_logs/{logId} {\n      allow read: if isSuperAdmin();\n      allow create: if isSignedIn()\n        && request.resource.data.uid == request.auth.uid\n        && request.resource.data.timestamp == request.time\n        && hasNoPlaintextSecrets(request.resource.data);\n      allow update, delete: if false;\n    }\n\n    // Core Admin OS state & sanitized user records — Super Admin only\n    match /voctech_state/{docId} {\n      allow read: if isSuperAdmin();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Knowledge Base (RNFC + Feb 2027 catalog) — readable by active users\n    match /gamma_knowledge_base/{docId} {\n      allow read: if isActiveUser();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Operational ERP collections (role-scoped)\n    match /erp_v107/{collectionName}/{recordId} {\n      allow read: if hasRole(['admin', 'manager']);\n      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);\n      allow delete: if isSuperAdmin() && collectionName != 'audit_log';\n    }\n\n    // Director temporary portal submissions: scoped to institution for inst_editor\n    match /portal_links/{tokenId} {\n      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);\n      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));\n      allow delete: if isSuperAdmin();\n    }\n\n    // Default deny everything else\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
+    const V153_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function isSignedIn() {\n      return request.auth != null;\n    }\n\n    function isSuperAdmin() {\n      return isSignedIn()\n        && request.auth.token.email_verified == true\n        && request.auth.token.email == 'app14khaled@gmail.com';\n    }\n\n    function userDoc() {\n      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;\n    }\n\n    function isActiveUser() {\n      return isSuperAdmin() || (\n        isSignedIn()\n        && exists(/databases/$(database)/documents/users/$(request.auth.uid))\n        && userDoc().active == true\n      );\n    }\n\n    function hasRole(roles) {\n      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);\n    }\n\n    function hasNoPlaintextSecrets(data) {\n      return !('password' in data)\n        && !('pass' in data)\n        && !('pin' in data)\n        && !('geminiKey' in data)\n        && !('apiKey' in data)\n        && !('accessCode' in data);\n    }\n\n    // Users & Roles (RBAC): Super Admin manages everyone; users can only read their own profile\n    match /users/{uid} {\n      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);\n      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Immutable Login Logs: any signed-in user can append their own entry with server timestamp\n    // Nobody can edit or delete logs; only Super Admin can read them\n    match /login_logs/{logId} {\n      allow read: if isSuperAdmin();\n      allow create: if isSignedIn()\n        && request.resource.data.uid == request.auth.uid\n        && request.resource.data.timestamp == request.time\n        && hasNoPlaintextSecrets(request.resource.data);\n      allow update, delete: if false;\n    }\n\n    // Core Admin OS state & sanitized user records — Super Admin only\n    match /voctech_state/{docId} {\n      allow read: if isSuperAdmin();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Knowledge Base (RNFC + Feb 2027 catalog) — readable by active users\n    match /gamma_knowledge_base/{docId} {\n      allow read: if isActiveUser();\n      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);\n    }\n\n    // Operational ERP collections (role-scoped)\n    match /erp_v107/{collectionName}/{recordId} {\n      allow read: if hasRole(['admin', 'manager']);\n      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);\n      allow delete: if isSuperAdmin() && collectionName != 'audit_log';\n    }\n\n    // Director temporary portal submissions: scoped to institution for inst_editor\n    match /portal_links/{tokenId} {\n      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);\n      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));\n      allow delete: if isSuperAdmin();\n    }\n\n    // Default deny everything else\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
 
     function loadAccessUsers() {
       const saved = loadJsonLS(USERS_KEY, null);
@@ -3962,7 +4041,7 @@
 
     if ($("ac-copy-rules-btn")) $("ac-copy-rules-btn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(V149_RULES_TEXT);
+        await navigator.clipboard.writeText(V153_RULES_TEXT);
         toast("✓ تم نسخ firestore.rules المحدّث", "good");
       } catch (_) {
         toast("تعذّر النسخ التلقائي — افتح ملف firestore.rules من الحزمة", "warn");
@@ -4021,7 +4100,7 @@
     CMD_ITEMS.push({ label: "🛡️ المستخدمون والصلاحيات وسجل الدخول", hint: "RBAC & LOGS", run: () => switchView("access") });
 
     
-    /* ── V149 Live Firebase Auth + Firestore RBAC & Login Logs Bridge ── */
+    /* ── V153 Live Firebase Auth + Firestore RBAC & Login Logs Bridge ── */
     const FB_CFG_KEY = "tiaret_os_v149_fb_cfg";
     let fbApp = null;
     let fbAuth = null;
@@ -4204,6 +4283,260 @@
     window.addEventListener("load", () => {
       const cfg = loadFbCfg();
       if (cfg && cfg.apiKey) initFirebaseBridge(cfg);
+    });
+
+    
+    /* ── V153 Flagship: RNFC National Catalog + Inline SVG Donut + Staff Duplicate Detector ── */
+    let rnfcCache = null;
+    let rnfcLoading = false;
+
+    async function ensureRnfcLoaded() {
+      if (rnfcCache) { renderRnfcList(); return; }
+      if (rnfcLoading) return;
+      rnfcLoading = true;
+      if ($("rnfc-kpi")) $("rnfc-kpi").textContent = "جاري التحميل...";
+      try {
+        const res = await fetch("./data/rnfc_takwin_catalog.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        rnfcCache = await res.json();
+        const brSel = $("rnfc-br");
+        if (brSel && Array.isArray(rnfcCache.branches)) {
+          brSel.textContent = "";
+          const allOpt = el("option", "", `كل الشعب (${rnfcCache.branches.length})`);
+          allOpt.value = "";
+          brSel.appendChild(allOpt);
+          rnfcCache.branches.forEach((b) => {
+            const o = el("option", "", `${b.ar} (${b.code}) — وطني: ${b.n} | تيارت: ${b.t}`);
+            o.value = b.code;
+            brSel.appendChild(o);
+          });
+        }
+        renderRnfcExtras();
+        renderRnfcList();
+      } catch (err) {
+        if ($("rnfc-kpi")) $("rnfc-kpi").textContent = "تعذّر التحميل";
+        if ($("rnfc-summary")) $("rnfc-summary").textContent = "تعذّر تحميل data/rnfc_takwin_catalog.json (شغّل التطبيق عبر GitHub Pages أو خادم محلي HTTP).";
+      } finally {
+        rnfcLoading = false;
+      }
+    }
+
+    function filterRnfcRows() {
+      if (!rnfcCache || !Array.isArray(rnfcCache.nationalSpecialties)) return [];
+      const q = normAr(($("rnfc-q") && $("rnfc-q").value) || "");
+      const br = ($("rnfc-br") && $("rnfc-br").value) || "";
+      const scope = ($("rnfc-scope") && $("rnfc-scope").value) || "all";
+      let rows = rnfcCache.nationalSpecialties.slice();
+      if (br) rows = rows.filter((x) => x.br === br);
+      if (scope === "open") rows = rows.filter((x) => Number(x.t || 0) > 0);
+      else if (scope === "gap") rows = rows.filter((x) => Number(x.t || 0) === 0);
+      if (q) rows = rows.filter((x) => normAr(`${x.code || ""} ${x.ar || ""} ${x.fr || ""} ${x.br || ""}`).includes(q));
+      rows.sort((a, b) => Number(b.n || 0) - Number(a.n || 0));
+      return rows;
+    }
+
+    function renderRnfcList() {
+      if (!rnfcCache) return;
+      const rows = filterRnfcRows();
+      const gaps = rnfcCache.nationalSpecialties.filter((x) => Number(x.t || 0) === 0).length;
+      if ($("rnfc-kpi")) $("rnfc-kpi").textContent = `${rows.length} تخصص`;
+      if ($("rnfc-summary")) {
+        $("rnfc-summary").textContent = `إجمالي الوطني: ${rnfcCache.nationalSpecialties.length} | نتائج البحث الحالية: ${rows.length} | غير مفتوح في تيارت (فرص توسّع): ${gaps}`;
+      }
+      const wrap = $("rnfc-list");
+      if (!wrap) return;
+      wrap.textContent = "";
+      rows.slice(0, 80).forEach((s) => {
+        const card = el("div", "", "");
+        const isGap = Number(s.t || 0) === 0;
+        card.style.cssText = `padding:9px 11px;border-radius:11px;border:1px solid ${isGap ? "rgba(212,175,55,0.45)" : "rgba(255,255,255,0.12)"};background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap`;
+        const info = el("div", "", "");
+        info.appendChild(el("strong", "", `${s.ar || s.code} (${s.code})`));
+        const sub = el("div", "", `${s.fr || ""} · الشعبة: ${s.br || "—"}`);
+        sub.style.cssText = "font-size:11px;opacity:0.78;margin-top:2px";
+        info.appendChild(sub);
+        const badge = el("span", "card-tag", isGap ? `وطني: ${s.n} | تيارت: 0 (فرصة)` : `وطني: ${s.n} | تيارت: ${s.t}`);
+        card.appendChild(info);
+        card.appendChild(badge);
+        wrap.appendChild(card);
+      });
+      if (rows.length > 80) {
+        wrap.appendChild(el("div", "out", `يُعرض أول 80 نتيجة من أصل ${rows.length}. استخدم البحث أو فلتر الشعبة للتضييق.`));
+      }
+    }
+
+    function renderRnfcExtras() {
+      if (!rnfcCache) return;
+      const secEl = $("rnfc-sectors");
+      if (secEl && Array.isArray(rnfcCache.sectors)) {
+        secEl.textContent = "";
+        rnfcCache.sectors.forEach((sc) => {
+          const r = el("div", "", "");
+          r.style.cssText = "padding:7px 10px;border-radius:9px;border:1px solid rgba(212,175,55,0.15);background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;gap:8px;font-size:12px";
+          r.appendChild(el("strong", "", `${sc.code}. ${sc.ar}`));
+          r.appendChild(el("span", "", `${sc.domains || 0} مجالات`));
+          secEl.appendChild(r);
+        });
+      }
+      const prEl = $("rnfc-programs");
+      if (prEl) {
+        prEl.textContent = "";
+        (rnfcCache.libraryPrograms || []).forEach((pr) => {
+          const r = el("div", "", "");
+          r.style.cssText = "padding:7px 10px;border-radius:9px;border:1px solid rgba(212,175,55,0.15);background:rgba(255,255,255,0.02);font-size:12px";
+          r.appendChild(el("strong", "", `${pr.name} (${pr.code})`));
+          const d = el("div", "", `الوثائق: ${(pr.docs || []).join(" · ")}`);
+          d.style.cssText = "font-size:11px;opacity:0.78;margin-top:2px";
+          r.appendChild(d);
+          prEl.appendChild(r);
+        });
+      }
+    }
+
+    function renderCertDonutSvg() {
+      const wrap = $("exec-cert-donut");
+      if (!wrap) return;
+      const certMap = new Map();
+      OFFERS.forEach((o) => {
+        const k = o.c || "أخرى";
+        certMap.set(k, (certMap.get(k) || 0) + 1);
+      });
+      const entries = Array.from(certMap.entries()).sort((a, b) => b[1] - a[1]);
+      const total = Math.max(1, OFFERS.length);
+      const colors = ["#d4af37", "#f0d27a", "#b8860b", "#64b5f6", "#4db6ac", "#e57373"];
+      const r = 46, cx = 64, cy = 64, circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 128 128");
+      svg.setAttribute("width", "128");
+      svg.setAttribute("height", "128");
+      svg.setAttribute("aria-label", "توزيع الشهادات");
+
+      entries.forEach(([lbl, val], idx) => {
+        const frac = val / total;
+        const dash = frac * circ;
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", String(cx));
+        c.setAttribute("cy", String(cy));
+        c.setAttribute("r", String(r));
+        c.setAttribute("fill", "none");
+        c.setAttribute("stroke", colors[idx % colors.length]);
+        c.setAttribute("stroke-width", "18");
+        c.setAttribute("stroke-dasharray", `${dash.toFixed(2)} ${(circ - dash).toFixed(2)}`);
+        c.setAttribute("stroke-dashoffset", String((-offset).toFixed(2)));
+        c.setAttribute("transform", `rotate(-90 ${cx} ${cy})`);
+        const title = document.createElementNS(ns, "title");
+        title.textContent = `${lbl}: ${val} (${Math.round(frac * 100)}%)`;
+        c.appendChild(title);
+        svg.appendChild(c);
+        offset += dash;
+      });
+
+      const txt = document.createElementNS(ns, "text");
+      txt.setAttribute("x", String(cx));
+      txt.setAttribute("y", String(cy + 5));
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("fill", "#f0d27a");
+      txt.setAttribute("font-size", "16");
+      txt.setAttribute("font-weight", "700");
+      txt.textContent = String(OFFERS.length);
+      svg.appendChild(txt);
+
+      wrap.textContent = "";
+      wrap.appendChild(svg);
+    }
+
+    function detectStaffDuplicates() {
+      const list = (typeof loadStaff === "function") ? loadStaff() : loadJsonLS("tiaret_os_v150_staff", []);
+      const seen = new Map();
+      const dups = [];
+      (Array.isArray(list) ? list : []).forEach((s) => {
+        const key = normAr(`${s.name || s.fullName || ""} ${s.instCode || s.inst || ""}`);
+        if (!key.trim()) return;
+        if (seen.has(key)) dups.push(s.name || s.fullName || key);
+        else seen.set(key, true);
+      });
+      return dups;
+    }
+
+    if ($("rnfc-q")) $("rnfc-q").addEventListener("input", () => { if (!rnfcCache) ensureRnfcLoaded(); else renderRnfcList(); });
+    if ($("rnfc-br")) $("rnfc-br").addEventListener("change", renderRnfcList);
+    if ($("rnfc-scope")) $("rnfc-scope").addEventListener("change", renderRnfcList);
+    if ($("rnfc-csv-btn")) $("rnfc-csv-btn").addEventListener("click", () => {
+      const rows = filterRnfcRows();
+      if (!rows.length) { toast("لا توجد نتائج لتصديرها", "warn"); return; }
+      const data = [["الرمز", "التخصص بالعربية", "التخصص بالفرنسية", "الشعبة", "العروض الوطنية", "العروض في تيارت"]];
+      rows.forEach((x) => data.push([x.code, x.ar, x.fr, x.br, x.n, x.t]));
+      exportCsvFile("tiaret_rnfc_catalog_v150.csv", data);
+      toast(`✓ تم تصدير ${rows.length} تخصص من RNFC CSV`, "good");
+    });
+
+    if ($("stf-dup-btn")) $("stf-dup-btn").addEventListener("click", () => {
+      const dups = detectStaffDuplicates();
+      if ($("stf-dup-out")) {
+        $("stf-dup-out").textContent = dups.length
+          ? `⚠ تم رصد ${dups.length} تكرار: ${dups.slice(0, 5).join("، ")}`
+          : "✓ لا توجد أي سجلات مكرّرة في قائمة الموظفين.";
+      }
+      toast(dups.length ? `⚠ ${dups.length} سجل مكرّر` : "✓ القائمة نظيفة من التكرار", dups.length ? "warn" : "good");
+    });
+
+    // Lazy-load RNFC when user opens view-rnfc
+    document.querySelectorAll('[data-view="rnfc"]').forEach((btn) => {
+      btn.addEventListener("click", () => ensureRnfcLoaded());
+    });
+
+    renderCertDonutSvg();
+    CMD_ITEMS.push({ label: "📚 الدليل الوطني للتخصصات (RNFC 678)", hint: "RNFC & GAPS", run: () => { switchView("rnfc"); ensureRnfcLoaded(); } });
+
+    
+    /* ── V153 OmegaGuard UI Integration ── */
+    window.addEventListener("load", () => {
+      if (window.OmegaGuard) {
+        window.OmegaGuard.logAudit({ email: "app14khaled@gmail.com", role: "admin" }, "BOOT", "تشغيل واجهة تيارت OS V153");
+      }
+    });
+
+    if ($("og-verify-btn")) $("og-verify-btn").addEventListener("click", async () => {
+      if (!window.OmegaGuard) return;
+      const res = await window.OmegaGuard.verifyAuditIntegrity();
+      if ($("og-status-tag")) $("og-status-tag").textContent = res.ok ? `سليم (${res.count})` : "تحذير!";
+      if ($("og-out")) {
+        $("og-out").className = "out " + (res.ok ? "good" : "warn");
+        $("og-out").textContent = res.ok
+          ? `✓ سلسلة سجل التدقيق SHA-256 سليمة بالكامل (${res.count} سجل موثّق دون أي تعديل).`
+          : `⚠ تم اكتشاف كسر في السلسلة عند السجل رقم ${res.brokenAt}.`;
+      }
+    });
+
+    if ($("og-rbac-test-btn")) $("og-rbac-test-btn").addEventListener("click", () => {
+      if (!window.OmegaGuard) return;
+      const adminOk = window.OmegaGuard.can({ role: "admin", active: true }, "delete:all");
+      const instSelf = window.OmegaGuard.can({ role: "inst_editor", instCode: "1404", active: true }, "write:own_inst", { instCode: "1404" });
+      const instOther = window.OmegaGuard.can({ role: "inst_editor", instCode: "1404", active: true }, "write:own_inst", { instCode: "1405" });
+      const revoked = window.OmegaGuard.can({ role: "admin", active: false }, "read:all");
+      const pass = adminOk && instSelf && !instOther && !revoked;
+      if ($("og-out")) {
+        $("og-out").className = "out " + (pass ? "good" : "warn");
+        $("og-out").textContent =
+          `اختبار محرك الصلاحيات (RBAC): ${pass ? "نجح 4/4 ✓" : "فشل"}\n` +
+          `• المشرف النشط (delete:all): ${adminOk}\n` +
+          `• مسؤول المؤسسة 1404 يعدّل 1404: ${instSelf}\n` +
+          `• مسؤول المؤسسة 1404 يعدّل 1405 (ممنوع): ${!instOther}\n` +
+          `• حساب موقوف (active=false) مرفوض: ${!revoked}`;
+      }
+    });
+
+    if ($("og-redact-test-btn")) $("og-redact-test-btn").addEventListener("click", () => {
+      if (!window.OmegaGuard) return;
+      const sample = "password=DemoOnlyValue123 Bearer demo_token_abcdefghijklmnop";
+      const clean = window.OmegaGuard.redactSecrets(sample);
+      if ($("og-out")) {
+        $("og-out").className = "out good";
+        $("og-out").textContent = `✓ اختبار حجب الأسرار:\n• قبل: ${sample}\n• بعد: ${clean}`;
+      }
     });
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
