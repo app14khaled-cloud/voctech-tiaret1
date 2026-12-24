@@ -1,12 +1,12 @@
 /* VOCTECH TIARET OS V145 — Clean Minimal Service Worker */
-const CACHE_NAME = "tiaret-os-v168";
+const CACHE_NAME = "tiaret-os-v172";
 const ASSETS = [
   "./",
   "./index.html",
   "./omega-codex-v2.css",
   "./omega-v2.html",
   "./manifest.json",
-  "./version.json", "./laws-library.json", "./laws-module.js", "./omega-guard.js", "./omega-vector-rag.js", "./algorithms-engine.js",
+  "./version.json", "./laws-library.json", "./laws-module.js", "./correspondence-pro.js", "./command-ai-hub.js", "./progres-erp-module.js", "./omega-guard.js", "./omega-vector-rag.js", "./algorithms-engine.js",
   "./data/tiaret_offers_feb2027.js",
   "./data/laws_db.json",
   "./login-bg.jpg",
