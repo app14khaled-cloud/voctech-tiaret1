@@ -1,0 +1,22 @@
+{
+  "project": "OMEGA",
+  "release": "OMEGA CORE V0.1",
+  "target_gpu_config": {
+    "approx_params": "10M-30M",
+    "vocab_size": 8192,
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "ctx_len": 512,
+    "dropout": 0.1
+  },
+  "local_cpu_proof_config": {
+    "vocab_size": 384,
+    "d_model": 32,
+    "n_layers": 1,
+    "n_heads": 2,
+    "d_ff": 64,
+    "ctx_len": 16
+  }
+}

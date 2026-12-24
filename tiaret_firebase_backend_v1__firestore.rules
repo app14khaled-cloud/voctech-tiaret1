@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isSuperAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'app14khaled@gmail.com';
+    }
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isActiveUser() {
+      return isSuperAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().active == true
+      );
+    }
+    function hasRole(roles) {
+      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);
+    }
+    function hasNoPlaintextSecrets(data) {
+      return !('password' in data) && !('pass' in data) && !('pin' in data)
+        && !('geminiKey' in data) && !('apiKey' in data) && !('accessCode' in data);
+    }
+
+    match /users/{uid} {
+      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+
+    // Server-written immutable logs (clients can never forge, edit, or delete)
+    match /login_logs/{logId} {
+      allow read: if isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+    match /audit_log/{logId} {
+      allow read: if isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+    match /rate_limits/{uid} {
+      allow read, write: if false;
+    }
+
+    match /voctech_state/{docId} {
+      allow read: if isSuperAdmin();
+      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+    match /gamma_knowledge_base/{docId} {
+      allow read: if isActiveUser();
+      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    }
+    match /erp_v107/{collectionName}/{recordId} {
+      allow read: if hasRole(['admin', 'manager']);
+      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);
+      allow delete: if isSuperAdmin() && collectionName != 'audit_log';
+    }
+    match /portal_links/{tokenId} {
+      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);
+      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));
+      allow delete: if isSuperAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

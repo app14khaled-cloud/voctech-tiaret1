@@ -1,0 +1,415 @@
+{
+  "app": "TIARET PROGRES ERP V2.2 — COMPLETE FLAT",
+  "createdAt": "2026-12-24T21:11:50.757104+00:00",
+  "flat": true,
+  "folders": 0,
+  "fileCount": 81,
+  "totalRawBytes": 1238755,
+  "files": [
+    {
+      "file": "README_AR.md",
+      "bytes": 2090,
+      "sha256": "DDB3E0FCB5EFE0C62DC754755E1887346D151E7CD7A5CEAB8E077976AD5AB5E2"
+    },
+    {
+      "file": "firestore.rules",
+      "bytes": 3228,
+      "sha256": "24ED8B22A43493298BA693E90C47EE994E20E6ED877328698BED6DB001022145"
+    },
+    {
+      "file": "icon-192.png",
+      "bytes": 4865,
+      "sha256": "62FEC8FE0E8ED41E474E3B182296068B017A4B687CA6658C65157C060A6A37B0"
+    },
+    {
+      "file": "icon-512.png",
+      "bytes": 21948,
+      "sha256": "B0D5BDDC65129CB4664B2134FB657B3C86BAA022541191BD35AED44E3BE17C88"
+    },
+    {
+      "file": "index.html",
+      "bytes": 260923,
+      "sha256": "26AF642F9906D2963A830970E53CB608C9BB2982334195E58F073F8ABEB364A8"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 627,
+      "sha256": "BBAB5C42589D438A0AB7137F88A82CADACE137AD8AA9FD57BC1E26BF4831D93C"
+    },
+    {
+      "file": "maskable-512.png",
+      "bytes": 13736,
+      "sha256": "C549BE032481EEB04D9B8564F49020F4DBCC595359076AC15AB33049803CFBEF"
+    },
+    {
+      "file": "omega.css",
+      "bytes": 12522,
+      "sha256": "B92630851AF553BC01A1879F90FED3CE246B898DBA710595A38D1219EB703CDE"
+    },
+    {
+      "file": "omega.js",
+      "bytes": 3299,
+      "sha256": "1CD6D8F6166A21F0B4B58E689D4F8205151E3227398DC01BB9903A5AC8D7CD1A"
+    },
+    {
+      "file": "sw.js",
+      "bytes": 827,
+      "sha256": "1C91F3167756B46BBBC9E29F1E3C5F55547FA18D2075D38B367DA96B29BD35F3"
+    },
+    {
+      "file": "version.json",
+      "bytes": 462,
+      "sha256": "ED3CEBF61A59971DA17A7B91AA2E965B88C7642FF600221DA6F4DABF875680EE"
+    },
+    {
+      "file": "omega_core_v0.2__README_AR.md",
+      "bytes": 1112,
+      "sha256": "5BF191DAB4C7D1B3FBB6F012E577F20D2B099DDDA2ACEFA388A0CE55DDFC25B4"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__attention.py",
+      "bytes": 1232,
+      "sha256": "24BF517BA3117CB78BC567AA0C285BA130DEC8B69A57F5894E9DA5C6B65E0727"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__embeddings.py",
+      "bytes": 512,
+      "sha256": "042E176CAE9E10C7372768B7F5623A75395FCB04309FE97BA5DAD51866EDC4A4"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__generation.py",
+      "bytes": 460,
+      "sha256": "18CAFCAE823DAA83AECF6D421E4E5B79AAC445AF9531FF8FA74B6826E9C9BCAD"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__model_config.py",
+      "bytes": 542,
+      "sha256": "15C98CD8A7840F8AA6346A2AEB071B6161FF21D19B4C203EFDB28C057F5A4115"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__normalization.py",
+      "bytes": 237,
+      "sha256": "76EA9A0B4015052AB16E7672FF84701B79D456B9B6087D1189000BEEB8E18703"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__numpy_proof.py",
+      "bytes": 9592,
+      "sha256": "C8044C377CE4DC4A55C6C6A72A9ABE73D0583E4B4AFBD975591DDDFF4A3064E3"
+    },
+    {
+      "file": "omega_core_v0.2__neural_core__transformer.py",
+      "bytes": 1589,
+      "sha256": "CF5805B14EA0D73E7DCFFD9AA85EE9CCDF648D1E6E43029B41F014AA07AFA11B"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__text_normalizer.py",
+      "bytes": 288,
+      "sha256": "CAE1AF7AFC80ECC5B827A1472D500541E7A840AB48CD00734187DDCF1FD5589C"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__tokenizer____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__tokenizer__bpe.py",
+      "bytes": 4156,
+      "sha256": "5447399A7E7155CA55FB9B7FBA43C17E88E809DF1A00E67093AE0FD6C067DA7B"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__arabic____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__french____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__language_engine__english____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__training_lab__omega_core_v02_cloud_train.ipynb",
+      "bytes": 1519,
+      "sha256": "8A82EA4E88C1A747730F4017FB4656936E0276734581F9D3401962E8E64AB449"
+    },
+    {
+      "file": "omega_core_v0.2__training_lab__trainer.py",
+      "bytes": 5411,
+      "sha256": "4A6141176D6F0D17F563DD2D93F1CFC64E6290B79B9759D355F9493D46F75596"
+    },
+    {
+      "file": "omega_core_v0.2__training_lab__experiments____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__intelligence____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__intelligence__epistemic.py",
+      "bytes": 989,
+      "sha256": "2C69A3AAF03730A78A399A37A4803CCF329576CA130B7857978B60BEB9D1E2BB"
+    },
+    {
+      "file": "omega_core_v0.2__intelligence__orchestrator.py",
+      "bytes": 3167,
+      "sha256": "0215084F153FE56D850490BA646068EADAEEC0A225B757441E9D7C3F7B3785F0"
+    },
+    {
+      "file": "omega_core_v0.2__intelligence__reasoning.py",
+      "bytes": 1504,
+      "sha256": "515949C463A1571F616648300B3A989BCF399905BF84B904FC35AACD26474B24"
+    },
+    {
+      "file": "omega_core_v0.2__memory____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__memory__long_memory.py",
+      "bytes": 1958,
+      "sha256": "0981F54382E39E8F82B44872DA5BEC8F29ED838BE6A843430186D63E497C2580"
+    },
+    {
+      "file": "omega_core_v0.2__memory__vector_search.py",
+      "bytes": 4258,
+      "sha256": "2D652DCC8B372A85161522E652318233334641CEB0EB2C26369F241713CC6423"
+    },
+    {
+      "file": "omega_core_v0.2__knowledge____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__knowledge__citations.py",
+      "bytes": 547,
+      "sha256": "937D6EBCA5FB31687375BD866605EAB338418E039EBECCF2A841C74288A082FD"
+    },
+    {
+      "file": "omega_core_v0.2__tools__excel____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__tools__pdf____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__tools__calculations____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__tools__calculations__exact_math.py",
+      "bytes": 1140,
+      "sha256": "A056A6FF5B98C39DC113391030D4DE80AAF598833FA208DDE8D9ABDEE14015A3"
+    },
+    {
+      "file": "omega_core_v0.2__tools__reports____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__security____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__security__audit.py",
+      "bytes": 1561,
+      "sha256": "464C1750F81CF44F070BA14865AC34C46362F34D6BD24584309E317D33530132"
+    },
+    {
+      "file": "omega_core_v0.2__security__encryption.py",
+      "bytes": 567,
+      "sha256": "447EAE347DFB63B3FF79FDDE7C5A339B5B6A14576ED1A852D7961F49F5EA5BAD"
+    },
+    {
+      "file": "omega_core_v0.2__security__permissions.py",
+      "bytes": 611,
+      "sha256": "5C1D7021FB29A081C34ABC19562E7C87CEB106093056A512AC61C48DE0C3A55F"
+    },
+    {
+      "file": "omega_core_v0.2__security__prompt_injection.py",
+      "bytes": 723,
+      "sha256": "31497E217634485E8E5B1966C0C2F4CB50CAC9299D09B7CD7A2E3090A9464C6C"
+    },
+    {
+      "file": "omega_core_v0.2__backend__main.py",
+      "bytes": 5131,
+      "sha256": "CE5B7FCEF9E4D59BC7BA94909D7D4E2856E4D0C5AA6E489A47240F9D90B89514"
+    },
+    {
+      "file": "omega_core_v0.2__backend__routes____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__backend__schemas____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__backend__services____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__data__laws-library.json",
+      "bytes": 5256,
+      "sha256": "63974CF64C8EAB39EEF031847129A7CF0EC0B01A63F876118EB4A6BFB70CCA03"
+    },
+    {
+      "file": "omega_core_v0.2__data__laws_db.json",
+      "bytes": 7264,
+      "sha256": "34471104094274BC1E2DE2D713455A865B7FD71A486B848C41E4D73A9DC4930B"
+    },
+    {
+      "file": "omega_core_v0.2__data__rnfc_takwin_catalog.json",
+      "bytes": 201435,
+      "sha256": "2E31A4E82C9DFAD39D5175743C9E3688B297466FE3FE15B0970EE0B29EE739BC"
+    },
+    {
+      "file": "omega_core_v0.2__tests____init__.py",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "file": "omega_core_v0.2__tests__test_omega_core.py",
+      "bytes": 5299,
+      "sha256": "6A7DF21A35420B666F08D7A9D71AF55EE9AA2ED61AADD102167B03953E06D57B"
+    },
+    {
+      "file": "omega_core_v0.2__configs__omega_core_v0.1.json",
+      "bytes": 404,
+      "sha256": "9E73AF36EE89EFE255AB62601804CC9811EE45998669C46B34FF7DDD67504ED3"
+    },
+    {
+      "file": "omega_core_v0.2__docker__Dockerfile",
+      "bytes": 222,
+      "sha256": "CF864A979A31282EAF789C1711481AFF8CB18FCB367A0A83B96033873BB59946"
+    },
+    {
+      "file": "omega_core_v0.2__docker__docker-compose.yml",
+      "bytes": 165,
+      "sha256": "822BCC9A332CA640991E9B702C5D603B03DEE3BA5ED687799A97A800C3B245FC"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__DEPLOY_COLAB_AR.md",
+      "bytes": 2128,
+      "sha256": "DAF08D79D3EA04EFAE401CBFC01030EBC27E399B6B07FD805BD49C136877530D"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__Modelfile",
+      "bytes": 652,
+      "sha256": "4591E4A17541A4FD26C5D80AD5AD521CED560DDFB35B5A84E5A1293181E97BA6"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__dataset_tiaret_sft.jsonl",
+      "bytes": 368800,
+      "sha256": "B42D55D3B7914B6B0197D6BF37CF5B16BB2AD1F8B0BB33A3940A75FAFBF7D537"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__requirements.txt",
+      "bytes": 180,
+      "sha256": "39D2D9FA4202BD8E9ACACEA45BE4768CE74EC1B33E5BA3BA5DF6155CD9DF08F8"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__server_ollama_fastapi.py",
+      "bytes": 4887,
+      "sha256": "303AA20F64F485822D5AA50725A9EAC0AD1046BC3899152B3DD2455CF4D87B49"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__train_lora_colab.py",
+      "bytes": 3700,
+      "sha256": "FDCD120FF9D0F7BEC49E263966DA188EE82688362C7FBC3C97CF7A204F1BEFC7"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__data__laws-library.json",
+      "bytes": 4090,
+      "sha256": "FD4EBF5F2297303CD86EB4326CCFF245CC86CA25548B3706984777ED653A3A16"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__data__laws_db.json",
+      "bytes": 6479,
+      "sha256": "7BE38FCF364901AEA3963E29AE626D53FD46A80AA6E1DB051E3F177CFBF5B215"
+    },
+    {
+      "file": "tiaret_llm_kit_v1__data__rnfc_takwin_catalog.json",
+      "bytes": 216097,
+      "sha256": "7734E037F71D25CEE7A7612060891D9051C6A8B114FDD9521A07D197F0A006B9"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__.firebaserc",
+      "bytes": 55,
+      "sha256": "3C00D7D8362E9A83E73BFAC2E2FF77E97160EF95201C2D1B0B2DC24048F2F6E1"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__DEPLOY_AR.md",
+      "bytes": 1578,
+      "sha256": "24B8C6B1B1B14C621020BF064E0F63C14CABEB4586297BE73F00FA5637CDEA6F"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__firebase.json",
+      "bytes": 175,
+      "sha256": "B19C1A01BCBF0B91B586FE922C50D688906EDAF0EDB8930313F0C73C0EEF6AAB"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__firestore.rules",
+      "bytes": 2654,
+      "sha256": "09B56A39C0E1AE77CAB4A042D05856F24F4E8C68F160B445C18C07F2ED71C458"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__functions__index.js",
+      "bytes": 7247,
+      "sha256": "50870D966A90E6E6721BC9B6D6FCC050B54F3393A93D1CAC88DBECC2E6E0E2FF"
+    },
+    {
+      "file": "tiaret_firebase_backend_v1__functions__package.json",
+      "bytes": 321,
+      "sha256": "2CAFF089090D9165A17BFFF4630AE59FD8B09E7E0EBFB90EE4992131E45FA0C9"
+    },
+    {
+      "file": "tiaret_github_sync_action__SETUP_SYNC_AR.md",
+      "bytes": 772,
+      "sha256": "255DFC0B1F4982550F240D7ED62AC1381275F2D3F48883A0138387C58F17258A"
+    },
+    {
+      "file": "tiaret_github_sync_action__.github__workflows__sync_rnfc_takwin.yml",
+      "bytes": 1013,
+      "sha256": "37AE97DFC18A5EC1F2116DA85785001B2A4B0D56C481EAA37D8C55EE323CF765"
+    },
+    {
+      "file": "tiaret_github_sync_action__scripts__sync_rnfc_takwin.py",
+      "bytes": 2557,
+      "sha256": "D4A62E7BD7027B84BFB375CA5F21B0DCB8B1953C1429F9D181CA6F239616D088"
+    },
+    {
+      "file": "tiaret_github_sync_action__data__sync_status.json",
+      "bytes": 95,
+      "sha256": "39592EFF234CF7A375C1C4BA9900D2ED056EAB2DD3151E80040AD97D6173C13A"
+    },
+    {
+      "file": "tiaret_agent_core.py",
+      "bytes": 15319,
+      "sha256": "8C9F8B08B1911520A18537DCC2C86531E111406915F39F8AF2751A814866E8BD"
+    },
+    {
+      "file": "tiaret_real_pack_builder.py",
+      "bytes": 6578,
+      "sha256": "7ECFAB4DF7A047414D58A461349E965783ACEA0C52D2D4CAB8FD01261CBD3044"
+    }
+  ]
+}

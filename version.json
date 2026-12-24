@@ -1,8 +1,26 @@
 {
-  "version": "V176",
-  "build": "2026-12-23",
-  "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "إصلاح أمني وواجهة V176: إخفاء جميع الأزرار العائمة المتداخلة فوق شاشة تسجيل الدخول نهائياً (حيث أصبحت مدمجة في شريط التنقل الرئيسي ولوحة القيادة)، ومنع فتح نوافذ ERP/المالية/التشخيص/السحابة قبل تسجيل الدخول.",
-  "label": "V159",
-  "updatedAt": "2026-12-24"
+  "version": "V2.2",
+  "codename": "OMEGA DESIGN SYSTEM V2",
+  "releasedAt": "2026-12-24",
+  "offers": 183,
+  "institutions": 35,
+  "specialties_clean": 670,
+  "removed_codes": [
+    "INT_CART",
+    "BTP_CART",
+    "TAG_CART",
+    "ELE_CART",
+    "MES_CART",
+    "MME_CART",
+    "THC_CART",
+    "THC06Q"
+  ],
+  "sectors": 16,
+  "domains": 112,
+  "crypto": [
+    "PBKDF2-HMAC-SHA256 (210k)",
+    "AES-256-GCM",
+    "SHA-256d Hash Chain",
+    "ECDSA P-256"
+  ]
 }
