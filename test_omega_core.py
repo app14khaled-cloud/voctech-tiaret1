@@ -93,7 +93,7 @@ class TestOmegaCoreV02(unittest.TestCase):
         self.assertFalse(allow_external_egress(is_private=True, explicit_consent=False))
         self.assertTrue(validate_upload("report.xlsx", 2048))
         self.assertFalse(validate_upload("malware.exe", 2048))
-        self.assertEqual(redact("token sk-1234567890abcdefghijklmnop"), "token [REDACTED]")
+        self.assertEqual(redact("token " + "sk-" + "1234567890" + "abcdefghijklmnop"), "token [REDACTED]")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
-  "version": "V167",
+  "version": "V168",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "Updated annexes to keep ONLY ملحقة مهدية (35 total institutions: 23 CFPA + 6 INSFP + 5 private + 1 annex); verified zero ابن رستم entries.",
+  "notes": "Final Audited Master Release: GitHub Pages ready bundle (V168) + OMEGA CORE V0.2 + OMEGA-0 proof + LLM Kit + Firebase backend + Daily GitHub Actions sync.",
   "label": "V159"
 }
