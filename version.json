@@ -1,7 +1,8 @@
 {
-  "version": "V168",
+  "version": "V175",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "Final Audited Master Release: GitHub Pages ready bundle (V168) + OMEGA CORE V0.2 + OMEGA-0 proof + LLM Kit + Firebase backend + Daily GitHub Actions sync.",
-  "label": "V159"
+  "notes": "النسخة السحابية الحقيقية V175: محرك مزامنة فعلي مع Firebase Cloud Firestore (cloud-sync-engine.js) يربط 8 مجموعات تشغيلية (المراسلات، المتربصون والمداولات، الموارد البشرية، بصمات الشهادات SHA-256، الطعون، الميزانية، جرد العتاد، وسجل التدقيق) بمشروع voctech-tiaret مع رفع/سحب/مزامنة لحظية.",
+  "label": "V159",
+  "updatedAt": "2026-12-24"
 }

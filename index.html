@@ -277,15 +277,37 @@
     <button type="button" data-view="access">🛡️ المستخدمون والصلاحيات</button>
     <button type="button" data-view="rnfc">📚 الدليل الوطني</button>
     <button type="button" data-view="portal">🔗 روابط المؤسسات</button>
-    <button type="button" data-view="insts">🏛 المؤسسات (30)</button>
+    <button type="button" data-view="insts">🏛 المؤسسات (35)</button>
     <button type="button" data-view="staff">👥 الموظفون والعجز</button>
     <button type="button" data-view="laws">⚖️ المراسلات والقوانين</button>
     <button type="button" data-view="voice">🎤 المساعد الصوتي</button>
     <button type="button" data-view="omega">🔐 OMEGA V2.0</button>
+    <button type="button" id="nav-open-progres" style="border:1px solid rgba(52,211,153,.7);background:rgba(52,211,153,.14);color:#ecfdf5;font-weight:700;">🎓 PROGRES ERP</button>
+    <button type="button" id="nav-open-finance" style="border:1px solid rgba(251,191,36,.7);background:rgba(251,191,36,.14);color:#fef3c7;font-weight:700;">💰 المالية والعتاد</button>
+    <button type="button" id="nav-open-diag" style="border:1px solid rgba(56,189,248,.65);background:rgba(56,189,248,.12);color:#e0f2fe;font-weight:700;">⚙ التشخيص والنسخ</button>
   </nav>
 
   <!-- 1. EXECUTIVE DASHBOARD -->
   <section class="codex-view active" id="view-dashboard">
+<div id="v174-exec-strip" style="margin:12px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+  <button type="button" id="dash-open-progres" style="text-align:right;padding:12px 14px;border-radius:12px;border:1px solid rgba(52,211,153,.55);background:rgba(16,185,129,.12);color:#e2e8f0;cursor:pointer;">
+    <div style="font-weight:800;font-size:.95rem;color:#34d399;">🎓 منظومة PROGRES ERP</div>
+    <div style="font-size:.76rem;opacity:.85;margin-top:4px;">المتربصون والمداولات · GRH · بصمة SHA-256 · الطعون</div>
+  </button>
+  <button type="button" id="dash-open-finance" style="text-align:right;padding:12px 14px;border-radius:12px;border:1px solid rgba(251,191,36,.55);background:rgba(245,158,11,.12);color:#e2e8f0;cursor:pointer;">
+    <div style="font-weight:800;font-size:.95rem;color:#fbbf24;">💰 المالية والعتاد والصلاحيات</div>
+    <div style="font-size:.76rem;opacity:.85;margin-top:4px;">الميزانية والالتزام · جرد المخزون والصيانة · RBAC والتدقيق</div>
+  </button>
+  <button type="button" id="dash-open-letters" style="text-align:right;padding:12px 14px;border-radius:12px;border:1px solid rgba(167,139,250,.55);background:rgba(139,92,246,.12);color:#e2e8f0;cursor:pointer;">
+    <div style="font-weight:800;font-size:.95rem;color:#c4b5fd;">✉ استوديو المراسلات PRO</div>
+    <div style="font-size:.76rem;opacity:.85;margin-top:4px;">14 قالباً · ترقيم آلي · سجل صادر/وارد · تصدير Word وCSV</div>
+  </button>
+  <button type="button" id="dash-open-rnfc" style="text-align:right;padding:12px 14px;border-radius:12px;border:1px solid rgba(56,189,248,.55);background:rgba(14,165,233,.12);color:#e2e8f0;cursor:pointer;">
+    <div style="font-weight:800;font-size:.95rem;color:#38bdf8;">📚 تكوين (671) مقابل RNFC (802)</div>
+    <div style="font-size:.76rem;opacity:.85;margin-top:4px;">عروض تيارت 183 (لقطة 2026-12-21) · 35 مؤسسة محيّنة</div>
+  </button>
+</div>
+
     <main class="grid">
       <div class="card col-12 hero-card">
         <div>
@@ -2070,7 +2092,7 @@ window.__EMBEDDED_LAWS_LIB = {"version":1,"updated":"2026-12-23","category_order
       });
     }
     $("law-search").addEventListener("input", renderLaws);
-    (window.__EMBEDDED_LAWS_DB ? Promise.resolve(window.__EMBEDDED_LAWS_DB) : fetch("./data/laws_db.json").then((r) => (r.ok ? r.json() : null)))
+    (window.__EMBEDDED_LAWS_DB ? Promise.resolve(window.__EMBEDDED_LAWS_DB) : fetch("./laws_db.json").then((r) => (r.ok ? r.json() : null)))
       .then((d) => { if (d && Array.isArray(d.documents)) LAWS = d.documents; renderLaws(); })
       .catch(() => renderLaws());
 
@@ -4778,7 +4800,7 @@ window.__EMBEDDED_LAWS_LIB = {"version":1,"updated":"2026-12-23","category_order
       rnfcLoading = true;
       if ($("rnfc-kpi")) $("rnfc-kpi").textContent = "جاري التحميل...";
       try {
-        rnfcCache = window.__EMBEDDED_RNFC || (await (await fetch("./data/rnfc_takwin_catalog.json")).json());
+        rnfcCache = window.__EMBEDDED_RNFC || (await (await fetch("./rnfc_takwin_catalog.json")).json());
         const brSel = $("rnfc-br");
         if (brSel && Array.isArray(rnfcCache.branches)) {
           brSel.textContent = "";
@@ -5955,5 +5977,26 @@ window.__EMBEDDED_LAWS_LIB = {"version":1,"updated":"2026-12-23","category_order
 <script src="./correspondence-pro.js?v=170"></script>
 <script src="./command-ai-hub.js?v=171"></script>
 <script src="./progres-erp-module.js?v=172"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function clickById(id) { var el = document.getElementById(id); if (el) el.click(); }
+  function jumpView(v) {
+    var btn = document.querySelector('nav.codex-nav button[data-view="' + v + '"]');
+    if (btn) btn.click();
+  }
+  [["nav-open-progres","progres-erp-fab"],["dash-open-progres","progres-erp-fab"],
+   ["nav-open-finance","global-erp-fab"],["dash-open-finance","global-erp-fab"],
+   ["nav-open-diag","v171-hub-fab"]].forEach(function (pair) {
+    var b = document.getElementById(pair[0]);
+    if (b) b.addEventListener("click", function () { clickById(pair[1]); });
+  });
+  var dl = document.getElementById("dash-open-letters");
+  if (dl) dl.addEventListener("click", function () { jumpView("laws"); });
+  var dr = document.getElementById("dash-open-rnfc");
+  if (dr) dr.addEventListener("click", function () { jumpView("rnfc"); });
+});
+</script>
+<script src="./cloud-sync-engine.js?v=175"></script>
 </body>
 </html>
