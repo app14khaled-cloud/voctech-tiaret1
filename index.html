@@ -187,6 +187,9 @@
 })(window);
 
   </script>
+<style id="v176-login-guard-css">
+#v171-hub-fab, #progres-erp-fab, #global-erp-fab { display: none !important; }
+</style>
 </head>
 <body>
   <!-- ROYAL GOLD ZERO-BYPASS LOGIN SCREEN (V172 — PBKDF2-SHA256 150K) -->
@@ -5998,5 +6001,30 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 <script src="./cloud-sync-engine.js?v=175"></script>
+
+<script id="v176-login-guard-js">
+(function () {
+  function isLocked() {
+    var ls = document.getElementById("login-screen");
+    if (!ls) return false;
+    var cs = window.getComputedStyle(ls);
+    return cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0";
+  }
+  function forceHideModalsIfLocked() {
+    if (!isLocked()) return;
+    ["progres-erp-modal", "global-erp-modal", "v171-hub-modal", "cloud-sync-modal"].forEach(function (id) {
+      var m = document.getElementById(id);
+      if (m && m.style.display !== "none") m.style.display = "none";
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (isLocked() && e.altKey && (e.key === "p" || e.key === "P" || e.key === "g" || e.key === "G" || e.key === "s" || e.key === "S")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+  setInterval(forceHideModalsIfLocked, 400);
+})();
+</script>
 </body>
 </html>

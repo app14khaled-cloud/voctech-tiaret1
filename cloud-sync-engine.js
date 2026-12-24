@@ -1,4 +1,4 @@
-/* VOCTECH TIARET OS V175 — Real Cloud Sync Engine (Firebase Auth + Cloud Firestore)
+/* VOCTECH TIARET OS V176 — Real Cloud Sync Engine (Firebase Auth + Cloud Firestore)
    Connects all ERP, Correspondence, Finance, Assets, HR, Certificates & Audit modules
    to the user's real Firestore project (voctech-tiaret) matching firestore.rules */
 (function () {
@@ -83,7 +83,7 @@
         await ctx.db.collection(CLOUD_ROOT).doc(c.name).collection("records").doc(SNAP_DOC).set({
           items,
           count: items.length,
-          version: "V175",
+          version: "V176",
           updatedBy: ctx.user.email || ctx.user.uid,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
