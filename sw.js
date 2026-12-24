@@ -1,5 +1,5 @@
 /* VOCTECH TIARET OS V145 — Clean Minimal Service Worker */
-const CACHE_NAME = "tiaret-os-v161";
+const CACHE_NAME = "tiaret-os-v163";
 const ASSETS = [
   "./",
   "./index.html",

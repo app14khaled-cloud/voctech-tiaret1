@@ -1,7 +1,7 @@
 {
-  "version": "V161",
+  "version": "V163",
   "build": "2026-12-23",
   "codename": "OPS HUB EXPANSION — KANBAN + CALC + CALENDAR + MEMOS",
-  "notes": "Added Institution Type & Direct Picker dropdowns (CFPA 23, INSFP 6, Private 1, Annex 0) + Colab .ipynb & HuggingFace Space deployment files.",
+  "notes": "Unified Firebase Cloud Login tab on lock screen + mobile-safe login card CSS + neutral footer wording.",
   "label": "V159"
 }
