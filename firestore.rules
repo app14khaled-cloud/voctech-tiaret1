@@ -1,86 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    function isSignedIn() {
-      return request.auth != null;
+    // ضع معرّف UID الخاص بحسابك من Firebase Auth (voctech-tiaret)
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "REPLACE_WITH_KHALED_OWNER_UID";
     }
 
-    function isSuperAdmin() {
-      return isSignedIn()
-        && request.auth.token.email_verified == true
-        && request.auth.token.email == 'app14khaled@gmail.com';
+    // الشمس وكوكب الدرع: للمالك فقط — يمنع أي تفويض أو ضيف إطلاقاً (الملاحظة 23)
+    match /sun_vault/{doc=**} {
+      allow read, write: if isOwner();
+    }
+    match /shield_vault/{doc=**} {
+      allow read, write: if isOwner();
     }
 
-    function userDoc() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-    }
-
-    function isActiveUser() {
-      return isSuperAdmin() || (
-        isSignedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && userDoc().active == true
-      );
-    }
-
-    function hasRole(roles) {
-      return isSuperAdmin() || (isActiveUser() && userDoc().role in roles);
-    }
-
-    function hasNoPlaintextSecrets(data) {
-      return !('password' in data)
-        && !('pass' in data)
-        && !('pin' in data)
-        && !('geminiKey' in data)
-        && !('apiKey' in data)
-        && !('accessCode' in data);
-    }
-
-    // Users & Roles (RBAC): Super Admin manages everyone; users can only read their own profile
-    match /users/{uid} {
-      allow read: if isSuperAdmin() || (isSignedIn() && request.auth.uid == uid);
-      allow create, update, delete: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
-    }
-
-    // Immutable Login Logs: any signed-in user can append their own entry with server timestamp
-    // Nobody can edit or delete logs; only Super Admin can read them
-    match /login_logs/{logId} {
-      allow read: if isSuperAdmin();
-      allow create: if isSignedIn()
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.timestamp == request.time
-        && hasNoPlaintextSecrets(request.resource.data);
+    // سجل النشاط الدائم (Append-Only): يُمنع التعديل أو الحذف إطلاقاً (الملاحظة 22)
+    match /audit_logs/{eventId} {
+      allow create: if request.auth != null;
+      allow read: if isOwner();
       allow update, delete: if false;
     }
 
-    // Core Admin OS state & sanitized user records — Super Admin only
-    match /voctech_state/{docId} {
-      allow read: if isSuperAdmin();
-      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    // الأجهزة المحظورة: إدارة المالك فقط
+    match /banned_devices/{deviceId} {
+      allow read, write: if isOwner();
     }
 
-    // Knowledge Base (RNFC + Feb 2027 catalog) — readable by active users
-    match /gamma_knowledge_base/{docId} {
-      allow read: if isActiveUser();
-      allow write: if isSuperAdmin() && hasNoPlaintextSecrets(request.resource.data);
+    // روابط الضيوف ومفاتيح الصلاحيات المحدودة (لكوكب غاما فقط — لا تمنح أبداً صلاحية الشمس أو الدرع)
+    match /access_links/{linkId} {
+      allow read: if isOwner() || (resource.data.planet == "gamma" && resource.data.revoked == false);
+      allow write: if isOwner();
     }
 
-    // Operational ERP collections (role-scoped)
-    match /erp_v107/{collectionName}/{recordId} {
-      allow read: if hasRole(['admin', 'manager']);
-      allow create, update: if hasRole(['admin', 'manager']) && hasNoPlaintextSecrets(request.resource.data);
-      allow delete: if isSuperAdmin() && collectionName != 'audit_log';
+    // بيانات كوكب غاما العامة المحدودة
+    match /gamma_public/{doc=**} {
+      allow read: if request.auth != null;
+      allow write: if isOwner();
     }
 
-    // Director temporary portal submissions: scoped to institution for inst_editor
-    match /portal_links/{tokenId} {
-      allow read: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == resource.data.instCode);
-      allow create, update: if isSuperAdmin() || (hasRole(['inst_editor']) && userDoc().instCode == request.resource.data.instCode && hasNoPlaintextSecrets(request.resource.data));
-      allow delete: if isSuperAdmin();
-    }
-
-    // Default deny everything else
+    // إغلاق افتراضي صارم لأي مسار غير مذكور
     match /{document=**} {
       allow read, write: if false;
     }

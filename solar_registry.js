@@ -1,44 +1,57 @@
-window.SOLAR_REGISTRY = [
+/* المنظومة الشمسية ثلاثية الأبعاد — سجل الكواكب V5.0 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '5.0.0';
+window.SOLAR_CONFIG = {
+  ownerEmailHint: 'app14khale***',
+  shortDomain: '24.khaled.dz',
+  firebaseProjectId: 'voctech-tiaret',
+  blackHoleSeconds: 120,
+  maxFailedAttempts: 3,
+  privacyMode: 'STRICT_ZERO_LEAK'
+};
+window.SOLAR_BODIES = [
   {
     id: 'sun',
-    name: 'الشمس — القيادة',
-    shortLabel: '☀ الشمس (مركز القيادة)',
-    file: './sun_core.html',
-    shieldFile: './sun_core.html',
-    shieldLabel: 'درع DEFCON + لورنز',
-    version: '4.0',
-    storagePrefix: 'sun_',
-    r: 46, orbit: 0, speed: 0, ang: 0, tilt: 0,
-    c1: '#fffbeb', c2: '#f59e0b', c3: '#7c2d12',
-    sym: '☀', ring: false, cls: 'sun',
-    orbitColor: 'rgba(251,191,36,0.35)'
+    nameAr: 'الشمس — النواة السيادية',
+    file: 'sun_core.html',
+    ownerOnly: true,
+    delegable: false,
+    lockMode: 'TRIPLE_AND', // WebAuthn + Private Password + TOTP
+    color: '#ffae33',
+    glow: '#ff5e00',
+    radius: 40,
+    orbit: 0,
+    speed: 0,
+    angle: 0,
+    voiceAliases: ['الشمس', 'شمس', 'النواة', 'نواة']
   },
   {
     id: 'gamma',
-    name: 'كوكب غاما Γ',
-    shortLabel: '🌍 غاما Γ (الدرع + التكوين)',
-    file: './planet_gamma.html',
-    shieldFile: './gamma_shield.html',
-    shieldLabel: 'درع الغلاف الجوي (3 طبقات)',
-    version: '3.0',
-    storagePrefix: 'g_',
-    r: 23, orbit: 175, speed: 0.0052, ang: 0.7, tilt: 0.14,
-    c1: '#7dd3fc', c2: '#0284c7', c3: '#062c44',
-    sym: 'Γ', ring: true, hasMoon: true, earthLike: true, cls: 'gam',
-    orbitColor: 'rgba(56,189,248,0.36)'
+    nameAr: 'كوكب غاما Γ',
+    file: 'planet_gamma.html',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'FLEX_OR', // WebAuthn OR TOTP OR Limited Guest Key (read-only)
+    color: '#2dd4bf',
+    glow: '#0d9488',
+    radius: 22,
+    orbit: 150,
+    speed: 0.0042,
+    angle: 0.7,
+    voiceAliases: ['غاما', 'كوكب غاما', 'جاما', 'قمة']
   },
   {
     id: 'shield',
-    name: 'كوكب الدرع',
-    shortLabel: '🛡️ كوكب الدرع (الخزنة)',
-    file: './planet_shield.html',
-    shieldFile: './planet_shield.html',
-    shieldLabel: 'AES-256-GCM + فاحص الروابط',
-    version: '1.0',
-    storagePrefix: 'shield_',
-    r: 18, orbit: 268, speed: 0.0034, ang: 3.1, tilt: -0.18,
-    c1: '#a7f3d0', c2: '#059669', c3: '#022c22',
-    sym: '🛡', ring: false, hasMoon: false, cls: 'shd',
-    orbitColor: 'rgba(52,211,153,0.32)'
+    nameAr: 'كوكب الدرع',
+    file: 'planet_shield.html',
+    ownerOnly: true,
+    delegable: false,
+    lockMode: 'OWNER_OR', // Owner-only: WebAuthn OR TOTP
+    color: '#60a5fa',
+    glow: '#2563eb',
+    radius: 19,
+    orbit: 235,
+    speed: 0.0029,
+    angle: 3.1,
+    voiceAliases: ['الدرع', 'درع', 'كوكب الدرع', 'الحماية', 'حماية']
   }
 ];

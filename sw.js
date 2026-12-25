@@ -1,47 +1,14 @@
-/* VOCTECH TIARET OS V145 — Clean Minimal Service Worker */
-const CACHE_NAME = "tiaret-os-v178-omega-suite";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./omega-codex-v2.css",
-  "./omega-v2.html",
-  "./manifest.json",
-  "./version.json", "./laws-library.json", "./laws-module.js", "./correspondence-pro.js", "./command-ai-hub.js", "./progres-erp-module.js", "./omega-guard.js", "./omega-vector-rag.js", "./algorithms-engine.js",
-  "./data/tiaret_offers_feb2027.js",
-  "./data/laws_db.json",
-  "./login-bg.jpg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./maskable-512.png"
-];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+const CACHE = 'solar-cosmos-v5';
+const CORE = ['index.html','solar_registry.js','solar_security_core.js','sun_core.html','planet_shield.html','planet_gamma.html','gamma_shield.html','manifest.json'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
+  self.skipWaiting();
 });
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  self.clients.claim();
 });
-
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((c) => c || caches.match("./index.html")))
-  );
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });

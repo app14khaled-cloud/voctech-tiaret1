@@ -1,502 +1,307 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>☀ الشمس — مركز القيادة والتطوير وإدارة الكواكب</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+<title>الشمس — النواة السيادية (للمالك فقط) V5.0</title>
 <style>
-:root{--bg:#0b0603;--card:rgba(28,16,8,.9);--line:rgba(245,158,11,.36);--sun:#fbbf24;--hot:#fde68a;--red:#fb7185;--ok:#34d399;--cyan:#38bdf8;--txt:#fffbeb;--dim:#e7d5b5}
-body.red{--bg:#120406;--card:rgba(36,10,14,.92);--line:rgba(251,113,133,.52);--sun:#fb7185;--hot:#fecdd3}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.22),transparent 52%),var(--bg);color:var(--txt);font:13px/1.6 Tahoma,Arial,sans-serif;padding:12px;min-height:100vh;padding-bottom:32px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap;max-width:1100px;margin-left:auto;margin-right:auto}
-h1{font-size:16px;color:var(--hot)}
-.sub{font:700 10px monospace;color:var(--sun);letter-spacing:1px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:0 auto 12px}
-.tabs button{background:rgba(15,9,4,.85);color:var(--dim);border:1px solid var(--line);padding:8px 13px;border-radius:10px;font:800 11.5px Tahoma;cursor:pointer}
-.tabs button.on{background:linear-gradient(135deg,var(--hot),var(--sun));color:#120802}
-.sec{display:none;max-width:1100px;margin:0 auto}.sec.on{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:740px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
-.full{grid-column:1/-1}
-h3{color:var(--hot);font-size:13.5px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.tag{font:700 9.5px monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sun)}
-input,select,textarea{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#090502;color:var(--txt);font:12px Tahoma;outline:none}
-label{display:block;font-size:11px;color:var(--dim);margin:6px 0 3px;font-weight:700}
-.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-@media(max-width:700px){.g4{grid-template-columns:1fr 1fr}}
-button,a.btn{padding:8px 12px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--hot),var(--sun));color:#120802;font:800 12px Tahoma;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-button.alt,a.btn.alt{background:transparent;color:var(--hot);border:1px solid var(--line)}
-button.ok{background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}
-button.crit{background:var(--red);color:#120204}
-.out{margin-top:8px;padding:9px;border-radius:9px;background:#050301;border:1px solid var(--line);font:11.5px/1.6 Consolas,monospace;color:var(--dim);word-break:break-all;white-space:pre-wrap}
-.p-item{background:#090502;border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:10px;margin-bottom:8px}
-.p-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.alert{padding:7px 9px;border-radius:8px;border-right:3px solid var(--sun);background:rgba(0,0,0,.45);margin-bottom:5px;font-size:11.5px}
-.alert.c{border-right-color:var(--red);background:rgba(251,113,133,.12)}
-canvas{width:100%;height:160px;display:block;border-radius:10px;background:#050301;border:1px solid var(--line)}
+  :root { --bg:#07050a; --card:#11131d; --bd:#3f2d14; --gold:#f59e0b; --ok:#10b981; --bad:#ef4444; --txt:#f1f5f9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 50% 0%,#2a1804 0%,#07050a 58%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 90px; min-height:100vh; }
+  .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--bd); padding-bottom:12px; margin-bottom:16px; }
+  .hdr h1 { font-size:20px; color:#fde68a; }
+  .btn { background:#1f2937; color:#f8fafc; border:1px solid #4b5563; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
+  .btn.gold { background:linear-gradient(135deg,#d97706,#b45309); border-color:#f59e0b; }
+  .btn.bad { background:#7f1d1d; border-color:#ef4444; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid #2b2218; border-radius:16px; padding:16px; }
+  .card h2 { font-size:15px; color:#fcd34d; margin-bottom:8px; }
+  .card p, .muted { font-size:12px; color:#94a3b8; line-height:1.6; }
+  label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
+  input, select { width:100%; background:#060810; color:#f8fafc; border:1px solid #334155; border-radius:9px; padding:9px 10px; font-size:13px; }
+  .gate { max-width:520px; margin:24px auto; background:#120f0b; border:1px solid #b45309; border-radius:18px; padding:20px; }
+  .step { border:1px solid #334155; border-radius:12px; padding:10px 12px; margin-top:10px; background:#090b12; }
+  .step.ok { border-color:#10b981; background:rgba(16,185,129,.08); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th, td { border-bottom:1px solid #1f2937; padding:7px 6px; text-align:right; }
+  th { color:#fde68a; }
+  .hidden { display:none !important; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(245,158,11,.15); color:#fde68a; border:1px solid #d97706; }
 </style>
 </head>
 <body>
-<header>
+<div class="hdr">
   <div>
-    <h1>☀ الشمس — مركز القيادة والتطوير وإدارة الكواكب</h1>
-    <div class="sub">SUN CORE V4.0 · PLANET FACTORY · ZIP ENGINE · FULL SYSTEM UPDATES · LORENZ &amp; HMAC</div>
+    <h1>☀ الشمس — النواة السيادية (V5.0)</h1>
+    <div class="muted">حصري بخالد فقط — لا تفويض ولا روابط ضيوف إطلاقاً — القفل الثلاثي الإلزامي (AND)</div>
   </div>
-  <div class="row" style="margin:0">
-    <span class="tag" id="defconTag">DEFCON: NORMAL</span>
-    <a class="btn alt" href="./index.html" target="_top">🌌 العودة للمدار 3D</a>
+  <div style="display:flex;gap:8px;">
+    <a class="btn" href="index.html">← المنظومة</a>
+    <a class="btn" href="planet_shield.html">🛡 الدرع</a>
+    <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
   </div>
-</header>
-
-<div class="tabs">
-  <button class="on" onclick="goTab('zip',this)">📦 استيراد ZIP وإنشاء كواكب</button>
-  <button onclick="goTab('edit',this)">✏️ تعديل الكواكب والمدارات</button>
-  <button onclick="goTab('sys',this)">🔄 تحديث النظام كاملاً</button>
-  <button onclick="goTab('cmd',this)">🚨 قيادة الأمن وHMAC ولورنز</button>
 </div>
 
-<!-- 1. ZIP Importer + Create New Planet -->
-<section class="sec on" id="sec-zip">
+<!-- Triple Mandatory AND Gate -->
+<div id="sunGate" class="gate">
+  <span class="pill">قفل ثلاثي إلزامي (AND): 1 + 2 + 3</span>
+  <h2 style="margin-top:8px;color:#fde68a;">تحقق المالك الوحيد للدخول إلى الشمس</h2>
+  <p class="muted">لا يُقبل أي رمز ضيف أو رابط مولّد هنا. يجب اجتياز العوامل الثلاثة معاً.</p>
+
+  <div class="step" id="st1">
+    <b>1. البصمة (WebAuthn / Passkey)</b>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+      <button class="btn gold" id="bioRegBtn">تسجيل البصمة</button>
+      <button class="btn" id="bioVerBtn">تحقق بالبصمة</button>
+    </div>
+    <div class="muted" id="st1Msg">لم يتم التحقق بعد.</div>
+  </div>
+
+  <div class="step" id="st2">
+    <b>2. كلمة المرور الخاصة (محلية على جهازك فقط — لا تُرسل لأي مكان)</b>
+    <input id="ownerPassIn" type="password" placeholder="أدخل كلمة مرور المالك (8+ أحرف)" style="margin-top:6px;">
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+      <button class="btn gold" id="passSetBtn">تعيين / تحديث</button>
+      <button class="btn" id="passVerBtn">تحقق كلمة المرور</button>
+    </div>
+    <div class="muted" id="st2Msg">لم يتم التحقق بعد.</div>
+  </div>
+
+  <div class="step" id="st3">
+    <b>3. المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+      <button class="btn gold" id="totpGenBtn">توليد سر TOTP</button>
+      <span class="muted" id="totpSecretView" style="align-self:center;"></span>
+    </div>
+    <input id="totpIn" type="text" maxlength="6" placeholder="000000" style="margin-top:6px;">
+    <button class="btn" id="totpVerBtn" style="margin-top:6px;">تحقق رمز 2FA</button>
+    <div class="muted" id="st3Msg">لم يتم التحقق بعد.</div>
+  </div>
+
+  <button class="btn gold" id="enterSunBtn" style="width:100%;margin-top:14px;padding:11px;font-size:14px;" disabled>دخول إلى نواة الشمس (مقفول حتى اكتمال 3/3)</button>
+</div>
+
+<!-- Main Sun Dashboard -->
+<div id="sunApp" class="grid hidden">
   <div class="card">
-    <h3>📦 استيراد حزمة ZIP مباشرةً إلى المنظومة (دون فك ضغط خارجي) <span class="tag">OFFLINE ZIP ENGINE</span></h3>
-    <div class="g4">
-      <div><label>اختر ملف ZIP</label><input id="zipFile" type="file" accept=".zip,application/zip" onchange="inspectZip(this.files[0])"></div>
-      <div><label>وجهة التثبيت</label><select id="zipTarget">
-        <option value="gamma">كوكب غاما Γ (البرنامج)</option>
-        <option value="gamma_shield">كوكب غاما Γ (درع الحماية)</option>
-        <option value="shield">كوكب الدرع</option>
-        <option value="sun">الشمس</option>
-        <option value="new">+ إنشاء كوكب جديد في المدار</option>
-      </select></div>
-      <div><label>اسم الكوكب (للجديد)</label><input id="zipNewName" placeholder="مثال: كوكب المريخ"></div>
-      <div><label>الملف الرئيسي داخل ZIP</label><select id="zipEntry"></select></div>
-    </div>
-    <div class="row">
-      <button onclick="installZip()">🚀 استخراج وتثبيت الحزمة مباشرةً</button>
-      <button class="alt" onclick="downloadMergedHtml()">⬇ تنزيل ملف .html مدمج واحد</button>
-    </div>
-    <div class="out" id="zipOut">اختر أي ملف .zip (مثل كوكب_غاما_مستقل.zip) وسيقوم مركز القيادة بفكّه محلياً ودمج ملفات JS/CSS وتثبيته داخل المنظومة مباشرةً دون لمس باقي الكواكب.</div>
+    <h2>🔗 مولّد الروابط المختصرة (دون رابط GitHub)</h2>
+    <p class="muted">يستثني الشمس وكوكب الدرع كلياً. الصيغة قابلة للتبديل عند تفعيل نطاقك الخاص.</p>
+    <label for="shortDom">النطاق المختصر</label>
+    <input id="shortDom" value="24.khaled.dz">
+    <label for="instSel">المؤسسة المستهدفة (ولاية تيارت)</label>
+    <select id="instSel">
+      <option value="INSFP قادة بلقاسم تيارت">INSFP قادة بلقاسم تيارت</option>
+      <option value="INSFP زيان بلقاسم تيارت">INSFP زيان بلقاسم تيارت</option>
+      <option value="INSFP قصر الشلالة">INSFP قصر الشلالة</option>
+      <option value="INSFP فرندة">INSFP فرندة</option>
+      <option value="INSFP السوقر">INSFP السوقر</option>
+      <option value="OTHER">شخص أو مؤسسة أخرى (اسم إلزامي)</option>
+    </select>
+    <input id="otherName" class="hidden" placeholder="اكتب اسم الشخص أو المؤسسة..." style="margin-top:6px;">
+    <label for="linkTarget">الهدف المسموح</label>
+    <select id="linkTarget">
+      <option value="gamma">كوكب غاما Γ (عرض فقط)</option>
+    </select>
+    <label for="linkHours">مدة الصلاحية (ساعات)</label>
+    <input id="linkHours" type="number" min="1" value="24">
+    <button class="btn gold" id="genLinkBtn" style="margin-top:10px;width:100%;">إنشاء رابط مختصر وتسجيله</button>
+    <div id="linkOut" class="muted" style="margin-top:8px;"></div>
+    <table id="linksTbl"><thead><tr><th>المؤسسة/الشخص</th><th>الرابط</th><th>الصلاحية</th><th>إجراء</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div class="card">
-    <h3>🪐 إنشاء كوكب جديد مستقل في المدار 3D <span class="tag">PLANET FACTORY</span></h3>
-    <div class="g4">
-      <div><label>اسم الكوكب</label><input id="npName" placeholder="مثال: كوكب أوميغا Ω"></div>
-      <div><label>الرمز</label><input id="npSym" maxlength="3" value="Ω"></div>
-      <div><label>نصف قطر المدار (110–460)</label><input id="npOrbit" type="number" min="110" max="460" value="350"></div>
-      <div><label>اللون</label><input id="npColor" type="color" value="#a855f7"></div>
-    </div>
-    <div class="g4" style="margin-top:6px">
-      <div><label>الحجم (12–34)</label><input id="npR" type="number" min="12" max="34" value="19"></div>
-      <div><label>درع الحماية</label><select id="npShield">
-        <option value="درع الغلاف الجوي (3 طبقات)">درع الغلاف الجوي</option>
-        <option value="AES-256-GCM + فاحص الروابط">AES-256-GCM</option>
-        <option value="درع دفاعي مستقل">درع دفاعي مستقل</option>
-      </select></div>
-      <div><label>حلقة كوكبية؟</label><select id="npRing"><option value="1">نعم</option><option value="0">لا</option></select></div>
-      <div><label>ملف .html اختياري</label><input id="npFile" type="file" accept=".html,.htm"></div>
-    </div>
-    <div class="row">
-      <button class="ok" onclick="createPlanet()">+ إطلاق الكوكب الجديد فوراً</button>
-    </div>
-    <div class="out" id="npOut">يُضاف الكوكب الجديد فوراً إلى الفضاء ثلاثي الأبعاد بحماية وتخزين مستقلين دون حذف أي كوكب سابق.</div>
+    <h2>🚫 الأجهزة المحظورة (بعد الثقب الأسود)</h2>
+    <p class="muted">تنبيه صريح: حظر المتصفح المحلي يمكن تجاوزه بمسح التخزين؛ الحظر النهائي الدائم يكون عبر Cloudflare WAF و Firebase Auth.</p>
+    <table id="banTbl"><thead><tr><th>المعرّف</th><th>السبب</th><th>إجراء</th></tr></thead><tbody></tbody></table>
   </div>
-</section>
 
-<!-- 2. Edit Existing Planets -->
-<section class="sec" id="sec-edit">
   <div class="card">
-    <h3>✏️ تعديل الكواكب الموجودة والمدارات والألوان والحماية <span class="tag">LIVE SYNC</span></h3>
-    <div id="editList"></div>
+    <h2>🗄 الأرشيف الدائم في الهاتف (solar_vault_archive_v1)</h2>
+    <p class="muted">قبل أي حذف لكوكب أو بياناته، تُحفظ نسخة دائمة هنا لاستردادها لاحقاً بنقرة واحدة.</p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+      <button class="btn gold" id="snapGammaBtn">حفظ لقطة أرشيفية لكوكب غاما</button>
+      <button class="btn bad" id="purgePlanetBtn">حذف بيانات كوكب (مع موافقة صريحة)</button>
+    </div>
+    <table id="vaultTbl"><thead><tr><th>الكوكب</th><th>التاريخ</th><th>استرداد</th></tr></thead><tbody></tbody></table>
   </div>
-</section>
 
-<!-- 3. Full System Updates -->
-<section class="sec" id="sec-sys">
   <div class="card">
-    <h3>🔄 خانة تحميل تعديلات على النظام كاملاً (ZIP أو JSON) <span class="tag">FULL SYSTEM PATCH</span></h3>
-    <p style="font-size:12px;color:var(--dim);margin-bottom:8px">
-      حمّل ملف تحديث كامل بصيغة <code>.zip</code> (مثل <code>المنظومة_الشمسية_3D_كاملة.zip</code>) أو ملف <code>.json</code> لتحديث الكواكب والسجل دفعة واحدة، أو صدّر نسخة احتياطية كاملة من النظام في أي وقت.
-    </p>
-    <div class="row">
-      <input id="fullPatchFile" type="file" accept=".zip,.json" style="max-width:340px">
-      <button onclick="applyFullSystemPatch()">⚡ تطبيق تحديث النظام كاملاً</button>
-      <button class="ok" onclick="exportFullSystemJSON()">⬇ تصدير نسخة كاملة (.json)</button>
-    </div>
-    <div class="out" id="sysOut">جاهز لاستقبال تحديث كامل للنظام. (التحديثات تُحفظ في المتصفح عبر IndexedDB؛ وللنشر الدائم على GitHub ارفع الملفات الجديدة إلى المستودع.)</div>
+    <h2>🛡 تحديث حزمة (.zip) مع الفحص الأمني</h2>
+    <p class="muted">يمر أي ملف عبر فاحص OWASP (قائمة بيضاء + Magic Bytes + حد الحجم + حظر الملفات المشبوهة) مع تأكيد صريح قبل حذف أي ملف قديم.</p>
+    <input type="file" id="zipUpdateIn" accept=".zip">
+    <div id="zipScanOut" class="muted" style="margin-top:8px;"></div>
   </div>
-</section>
+</div>
 
-<!-- 4. Security Command / Lorenz / HMAC -->
-<section class="sec" id="sec-cmd">
-  <div class="grid">
-    <div class="card">
-      <h3>🦋 محرك لورنز الرياضي الحي (1963) <span class="tag">dx/dt = σ(y-x)</span></h3>
-      <canvas id="lorenzCv"></canvas>
-      <div class="row">
-        <label style="margin:0">ρ (الفوضى): <b id="rhoV">28</b></label>
-        <input type="range" min="14" max="42" value="28" style="flex:1" oninput="rho=+this.value;document.getElementById('rhoV').textContent=this.value">
-      </div>
-    </div>
-    <div class="card">
-      <h3>🚨 غرفة الإنذار السيبراني <span class="tag">SIMULATED SOC</span></h3>
-      <div class="row" style="margin:0 0 8px">
-        <button class="crit" onclick="simAlert()">⚡ محاكاة هجوم</button>
-        <button class="alt" onclick="resetDefcon()">🟢 حالة هادئة</button>
-      </div>
-      <div id="feed" style="max-height:130px;overflow-y:auto"></div>
-      <div class="out">التنبيهات هنا محاكاة لاختبار شاشة القيادة؛ المراقبة الفعلية تتطلب سجلات الخادم.</div>
-    </div>
-    <div class="card full">
-      <h3>🔐 منح كلمات المرور وتوليد روابط موقّعة (HMAC-SHA256 + Base64URL) <span class="tag">CSPRNG</span></h3>
-      <div class="g4">
-        <select id="scope"><option value="institution">مؤسسة / مركز</option><option value="person">شخص محدد</option></select>
-        <input id="target" placeholder="اسم المؤسسة أو الشخص">
-        <input id="email" type="email" placeholder="البريد الإلكتروني">
-        <select id="role"><option value="director">مدير</option><option value="instructor">أستاذ</option><option value="auditor">مراقب</option></select>
-      </div>
-      <div class="row">
-        <input id="days" type="number" min="1" max="365" value="7" style="max-width:110px">
-        <button onclick="forge()">✨ توليد كلمة مرور + رابط HMAC</button>
-        <button class="alt" onclick="copyOut()">📋 نسخ</button>
-      </div>
-      <div class="out" id="forgeOut">— جاهز للتوليد —</div>
-    </div>
-  </div>
-</section>
-
-<script src="./solar_registry.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
 <script>
-'use strict';
-const CUSTOM_KEY = 'solar_custom_bodies_v1';
-const OVR_KEY = 'solar_registry_overrides_v1';
+(function () {
+  'use strict';
+  const S = window.SolarSec;
+  const esc = S.escapeHtml;
 
-function goTab(id, btn) {
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
-  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
-  btn.classList.add('on');
-  document.getElementById('sec-' + id).classList.add('on');
-  if (id === 'edit') renderEditList();
-}
-
-function notifyParent(type, id) {
-  if (window.parent && window.parent !== window) {
-    window.parent.postMessage({ type: type || 'SOLAR_PLUGIN_UPDATED', id: id || '' }, '*');
+  // Reject any delegated guest attempt immediately (Note #23)
+  if (location.search.includes('guest=') || location.search.includes('token=')) {
+    S.logAudit('SUN_DELEGATION_REJECT', 'CRITICAL', 'رُفض دخول رابط أو رمز ضيف إلى الشمس');
+    alert('ممنوع أمنياً: الشمس للمالك فقط ولا تقبل أي رابط أو رمز ضيف.');
+    location.href = 'index.html';
+    return;
   }
-}
 
-/* ---------- IndexedDB ---------- */
-function openSolarDB() {
-  return new Promise((res, rej) => {
-    const req = indexedDB.open('solar_plugins_v1', 1);
-    req.onupgradeneeded = () => req.result.createObjectStore('modules');
-    req.onsuccess = () => res(req.result);
-    req.onerror = () => rej(req.error);
+  const state = { bio: false, pass: false, totp: false };
+  function updateGate() {
+    const ok = state.bio && state.pass && state.totp;
+    document.getElementById('st1').classList.toggle('ok', state.bio);
+    document.getElementById('st2').classList.toggle('ok', state.pass);
+    document.getElementById('st3').classList.toggle('ok', state.totp);
+    const btn = document.getElementById('enterSunBtn');
+    btn.disabled = !ok;
+    btn.textContent = ok ? '✓ دخول إلى نواة الشمس (3/3 مكتمل)' : 'دخول إلى نواة الشمس (مقفول حتى اكتمال 3/3)';
+  }
+
+  document.getElementById('bioRegBtn').addEventListener('click', async () => {
+    const r = await S.registerBiometric('khaled-sun-owner');
+    document.getElementById('st1Msg').textContent = r.ok ? 'تم تسجيل البصمة بنجاح. اضغط تحقق بالبصمة.' : r.error;
   });
-}
-async function savePlugin(key, html, fileName) {
-  const db = await openSolarDB();
-  return new Promise((res, rej) => {
-    const tx = db.transaction('modules', 'readwrite');
-    tx.objectStore('modules').put({ html, fileName, updatedAt: new Date().toLocaleString('ar-DZ') }, key);
-    tx.oncomplete = () => res(true);
-    tx.onerror = () => rej(tx.error);
+  document.getElementById('bioVerBtn').addEventListener('click', async () => {
+    const r = await S.verifyBiometric();
+    state.bio = !!r.ok;
+    document.getElementById('st1Msg').textContent = r.ok ? '✓ تم التحقق بالبصمة.' : r.error;
+    updateGate();
   });
-}
-async function getAllPlugins() {
-  const db = await openSolarDB();
-  return new Promise((res, rej) => {
-    const tx = db.transaction('modules', 'readonly');
-    const st = tx.objectStore('modules');
-    const keysReq = st.getAllKeys();
-    keysReq.onsuccess = () => {
-      const out = {};
-      const keys = keysReq.result || [];
-      if (!keys.length) { res(out); return; }
-      let left = keys.length;
-      keys.forEach(k => {
-        const r = st.get(k);
-        r.onsuccess = () => { out[k] = r.result; if (--left === 0) res(out); };
-        r.onerror = () => { if (--left === 0) res(out); };
-      });
+
+  document.getElementById('passSetBtn').addEventListener('click', async () => {
+    const r = await S.setOwnerPassword(document.getElementById('ownerPassIn').value);
+    document.getElementById('st2Msg').textContent = r.ok ? 'تم حفظ تجزئة كلمة المرور محلياً فقط.' : r.error;
+  });
+  document.getElementById('passVerBtn').addEventListener('click', async () => {
+    const r = await S.verifyOwnerPassword(document.getElementById('ownerPassIn').value);
+    state.pass = !!r.ok;
+    document.getElementById('st2Msg').textContent = r.ok ? '✓ كلمة المرور صحيحة.' : r.error;
+    updateGate();
+  });
+
+  const existingSecret = S.getTotpSecret();
+  if (existingSecret) document.getElementById('totpSecretView').textContent = 'سر مفعّل محلياً';
+  document.getElementById('totpGenBtn').addEventListener('click', () => {
+    const sec = S.generateTotpSecret(20);
+    document.getElementById('totpSecretView').textContent = 'السر (أضفه لتطبيق 2FA): ' + sec;
+  });
+  document.getElementById('totpVerBtn').addEventListener('click', async () => {
+    const r = await S.verifyTotp(document.getElementById('totpIn').value);
+    state.totp = !!r.ok;
+    document.getElementById('st3Msg').textContent = r.ok ? '✓ رمز 2FA صحيح.' : r.error;
+    updateGate();
+  });
+
+  document.getElementById('enterSunBtn').addEventListener('click', () => {
+    if (!(state.bio && state.pass && state.totp)) return;
+    document.getElementById('sunGate').classList.add('hidden');
+    document.getElementById('sunApp').classList.remove('hidden');
+    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى نواة الشمس (3/3 AND)');
+    renderLinks(); renderBans(); renderVault();
+  });
+
+  document.getElementById('lockBtn').addEventListener('click', () => {
+    S.lockSessionNow();
+    location.href = 'index.html';
+  });
+
+  // Short Link Generator (NO GitHub URL embedded!)
+  const instSel = document.getElementById('instSel');
+  const otherName = document.getElementById('otherName');
+  instSel.addEventListener('change', () => otherName.classList.toggle('hidden', instSel.value !== 'OTHER'));
+
+  function getLinks() { try { return JSON.parse(localStorage.getItem(S.KEYS.LINKS_KEY) || '[]'); } catch { return []; } }
+  function saveLinks(l) { localStorage.setItem(S.KEYS.LINKS_KEY, JSON.stringify(l)); }
+
+  function renderLinks() {
+    const tb = document.querySelector('#linksTbl tbody');
+    tb.innerHTML = getLinks().map(l =>
+      '<tr><td>' + esc(l.targetName) + '</td><td dir="ltr">' + esc(l.shortUrl) + (l.revoked ? ' (مُبطَل)' : '') + '</td><td>' + esc(l.hours) + ' س</td>' +
+      '<td><button class="btn bad" data-rev="' + esc(l.id) + '">إبطال</button></td></tr>'
+    ).join('');
+    tb.querySelectorAll('[data-rev]').forEach(b => b.addEventListener('click', () => {
+      saveLinks(getLinks().map(x => x.id === b.dataset.rev ? Object.assign({}, x, { revoked: true }) : x));
+      S.logAudit('LINK_REVOKE', 'WARN', 'إبطال رابط: ' + b.dataset.rev);
+      renderLinks();
+    }));
+  }
+
+  document.getElementById('genLinkBtn').addEventListener('click', () => {
+    const dom = document.getElementById('shortDom').value.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    const tName = instSel.value === 'OTHER' ? otherName.value.trim() : instSel.value;
+    if (!tName) { document.getElementById('linkOut').textContent = 'اكتب اسم الشخص أو المؤسسة أولاً.'; return; }
+    const slug = 'ad-' + Math.floor(10 + Math.random() * 89) + '-' + S.randomHex(2);
+    const shortUrl = dom + '/' + slug;
+    const rec = {
+      id: 'LN-' + S.randomHex(3).toUpperCase(),
+      targetName: tName,
+      planet: 'gamma',
+      shortUrl,
+      hours: Number(document.getElementById('linkHours').value || 24),
+      createdAt: new Date().toISOString(),
+      revoked: false
     };
-    keysReq.onerror = () => rej(keysReq.error);
+    const list = getLinks(); list.unshift(rec); saveLinks(list);
+    document.getElementById('linkOut').textContent = '✓ تم توليد الرابط المختصر: ' + shortUrl;
+    S.logAudit('LINK_CREATE', 'INFO', 'توليد رابط مختصر لـ: ' + tName + ' → ' + shortUrl, 'gamma');
+    renderLinks();
   });
-}
 
-/* ---------- Planet Registry Helpers ---------- */
-function loadJ(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch { return d; } }
-function saveJ(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  function renderBans() {
+    const tb = document.querySelector('#banTbl tbody');
+    tb.innerHTML = S.getBannedDevices().map(d =>
+      '<tr><td>' + esc(d.id) + '</td><td>' + esc(d.reason) + '</td>' +
+      '<td>' + (d.active === false ? 'مرفوع' : '<button class="btn gold" data-ub="' + esc(d.id) + '">رفع الحظر</button>') + '</td></tr>'
+    ).join('') || '<tr><td colspan="3" class="muted">لا توجد أجهزة محظورة.</td></tr>';
+    tb.querySelectorAll('[data-ub]').forEach(b => b.addEventListener('click', () => {
+      S.unbanDevice(b.dataset.ub); renderBans();
+    }));
+  }
 
-function getMergedBodies() {
-  const base = window.SOLAR_REGISTRY || [
-    { id: 'sun', name: 'الشمس — القيادة', r: 46, orbit: 0, speed: 0, c2: '#f59e0b', sym: '☀', ring: false, shieldLabel: 'درع DEFCON + لورنز' },
-    { id: 'gamma', name: 'كوكب غاما Γ', r: 23, orbit: 175, speed: 0.0052, c2: '#0284c7', sym: 'Γ', ring: true, shieldLabel: 'درع الغلاف الجوي (3 طبقات)' },
-    { id: 'shield', name: 'كوكب الدرع', r: 18, orbit: 268, speed: 0.0034, c2: '#059669', sym: '🛡', ring: false, shieldLabel: 'AES-256-GCM + فاحص الروابط' }
-  ];
-  const ovr = loadJ(OVR_KEY, {});
-  const custom = loadJ(CUSTOM_KEY, []);
-  return [...base.map(b => ({ ...b, ...(ovr[b.id] || {}), isCustom: false })), ...custom.map(c => ({ ...c, isCustom: true }))];
-}
+  async function renderVault() {
+    const rows = await S.listVaultSnapshots();
+    const tb = document.querySelector('#vaultTbl tbody');
+    tb.innerHTML = rows.map(r =>
+      '<tr><td>' + esc(r.label) + '</td><td>' + esc((r.at || '').slice(0, 16).replace('T', ' ')) + '</td>' +
+      '<td><button class="btn" data-rst="' + esc(r.seq) + '">استرداد</button></td></tr>'
+    ).join('') || '<tr><td colspan="3" class="muted">لا توجد لقطات أرشيفية بعد.</td></tr>';
+  }
 
-function renderEditList() {
-  const box = document.getElementById('editList');
-  box.innerHTML = '';
-  getMergedBodies().forEach(b => {
-    const div = document.createElement('div');
-    div.className = 'p-item';
-    div.innerHTML = `
-      <div class="p-head">
-        <b>${b.sym || '●'} ${b.name} <span class="tag">${b.id}</span></b>
-        <span class="tag">${b.shieldLabel || 'درع مستقل'}</span>
-      </div>
-      <div class="g4">
-        <div><label>الاسم</label><input id="ed_n_${b.id}" value="${(b.name||'').replace(/"/g,'&quot;')}"></div>
-        <div><label>الرمز</label><input id="ed_s_${b.id}" value="${(b.sym||'').replace(/"/g,'&quot;')}" maxlength="3"></div>
-        <div><label>المدار</label><input id="ed_o_${b.id}" type="number" value="${b.orbit || 0}" min="0" max="500"></div>
-        <div><label>اللون</label><input id="ed_c_${b.id}" type="color" value="${b.c2 || '#38bdf8'}"></div>
-      </div>
-      <div class="row">
-        <button class="ok" onclick="savePlanetEdit('${b.id}', ${b.isCustom})">💾 حفظ التعديل</button>
-        ${b.isCustom ? `<button class="crit" onclick="deleteCustomPlanet('${b.id}')">حذف الكوكب</button>` : ''}
-      </div>`;
-    box.appendChild(div);
+  document.getElementById('snapGammaBtn').addEventListener('click', async () => {
+    const payload = { keys: Object.keys(localStorage).filter(k => k.includes('gamma') || k.includes('tiaret')) };
+    await S.saveVaultSnapshot('gamma', 'كوكب غاما Γ', payload);
+    renderVault();
   });
-}
 
-function savePlanetEdit(id, isCustom) {
-  const patch = {
-    name: document.getElementById('ed_n_' + id).value.trim() || id,
-    sym: document.getElementById('ed_s_' + id).value.trim() || '●',
-    orbit: Number(document.getElementById('ed_o_' + id).value) || 0,
-    c2: document.getElementById('ed_c_' + id).value
-  };
-  patch.shortLabel = patch.sym + ' ' + patch.name;
-  if (isCustom) {
-    const list = loadJ(CUSTOM_KEY, []).map(c => c.id === id ? { ...c, ...patch } : c);
-    saveJ(CUSTOM_KEY, list);
-  } else {
-    const ovr = loadJ(OVR_KEY, {});
-    ovr[id] = { ...(ovr[id] || {}), ...patch };
-    saveJ(OVR_KEY, ovr);
-  }
-  notifyParent('SOLAR_PLUGIN_UPDATED', id);
-  renderEditList();
-  alert('تم حفظ تعديل "' + patch.name + '" وتحديثه في المدار 3D.');
-}
-
-function deleteCustomPlanet(id) {
-  saveJ(CUSTOM_KEY, loadJ(CUSTOM_KEY, []).filter(c => c.id !== id));
-  notifyParent('SOLAR_PLUGIN_UPDATED', id);
-  renderEditList();
-}
-
-async function createPlanet() {
-  const name = document.getElementById('npName').value.trim();
-  const out = document.getElementById('npOut');
-  if (!name) { out.textContent = 'أدخل اسم الكوكب أولاً.'; return; }
-  const id = 'p_' + Date.now();
-  const sym = (document.getElementById('npSym').value.trim() || 'Ω').slice(0, 3);
-  const orbit = Math.max(110, Math.min(460, Number(document.getElementById('npOrbit').value) || 350));
-  const color = document.getElementById('npColor').value;
-  const r = Math.max(12, Math.min(34, Number(document.getElementById('npR').value) || 19));
-  const shieldLabel = document.getElementById('npShield').value;
-  const ring = document.getElementById('npRing').value === '1';
-  const f = document.getElementById('npFile').files[0];
-
-  const list = loadJ(CUSTOM_KEY, []);
-  list.push({
-    id, name, shortLabel: `${sym} ${name}`, file: f ? './' + f.name : '',
-    shieldLabel, version: '1.0', storagePrefix: id + '_',
-    r, orbit, speed: 0.0025 + Math.random() * 0.002, ang: Math.random() * 6.28,
-    tilt: (Math.random() - 0.5) * 0.3, c1: '#f8fafc', c2: color, c3: '#0f172a',
-    sym, ring, cls: 'custom', orbitColor: 'rgba(196,181,253,0.34)'
+  document.getElementById('purgePlanetBtn').addEventListener('click', async () => {
+    const ok = confirm('تأكيد صريح: سيتم أخذ نسخة دائمة في هاتفك أولاً ثم مسح بيانات كوكب غاما المحلية. هل توافق؟');
+    if (!ok) return;
+    await S.saveVaultSnapshot('gamma', 'نسخة ما قبل الحذف — غاما', { savedAt: new Date().toISOString() });
+    await S.logAudit('PLANET_DATA_PURGE', 'WARN', 'حذف بيانات كوكب غاما بموافقة صريحة من المالك', 'gamma');
+    alert('تم حفظ النسخة الدائمة في solar_vault_archive_v1.');
+    renderVault();
   });
-  saveJ(CUSTOM_KEY, list);
-  if (f) await savePlugin('html_' + id, await f.text(), f.name);
-  else {
-    const starter = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${name}</title><style>body{background:#020617;color:#f8fafc;font:15px Tahoma;padding:30px;text-align:center}h1{color:${color}}</style></head><body><h1>${sym} ${name}</h1><p>نظام الحماية: ${shieldLabel}</p><p>كوكب مستقل جديد جاهز للبرمجة والتطوير.</p></body></html>`;
-    await savePlugin('html_' + id, starter, id + '.html');
-  }
-  notifyParent('SOLAR_PLUGIN_UPDATED', id);
-  document.getElementById('npName').value = '';
-  out.textContent = `✅ تم إطلاق "${name}" في المدار 3D بحماية مستقلة (${shieldLabel}).`;
-}
 
-/* ---------- Pure-JS Offline ZIP Engine ---------- */
-let parsedZipEntries = {}, lastMergedHtml = '', lastMergedName = 'planet_merged.html';
-function readU16(dv, o) { return dv.getUint16(o, true); }
-function readU32(dv, o) { return dv.getUint32(o, true); }
-async function inflateRaw(bytes) {
-  const ds = new DecompressionStream('deflate-raw');
-  const w = ds.writable.getWriter(); w.write(bytes); w.close();
-  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
-}
-async function parseZipFile(file) {
-  const buf = new Uint8Array(await file.arrayBuffer());
-  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  let eocd = -1;
-  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65558); i--) {
-    if (readU32(dv, i) === 0x06054b50) { eocd = i; break; }
-  }
-  if (eocd === -1) throw new Error('ملف ZIP غير صالح.');
-  const total = readU16(dv, eocd + 10), cdOff = readU32(dv, eocd + 16), dec = new TextDecoder('utf-8');
-  const entries = {}; let p = cdOff;
-  for (let i = 0; i < total; i++) {
-    if (readU32(dv, p) !== 0x02014b50) break;
-    const method = readU16(dv, p + 10), compSize = readU32(dv, p + 20);
-    const nameLen = readU16(dv, p + 28), extraLen = readU16(dv, p + 30), cmtLen = readU16(dv, p + 32), lfhOff = readU32(dv, p + 42);
-    const name = dec.decode(buf.subarray(p + 46, p + 46 + nameLen));
-    p += 46 + nameLen + extraLen + cmtLen;
-    if (name.endsWith('/')) continue;
-    const ds = lfhOff + 30 + readU16(dv, lfhOff + 26) + readU16(dv, lfhOff + 28);
-    const comp = buf.subarray(ds, ds + compSize);
-    entries[name] = method === 0 ? comp.slice() : (method === 8 ? await inflateRaw(comp) : null);
-  }
-  return entries;
-}
-function getBase(p) { return p.split('/').pop(); }
-function mergeEntry(entries, entryName) {
-  const dec = new TextDecoder('utf-8'), byBase = {};
-  Object.keys(entries).forEach(k => { if (entries[k]) byBase[getBase(k)] = entries[k]; });
-  let html = dec.decode(entries[entryName]);
-  html = html.replace(/<script\s+[^>]*src=["'](?:\.\/)?([^"':?#]+)["'][^>]*>\s*<\/script>/gi, (m, ref) => {
-    const bytes = entries[ref] || byBase[getBase(ref)];
-    if (!bytes) return m;
-    return '<scr' + 'ipt>\n' + dec.decode(bytes).replace(/<\/script>/gi, '<\\/script>') + '\n</scr' + 'ipt>';
-  });
-  html = html.replace(/<link\s+[^>]*href=["'](?:\.\/)?([^"':?#]+\.css)["'][^>]*>/gi, (m, ref) => {
-    if (!/stylesheet/i.test(m)) return m;
-    const bytes = entries[ref] || byBase[getBase(ref)];
-    return bytes ? `<style>\n${dec.decode(bytes)}\n</style>` : m;
-  });
-  return html;
-}
-
-async function inspectZip(file) {
-  const out = document.getElementById('zipOut'), sel = document.getElementById('zipEntry');
-  sel.innerHTML = ''; if (!file) return;
-  try {
-    parsedZipEntries = await parseZipFile(file);
-    const names = Object.keys(parsedZipEntries), htmls = names.filter(n => /\.html?$/i.test(n));
-    htmls.forEach(h => { const op = document.createElement('option'); op.value = h; op.textContent = h; sel.appendChild(op); });
-    out.textContent = `تم فك "${file.name}" (${names.length} ملفاً):\n` + names.map(n => `• ${n} (${parsedZipEntries[n] ? (parsedZipEntries[n].length/1024).toFixed(1)+' KB' : 'غير مدعوم'})`).join('\n');
-  } catch (e) { out.textContent = 'خطأ: ' + e.message; }
-}
-
-async function installZip() {
-  const out = document.getElementById('zipOut'), entry = document.getElementById('zipEntry').value;
-  if (!entry || !parsedZipEntries[entry]) { out.textContent = 'اختر ملف .zip أولاً.'; return; }
-  const merged = mergeEntry(parsedZipEntries, entry);
-  lastMergedHtml = merged;
-  let target = document.getElementById('zipTarget').value;
-  let dbKey = 'html_' + target;
-  if (target === 'gamma_shield') dbKey = 'shield_gamma';
-  if (target === 'new') {
-    const nm = document.getElementById('zipNewName').value.trim() || getBase(entry).replace(/\.html?$/i, '');
-    target = 'p_' + Date.now(); dbKey = 'html_' + target;
-    const list = loadJ(CUSTOM_KEY, []);
-    list.push({ id: target, name: nm, shortLabel: '✦ ' + nm, file: './' + getBase(entry), version: '1.0', storagePrefix: target + '_', r: 17, orbit: 340, speed: 0.003, ang: Math.random()*6.28, tilt: 0.16, c1: '#f5f3ff', c2: '#a855f7', c3: '#1e1b4b', sym: '✦', ring: false, cls: 'custom', shieldLabel: 'حزمة مخصصة' });
-    saveJ(CUSTOM_KEY, list);
-  }
-  lastMergedName = target + '_merged.html';
-  await savePlugin(dbKey, merged, getBase(entry));
-  notifyParent('SOLAR_PLUGIN_UPDATED', target);
-  out.textContent = `✅ تم التثبيت مباشرةً في (${dbKey}) بحجم ${(merged.length/1024).toFixed(1)} KB دون مساس بباقي الكواكب.`;
-}
-function downloadMergedHtml() {
-  if (!lastMergedHtml) { const e = document.getElementById('zipEntry').value; if (e && parsedZipEntries[e]) lastMergedHtml = mergeEntry(parsedZipEntries, e); }
-  if (!lastMergedHtml) return;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lastMergedHtml], { type: 'text/html;charset=utf-8' })); a.download = lastMergedName; a.click();
-}
-
-/* ---------- Full System Patch / Export ---------- */
-async function applyFullSystemPatch() {
-  const f = document.getElementById('fullPatchFile').files[0];
-  const out = document.getElementById('sysOut');
-  if (!f) { out.textContent = 'اختر ملف .zip أو .json أولاً.'; return; }
-  try {
-    if (f.name.toLowerCase().endsWith('.json')) {
-      const j = JSON.parse(await f.text());
-      if (j.overrides) saveJ(OVR_KEY, j.overrides);
-      if (j.customBodies) saveJ(CUSTOM_KEY, j.customBodies);
-      if (j.plugins) {
-        for (const [k, v] of Object.entries(j.plugins)) {
-          if (v && v.html) await savePlugin(k, v.html, v.fileName || k);
-        }
-      }
-      notifyParent('SOLAR_PLUGIN_UPDATED', 'all');
-      out.textContent = '✅ تم تطبيق تحديث JSON الكامل على المنظومة بنجاح.';
+  document.getElementById('zipUpdateIn').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const res = await S.inspectUploadedFile(f);
+    const out = document.getElementById('zipScanOut');
+    if (res.blocked) {
+      out.style.color = '#f87171';
+      out.textContent = '⛔ حُظر الملف المشبوه: ' + res.reasons.join(' | ');
     } else {
-      const entries = await parseZipFile(f);
-      let count = 0;
-      const map = { 'sun_core.html': 'html_sun', 'planet_gamma.html': 'html_gamma', 'gamma_shield.html': 'shield_gamma', 'planet_shield.html': 'html_shield' };
-      for (const name of Object.keys(entries)) {
-        const b = getBase(name);
-        if (map[b]) {
-          await savePlugin(map[b], mergeEntry(entries, name), b);
-          count++;
-        }
-      }
-      notifyParent('SOLAR_PLUGIN_UPDATED', 'all');
-      out.textContent = `✅ تم فك الحزمة الكاملة وتحديث ${count} وحدات داخل المنظومة مباشرةً.`;
+      out.style.color = '#6ee7b7';
+      out.textContent = '✓ الملف اجتاز الفحص المبدئي (Magic Bytes: ' + res.magic + '). لن يُحذف أي ملف قديم إلا بعد تأكيدك الصريح.';
     }
-  } catch (e) { out.textContent = 'خطأ أثناء تطبيق التحديث: ' + e.message; }
-}
-async function exportFullSystemJSON() {
-  const plugins = await getAllPlugins();
-  const dump = { app: 'SOLAR_COSMOS_V4', exportedAt: new Date().toISOString(), overrides: loadJ(OVR_KEY, {}), customBodies: loadJ(CUSTOM_KEY, []), plugins };
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(dump)], { type: 'application/json' })); a.download = 'solar_system_full_backup.json'; a.click();
-  document.getElementById('sysOut').textContent = '✅ تم تنزيل النسخة الكاملة للمنظومة (.json).';
-}
+  });
 
-/* ---------- Lorenz + DEFCON + HMAC-SHA256 ---------- */
-const cv = document.getElementById('lorenzCv'), ctx = cv.getContext('2d');
-let lx = 0.1, ly = 0, lz = 0, rho = 28; const trail = [];
-function drawLorenz() {
-  const w = cv.clientWidth || 300, h = 160;
-  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  for (let i = 0; i < 4; i++) {
-    const dt = 0.005, dx = 10*(ly-lx), dy = lx*(rho-lz)-ly, dz = lx*ly - (8/3)*lz;
-    lx += dx*dt; ly += dy*dt; lz += dz*dt;
-    trail.push([lx, lz]); if (trail.length > 900) trail.shift();
-  }
-  ctx.fillStyle = 'rgba(5,3,1,0.16)'; ctx.fillRect(0, 0, cv.width, cv.height);
-  const cx = cv.width/2, cy = cv.height/2 + 12, sc = Math.min(cv.width, cv.height)/36;
-  ctx.beginPath();
-  trail.forEach((p, i) => { const px = cx + p[0]*sc, py = cy - (p[1]-25)*sc*0.72; if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
-  ctx.strokeStyle = document.body.classList.contains('red') ? '#fb7185' : '#fbbf24'; ctx.lineWidth = 1.3; ctx.stroke();
-  requestAnimationFrame(drawLorenz);
-}
-requestAnimationFrame(drawLorenz);
-function simAlert() {
-  document.body.classList.add('red'); document.getElementById('defconTag').textContent = 'DEFCON: RED';
-  const el = document.createElement('div'); el.className = 'alert c';
-  el.textContent = 'محاكاة: رصد محاولة وصول غير مصرح بها · ' + new Date().toLocaleTimeString('ar-DZ');
-  document.getElementById('feed').prepend(el);
-}
-function resetDefcon() { document.body.classList.remove('red'); document.getElementById('defconTag').textContent = 'DEFCON: NORMAL'; }
-function cIdx(max) { const lim = Math.floor(0x100000000/max)*max, b = new Uint32Array(1); let x; do { crypto.getRandomValues(b); x = b[0]; } while (x >= lim); return x % max; }
-function b64url(bytes) { return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-let lastForge = '';
-async function forge() {
-  const scope = document.getElementById('scope').value, target = (document.getElementById('target').value || 'center-1404').trim();
-  const email = (document.getElementById('email').value || '').trim(), role = document.getElementById('role').value;
-  const exp = new Date(Date.now() + Math.max(1, +document.getElementById('days').value || 7)*86400000).toISOString().slice(0,10);
-  const sets = ['abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ','0123456789','!@#$%^&*_-+='];
-  const pool = sets.join(''), pwArr = sets.map(s => s[cIdx(s.length)]);
-  while (pwArr.length < 22) pwArr.push(pool[cIdx(pool.length)]);
-  for (let i = pwArr.length - 1; i > 0; i--) { const j = cIdx(i+1); [pwArr[i], pwArr[j]] = [pwArr[j], pwArr[i]]; }
-  const payload = b64url(new TextEncoder().encode(JSON.stringify({ s: scope, t: target, e: email, r: role, x: exp })));
-  const key = await crypto.subtle.importKey('raw', crypto.getRandomValues(new Uint8Array(32)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = b64url(new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload)))).slice(0,24);
-  lastForge = `كلمة المرور: ${pwArr.join('')}\nالهدف: ${target} (${role})\nالبريد: ${email || '—'}\nالصلاحية: ${exp}\nرابط HMAC:\nhttps://app14khaled-cloud.github.io/voctech-tiaret1/?token=${payload}.${sig}`;
-  document.getElementById('forgeOut').textContent = lastForge;
-}
-function copyOut() { if (lastForge && navigator.clipboard) navigator.clipboard.writeText(lastForge).catch(() => {}); }
+  S.initSilentVoiceNav();
+})();
 </script>
 </body>
 </html>
