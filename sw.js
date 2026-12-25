@@ -1,4 +1,4 @@
-const CACHE = "tiaret-progres-erp-v2-2-omega";
+const CACHE = "tiaret-progres-erp-v2-7-timetable";
 const ASSETS = ["./", "./index.html", "./omega.css", "./omega.js", "./manifest.json", "./version.json", "./icon-192.png", "./icon-512.png", "./maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

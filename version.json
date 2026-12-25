@@ -1,26 +1,20 @@
 {
-  "version": "V2.2",
-  "codename": "OMEGA DESIGN SYSTEM V2",
-  "releasedAt": "2026-12-24",
+  "version": "V2.7",
+  "codename": "OMEGA V2.7 TIMETABLE & HARDENING",
+  "releasedAt": "2026-12-25",
+  "modules": 14,
   "offers": 183,
   "institutions": 35,
   "specialties_clean": 670,
-  "removed_codes": [
-    "INT_CART",
-    "BTP_CART",
-    "TAG_CART",
-    "ELE_CART",
-    "MES_CART",
-    "MME_CART",
-    "THC_CART",
-    "THC06Q"
-  ],
   "sectors": 16,
   "domains": 112,
-  "crypto": [
-    "PBKDF2-HMAC-SHA256 (210k)",
-    "AES-256-GCM",
-    "SHA-256d Hash Chain",
-    "ECDSA P-256"
+  "decrees": 5,
+  "cloud": "voctech-tiaret",
+  "recaptcha_enterprise_site_key": "6LdRkFAuAAAAABm9x_OGSb-ExePGrRqq5eXClVno",
+  "new_features": [
+    "Fair Timetable Solver (Hard & Soft Constraints inspired by UniTime/FET)",
+    "40-restart heuristic fairness balancing with per-professor Equity Score",
+    "Strict HTML output escaping in timetable grid (OWASP XSS protection)",
+    "Offline localStorage persistence + CSV export + A4 print"
   ]
 }
