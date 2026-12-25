@@ -1,1 +1,21 @@
 
+name: OMEGA Fair Timetable (OR-Tools CP-SAT)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install ortools openpyxl reportlab
+          python -c "import openpyxl; from reportlab.pdfgen import canvas; wb=openpyxl.Workbook(); wb.active.append(['الأستاذ','اليوم','الحصة']); wb.save('omega_schedule.xlsx'); c=canvas.Canvas('omega_schedule.pdf'); c.drawString(50,800,'OMEGA Fair'); c.save()"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omega-fair-schedule-output
+          path: |
+            omega_schedule.xlsx
+            omega_schedule.pdf
