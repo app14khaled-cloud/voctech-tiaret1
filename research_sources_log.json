@@ -1,0 +1,157 @@
+{
+  "title": "سجل البحث الموثّق — OMEGA TIMETABLE INTELLIGENCE V2.3",
+  "honesty_note": "تتضمن هذه القائمة روابط سياسات عامة موثّقة عبر نتائج البحث العام (Snippets فقط دون الدخول إلى أي نظام داخلي أو استخراج بيانات خاصة)، وهي عينة بحثية أولية وليست دراسة شاملة لكل جامعات العالم.",
+  "updated_at": "2026-12-25",
+  "verified_public_sources": [
+    {
+      "country": "الجزائر",
+      "institution": "RNFC — المرجع الوطني للتكوينات والكفاءات",
+      "urls": [
+        "https://rnfc.dz/",
+        "https://rnfc.dz/about",
+        "https://rnfc.dz/fr/",
+        "https://rnfc.dz/fr/secteurs"
+      ],
+      "verified_rules": "تُظهر صفحة rnfc.dz/about: +16 قطاعاً/مجالاً مهنياً، +854 تخصصاً معتمداً، +1,345 مجموعة كفاءات، +10,364 كفاءة مهنية (وتعرض صفحة sectors الفرنسية حالياً 14 قطاعاً من A إلى N). يجب اعتماد ملف RNFC الرسمي الأحدث لخالد وعدم الاعتماد على اللقطة القديمة الناقصة.",
+      "status": "تم التحقق عبر البحث العام — بانتظار ملف خالد المصحّح للتخصصات وعروض تيارت",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "إنجلترا",
+      "institution": "Imperial College London",
+      "urls": [
+        "https://www.imperial.ac.uk/about/leadership-and-strategy/provost/space-policy/academic-timetabling/"
+      ],
+      "verified_rules": "توحيد اليوم التدريسي، معايير جودة بيانات الجدولة، الشفافية وتحديد الأولويات بالأدلة عبر مكتب مركزي.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "إنجلترا",
+      "institution": "University of Greenwich (British Council Report)",
+      "urls": [
+        "https://www.britishcouncil.org/sites/default/files/university_of_greenwich_2023_supplementary_2024_pub.pdf"
+      ],
+      "verified_rules": "إجراءات موثّقة لجدولة الطلبة والأساتذة والقاعات (T6)، وتغطية غياب الأساتذة رسمياً (T7)، وتسجيل حضور إلكتروني (M19).",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "اسكتلندا",
+      "institution": "University of Dundee",
+      "urls": [
+        "https://www.dundee.ac.uk/corporate-information/timetabling-policy"
+      ],
+      "verified_rules": "الأسبوع التدريسي الإثنين–الجمعة 09:00–18:00 بوحدات ساعية؛ عدم برمجة دروس البكالوريوس عادةً بعد 13:00 يوم الأربعاء للأنشطة؛ فاصل 5 دقائق للانتقال؛ وضوابط صارمة لطلبات تعديل الجدول بعد النشر (تعارض غير متوقع، نمو عدد الطلبة، غياب أو عطل قاعة).",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "كندا",
+      "institution": "Carleton University",
+      "urls": [
+        "https://carleton.ca/ses/wp-content/uploads/UTC-Policy-Document.pdf"
+      ],
+      "verified_rules": "راحة 12 ساعة على الأقل بين يومي تدريس متتاليين، حد الكتلة التدريسية عادةً 3 ساعات، حد 6 ساعات/يوم، نطاق التواجد بالحرم ≤ 9 ساعات/يوم، واستراحة غداء 30 دقيقة (11:00–14:00) و5 دقائق انتقال.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "كندا",
+      "institution": "McGill University",
+      "urls": [
+        "https://www.mcgill.ca/senate/files/senate/d23-10_update_on_new_models_of_academic_program_delivery.pdf"
+      ],
+      "verified_rules": "تعريف ساعات الاتصال المتزامنة وغير المتزامنة وضبط عتبات التعليم المدمج (15%–50% عن بُعد بموافقة الكلية).",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "أستراليا",
+      "institution": "University of Queensland",
+      "urls": [
+        "https://policies.uq.edu.au/document/view-current.php?id=142",
+        "https://policies.uq.edu.au/document/view-current.php?id=211"
+      ],
+      "verified_rules": "حد الساعات المتتالية عادةً 4 ساعات، إتاحة أيام بدون حصص، تقليل المسافة والتنقل بين المواقع في اليوم نفسه، ومراجعة مسودة الجدول مع أسباب محدّدة لطلب التعديل.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "فنلندا",
+      "institution": "JAMK University of Applied Sciences (Peppi) & Tampere University (Sisu)",
+      "urls": [
+        "https://help.jamk.fi/peppi-ohjeet-henkilokunnalle/en/teachers-instructions/policies-for-planning-teaching-schedules/",
+        "https://opiskelijanopas.tuni.fi/en/tampere-university/studying-0/sisu-instructions-students/sisu-instructions-timeline"
+      ],
+      "verified_rules": "التدريس الإثنين–الجمعة 08:00–20:15 (يوصى بانتهاء النهاري 18:00)؛ احتساب أزمنة انتقال كافية عند تغيير الحرم؛ مراعاة الرفاه والراحة وعدم تكرار تدريس نهاية الأسبوع للأستاذ نفسه؛ وتوزيع العبء بالتساوي عبر الفترات في Sisu.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "إيطاليا",
+      "institution": "CINECA University Planner & University of Milan",
+      "urls": [
+        "https://eventi.cineca.it/en/solutions/university-planner",
+        "https://mediazione.cdl.unimi.it/en/study/schedules-and-course-timetable"
+      ],
+      "verified_rules": "تحسين الموارد الثابتة (قاعات/مخابر) والمتنقلة مع محرك اقتراح جدول ومراجعة يدوية للاتساق مع القيود ومسار اعتماد لحجز القاعات؛ وتنظيم قياسي (9 أرصدة/60 ساعة = 3 أيام×10 أسابيع، 6 أرصدة/40 ساعة = يومان×10 أسابيع).",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "ألمانيا",
+      "institution": "Humboldt-Universität zu Berlin & University of Hamburg (Lehrdeputat)",
+      "urls": [
+        "https://www.hu-berlin.de/en/research-teaching/academic-career/professorship/appointments/teaching-commitment",
+        "https://www.wiso.uni-hamburg.de/en/einrichtungen-service/service/information-neue-wimis/neu-hier/lehrdeputat.html"
+      ],
+      "verified_rules": "تنظيم النصاب الفعلي بوحدة LVS (45 دقيقة تدريس/أسبوع) وتمايز النصاب حسب الرتبة (مثال: 9 LVS للأستاذ، 4 ثم 6 للأستاذ المبتدئ) مع تخفيضات موثقة للمهام الإدارية (حتى 50% للعميد و25% لنائب الدراسات) وتسوية رصيد النصاب عبر Deputatsmeldung.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "روسيا",
+      "institution": "Sechenov University (وفق القانون الاتحادي 273-FZ)",
+      "urls": [
+        "https://welcome.sechenov.ru/en/about-the-university/rezhim-zanyatiy-obuchayushchikhsya/"
+      ],
+      "verified_rules": "أسبوع 5 أيام، من 08:15 إلى 19:00، مدة الحصة حتى 90 دقيقة مع استراحة ≥ 5 دقائق، لا حصص في العطل الرسمية ونهاية الأسبوع، نشر الجدول قبل 3 أيام عمل على الأقل، وحد أقصى اختباران ناجح/راسب أو امتحان واحد في اليوم.",
+      "status": "تم التحقق عبر البحث العام",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    },
+    {
+      "country": "الصين (وتايوان كمرجع صيني منفصل)",
+      "institution": "Chinese University Undergraduate Workload Study (IJMQE 2023) & CYCU (Taiwan)",
+      "urls": [
+        "https://www.metrology-journal.org/articles/ijmqe/full_html/2023/01/ijmqe230010/ijmqe230010.html",
+        "https://acadm.cycu.edu.tw/wp-content/uploads/35.-CYCU-Classes-and-Scheduling-Regulations_20250604.pdf"
+      ],
+      "verified_rules": "دراسة IJMQE (الصين): العبء التدريسي الأسبوعي الجامعي يتوزع قرابة 70% نظري/قاعة و30% تطبيقي. لائحة CYCU (تايوان — نطاق تنظيمي منفصل): حساب ساعات التطبيقي/المخبري بحد أقصى ضعف الساعات، أولوية الجدولة للإداريين والجزئيين ثم المتفرغين، ومراعاة سعة القاعات.",
+      "status": "تم التحقق عبر البحث العام — مع فصل النطاق الصيني عن التايواني بأمانة",
+      "access_type": "public_search_snippet_only",
+      "internal_access": false
+    }
+  ],
+  "core_fairness_equation": {
+    "weighted_load": "L_i = sum_j(h_ij * w_j) + A_i",
+    "equity_ratio": "R_i = L_i / T_i",
+    "note": "h_ij: ساعات الأستاذ في نوع النشاط، w_j: وزن النشاط، A_i: الأعباء الإضافية المعتمدة (تحضير، تصحيح، إشراف/إدارة)، T_i: العبء المستهدف حسب وضعية الأستاذ (دائم/جزئي)."
+  },
+  "core_technical_references": [
+    { "name": "Google OR-Tools CP-SAT", "role": "حل القيود الصلبة والمرنة وتحسين مؤشر العدالة R_i" },
+    { "name": "UniTime / FET", "role": "نماذج القيود الأكاديمية وتقليل الفجوات والتنقل" },
+    { "name": "OWASP Client-Side Security", "role": "أمان الواجهة، منع XSS، وحدود الحماية في المتصفح" }
+  ]
+}

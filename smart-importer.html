@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>المستورد الذكي — RNFC وعروض تيارت | TIARET OS V177</title>
+  <link rel="stylesheet" href="omega.css">
+  <style>
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+    .card{background:rgba(15,23,42,.92);border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-family:monospace;border:1px solid rgba(245,158,11,.45);color:#f59e0b;background:rgba(245,158,11,.1)}
+    .ok{color:#34d399}.warn{color:#f59e0b}.err{color:#fb7185}
+    .btn-gold{background:linear-gradient(135deg,#d4af37,#b8921f);color:#090d16;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+    .btn-ghost{background:transparent;color:#e5e7eb;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 14px;cursor:pointer}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+    .kpi{background:#05080f;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;text-align:center}
+    .kpi .v{font-family:monospace;font-size:22px;font-weight:700}
+    .out{background:#05080f;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;overflow:auto;max-height:360px;font-size:13px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{border:1px solid rgba(255,255,255,.09);padding:7px 8px;text-align:right;white-space:nowrap}
+    th{color:#d4af37;background:rgba(212,175,55,.08)}
+    .toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:420px;margin:0 auto;padding:11px 16px;border-radius:12px;background:#0b1220;border:1px solid #d4af37;color:#f8fafc;display:none;z-index:99;text-align:center}
+    input[type=file]{width:100%;padding:12px;border:1px dashed rgba(212,175,55,.5);border-radius:10px;background:#05080f;color:#e5e7eb}
+    .top-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .top-nav a{color:#d4af37;text-decoration:none;border:1px solid rgba(212,175,55,.35);padding:6px 12px;border-radius:9px;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <div>
+        <h1 style="margin:0;font-size:20px;color:#f8fafc">المستورد الذكي لبيانات RNFC وعروض تيارت</h1>
+        <span class="badge">TIARET OS V177 — استبدال اللقطة الأولية بملف واحد</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="index.html">الواجهة الرئيسية</a>
+        <a href="omega-ai-lab.html">محرك الجدولة OMEGA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0;color:#cbd5e1;font-size:14px">
+        ارفع ملف <strong>CSV / TSV / JSON</strong> مصدَّراً من منصتك الرسمية دون إعادة كتابة التخصصات يدوياً. يتعرّف المستورد تلقائياً على الأعمدة العربية والفرنسية، ويكشف التكرار والحقول الناقصة، ويحفظ النتيجة محلياً مع زر تصدير <code>JSON</code> جاهز للنظام.
+      </p>
+      <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.json">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn-gold" id="btnParse" type="button">تحليل وفحص الملف</button>
+        <button class="btn-ghost" id="btnSaveLocal" type="button" disabled>حفظ في المتصفح (بديل اللقطة القديمة)</button>
+        <button class="btn-ghost" id="btnExportJson" type="button" disabled>تنزيل JSON نظيف</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><div class="v ok" id="kTotal">0</div><div>إجمالي السجلات</div></div>
+        <div class="kpi"><div class="v" id="kUnique">0</div><div>سجلات فريدة</div></div>
+        <div class="kpi"><div class="v warn" id="kMissing">0</div><div>حقول ناقصة</div></div>
+        <div class="kpi"><div class="v err" id="kDup">0</div><div>مكررة</div></div>
+      </div>
+      <div class="out" id="preview">بانتظار رفع ملف CSV أو JSON لعرض المعاينة وتقرير الفحص...</div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const toast = (m) => { const el = document.getElementById('toast'); el.textContent = m; el.style.display='block'; clearTimeout(window._t); window._t = setTimeout(() => el.style.display='none', 3200); };
+    let parsedRows = [];
+
+    const CODE_KEYS = ['code','رمز','الرمز','id','code_specialite','reference','ref'];
+    const NAME_KEYS = ['name','nom','intitule','title','التخصص','الاسم','تسمية','specialite','offre'];
+    const SECT_KEYS = ['sector','secteur','القطاع','branch','branche','الشعبة','مجال'];
+
+    const detectKey = (headers, candidates) => {
+      const lower = headers.map(h => h.toLowerCase().trim());
+      for (const c of candidates) {
+        const idx = lower.findIndex(h => h === c || h.includes(c));
+        if (idx >= 0) return headers[idx];
+      }
+      return '';
+    };
+
+    const parseCSV = (text) => {
+      const lines = text.replace(/\r/g,'').split('\n').filter(l => l.trim().length);
+      if (!lines.length) return [];
+      const sep = lines[0].includes(';') ? ';' : (lines[0].includes('\t') ? '\t' : ',');
+      const splitLine = (line) => {
+        const out = []; let cur = '', q = false;
+        for (let i=0;i<line.length;i++){
+          const ch = line[i];
+          if (ch === '"') { q = !q; continue; }
+          if (ch === sep && !q) { out.push(cur.trim()); cur = ''; continue; }
+          cur += ch;
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitLine(lines[0]);
+      return lines.slice(1).map(l => {
+        const vals = splitLine(l);
+        const obj = {};
+        headers.forEach((h, i) => obj[h || ('col_'+(i+1))] = vals[i] ?? '');
+        return obj;
+      });
+    };
+
+    document.getElementById('btnParse').addEventListener('click', async () => {
+      const file = document.getElementById('fileInput').files[0];
+      if (!file) { toast('اختر ملفاً أولاً.'); return; }
+      try {
+        const txt = await file.text();
+        let rows = [];
+        if (file.name.toLowerCase().endsWith('.json')) {
+          const j = JSON.parse(txt);
+          rows = Array.isArray(j) ? j : (j.items || j.data || j.specialties || j.offers || [j]);
+        } else {
+          rows = parseCSV(txt);
+        }
+        if (!rows.length) { toast('الملف فارغ أو غير مفهوم.'); return; }
+
+        const headers = Object.keys(rows[0] || {});
+        const codeK = detectKey(headers, CODE_KEYS);
+        const nameK = detectKey(headers, NAME_KEYS);
+        const sectK = detectKey(headers, SECT_KEYS);
+
+        const seen = new Set();
+        let dup = 0, missing = 0;
+        const clean = [];
+        rows.forEach(r => {
+          const key = String((codeK && r[codeK]) || (nameK && r[nameK]) || JSON.stringify(r)).trim().toLowerCase();
+          if (seen.has(key)) dup++; else seen.add(key);
+          if ((codeK && !String(r[codeK]||'').trim()) || (nameK && !String(r[nameK]||'').trim())) missing++;
+          if (!seen.has('__dup__' + key)) {
+            clean.push({
+              code: codeK ? String(r[codeK]||'').trim() : '',
+              name: nameK ? String(r[nameK]||'').trim() : '',
+              sector: sectK ? String(r[sectK]||'').trim() : '',
+              raw: r
+            });
+          }
+        });
+        parsedRows = clean;
+        document.getElementById('kTotal').textContent = rows.length;
+        document.getElementById('kUnique').textContent = seen.size;
+        document.getElementById('kMissing').textContent = missing;
+        document.getElementById('kDup').textContent = dup;
+        document.getElementById('btnSaveLocal').disabled = false;
+        document.getElementById('btnExportJson').disabled = false;
+
+        const show = rows.slice(0, 25);
+        let html = `<table><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>`;
+        show.forEach(r => { html += `<tr>${headers.map(h => `<td>${esc(r[h])}</td>`).join('')}</tr>`; });
+        html += '</tbody></table>';
+        if (rows.length > 25) html += `<p style="color:#94a3b8;font-size:12px">عُرضت أول 25 صفاً من أصل ${rows.length}.</p>`;
+        document.getElementById('preview').innerHTML = html;
+        toast(`تم فحص ${rows.length} سجلاً بنجاح.`);
+      } catch (e) {
+        toast('تعذر قراءة الملف — تأكد أنه CSV أو JSON صالح.');
+      }
+    });
+
+    document.getElementById('btnSaveLocal').addEventListener('click', () => {
+      try {
+        localStorage.setItem('tiaret_rnfc_override_v177', JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          count: parsedRows.length,
+          items: parsedRows
+        }));
+        toast(`تم حفظ ${parsedRows.length} سجلاً في المتصفح كبديل للقطة الأولية.`);
+      } catch (e) {
+        toast('حجم الملف أكبر من سعة التخزين المحلي — استخدم زر تنزيل JSON.');
+      }
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({
+        source: 'user_imported_override',
+        updatedAt: new Date().toISOString(),
+        count: parsedRows.length,
+        items: parsedRows
+      }, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rnfc_tiaret_clean_override.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('تم تنزيل JSON نظيف.');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "project": "OMEGA-0",
+  "version": "0.1.0",
+  "pillars": {
+    "neural_core": {
+      "architecture": "Decoder-only Transformer (Pre-LN, Multi-Head Causal Attention, GELU FFN, AdamW)",
+      "from_random_weights": true,
+      "params": 33952,
+      "init_train_loss": 5.9401,
+      "final_train_loss": 2.8162,
+      "init_val_loss": 6.0714,
+      "final_val_loss": 2.0371,
+      "learning_proven": true,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 5.2527,
+          "val_loss": 4.303
+        },
+        {
+          "epoch": 5,
+          "train_loss": 4.069,
+          "val_loss": 3.7731
+        },
+        {
+          "epoch": 10,
+          "train_loss": 3.2921,
+          "val_loss": 3.1303
+        },
+        {
+          "epoch": 15,
+          "train_loss": 2.3823,
+          "val_loss": 1.8691
+        },
+        {
+          "epoch": 20,
+          "train_loss": 1.9204,
+          "val_loss": 2.0371
+        }
+      ]
+    },
+    "language_engine": {
+      "raw_bytes": 10054,
+      "compressed_tokens": 1899,
+      "learned_merges": 125,
+      "vocab_used": 384
+    },
+    "epistemic_engine": {
+      "accuracy": 1.0,
+      "tests": [
+        {
+          "query": "مرسوم 09-93 القانون الأساسي",
+          "expected": "confirmed",
+          "got": "confirmed",
+          "label_ar": "معلومة مؤكدة",
+          "ok": true,
+          "sources": [
+            "https://www.joradp.dz/ftp/jo-arabe/2009/a2009013.pdf",
+            "https://www.joradp.dz/FTP/JO-ARABE/2016/A2016067.pdf",
+            "https://www.joradp.dz/FTP/jo-arabe/2016/A2016075.pdf"
+          ]
+        },
+        {
+          "query": "ميكرو الفتح تاقدمت دليل",
+          "expected": "needs_verification",
+          "got": "needs_verification",
+          "label_ar": "معلومة تحتاج إلى تحقق",
+          "ok": true,
+          "sources": [
+            "dalil-tiaret.com",
+            "tiaret_offers_feb2027:INT1202"
+          ]
+        },
+        {
+          "query": "عاصمة كوكب المريخ الإدارية زحل",
+          "expected": "unknown",
+          "got": "unknown",
+          "label_ar": "معلومة غير معروفة",
+          "ok": true,
+          "sources": []
+        }
+      ]
+    },
+    "evaluation_gate": {
+      "decision": "ACCEPT",
+      "loss_improved": true,
+      "prev_val_loss": 6.0714,
+      "new_val_loss": 2.0371,
+      "epistemic_ok": true,
+      "prev_epistemic_acc": 0.0,
+      "new_epistemic_acc": 1.0
+    },
+    "safety_engine": {
+      "secret_redaction": "PASS",
+      "private_egress_blocked_without_consent": true,
+      "rbac_enforced": true,
+      "audit_entries": 5,
+      "audit_hash_chain_valid": true
+    }
+  }
+}

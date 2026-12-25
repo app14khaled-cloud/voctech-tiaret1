@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OMEGA AI LAB — V2.2</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./omega.css">
+</head>
+<body>
+
+<div id="omega-login-gate" style="position:fixed;inset:0;z-index:9999;background:#04070d;display:flex;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="max-width:420px;width:100%">
+    <div class="card-head">
+      <h3 id="gate-title">🔐 بوابة الدخول — OMEGA AI LAB V2.2</h3>
+      <span class="card-tag">PBKDF2 210K</span>
+    </div>
+    <p id="gate-sub" style="margin:6px 0 12px;font-size:0.9em;opacity:0.85">
+      أنشئ كلمة مرور قوية لحماية واجهة OMEGA AI LAB على هذا الجهاز.
+    </p>
+    <div class="controls" style="flex-direction:column">
+      <input id="gate-pass" type="password" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)">
+      <input id="gate-pass2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور">
+    </div>
+    <div class="actions" style="margin-top:10px">
+      <button id="gate-submit">حفظ كلمة المرور والدخول</button>
+    </div>
+    <div class="out" id="gate-out" style="margin-top:10px">جاهز للتحقق عبر Web Crypto PBKDF2-HMAC-SHA256 (210,000 دورة).</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="t">OMEGA AI LAB</div>
+      <div class="sub">LOGIN · V2.2 · CP-SAT</div>
+    </div>
+    <button class="nav-btn active" data-view="projects"><span>◈ المشاريع والذاكرة</span><span class="nav-cnt">V2.2</span></button>
+    <button class="nav-btn" data-view="router"><span>🤖 موجّه النماذج</span><span class="nav-cnt">AI</span></button>
+    <button class="nav-btn" data-view="scheduler"><span>🗓 الجدولة العادلة CP-SAT</span><span class="nav-cnt">OR</span></button>
+    <button class="nav-btn" data-view="auditor"><span>🛡 فحص الكود والأمان</span><span class="nav-cnt">AST</span></button>
+    <button class="nav-btn" data-view="research"><span>📚 سجل البحث الموثّق</span><span class="nav-cnt">LOG</span></button>
+    <button class="nav-btn" data-view="roadmap"><span>🗺 خارطة التطوير</span><span class="nav-cnt">V1→V6</span></button>
+  </aside>
+
+  <main class="main">
+    <div class="page-bar">
+      <h2 id="page-title">◈ المشاريع والذاكرة</h2>
+      <div style="display:flex;gap:8px;align-items:center"><span class="card-tag">OMEGA AI LAB V2.2</span><button class="alt" id="omega-lock-btn">🔒 قفل الجلسة</button></div>
+    </div>
+
+    <div class="card col-12" style="margin-bottom:12px">
+      <div class="card-head">
+        <h3>حالة الاتصال بالخادم المحلي</h3>
+        <span class="card-tag">BACKEND</span>
+      </div>
+      <div class="controls">
+        <input id="api-url" value="http://127.0.0.1:8000" placeholder="رابط خادم FastAPI">
+        <input id="api-token" type="password" placeholder="رمز OMEGA_API_TOKEN (اختياري)">
+      </div>
+      <div class="actions">
+        <button id="btn-ping">فحص الاتصال بالخادم</button>
+      </div>
+      <div class="out" id="api-out">الواجهة تعمل الآن محلياً. شغّل FastAPI لتفعيل SQLite وGoogle OR-Tools CP-SAT عبر الرابط أعلاه.</div>
+    </div>
+
+    <!-- 1. PROJECTS & MEMORY -->
+    <section class="view active" id="view-projects">
+      <div class="grid">
+        <div class="card col-6">
+          <div class="card-head">
+            <h3>إنشاء مشروع جديد</h3>
+            <span class="card-tag">PROJECTS</span>
+          </div>
+          <div class="controls">
+            <input id="proj-name" placeholder="اسم المشروع (مثال: TIARET OS)">
+            <input id="proj-desc" placeholder="وصف مختصر للمشروع">
+          </div>
+          <div class="actions">
+            <button id="btn-proj-add">+ إنشاء مشروع</button>
+          </div>
+          <div class="out" id="proj-out">جاهز لتسجيل المشاريع وحفظها في SQLite (أو محلياً عند غياب الخادم).</div>
+          <div class="table-wrap" id="proj-list" style="margin-top:8px"></div>
+        </div>
+        <div class="card col-6">
+          <div class="card-head">
+            <h3>ذاكرة المشروع وقرارات التطوير</h3>
+            <span class="card-tag">MEMORY</span>
+          </div>
+          <div class="controls">
+            <select id="mem-proj"></select>
+            <textarea id="mem-text" rows="3" placeholder="سجّل قراراً هندسياً أو مواصفة للمشروع..."></textarea>
+          </div>
+          <div class="actions">
+            <button id="btn-mem-add">💾 حفظ في الذاكرة</button>
+          </div>
+          <div class="out" id="mem-out">اختر مشروعاً لعرض أو حفظ ذاكرته.</div>
+          <div class="table-wrap" id="mem-list" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MODEL ROUTER -->
+    <section class="view" id="view-router">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>موجّه النماذج المتعددة (ModelRouter)</h3>
+            <span class="card-tag">MULTI-AI</span>
+          </div>
+          <div class="controls">
+            <select id="ai-model">
+              <option value="mock">mock (اختبار محلي بدون إنترنت)</option>
+              <option value="ollama-llama3">ollama-llama3 (محلي مجاني عبر Ollama)</option>
+              <option value="gemini-flash">gemini-flash (مفتاح GEMINI_API_KEY على الخادم)</option>
+              <option value="cloud-openai-compat">cloud-openai-compat (مفتاح عبر متغير البيئة)</option>
+            </select>
+            <textarea id="ai-prompt" rows="3" placeholder="اكتب أمرك بالعربية أو الفرنسية أو الإنجليزية..."></textarea>
+          </div>
+          <div class="actions">
+            <button id="btn-ai-ask">إرسال إلى النموذج المختار</button>
+          </div>
+          <div class="out" id="ai-out">لا يوجد ارتباط بشركة واحدة — يمكن التبديل بين Ollama المحلي أو أي مزوّد سحابي.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FAIR SCHEDULER CP-SAT -->
+    <section class="view" id="view-scheduler">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>محرّك الجدولة العادلة (Google OR-Tools CP-SAT)</h3>
+            <span class="card-tag">FAIRNESS</span>
+          </div>
+          <div class="controls">
+            <textarea id="sched-json" rows="7" style="font-family:monospace"></textarea>
+          </div>
+          <div class="actions">
+            <button id="btn-sched-solve">⚡ التحقق والتوليد عبر CP-SAT</button>
+            <button class="alt" id="btn-sched-val">فحص تعارضات البيانات فقط</button>
+            <button class="alt" id="btn-sched-csv">⬇ تصدير CSV</button>
+            <button class="alt" id="btn-sched-xlsx">⬇ تصدير Excel (.xlsx)</button>
+            <button class="alt" id="btn-sched-pdf">⬇ تصدير PDF</button>
+          </div>
+          <div class="out" id="sched-out">اضغط زر التوليد لإرسال البيانات إلى خادم FastAPI + Google OR-Tools CP-SAT واستلام الجدول وتقرير التفسير والبدائل.</div>
+          <div class="table-wrap" id="sched-report" style="margin-top:10px"></div>
+          <div class="table-wrap" id="sched-table" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>الاعتراضات وطلبات التصحيح</h3>
+            <span class="card-tag">APPEALS</span>
+          </div>
+          <div class="controls">
+            <input id="ap-teacher" placeholder="اسم الأستاذ">
+            <input id="ap-reason" placeholder="سبب الاعتراض على التوزيع">
+            <input id="ap-suggest" placeholder="البديل المقترح (مثال: الأحد 08:00-09:30)">
+          </div>
+          <div class="actions">
+            <button id="btn-ap-add">تقديم اعتراض</button>
+          </div>
+          <div class="out" id="ap-out">يتيح النظام تسجيل اعتراضات الأساتذة ومراجعتها قبل الاعتماد النهائي.</div>
+          <div class="table-wrap" id="ap-list" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- AUDITOR -->
+    <section class="view" id="view-auditor">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>فاحص الكود والأمان الساكن (Python / JS / HTML)</h3>
+            <span class="card-tag">SECURITY V2</span>
+          </div>
+          <div class="controls">
+            <select id="aud-lang">
+              <option value="python">Python</option>
+              <option value="js">JavaScript / HTML</option>
+            </select>
+            <textarea id="aud-code" rows="6" style="font-family:monospace" placeholder="الصق الكود هنا لفحصه بحثاً عن أخطاء البنية أو ثغرات XSS وSQLi والمفاتيح السرية..."></textarea>
+          </div>
+          <div class="actions">
+            <button id="btn-aud-run">🛡 فحص الكود الآن</button>
+          </div>
+          <div class="out" id="aud-out">جاهز لفحص الكود عبر نقطة النهاية POST /audit/check.</div>
+          <div class="table-wrap" id="aud-table" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESEARCH LOG -->
+    <section class="view" id="view-research">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>سجل البحث الموثّق (بكل شفافية)</h3>
+            <span class="card-tag">SOURCES</span>
+          </div>
+          <div class="out warn" id="res-note">هذه عينة بحثية أولية وليست دراسة شاملة لكل جامعات العالم، ولا تعني الدخول إلى الأنظمة الداخلية أو استخراج بياناتها.</div>
+          <div class="table-wrap" id="res-table" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ROADMAP -->
+    <section class="view" id="view-roadmap">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>خارطة التطوير (V1 → V6)</h3>
+            <span class="card-tag">ROADMAP</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الإصدار</th><th>المرحلة</th><th>المحتوى الأساسي</th><th>الحالة الآن</th></tr></thead>
+              <tbody>
+                <tr><td style="font-family:monospace">V1</td><td>OMEGA Foundation</td><td>الواجهة، المشاريع، الذاكرة، قاعدة SQLite</td><td style="color:#34d399">نواة جاهزة</td></tr>
+                <tr><td style="font-family:monospace">V2</td><td>Multi-AI</td><td>موجّه ModelRouter وإدارة مزوّدي الخدمة</td><td style="color:#f59e0b">هيكل جاهز (يحتاج مفتاحك/Ollama)</td></tr>
+                <tr><td style="font-family:monospace">V3</td><td>AI Software Builder</td><td>إنشاء الملفات وتعديلها وتشغيل الاختبارات</td><td style="color:#fb7185">مرحلة قادمة</td></tr>
+                <tr><td style="font-family:monospace">V4</td><td>Security and Quality</td><td>تدقيق الكود والأمان والاختبارات الآلية</td><td style="color:#f59e0b">test_omega.py جاهز</td></tr>
+                <tr><td style="font-family:monospace">V5</td><td>Vocational ERP</td><td>المؤسسات، الأساتذة، المتربصون، الميزانية والأجور</td><td style="color:#34d399">في تيارت PROGRES ERP</td></tr>
+                <tr><td style="font-family:monospace">V6</td><td>Intelligent Scheduling</td><td>جدولة OR-Tools CP-SAT وعدالة الأعباء وتقرير التفسير</td><td style="color:#34d399">منفّذ ومختبر في scheduler_cpsat.py</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="./omega.js"></script>
+<script>
+const SAMPLE_SCHED = {
+  teachers: [
+    { id: "t1", name: "أ. بن علي", max_sessions: 8, qualifications: ["خوارزميات", "قياسات كهربائية"], unavailable: [[4,0],[4,1],[4,2],[4,3]] },
+    { id: "t2", name: "أ. مزياني", max_sessions: 8, qualifications: ["كهرباء معمارية"], unavailable: [[0,0]] },
+    { id: "t3", name: "أ. قادري", max_sessions: 8, qualifications: ["شبكات", "محاسبة عامة"], unavailable: [] }
+  ],
+  rooms: [
+    { id: "r1", name: "قاعة 01", type: "نظرية", capacity: 30, institution: "مركز تيارت 1" },
+    { id: "r2", name: "مخبر إعلام آلي 1", type: "مخبر", capacity: 24, institution: "مركز تيارت 1" },
+    { id: "r3", name: "ورشة الكهرباء 1", type: "ورشة", capacity: 20, institution: "مركز تيارت 2" }
+  ],
+  courses: [
+    { id: "c1", group: "INT-01", group_size: 20, subject: "خوارزميات", teacher_id: "t1", sessions: 3, room_type: "مخبر", work_type: "lab", institution: "مركز تيارت 1", prep_hours: 1, grading_hours: 1 },
+    { id: "c2", group: "ELE-01", group_size: 18, subject: "قياسات كهربائية", teacher_id: "t1", sessions: 2, room_type: "نظرية", work_type: "theoretical", institution: "مركز تيارت 1", prep_hours: 1, grading_hours: 0 },
+    { id: "c3", group: "ELE-01", group_size: 18, subject: "كهرباء معمارية", teacher_id: "t2", sessions: 4, room_type: "ورشة", work_type: "practical", institution: "مركز تيارت 2", prep_hours: 1, grading_hours: 1 },
+    { id: "c4", group: "INT-01", group_size: 20, subject: "شبكات", teacher_id: "t3", sessions: 2, room_type: "مخبر", work_type: "lab", institution: "مركز تيارت 1", prep_hours: 1, grading_hours: 0 },
+    { id: "c5", group: "TAG-01", group_size: 25, subject: "محاسبة عامة", teacher_id: "t3", sessions: 3, room_type: "نظرية", work_type: "theoretical", institution: "مركز تيارت 1", prep_hours: 1, grading_hours: 1 }
+  ]
+};
+
+const apiBase = () => ($("api-url").value || "http://127.0.0.1:8000").replace(/\/+$/, "");
+
+async function apiFetch(path, opts = {}) {
+  const res = await fetch(apiBase() + path, {
+    headers: {
+      "Content-Type": "application/json",
+      ...($("api-token") && $("api-token").value.trim() ? { "Authorization": "Bearer " + $("api-token").value.trim() } : {})
+    },
+    ...opts
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+const TITLES = {
+  projects: "◈ المشاريع والذاكرة",
+  router: "🤖 موجّه النماذج (ModelRouter)",
+  scheduler: "🗓 الجدولة العادلة — Google OR-Tools CP-SAT",
+  auditor: "🛡 فحص الكود والأمان الساكن",
+  research: "📚 سجل البحث الموثّق",
+  roadmap: "🗺 خارطة التطوير"
+};
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    const v = btn.dataset.view;
+    $("view-" + v).classList.add("active");
+    $("page-title").textContent = TITLES[v] || "OMEGA AI LAB";
+  });
+});
+
+$("btn-ping").addEventListener("click", async () => {
+  try {
+    const d = await apiFetch("/");
+    out("api-out", `✓ متصل بخادم ${d.name} V${d.version} — عدد المزوّدين: ${d.providers.length}.`, "good");
+    toast("✓ الخادم متصل", "good");
+    loadProjects();
+    loadAppeals();
+  } catch {
+    out("api-out", "ℹ الخادم المحلي غير مشغّل حالياً. شغّل: uvicorn main:app --host 127.0.0.1 --port 8000", "warn");
+  }
+});
+
+async function loadProjects() {
+  try {
+    const rows = await apiFetch("/projects");
+    $("proj-list").innerHTML = rows.length
+      ? `<table><thead><tr><th>#</th><th>المشروع</th><th>الوصف</th></tr></thead><tbody>` +
+        rows.map(r => `<tr><td style="font-family:monospace">${esc(r.id)}</td><td>${esc(r.name)}</td><td>${esc(r.description)}</td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا توجد مشاريع بعد.</div>';
+    $("mem-proj").innerHTML = rows.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
+    if (rows.length) loadMemory(rows[0].id);
+  } catch {
+    $("proj-list").innerHTML = '<div class="out">يتطلب عرض مشاريع SQLite تشغيل خادم FastAPI.</div>';
+  }
+}
+
+async function loadMemory(pid) {
+  if (!pid) return;
+  try {
+    const rows = await apiFetch("/memory/" + encodeURIComponent(pid));
+    $("mem-list").innerHTML = rows.length
+      ? `<table><thead><tr><th>القرار / الملاحظة</th><th>التاريخ</th></tr></thead><tbody>` +
+        rows.map(r => `<tr><td>${esc(r.content)}</td><td style="font-family:monospace">${esc(r.created_at.slice(0,19))}</td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا توجد ذاكرة محفوظة لهذا المشروع.</div>';
+  } catch {}
+}
+
+$("mem-proj").addEventListener("change", () => loadMemory($("mem-proj").value));
+
+$("btn-proj-add").addEventListener("click", async () => {
+  const name = ($("proj-name").value || "").trim();
+  const description = ($("proj-desc").value || "").trim();
+  if (!name) return toast("أدخل اسم المشروع", "warn");
+  try {
+    const d = await apiFetch("/projects", { method: "POST", body: JSON.stringify({ name, description }) });
+    out("proj-out", `✓ تم إنشاء المشروع برقم ${d.id}.`, "good");
+    $("proj-name").value = "";
+    $("proj-desc").value = "";
+    loadProjects();
+  } catch {
+    out("proj-out", "تعذّر الحفظ — تأكد من تشغيل خادم FastAPI.", "warn");
+  }
+});
+
+$("btn-mem-add").addEventListener("click", async () => {
+  const project_id = Number($("mem-proj").value || 0);
+  const content = ($("mem-text").value || "").trim();
+  if (!project_id || !content) return toast("اختر مشروعاً واكتب الملاحظة", "warn");
+  try {
+    await apiFetch("/memory", { method: "POST", body: JSON.stringify({ project_id, content }) });
+    out("mem-out", "✓ حُفظ القرار في ذاكرة المشروع.", "good");
+    $("mem-text").value = "";
+    loadMemory(project_id);
+  } catch {
+    out("mem-out", "تعذّر الحفظ — تأكد من تشغيل خادم FastAPI.", "warn");
+  }
+});
+
+$("btn-ai-ask").addEventListener("click", async () => {
+  const model = $("ai-model").value;
+  const prompt = ($("ai-prompt").value || "").trim();
+  if (!prompt) return toast("اكتب الأمر أولاً", "warn");
+  try {
+    const d = await apiFetch("/ask", { method: "POST", body: JSON.stringify({ model, prompt }) });
+    out("ai-out", d.answer, "good");
+  } catch (e) {
+    out("ai-out", "تعذّر التنفيذ عبر الخادم: " + e.message.slice(0, 180), "warn");
+  }
+});
+
+$("sched-json").value = JSON.stringify(SAMPLE_SCHED, null, 2);
+
+$("btn-sched-val").addEventListener("click", async () => {
+  try {
+    const payload = JSON.parse($("sched-json").value);
+    const v = await apiFetch("/schedule/validate", { method: "POST", body: JSON.stringify(payload) });
+    if (v.valid) {
+      out("sched-out", `✓ البيانات سليمة (${v.summary.total_sessions} حصة، ${v.summary.teachers} أساتذة، ${v.summary.rooms} قاعات).`, "good");
+    } else {
+      out("sched-out", "✗ أخطاء في البيانات: " + v.errors.map(e => e.msg).join(" | "), "bad");
+    }
+  } catch (e) {
+    out("sched-out", "تعذّر الفحص (تأكد من JSON وتشغيل FastAPI): " + e.message.slice(0, 160), "warn");
+  }
+});
+
+$("btn-sched-solve").addEventListener("click", async () => {
+  try {
+    const payload = JSON.parse($("sched-json").value);
+    const res = await apiFetch("/schedule/solve", { method: "POST", body: JSON.stringify(payload) });
+    if (!res.ok) {
+      out("sched-out", "✗ " + res.message, "bad");
+      return;
+    }
+    const r = res.report;
+    out("sched-out", `✓ ${res.message}`, r.equity_score >= 80 ? "good" : "warn");
+    $("sched-report").innerHTML =
+      `<table><thead><tr><th>الأستاذ</th><th>المبرمج/النصاب</th><th>العبء الموزون</th><th>صباحي/مسائي</th><th>فراغات</th><th>تنقلات</th><th>التفسير والبدائل</th><th>الحالة</th></tr></thead><tbody>` +
+      r.teacher_reports.map(tr => {
+        const col = tr.fairness_status === "عادل" ? "#34d399" : (tr.fairness_status === "مقبول" ? "#f59e0b" : "#fb7185");
+        return `<tr><td>${esc(tr.teacher_name)}</td><td style="font-family:monospace">${tr.scheduled_sessions}/${tr.max_sessions}</td><td style="font-family:monospace">${tr.weighted_load}</td><td style="font-family:monospace">${tr.morning_sessions}/${tr.afternoon_sessions}</td><td style="font-family:monospace">${tr.gaps}</td><td style="font-family:monospace">${tr.cross_institution_moves}</td><td>${esc(tr.reasons.join(" "))}<br><small>بدائل: ${esc(tr.alternatives.join(" | ") || "—")}</small></td><td style="color:${col}">${esc(tr.fairness_status)}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+    $("sched-table").innerHTML =
+      `<table><thead><tr><th>اليوم</th><th>الفترة</th><th>صباحي/مسائي</th><th>الفوج</th><th>المادة</th><th>النوع</th><th>الأستاذ</th><th>القاعة</th><th>المؤسسة</th></tr></thead><tbody>` +
+      res.assignments.map(a =>
+        `<tr><td>${esc(a.day_ar)}</td><td style="font-family:monospace">${esc(a.slot_ar)}</td><td>${esc(a.period_ar)}</td><td>${esc(a.group)}</td><td>${esc(a.subject)}</td><td>${esc(a.work_type_ar)}</td><td>${esc(a.teacher_name)}</td><td>${esc(a.room_name)}</td><td>${esc(a.institution)}</td></tr>`
+      ).join("") + `</tbody></table>`;
+  } catch (e) {
+    out("sched-out", "تعذّر التشغيل (تأكد من FastAPI + ortools): " + e.message.slice(0, 160), "warn");
+  }
+});
+
+$("btn-sched-csv").addEventListener("click", async () => {
+  try {
+    const res = await fetch(apiBase() + "/schedule/export/csv", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: $("sched-json").value
+    });
+    if (!res.ok) throw new Error(await res.text());
+    download("omega_fair_schedule.csv", await res.text(), "text/csv;charset=utf-8");
+    toast("✓ تم تصدير CSV", "good");
+  } catch {
+    toast("شغّل FastAPI لتصدير CSV", "warn");
+  }
+});
+
+
+async function downloadBinaryEndpoint(path, filename) {
+  try {
+    const hdrs = { "Content-Type": "application/json" };
+    if ($("api-token") && $("api-token").value.trim()) hdrs["Authorization"] = "Bearer " + $("api-token").value.trim();
+    const res = await fetch(apiBase() + path, { method: "POST", headers: hdrs, body: $("sched-json").value });
+    if (!res.ok) throw new Error(await res.text());
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("✓ تم تحميل " + filename, "good");
+  } catch (e) {
+    toast("شغّل FastAPI لتصدير " + filename, "warn");
+  }
+}
+if ($("btn-sched-xlsx")) $("btn-sched-xlsx").addEventListener("click", () => downloadBinaryEndpoint("/schedule/export/xlsx", "omega_fair_schedule.xlsx"));
+if ($("btn-sched-pdf")) $("btn-sched-pdf").addEventListener("click", () => downloadBinaryEndpoint("/schedule/export/pdf", "omega_fair_schedule.pdf"));
+
+async function loadAppeals() {
+  try {
+    const rows = await apiFetch("/appeals");
+    $("ap-list").innerHTML = rows.length
+      ? `<table><thead><tr><th>الأستاذ</th><th>سبب الاعتراض</th><th>البديل المقترح</th><th>الحالة</th></tr></thead><tbody>` +
+        rows.map(r => `<tr><td>${esc(r.teacher_name)}</td><td>${esc(r.reason)}</td><td>${esc(r.suggested_change)}</td><td>${esc(r.status)}</td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا توجد اعتراضات مسجلة.</div>';
+  } catch {}
+}
+
+$("btn-ap-add").addEventListener("click", async () => {
+  const teacher_name = ($("ap-teacher").value || "").trim();
+  const reason = ($("ap-reason").value || "").trim();
+  const suggested_change = ($("ap-suggest").value || "").trim();
+  if (!teacher_name || !reason) return toast("أدخل اسم الأستاذ وسبب الاعتراض", "warn");
+  try {
+    await apiFetch("/appeals", { method: "POST", body: JSON.stringify({ teacher_name, reason, suggested_change }) });
+    out("ap-out", "✓ سُجّل الاعتراض بنجاح.", "good");
+    $("ap-reason").value = "";
+    $("ap-suggest").value = "";
+    loadAppeals();
+  } catch {
+    out("ap-out", "تعذّر التسجيل — تأكد من تشغيل خادم FastAPI.", "warn");
+  }
+});
+
+
+if ($("btn-aud-run")) $("btn-aud-run").addEventListener("click", async () => {
+  const code = ($("aud-code").value || "");
+  const language = $("aud-lang").value;
+  if (!code.trim()) return toast("الصق الكود أولاً", "warn");
+  try {
+    const res = await apiFetch("/audit/check", { method: "POST", body: JSON.stringify({ code, language }) });
+    const cls = res.ok && res.score >= 85 ? "good" : (res.ok ? "warn" : "bad");
+    out("aud-out", `درجة الأمان: ${res.score}/100 · عالي: ${res.summary.high} · متوسط: ${res.summary.medium} · منخفض: ${res.summary.low}.`, cls);
+    $("aud-table").innerHTML = res.findings.length
+      ? `<table><thead><tr><th>الخطورة</th><th>الرمز</th><th>السطر</th><th>الملاحظة</th></tr></thead><tbody>` +
+        res.findings.map(f => {
+          const col = f.severity === "high" ? "#fb7185" : (f.severity === "medium" ? "#f59e0b" : "#34d399");
+          return `<tr><td style="color:${col}">${esc(f.severity)}</td><td style="font-family:monospace">${esc(f.code)}</td><td style="font-family:monospace">${esc(f.line)}</td><td>${esc(f.msg)}</td></tr>`;
+        }).join("") + `</tbody></table>`
+      : '<div class="out good">✓ لم تُكتشف مخالفات أمنية في هذا الكود.</div>';
+  } catch (e) {
+    out("aud-out", "تعذّر الفحص (تأكد من تشغيل FastAPI ورمز الدخول إن كان مفعّلاً): " + e.message.slice(0, 160), "warn");
+  }
+});
+
+fetch("./research_sources_log.json").then(r => r.json()).then(d => {
+  $("res-note").textContent = d.honesty_note;
+  const rows = (d.verified_public_sources || d.initial_sample_sources || []).map(s => {
+    const link = s.url ? `<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:#d4af37">المصدر الرسمي</a>` : "";
+    return `<tr><td>${esc(s.country)}</td><td>${esc(s.institution)}${link}</td><td>${esc(s.verified_rules || s.focus || "")}</td><td>${esc(s.status)}</td></tr>`;
+  }).join("") + (d.pending_regions || []).map(r =>
+    `<tr><td>${esc(r.country)}</td><td>${esc((r.examples||[]).join(", ") || "—")}</td><td>لم يُضف مصدر محدد بعد</td><td style="color:#f59e0b">${esc(r.status)}</td></tr>`
+  ).join("");
+  $("res-table").innerHTML = `<table><thead><tr><th>الدولة</th><th>المصدر / النظام</th><th>مجال الاستفادة</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`;
+}).catch(() => {});
+
+
+/* ═══ V2.2 LOGIN GATE (PBKDF2-HMAC-SHA256 · 210,000 Iterations) ═══ */
+const OMEGA_GATE_KEY = "omega_lab_gate_v22";
+const OMEGA_GATE_FAILS = "omega_lab_gate_fails";
+const OMEGA_GATE_LOCK = "omega_lab_gate_lock";
+
+async function gateDeriveHex(password, saltB64) {
+  const salt = ub64(saltB64);
+  const km = await crypto.subtle.importKey("raw", te.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt, iterations: 210000, hash: "SHA-256" },
+    km, 256
+  );
+  return hex(bits);
+}
+function gateConstEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+function gateLoad() { try { return JSON.parse(localStorage.getItem(OMEGA_GATE_KEY) || "null"); } catch { return null; } }
+function gateShowApp(visible) {
+  const gate = $("omega-login-gate");
+  const app = document.querySelector(".app");
+  if (gate) gate.style.display = visible ? "none" : "flex";
+  if (app) app.style.display = visible ? "" : "none";
+}
+function gateRefreshMode() {
+  const saved = gateLoad();
+  const p2 = $("gate-pass2");
+  if (saved && saved.hash && saved.salt) {
+    if (p2) p2.style.display = "none";
+    $("gate-title").textContent = "🔐 تسجيل الدخول — OMEGA AI LAB V2.2";
+    $("gate-sub").textContent = "أدخل كلمة المرور لفتح المنصة.";
+    $("gate-submit").textContent = "دخول";
+  } else {
+    if (p2) p2.style.display = "";
+    $("gate-title").textContent = "🔐 إعداد كلمة المرور لأول مرة";
+    $("gate-sub").textContent = "اختر كلمة مرور (8 أحرف على الأقل) لحماية واجهة OMEGA AI LAB.";
+    $("gate-submit").textContent = "حفظ كلمة المرور والدخول";
+  }
+}
+async function gateSubmit() {
+  const lockUntil = Number(localStorage.getItem(OMEGA_GATE_LOCK) || "0");
+  if (lockUntil > Date.now()) {
+    return out("gate-out", `🔒 مقفل مؤقتاً — انتظر ${Math.ceil((lockUntil - Date.now()) / 1000)} ثانية.`, "bad");
+  }
+  const pass = ($("gate-pass").value || "");
+  if (pass.length < 8) return out("gate-out", "كلمة المرور يجب أن تكون 8 أحرف على الأقل.", "warn");
+  const saved = gateLoad();
+  if (!saved || !saved.hash || !saved.salt) {
+    if (pass !== ($("gate-pass2").value || "")) return out("gate-out", "كلمتا المرور غير متطابقتين.", "warn");
+    const saltB64 = b64(crypto.getRandomValues(new Uint8Array(16)));
+    const h = await gateDeriveHex(pass, saltB64);
+    localStorage.setItem(OMEGA_GATE_KEY, JSON.stringify({ salt: saltB64, hash: h, iterations: 210000 }));
+    localStorage.setItem(OMEGA_GATE_FAILS, "0");
+    $("gate-pass").value = ""; $("gate-pass2").value = "";
+    gateShowApp(true);
+    toast("✓ تم تفعيل بوابة الدخول", "good");
+  } else {
+    const h = await gateDeriveHex(pass, saved.salt);
+    if (gateConstEqual(h, saved.hash)) {
+      localStorage.setItem(OMEGA_GATE_FAILS, "0");
+      localStorage.removeItem(OMEGA_GATE_LOCK);
+      $("gate-pass").value = "";
+      gateShowApp(true);
+      toast("✓ مرحباً يا خالد", "good");
+    } else {
+      const fails = Number(localStorage.getItem(OMEGA_GATE_FAILS) || "0") + 1;
+      localStorage.setItem(OMEGA_GATE_FAILS, String(fails));
+      if (fails >= 5) {
+        localStorage.setItem(OMEGA_GATE_LOCK, String(Date.now() + 30000));
+        localStorage.setItem(OMEGA_GATE_FAILS, "0");
+        out("gate-out", "🚨 قُفلت البوابة 30 ثانية بعد 5 محاولات خاطئة.", "bad");
+      } else {
+        out("gate-out", `✗ كلمة المرور غير صحيحة (${fails}/5).`, "bad");
+      }
+    }
+  }
+}
+gateRefreshMode();
+gateShowApp(false);
+$("gate-submit").addEventListener("click", gateSubmit);
+$("gate-pass").addEventListener("keydown", e => { if (e.key === "Enter") gateSubmit(); });
+$("gate-pass2").addEventListener("keydown", e => { if (e.key === "Enter") gateSubmit(); });
+if ($("omega-lock-btn")) $("omega-lock-btn").addEventListener("click", () => {
+  gateRefreshMode(); gateShowApp(false);
+  out("gate-out", "🔒 تم قفل الجلسة.", "warn");
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+</body>
+</html>

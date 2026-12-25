@@ -1,28 +1,16 @@
 {
-  "name": "تيارت PROGRES ERP — المنظومة المندمجة للتكوين المهني",
-  "short_name": "تيارت ERP",
+  "name": "تيارت OS — V136",
+  "short_name": "تيارت OS",
+  "description": "نظام تسيير التكوين المهني لولاية تيارت (14) — V136 Clean Slate (OMEGA CODEX V2)",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#04070d",
+  "theme_color": "#04070d",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "./maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
