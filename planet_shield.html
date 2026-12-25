@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🛡️ كوكب الدرع — الأمن السيبراني والخزنة المشفّرة</title>
+<style>
+:root{--bg:#040a07;--card:rgba(8,22,15,.92);--line:rgba(52,211,153,.35);--em:#34d399;--txt:#ecfdf5;--dim:#a7f3d0;--err:#fb7185}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at 80% 0%,rgba(52,211,153,.14),transparent 50%),var(--bg);color:var(--txt);font:13px/1.6 Consolas,"Courier New",Tahoma,sans-serif;padding:14px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:16px;color:var(--em)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1040px;margin:0 auto}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.full{grid-column:1/-1}
+h3{color:var(--em);font-size:13px;margin-bottom:8px}
+input,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#020604;color:var(--txt);font:12px monospace;outline:none}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+button,a.btn{padding:8px 12px;border-radius:8px;border:none;background:var(--em);color:#03120b;font:800 12px Tahoma;cursor:pointer;text-decoration:none}
+button.alt,a.btn.alt{background:transparent;color:var(--em);border:1px solid var(--line)}
+.out{margin-top:8px;padding:9px;border-radius:8px;background:#010402;border:1px solid var(--line);font:11.5px/1.6 monospace;color:var(--dim);word-break:break-all}
+.chk{display:flex;gap:8px;padding:7px 9px;border-radius:8px;background:#020704;border:1px solid rgba(52,211,153,.2);margin-bottom:5px;cursor:pointer}
+.chk.done{opacity:.48;text-decoration:line-through}
+.chk input{width:15px;height:15px;accent-color:var(--em)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🛡️ كوكب الدرع — منظومة مستقلة للأمن والخزنة</h1><div style="font:10px monospace;color:var(--dim)">INDEPENDENT TERMINAL · AES-256-GCM · PBKDF2 210,000 · HEURISTIC XSS-SAFE</div></div>
+  <a class="btn alt" href="./index.html">🌌 العودة للفضاء 3D</a>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h3>🔒 الخزنة النصية المشفّرة (AES-256-GCM)</h3>
+    <textarea id="secret" rows="3" placeholder="اكتب ملاحظة سرية أو بيانات حساسة للتشفير محلياً..."></textarea>
+    <input id="pass" type="password" placeholder="كلمة مرور التشفير (8+)" style="margin-top:7px">
+    <div class="row">
+      <button onclick="enc()">تشفير</button>
+      <button class="alt" onclick="dec()">فك تشفير</button>
+    </div>
+    <div class="out" id="vaultOut">— جاهز —</div>
+  </div>
+
+  <div class="card">
+    <h3>🕵️ فاحص التصيّد والروابط (محمي ضد XSS)</h3>
+    <textarea id="scanIn" rows="3" placeholder="الصق رابطاً أو نص رسالة مشبوهة..."></textarea>
+    <div class="row"><button onclick="scan()">تحليل محلي</button></div>
+    <div class="out" id="scanOut">يتحقق من النطاقات الرسمية بدقة (بما فيها google.dz).</div>
+  </div>
+
+  <div class="card full">
+    <h3>📋 قائمة الأمان الشخصية (12 بنداً — تخزين معزول: shield_planet_chk_v1)</h3>
+    <div class="grid" id="chkBox" style="padding:0;gap:6px"></div>
+    <div class="out" id="chkOut">0 / 12</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const b64e = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function dKey(p, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function enc() {
+  const t = document.getElementById('secret').value, p = document.getElementById('pass').value;
+  if (!t || p.length < 8) { document.getElementById('vaultOut').textContent = 'أدخل النص وكلمة مرور 8 أحرف على الأقل.'; return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await dKey(p, salt), new TextEncoder().encode(t));
+  document.getElementById('vaultOut').textContent = JSON.stringify({ alg: 'AES-256-GCM', s: b64e(salt), i: b64e(iv), c: b64e(ct) });
+}
+async function dec() {
+  const p = document.getElementById('pass').value, raw = document.getElementById('vaultOut').textContent.trim();
+  try {
+    const o = JSON.parse(raw);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.i) }, await dKey(p, b64d(o.s)), b64d(o.c));
+    document.getElementById('vaultOut').textContent = '✓ ' + new TextDecoder().decode(pt);
+  } catch (e) { document.getElementById('vaultOut').textContent = 'فشل فك التشفير — تحقق من كلمة المرور أو النص المشفّر.'; }
+}
+const OFF = { google:['google.com','google.dz','google.fr'], facebook:['facebook.com','fb.com'], paypal:['paypal.com'], apple:['apple.com'], microsoft:['microsoft.com'], github:['github.com'] };
+function scan() {
+  const txt = (document.getElementById('scanIn').value || '').trim();
+  const hits = [];
+  if (/بطاق(ة|تك)|cvv|otp|رمز التحقق|كلمة المرور/i.test(txt)) hits.push('طلب بيانات حساسة');
+  if (/تهانينا|فزت|عاجل|آخر فرصة|سيُغلق/i.test(txt)) hits.push('أسلوب استعجال/إغراء');
+  (txt.match(/https?:\/\/[^\s]+/gi) || []).forEach(u => {
+    try {
+      const o = new URL(u), h = o.hostname.toLowerCase();
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) hits.push('عنوان IP مباشر: ' + h);
+      if (/\.(tk|ml|ga|cf|xyz|top|click)$/i.test(h)) hits.push('امتداد مشبوه: ' + h);
+      Object.keys(OFF).forEach(b => { if (h.includes(b) && !OFF[b].some(d => h === d || h.endsWith('.' + d))) hits.push('تقليد محتمل لـ ' + b); });
+    } catch (e) { hits.push('رابط غير صالح'); }
+  });
+  document.getElementById('scanOut').textContent = hits.length ? 'مؤشرات: ' + hits.join(' · ') : '✓ لا مؤشرات واضحة.';
+}
+const LIST = ['2FA البريد الرئيسي','2FA البنك/البريد','2FA واتساب','تحديث النظام','كلمة مرور فريدة','12+ حرفاً','قفل PIN قوي','قفل تلقائي <1د','نسخة احتياطية','حماية البيانات الشخصية','تجنب الروابط المجهولة','عدم مشاركة OTP'];
+let sv = {}; try { sv = JSON.parse(localStorage.getItem('shield_planet_chk_v1') || '{}'); } catch (e) {}
+const box = document.getElementById('chkBox');
+box.innerHTML = LIST.map((t, i) => `<label class="chk ${sv[i]?'done':''}"><input type="checkbox" data-i="${i}" ${sv[i]?'checked':''}><span>${t}</span></label>`).join('');
+const upd = () => { const d = Object.keys(sv).filter(k => sv[k]).length; document.getElementById('chkOut').textContent = `${d} / 12 (${Math.round(d/12*100)}%)`; };
+box.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { if (inp.checked) sv[inp.dataset.i] = true; else delete sv[inp.dataset.i]; localStorage.setItem('shield_planet_chk_v1', JSON.stringify(sv)); inp.closest('.chk').classList.toggle('done', inp.checked); upd(); }));
+upd();
+</script>
+</body>
+</html>

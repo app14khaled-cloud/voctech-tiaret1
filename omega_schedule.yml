@@ -1,1 +1,85 @@
-https://github.com/app14khaled-cloud/voctech-tiaret1/blob/main/.github/workflows/omega_schedule.yml
+name: OMEGA Fair Timetable (OR-Tools CP-SAT)
+
+on:
+  workflow_dispatch:
+    inputs:
+      data_file:
+        description: "JSON input file in repo (leave default for built-in test)"
+        required: false
+        default: "omega_input.json"
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install OR-Tools, Excel and PDF libraries
+        run: pip install --no-cache-dir ortools openpyxl reportlab pydantic fastapi
+
+      - name: Run Google OR-Tools CP-SAT solver & export Excel/PDF
+        env:
+          INPUT_FILE: ${{ inputs.data_file }}
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          from pathlib import Path
+          from scheduler_cpsat import solve_fair_timetable
+          from exporters import build_excel_bytes, build_pdf_bytes
+
+          inp = os.environ.get("INPUT_FILE", "omega_input.json").strip()
+          p = Path(inp)
+          if p.exists():
+              data = json.loads(p.read_text(encoding="utf-8"))
+              print(f"Loaded custom input: {inp}")
+          else:
+              print("No custom JSON found — running built-in sample dataset.")
+              data = {
+                  "teachers": [
+                      {"id": "T1", "name": "أ. بن علي (دائم)", "max_sessions": 8, "target_load_Ti": 12.0, "extra_burden_Ai": 1.0, "qualifications": ["برمجة", "قواعد بيانات"], "unavailable": [[4, 3]]},
+                      {"id": "T2", "name": "أ. قاسمي (دائم)", "max_sessions": 8, "target_load_Ti": 12.0, "extra_burden_Ai": 0.5, "qualifications": ["شبكات", "صيانة"], "unavailable": []},
+                      {"id": "T3", "name": "أ. مرابط (جزئي)", "max_sessions": 5, "target_load_Ti": 7.5, "extra_burden_Ai": 0.0, "qualifications": ["رياضيات", "إنجليزية"], "unavailable": [[0, 0]]},
+                  ],
+                  "rooms": [
+                      {"id": "R1", "name": "قاعة 101", "type": "نظرية", "capacity": 30, "institution": "المعهد الرئيسي"},
+                      {"id": "R2", "name": "مخبر 1", "type": "مخبر", "capacity": 25, "institution": "المعهد الرئيسي"},
+                      {"id": "R3", "name": "ورشة 2", "type": "مخبر", "capacity": 22, "institution": "الملحقة ب"},
+                  ],
+                  "courses": [
+                      {"id": "C1", "group": "INF-G1", "subject": "برمجة", "teacher_id": "T1", "sessions": 3, "work_type": "practical", "room_type": "مخبر", "group_size": 22, "institution": "المعهد الرئيسي", "prep_hours": 1, "grading_hours": 1},
+                      {"id": "C2", "group": "INF-G2", "subject": "قواعد بيانات", "teacher_id": "T1", "sessions": 2, "work_type": "theoretical", "room_type": "نظرية", "group_size": 24, "institution": "المعهد الرئيسي", "prep_hours": 1, "grading_hours": 0},
+                      {"id": "C3", "group": "NET-G1", "subject": "شبكات", "teacher_id": "T2", "sessions": 3, "work_type": "lab", "room_type": "مخبر", "group_size": 20, "institution": "المعهد الرئيسي", "prep_hours": 1, "grading_hours": 1},
+                      {"id": "C4", "group": "NET-G1", "subject": "صيانة", "teacher_id": "T2", "sessions": 2, "work_type": "practical", "room_type": "مخبر", "group_size": 20, "institution": "الملحقة ب", "prep_hours": 0.5, "grading_hours": 0},
+                      {"id": "C5", "group": "INF-G1", "subject": "رياضيات", "teacher_id": "T3", "sessions": 2, "work_type": "theoretical", "room_type": "نظرية", "group_size": 22, "institution": "المعهد الرئيسي", "prep_hours": 0.5, "grading_hours": 0.5},
+                  ],
+              }
+
+          res = solve_fair_timetable(data)
+          print(res["message"])
+          if not res["ok"]:
+              print("Validation errors:", res["validation"]["errors"])
+              raise SystemExit(1)
+
+          Path("omega_schedule.xlsx").write_bytes(build_excel_bytes(res))
+          Path("omega_schedule.pdf").write_bytes(build_pdf_bytes(res))
+          Path("omega_result.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+
+          for tr in res["report"]["teacher_reports"]:
+              print(f" - {tr['teacher_name']}: Li={tr['weighted_load_Li']} | Ai={tr['additional_burden_Ai']} | Ti={tr['target_load_Ti']} | Ri={tr['equity_ratio_Ri']} | {tr['fairness_status']}")
+          EOF
+
+      - name: Upload Excel, PDF and JSON results
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-fair-schedule-output
+          path: |
+            omega_schedule.xlsx
+            omega_schedule.pdf
+            omega_result.json
+          retention-days: 30

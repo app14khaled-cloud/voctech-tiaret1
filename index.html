@@ -1,538 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#070b14">
-  <title>OMEGA TIMETABLE INTELLIGENCE — محرك استعمال الزمن العادل</title>
-  <style>
-    :root{
-      --bg:#060a13;--panel:#0d1424;--panel2:#080d18;--line:rgba(212,175,55,.22);
-      --line2:rgba(255,255,255,.09);--gold:#d4af37;--gold2:#f0cf65;--txt:#f8fafc;--mut:#94a3b8;
-      --ok:#34d399;--warn:#f59e0b;--err:#fb7185;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(circle at top right,rgba(212,175,55,.09),transparent 36%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
-    .app{max-width:1280px;margin:0 auto;padding:12px 12px 72px}
-    header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;position:relative;overflow:hidden;margin-bottom:12px}
-    header::before,.card::before,.kpi::before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-    .brand h1{margin:0;font-size:17px;letter-spacing:.3px;color:var(--gold2)}
-    .brand small{color:var(--mut);font-size:11.5px;display:block}
-    .actions{display:flex;gap:6px;flex-wrap:wrap}
-    button,.btn{font-family:inherit;font-size:12.5px;font-weight:600;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid var(--line2);background:#111a2e;color:var(--txt);transition:transform .12s ease,border-color .15s ease}
-    button:active{transform:scale(.98)}
-    .btn-gold{background:linear-gradient(135deg,var(--gold),#b8921f);color:#090d16;border:0}
-    .btn-sm{padding:5px 9px;font-size:11.5px}
-    .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-    .tab{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);color:var(--mut)}
-    .tab.active{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2)}
-    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-    @media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .kpi{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px;position:relative;overflow:hidden}
-    .kpi .lbl{font-size:11.5px;color:var(--mut)}
-    .kpi .val{font-family:monospace;font-size:24px;font-weight:800;margin:2px 0}
-    .kpi .sub{font-size:11px;color:var(--mut)}
-    .ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}.gold{color:var(--gold2)}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;position:relative;overflow:hidden;margin-bottom:12px}
-    .card h2{margin:0 0 10px;font-size:15px;color:var(--gold2)}
-    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-    select,input,textarea{background:#05080f;color:var(--txt);border:1px solid var(--line2);border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12.5px}
-    .grid-wrap{overflow:auto;border:1px solid var(--line2);border-radius:12px;background:#05080f}
-    table{width:100%;border-collapse:collapse;min-width:720px}
-    th,td{border:1px solid rgba(255,255,255,.07);padding:7px;text-align:right;vertical-align:top;font-size:12px}
-    th{background:#0d1424;color:var(--gold2);position:sticky;top:0}
-    .slot-time{font-family:monospace;white-space:nowrap;color:var(--mut);width:105px}
-    .chip{border-radius:9px;padding:6px 7px;margin-bottom:5px;border:1px solid var(--line2);background:#101a2f;cursor:pointer;transition:border-color .15s}
-    .chip:hover{border-color:var(--gold)}
-    .chip.prac{border-right:3px solid var(--ok)}
-    .chip.lab{border-right:3px solid var(--warn)}
-    .chip.theo{border-right:3px solid var(--gold)}
-    .chip strong{display:block;font-size:12px;color:#fff}
-    .chip span{display:block;font-size:10.5px;color:var(--mut)}
-    .out{background:#05080f;border:1px solid var(--line2);border-radius:12px;padding:12px;font-size:12.5px}
-    .eq{font-family:monospace;background:#05080f;border:1px solid var(--line);border-radius:10px;padding:8px 12px;direction:ltr;text-align:center;color:var(--gold2);margin:8px 0;font-size:13px}
-    .bar-bg{height:8px;border-radius:999px;background:#182238;overflow:hidden;margin-top:4px}
-    .bar-fg{height:100%;border-radius:999px;background:var(--ok)}
-    .bar-fg.warn{background:var(--warn)}.bar-fg.err{background:var(--err)}
-    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-family:monospace;border:1px solid}
-    .b-ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.09)}
-    .b-warn{color:var(--warn);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.09)}
-    .b-err{color:var(--err);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.09)}
-    .view{display:none}.view.active{display:block}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:14px;z-index:99}
-    .modal{max-width:460px;width:100%;background:var(--panel);border:1px solid var(--gold);border-radius:15px;padding:16px}
-    .toast{position:fixed;bottom:14px;left:14px;right:14px;max-width:420px;margin:0 auto;padding:10px 14px;border-radius:12px;background:#0b1220;border:1px solid var(--gold);color:#fff;font-size:12.5px;text-align:center;display:none;z-index:120}
-    .src-link{color:var(--gold2);text-decoration:none;font-family:monospace;font-size:11.5px}
-    .mono{font-family:monospace}
-    @media print{
-      body{background:#fff;color:#000}
-      header .actions,.tabs,.row,.no-print{display:none!important}
-      .card,.kpi,.grid-wrap{background:#fff!important;color:#000!important;border-color:#999!important}
-      th,td{color:#000!important;border-color:#999!important}
-      .chip{background:#f5f5f5!important;color:#000!important;border-color:#666!important}
-      .chip strong,.chip span{color:#000!important}
-    }
-  </style>
-
-<meta name="omega-recaptcha-site-key" content="6LdRkFAuAAAAABm9x_OGSb-ExePGrRqq5eXClVno">
-<meta name="tiaret-os-version" content="V178">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#02040a">
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<title>المنظومة الشمسية ثلاثية الأبعاد — النواة المستقلة Γ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#02040a;color:#f8fafc;font:13px Tahoma,Arial,sans-serif}
+#space3d{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+.hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.brand{pointer-events:auto;background:rgba(4,8,18,.84);backdrop-filter:blur(12px);border:1px solid rgba(229,184,105,.38);border-radius:14px;padding:9px 14px}
+.brand h1{font-size:15px;color:#fde68a;font-weight:900}
+.brand small{display:block;font:700 9.5px monospace;color:#94a3b8;letter-spacing:1px;margin-top:2px}
+.ctrls{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:rgba(10,16,28,.9);border:1px solid rgba(148,163,184,.28);color:#cbd5e1;padding:7px 11px;border-radius:9px;font:700 11px Tahoma;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{border-color:#e5b869;color:#fde68a}
+.btn.gold{background:rgba(229,184,105,.18);border-color:#e5b869;color:#fde68a}
+.btn.danger{border-color:rgba(251,113,133,.5);color:#fda4af}
+.btn.ok{border-color:rgba(52,211,153,.5);color:#6ee7b7}
+.dock{pointer-events:auto;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(4,8,18,.88);backdrop-filter:blur(14px);border:1px solid rgba(229,184,105,.3);border-radius:14px;padding:6px}
+.dock button{border:none;background:transparent;color:#cbd5e1;padding:8px 12px;border-radius:9px;font:800 11.5px Tahoma;cursor:pointer}
+.dock button:hover{background:rgba(229,184,105,.18);color:#fde68a}
+.dock button.sun{color:#fbbf24}
+.dock button.gam{color:#38bdf8}
+.dock button.shd{color:#34d399}
+.dock button.custom{color:#c4b5fd}
+#modal{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:#02040a}
+#modal.on{display:flex}
+#modalBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#070d1a;border-bottom:1px solid rgba(229,184,105,.3)}
+#modalBar b{color:#fde68a;font-size:13px}
+#modalFrame{flex:1;width:100%;border:none;background:#04070d}
+#mgr{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,4,10,.78);backdrop-filter:blur(8px);padding:12px}
+#mgr.on{display:flex}
+.mgr-box{width:100%;max-width:640px;max-height:90vh;overflow:auto;background:#070d1a;border:1px solid rgba(229,184,105,.45);border-radius:16px;padding:16px}
+.mgr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mgr-head h2{color:#fde68a;font-size:15px}
+.mgr-note{font-size:11px;color:#94a3b8;line-height:1.7;background:rgba(15,23,42,.85);border:1px solid #1e293b;border-radius:10px;padding:9px 11px;margin-bottom:12px}
+.mod-card{background:#0b1324;border:1px solid #1e293b;border-radius:12px;padding:11px;margin-bottom:9px;display:flex;flex-direction:column;gap:7px}
+.mod-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mod-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.badge{font:700 10px monospace;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
+.badge.swapped{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.4)}
+.mod-meta{font:10.5px monospace;color:#64748b}
+.mod-actions{display:flex;gap:6px;flex-wrap:wrap}
+.add-form{margin-top:12px;padding-top:12px;border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add-form h3{grid-column:1/-1;color:#38bdf8;font-size:13px}
+.add-form input,.add-form select{background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font:12px Tahoma;width:100%}
+.add-form .full{grid-column:1/-1}
+.hint{text-align:center;color:#94a3b8;font-size:11px;margin-bottom:6px;text-shadow:0 1px 6px #000}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:60;background:#0f172a;border:1px solid #34d399;color:#a7f3d0;padding:8px 14px;border-radius:10px;font-size:12px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+</style>
 </head>
 <body>
-<div class="app">
+<canvas id="space3d"></canvas>
 
-<nav class="row no-print" style="background:#080d18;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:7px 10px;margin-bottom:10px;justify-content:space-between">
-  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-    <span class="badge b-ok">V178 الموحّدة</span>
-    <span style="font-size:11.5px;color:#94a3b8">الواجهة العالمية الجديدة + كامل وحدات V173</span>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <a class="btn btn-sm" style="text-decoration:none" href="erp-legacy.html">منظومة V173 الكاملة (طلبة / مالية / مراسلات / قوانين)</a>
-    <a class="btn btn-sm" style="text-decoration:none" href="smart-importer.html">مستورد CSV/JSON</a>
-    <a class="btn btn-sm" style="text-decoration:none" href="omega-ai-lab.html">مختبر OMEGA / OR-Tools</a>
-    <a class="btn btn-sm" style="text-decoration:none" href="omega-v2.html">OMEGA V2</a>
-  </div>
-</nav>
-
-  <header>
+<div class="hud">
+  <div class="top">
     <div class="brand">
-      <h1>OMEGA TIMETABLE INTELLIGENCE</h1>
-      <small>نواة موحدة مستلهمة من سياسات جامعات عالمية موثّقة • حساب عدالة دقيق Lᵢ / Rᵢ • يعمل على الهاتف مباشرةً</small>
+      <h1>🌌 المنظومة الشمسية ثلاثية الأبعاد — النواة المستقلة Γ</h1>
+      <small>PLUG-IN MICRO-SYSTEMS · HOT-SWAP ANY PLANET WITHOUT TOUCHING OTHERS</small>
     </div>
-    <div class="actions">
-      <button class="btn-gold" id="btnSolve" type="button">توليد جدول عادل</button>
-      <button id="btnCheck" type="button">فحص التعارضات</button>
-      <button id="btnCsv" type="button">تصدير CSV</button>
-      <button onclick="window.print()" type="button">طباعة A4</button>
+    <div class="ctrls">
+      <button class="btn gold" onclick="openManager()">🔌 إدارة الكواكب</button>
+      <button class="btn" onclick="zoom=Math.max(0.6,zoom-0.15)">−</button>
+      <button class="btn" onclick="zoom=Math.min(1.8,zoom+0.15)">+</button>
+      <button class="btn" onclick="rotX=0.45;rotY=0.25;zoom=1">⟲</button>
     </div>
-  </header>
-
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">متوسط العبء الموزون (Lᵢ)</div><div class="val gold" id="kAvgL">0</div><div class="sub">ساعات موزونة + أعباء إضافية Aᵢ</div></div>
-    <div class="kpi"><div class="lbl">التعارضات</div><div class="val ok" id="kConflicts">0</div><div class="sub">أستاذ • فوج • قاعة • سعة</div></div>
-    <div class="kpi"><div class="lbl">مؤشر العدالة (Rᵢ)</div><div class="val ok" id="kEquity">100%</div><div class="sub">توازن Rᵢ = Lᵢ / Tᵢ والفراغات</div></div>
-    <div class="kpi"><div class="lbl">المؤسسات / القاعات</div><div class="val" id="kInsts">2</div><div class="sub">تحسين مشترك وتقليل التنقل</div></div>
   </div>
-
-  <div class="tabs">
-    <button class="tab active" data-v="timetable" type="button">1. الجدول الأسبوعي</button>
-    <button class="tab" data-v="workload" type="button">2. عدالة العبء (Lᵢ / Rᵢ)</button>
-    <button class="tab" data-v="rooms" type="button">3. القاعات والاستغلال</button>
-    <button class="tab" data-v="appeals" type="button">4. الاعتراضات والبدائل</button>
-    <button class="tab" data-v="sources" type="button">5. المراجع الدولية + استيراد CSV</button>
-  </div>
-
-  <!-- VIEW 1: TIMETABLE -->
-  <section id="v-timetable" class="view active">
-    <div class="card">
-      <div class="row">
-        <select id="fGroup"><option value="">كل الأفواج</option></select>
-        <select id="fTeacher"><option value="">كل الأساتذة</option></select>
-        <select id="fInst"><option value="">كل المؤسسات</option></select>
-        <span class="badge b-ok">نظري 1.0x</span>
-        <span class="badge b-warn">تطبيقي 1.2x</span>
-        <span class="badge b-err">مخبري 1.3x</span>
-      </div>
-      <div class="grid-wrap" id="gridBox"></div>
-    </div>
-  </section>
-
-  <!-- VIEW 2: WORKLOAD & FAIRNESS -->
-  <section id="v-workload" class="view">
-    <div class="card">
-      <h2>معادلة العدالة المطبّقة فعلياً</h2>
-      <div class="eq">L_i = sum_j ( h_ij * w_j ) + A_i   |   R_i = L_i / T_i</div>
-      <p style="margin:0 0 10px;color:var(--mut);font-size:12.5px">
-        لا يُقارَن الأستاذ الجزئي بالدائم بعدّ الحصص فقط؛ بل يُحسب العبء الموزون <strong>Lᵢ</strong> (نظري 1.0x، تطبيقي 1.2x، مخبري 1.3x، تحضير وتصحيح 0.5x + مهام إضافية Aᵢ) ثم يُقسَم على العبء المستهدف <strong>Tᵢ</strong> لاستخراج مؤشر العدالة <strong>Rᵢ</strong> وتقليص الفوارق غير المبررة.
-      </p>
-      <div id="workloadBox"></div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: ROOMS -->
-  <section id="v-rooms" class="view">
-    <div class="card">
-      <h2>استغلال القاعات والمخابر (وفق قاعدة السعة والمنطقة)</h2>
-      <p style="margin:0 0 10px;color:var(--mut);font-size:12.5px">
-        يُطبّق فحص السعة الصارم (لا يُقبل فوج أكبر من القاعة)، مع تنبيه استغلال المقاعد المستوحى من قاعدة Stanford (الحد الأدنى المستهدف ~75% للقاعات الكبيرة).
-      </p>
-      <div id="roomsBox"></div>
-    </div>
-  </section>
-
-  <!-- VIEW 4: APPEALS -->
-  <section id="v-appeals" class="view">
-    <div class="card">
-      <h2>سجل الاعتراضات وطلبات التعديل (وفق ضوابط Dundee وQueensland)</h2>
-      <div class="row">
-        <select id="apTeacher"></select>
-        <select id="apReason">
-          <option value="تعارض غير متوقع">تعارض غير متوقع</option>
-          <option value="نقل بين مؤسستين في نفس اليوم">نقل بين مؤسستين في نفس اليوم</option>
-          <option value="خلل صباحي/مسائي متكرر">خلل صباحي/مسائي متكرر</option>
-          <option value="سعة أو تجهيز قاعة غير مناسب">سعة أو تجهيز قاعة غير مناسب</option>
-          <option value="ظرف طبي أو إداري معتمد">ظرف طبي أو إداري معتمد</option>
-        </select>
-        <input id="apNote" placeholder="تفاصيل الطلب أو الفترة المقترحة" style="flex:1;min-width:180px">
-        <button class="btn-gold" id="btnAppeal" type="button">تسجيل اعتراض</button>
-      </div>
-      <div class="out" id="appealsBox">لا توجد اعتراضات مسجلة حالياً.</div>
-    </div>
-  </section>
-
-  <!-- VIEW 5: INTERNATIONAL SOURCES & CSV IMPORT -->
-  <section id="v-sources" class="view">
-    <div class="card">
-      <h2>استيراد بياناتك الحقيقية (CSV / JSON) دون كتابة يدوية</h2>
-      <p style="margin:0 0 8px;color:var(--mut);font-size:12.5px">ارفع ملف جدولك أو بيانات الأساتذة/الحصص بصيغة <code>JSON</code> (نسخة احتياطية من النظام) أو <code>CSV</code> من منصتك، مع حفظ تلقائي على هاتفك.</p>
-      <div class="row">
-        <input type="file" id="importFile" accept=".json,.csv,.tsv" style="flex:1">
-        <button id="btnBackupJson" type="button">نسخة JSON احتياطية</button>
-        <button id="btnResetDemo" type="button">بيانات تجريبية</button>
-      </div>
-      <div class="out" id="importStatus">البيانات الحالية: نموذج تجريبي متكامل (مؤسستان، 4 أساتذة، 4 أفواج، 4 قاعات).</div>
-    </div>
-
-    <div class="card">
-      <h2>المراجع العالمية الموثّقة (عينة بحث عامة وليست اختراقاً لأنظمة داخلية)</h2>
-      <div class="grid-wrap" id="sourcesBox"></div>
-    </div>
-  </section>
-</div>
-
-<!-- DETAIL MODAL -->
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h2 id="mTitle" style="margin:0 0 8px;color:var(--gold2);font-size:16px"></h2>
-    <div id="mBody" style="font-size:13px;color:var(--txt)"></div>
-    <div style="margin-top:12px;text-align:left"><button class="btn-gold" id="mClose" type="button">إغلاق</button></div>
+  <div>
+    <div class="hint">انقر على أي جِرم لفتح نظامه المستقل — واستخدم «🔌 إدارة الكواكب» لتحديث أو إضافة كوكب واحد دون حذف البقية</div>
+    <div class="dock" id="dock"></div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
 
+<div id="modal">
+  <div id="modalBar">
+    <b id="modalTitle">—</b>
+    <div style="display:flex;gap:6px">
+      <button class="btn" onclick="openCurrentStandalone()">↗ فتح مستقل</button>
+      <button class="btn gold" onclick="closeSystem()">🌌 العودة للمدار 3D</button>
+    </div>
+  </div>
+  <iframe id="modalFrame"></iframe>
+</div>
+
+<div id="mgr">
+  <div class="mgr-box">
+    <div class="mgr-head">
+      <h2>🔌 إدارة الكواكب المستقلة (تحديث دون حذف البقية)</h2>
+      <button class="btn" onclick="closeManager()">إغلاق</button>
+    </div>
+    <div class="mgr-note">
+      النواة <b>index.html</b> ثابتة ولا تحتاج للاستبدال. لتحديث <b>كوكب غاما</b> وحده، اختر ملف <code>planet_gamma.html</code> الجديد من جهازك عبر زر «تحديث ملف» — سيبقى كل من <b>الشمس</b> و<b>الدرع</b> وبياناتهما المحلية دون أي مساس.
+    </div>
+    <div id="modList"></div>
+    <div class="add-form">
+      <h3>+ إضافة كوكب جديد مستقل إلى المدار</h3>
+      <input id="newName" placeholder="اسم الكوكب (مثلاً: كوكب الميزان)">
+      <input id="newSym" maxlength="3" placeholder="رمز مختصر (مثلاً: Ω)">
+      <input id="newOrbit" type="number" min="110" max="420" value="340" placeholder="نصف قطر المدار (110-420)">
+      <input id="newColor" type="color" value="#a855f7">
+      <input id="newFile" type="file" accept=".html,.htm" class="full">
+      <button class="btn ok full" onclick="addNewPlanet()">إضافة الكوكب إلى المدار فوراً</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="./solar_registry.js"></script>
 <script>
-const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
-const SLOTS = ['08:00-09:30','09:45-11:15','11:30-13:00','14:00-15:30'];
-const WEIGHTS = { theoretical:1.0, practical:1.2, lab:1.3, prep:0.5, grading:0.5 };
-const W_AR = { theoretical:'نظري', practical:'تطبيقي', lab:'مخبري' };
-const SESSION_H = 1.5;
+'use strict';
 
-const GLOBAL_SOURCES = [
-  {c:'الجزائر', name:'RNFC — المرجع الوطني للتكوينات والكفاءات', rule:'صفحة التعريف تعرض +16 مجالاً و+854 تخصصاً و+10,364 كفاءة', url:'https://rnfc.dz/about'},
-  {c:'فرنسا', name:'ADE Campus (66% من الجامعات الفرنسية)', rule:'نواة بيانات واحدة مشتركة بين الجدولة وحجز القاعات والحضور وكشف التعارضات قبل وقوعها', url:'https://www.adesoft.com/logiciel-planification-universites/'},
-  {c:'أمريكا', name:'Stanford University — Standard Meeting Patterns', rule:'أنماط توقيت موحدة لتقليل التداخل الجزئي + استهداف ≥75% إشغال للقاعات الكبيرة', url:'https://bulletin.stanford.edu/policies/courses-examinations/5-2-standard-meeting-patterns'},
-  {c:'إنجلترا', name:'Oxford Brookes & Huddersfield & Imperial & Greenwich', rule:'الحد الأقصى 4 ساعات متتالية للأساتذة والطلبة، نطاق يومي ≤8 ساعات، ومنطقة موحدة للأفواج وتغطية الغياب', url:'https://www.hud.ac.uk/media/policydocuments/Timetable-and-Room-Booking-Policy.pdf'},
-  {c:'اسكتلندا', name:'University of Dundee', rule:'تفريغ الأربعاء بعد 13:00 للبكالوريوس، فاصل 5 دقائق، ومعايير صارمة للتعديل بعد النشر', url:'https://www.dundee.ac.uk/corporate-information/timetabling-policy'},
-  {c:'السويد', name:'TimeEdit (Lund University / SLU)', rule:'واجهة موحدة متجاوبة للهاتف تجمع الجدول وحجز القاعات مع تصفية مرنة حسب الفوج والنوع', url:'https://www.campusonline.lu.se/en/digital-tools/timeedit'},
-  {c:'فنلندا', name:'JAMK (Peppi) & Tampere (Sisu)', rule:'أزمنة انتقال بين الأحرم، منع تكرار تدريس نهاية الأسبوع لنفس الأستاذ، وتوازن العبء عبر الفترات', url:'https://help.jamk.fi/peppi-ohjeet-henkilokunnalle/en/teachers-instructions/policies-for-planning-teaching-schedules/'},
-  {c:'كندا', name:'Carleton University & McGill University', rule:'راحة 12 ساعة على الأقل بين يومين، حد 6 ساعات/يوم، استراحة غداء 30 دقيقة، وتعريف ساعات الاتصال', url:'https://carleton.ca/ses/wp-content/uploads/UTC-Policy-Document.pdf'},
-  {c:'أستراليا', name:'University of Queensland', rule:'حد الساعات المتتالية 4 ساعات، إتاحة أيام بدون حصص، وتقليل التنقل في اليوم نفسه', url:'https://policies.uq.edu.au/document/view-current.php?id=211'},
-  {c:'ألمانيا', name:'Humboldt-Universität & Hamburg (Lehrdeputat)', rule:'نصاب رسمي بوحدة LVS (45 د/أسبوع) وتخفيضات موثقة للمهام الإدارية وتسوية رصيد النصاب', url:'https://www.hu-berlin.de/en/research-teaching/academic-career/professorship/appointments/teaching-commitment'},
-  {c:'إيطاليا', name:'CINECA University Planner & Univ. of Milan', rule:'تحسين الموارد الثابتة والمتنقلة مع مسار اعتماد للقاعات وتوزيع قياسي 60/40 ساعة', url:'https://eventi.cineca.it/en/solutions/university-planner'},
-  {c:'روسيا', name:'Sechenov University (Law 273-FZ)', rule:'أسبوع 5 أيام (08:15–19:00)، حصة ≤90 دقيقة، راحة ≥5 دقائق، نشر قبل 3 أيام عمل', url:'https://welcome.sechenov.ru/en/about-the-university/rezhim-zanyatiy-obuchayushchikhsya/'},
-  {c:'الصين / تايوان', name:'IJMQE 2023 (PRC) & CYCU (Taiwan — منفصلة)', rule:'دراسة الصين: ~70% نظري / 30% تطبيقي؛ لائحة تايوان: سقف ضعف الساعات للتطبيقي/المخبري', url:'https://www.metrology-journal.org/articles/ijmqe/full_html/2023/01/ijmqe230010/ijmqe230010.html'}
-];
 
-const DEFAULT_DATA = () => ({
-  teachers: [
-    { id:'T1', name:'أ. بن علي (دائم)', status:'دائم', targetTi:12.0, extraAi:1.0, quals:['برمجة','قواعد بيانات'], unavail:[[4,3]] },
-    { id:'T2', name:'أ. قاسمي (دائم)', status:'دائم', targetTi:12.0, extraAi:0.5, quals:['شبكات','صيانة','أنظمة'], unavail:[] },
-    { id:'T3', name:'أ. مرابط (جزئي)', status:'جزئي', targetTi:7.5, extraAi:0.0, quals:['رياضيات','إنجليزية'], unavail:[[0,0],[2,3]] },
-    { id:'T4', name:'أ. سليمي (دائم)', status:'دائم', targetTi:10.5, extraAi:1.0, quals:['محاسبة','قانون','تسيير'], unavail:[[1,3]] }
-  ],
-  rooms: [
-    { id:'R1', name:'قاعة 101', type:'نظرية', cap:30, inst:'المعهد الرئيسي' },
-    { id:'R2', name:'قاعة 102', type:'نظرية', cap:28, inst:'المعهد الرئيسي' },
-    { id:'R3', name:'مخبر إعلام 1', type:'مخبر', cap:24, inst:'المعهد الرئيسي' },
-    { id:'R4', name:'ورشة صيانة 2', type:'مخبر', cap:22, inst:'الملحقة ب' }
-  ],
-  courses: [
-    { id:'C1', group:'INF-G1', subject:'برمجة', teacherId:'T1', sessions:3, workType:'practical', roomType:'مخبر', size:22, inst:'المعهد الرئيسي', prepH:1, gradeH:1 },
-    { id:'C2', group:'INF-G2', subject:'قواعد بيانات', teacherId:'T1', sessions:2, workType:'theoretical', roomType:'نظرية', size:24, inst:'المعهد الرئيسي', prepH:1, gradeH:0 },
-    { id:'C3', group:'NET-G1', subject:'شبكات', teacherId:'T2', sessions:3, workType:'lab', roomType:'مخبر', size:20, inst:'المعهد الرئيسي', prepH:1, gradeH:1 },
-    { id:'C4', group:'NET-G1', subject:'صيانة', teacherId:'T2', sessions:2, workType:'practical', roomType:'مخبر', size:20, inst:'الملحقة ب', prepH:0.5, gradeH:0 },
-    { id:'C5', group:'INF-G1', subject:'رياضيات', teacherId:'T3', sessions:2, workType:'theoretical', roomType:'نظرية', size:22, inst:'المعهد الرئيسي', prepH:0.5, gradeH:0.5 },
-    { id:'C6', group:'COM-G1', subject:'إنجليزية', teacherId:'T3', sessions:2, workType:'theoretical', roomType:'نظرية', size:25, inst:'المعهد الرئيسي', prepH:0.5, gradeH:0 },
-    { id:'C7', group:'COM-G1', subject:'محاسبة', teacherId:'T4', sessions:3, workType:'practical', roomType:'نظرية', size:25, inst:'المعهد الرئيسي', prepH:1, gradeH:1 },
-    { id:'C8', group:'INF-G2', subject:'قانون', teacherId:'T4', sessions:2, workType:'theoretical', roomType:'نظرية', size:24, inst:'المعهد الرئيسي', prepH:0.5, gradeH:0.5 }
-  ],
-  appeals: []
-});
+/* ---------- Independent Plug-in Storage (IndexedDB) ---------- */
+const DB_NAME = 'solar_plugins_v1', STORE = 'modules', CUSTOM_KEY = 'solar_custom_bodies_v1';
+let overridesMeta = {};
+let currentBodyId = null;
+let currentBlobUrl = null;
 
-const STORE_KEY = 'omega_ti_v1';
-let state = (() => {
-  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.teachers) return s; } catch {}
-  return DEFAULT_DATA();
-})();
-let assignments = [];
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+async function idbSet(key, val) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(val, key);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function idbGet(key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const r = tx.objectStore(STORE).get(key);
+    r.onsuccess = () => res(r.result || null);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbDel(key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete(key);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.style.display='block'; clearTimeout(window._t); window._t = setTimeout(() => el.style.display='none', 3000); };
-const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.style.display = 'none', 2800);
+}
 
-function solveTimetable() {
-  const tMap = Object.fromEntries(state.teachers.map(t => [t.id, t]));
-  const rMap = Object.fromEntries(state.rooms.map(r => [r.id, r]));
-  let best = null, bestScore = -1e9;
+function getCustomBodies() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveCustomBodies(list) {
+  localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+}
 
-  for (let trial = 0; trial < 60; trial++) {
-    const occT = new Set(), occG = new Set(), occR = new Set();
-    const tMorn = {}, tAft = {}, tDayInst = {};
-    const cur = [];
-    const tasks = [];
-    state.courses.forEach(c => { for (let k=0;k<c.sessions;k++) tasks.push(c); });
-    // Shuffle tasks slightly across trials, keeping lab/constrained first
-    tasks.sort((a,b) => (b.roomType==='مخبر'?1:0)-(a.roomType==='مخبر'?1:0) || (Math.random()-.5));
+let bodies = [];
+function rebuildBodies() {
+  const base = (window.SOLAR_REGISTRY || []).map(b => ({ ...b, isCustom: false }));
+  const custom = getCustomBodies().map(b => ({ ...b, isCustom: true }));
+  bodies = [...base, ...custom];
+  renderDock();
+}
 
-    let failed = false;
-    for (const c of tasks) {
-      const t = tMap[c.teacherId];
-      const blocked = new Set((t?.unavail||[]).map(x => x[0]+'_'+x[1]));
-      const rooms = state.rooms.filter(r => r.type===c.roomType && r.cap>=c.size && r.inst===c.inst);
-      let cands = [];
-      for (let d=0;d<5;d++) for (let s=0;s<4;s++) {
-        if (blocked.has(d+'_'+s)) continue;
-        if (occT.has(c.teacherId+'_'+d+'_'+s) || occG.has(c.group+'_'+d+'_'+s)) continue;
-        for (const r of rooms) {
-          if (occR.has(r.id+'_'+d+'_'+s)) continue;
-          const m = tMorn[c.teacherId]||0, a = tAft[c.teacherId]||0;
-          const isM = s<2;
-          const balPen = isM ? (m-a)*3 : (a-m)*3;
-          const diKey = c.teacherId+'_'+d;
-          const prevInst = tDayInst[diKey];
-          const travelPen = (prevInst && prevInst!==c.inst) ? 14 : 0;
-          const dayLoad = cur.filter(x => x.teacherId===c.teacherId && x.day===d).length;
-          const overPen = dayLoad>=2 ? 8 : 0;
-          cands.push({ d, s, r, cost: balPen + travelPen + overPen + Math.random()*2 });
-        }
-      }
-      if (!cands.length) { failed = true; break; }
-      cands.sort((x,y) => x.cost - y.cost);
-      const pick = cands[0];
-      occT.add(c.teacherId+'_'+pick.d+'_'+pick.s);
-      occG.add(c.group+'_'+pick.d+'_'+pick.s);
-      occR.add(pick.r.id+'_'+pick.d+'_'+pick.s);
-      tMorn[c.teacherId] = (tMorn[c.teacherId]||0) + (pick.s<2?1:0);
-      tAft[c.teacherId] = (tAft[c.teacherId]||0) + (pick.s>=2?1:0);
-      tDayInst[c.teacherId+'_'+pick.d] = c.inst;
-      cur.push({
-        courseId:c.id, group:c.group, subject:c.subject, teacherId:c.teacherId,
-        teacherName:t.name, roomId:pick.r.id, roomName:pick.r.name, roomCap:pick.r.cap,
-        size:c.size, inst:c.inst, workType:c.workType, day:pick.d, slot:pick.s
-      });
-    }
-    if (failed) continue;
-    const report = computeMetrics(cur);
-    if (report.equity > bestScore) { bestScore = report.equity; best = cur; }
+function renderDock() {
+  const dock = document.getElementById('dock');
+  dock.innerHTML = '';
+  for (const b of bodies) {
+    const btn = document.createElement('button');
+    btn.className = b.cls || 'custom';
+    btn.textContent = b.shortLabel || (b.sym + ' ' + b.name);
+    btn.onclick = () => launchSystem(b.id);
+    dock.appendChild(btn);
   }
-  assignments = best || [];
-  renderAll();
-  toast(best ? `تم توليد جدول عادل بدون تعارضات — مؤشر العدالة ${Math.round(bestScore)}%` : 'لم يُعثر على حل يحقق القيود — راجع القاعات أو عدم التفرغ.');
 }
 
-function computeMetrics(list) {
-  let conflicts = 0;
-  const seenT = new Set(), seenG = new Set(), seenR = new Set();
-  list.forEach(a => {
-    const tk=a.teacherId+'_'+a.day+'_'+a.slot, gk=a.group+'_'+a.day+'_'+a.slot, rk=a.roomId+'_'+a.day+'_'+a.slot;
-    if (seenT.has(tk)) conflicts++; seenT.add(tk);
-    if (seenG.has(gk)) conflicts++; seenG.add(gk);
-    if (seenR.has(rk)) conflicts++; seenR.add(rk);
-  });
-
-  let totalGaps=0, totalTravel=0, totalDiff=0;
-  const tReports = state.teachers.map(t => {
-    const mine = list.filter(a => a.teacherId===t.id).sort((x,y) => x.day-y.day || x.slot-y.slot);
-    const morn = mine.filter(a => a.slot<2).length;
-    const aft = mine.length - morn;
-    const diff = Math.abs(morn-aft);
-    const days = [...new Set(mine.map(a => a.day))];
-    let gaps=0, moves=0;
-    days.forEach(d => {
-      const ds = mine.filter(a => a.day===d).sort((x,y)=>x.slot-y.slot);
-      for (let i=1;i<ds.length;i++){
-        gaps += Math.max(0, ds[i].slot - ds[i-1].slot - 1);
-        if (ds[i].inst !== ds[i-1].inst) moves++;
-      }
-    });
-    const teachWeighted = mine.reduce((acc,a) => acc + SESSION_H * (WEIGHTS[a.workType]||1.0), 0);
-    const prepG = state.courses.filter(c => c.teacherId===t.id).reduce((acc,c) => acc + (c.prepH||0)*WEIGHTS.prep + (c.gradeH||0)*WEIGHTS.grading, 0);
-    const Ai = Number((prepG + (t.extraAi||0)).toFixed(2));
-    const Li = Number((teachWeighted + Ai).toFixed(2));
-    const Ti = Math.max(0.5, Number(t.targetTi || 12));
-    const Ri = Number((Li / Ti).toFixed(3));
-    totalGaps+=gaps; totalTravel+=moves; totalDiff+=diff;
-    const status = (gaps===0 && moves===0 && diff<=1) ? 'عادل' : (gaps<=1 && moves<=1 ? 'مقبول' : 'يحتاج مراجعة');
-    const alts = findAlternatives(list, t);
-    return { t, count:mine.length, morn, aft, diff, days:days.length, gaps, moves, Ai, Li, Ti, Ri, status, alts };
-  });
-
-  const Rs = tReports.map(x => x.Ri);
-  const avgR = Rs.reduce((a,b)=>a+b,0)/(Rs.length||1);
-  const stdR = Math.sqrt(Rs.reduce((a,b)=>a+(b-avgR)**2,0)/(Rs.length||1));
-  const avgL = tReports.reduce((a,b)=>a+b.Li,0)/(tReports.length||1);
-  const equity = Math.max(0, Math.min(100, Math.round(100 - stdR*35 - totalGaps*5 - totalDiff*2 - totalTravel*6 - conflicts*20)));
-  return { conflicts, totalGaps, totalTravel, totalDiff, stdR:Number(stdR.toFixed(3)), avgL:Number(avgL.toFixed(1)), equity, tReports };
-}
-
-function findAlternatives(list, t) {
-  const blocked = new Set((t.unavail||[]).map(x => x[0]+'_'+x[1]));
-  const busyT = new Set(list.filter(a => a.teacherId===t.id).map(a => a.day+'_'+a.slot));
-  const alts = [];
-  for (let d=0;d<5;d++) for (let s=0;s<4;s++){
-    const k = d+'_'+s;
-    if (!blocked.has(k) && !busyT.has(k)) alts.push(DAYS[d]+' '+SLOTS[s]);
-    if (alts.length>=3) return alts;
+async function refreshMeta() {
+  overridesMeta = {};
+  for (const b of bodies) {
+    try {
+      const rec = await idbGet('html_' + b.id);
+      if (rec && rec.html) overridesMeta[b.id] = { updatedAt: rec.updatedAt, fileName: rec.fileName, sizeKB: (rec.html.length / 1024).toFixed(1) };
+    } catch {}
   }
-  return alts;
 }
 
-function renderAll() {
-  const m = computeMetrics(assignments);
-  const insts = [...new Set(state.rooms.map(r => r.inst))];
-  document.getElementById('kAvgL').textContent = m.avgL + ' س';
-  document.getElementById('kConflicts').textContent = m.conflicts;
-  document.getElementById('kConflicts').className = 'val ' + (m.conflicts===0?'ok':'err');
-  document.getElementById('kEquity').textContent = m.equity + '%';
-  document.getElementById('kEquity').className = 'val ' + (m.equity>=85?'ok':m.equity>=65?'warn':'err');
-  document.getElementById('kInsts').textContent = insts.length;
+async function launchSystem(id) {
+  const b = bodies.find(x => x.id === id);
+  if (!b) return;
+  currentBodyId = id;
+  document.getElementById('modalTitle').textContent = b.name + (overridesMeta[id] ? ' · [نسخة مستبدلة محلياً]' : '');
+  const frame = document.getElementById('modalFrame');
+  if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
 
-  // Filters
-  const fillSel = (id, items, first) => {
-    const el = document.getElementById(id), cur = el.value;
-    el.innerHTML = `<option value="">${first}</option>` + items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-    el.value = items.includes(cur) ? cur : '';
-  };
-  fillSel('fGroup', [...new Set(state.courses.map(c=>c.group))], 'كل الأفواج');
-  fillSel('fTeacher', state.teachers.map(t=>t.name), 'كل الأساتذة');
-  fillSel('fInst', insts, 'كل المؤسسات');
-  const apT = document.getElementById('apTeacher');
-  apT.innerHTML = state.teachers.map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
-
-  // Grid
-  const fg = document.getElementById('fGroup').value;
-  const ft = document.getElementById('fTeacher').value;
-  const fi = document.getElementById('fInst').value;
-  const filtered = assignments.filter(a => (!fg||a.group===fg)&&(!ft||a.teacherName===ft)&&(!fi||a.inst===fi));
-  let gHtml = `<table><thead><tr><th>التوقيت</th>${DAYS.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>`;
-  SLOTS.forEach((sl, si) => {
-    gHtml += `<tr><td class="slot-time">${sl}<br><span style="font-size:10px">${si<2?'صباحي':'مسائي'}</span></td>`;
-    DAYS.forEach((d, di) => {
-      const cells = filtered.filter(a => a.day===di && a.slot===si);
-      gHtml += `<td>` + cells.map(a => {
-        const cls = a.workType==='lab'?'lab':a.workType==='practical'?'prac':'theo';
-        return `<div class="chip ${cls}" onclick='showSlotDetail(${JSON.stringify(a)})'><strong>${esc(a.subject)} (${esc(a.group)})</strong><span>${esc(a.teacherName)}</span><span>${esc(a.roomName)} • ${esc(a.inst)}</span></div>`;
-      }).join('') + `</td>`;
-    });
-    gHtml += `</tr>`;
-  });
-  gHtml += `</tbody></table>`;
-  document.getElementById('gridBox').innerHTML = gHtml;
-
-  // Workload table
-  let wHtml = `<div class="grid-wrap"><table><thead><tr><th>الأستاذ</th><th>الوضعية</th><th>الحصص</th><th>Aᵢ إضافي</th><th>Lᵢ موزون</th><th>Tᵢ مستهدف</th><th>Rᵢ = Lᵢ/Tᵢ</th><th>صباح/مساء</th><th>فراغ / تنقل</th><th>الحالة</th><th>بدائل متاحة</th></tr></thead><tbody>`;
-  m.tReports.forEach(r => {
-    const bc = r.status==='عادل'?'b-ok':r.status==='مقبول'?'b-warn':'b-err';
-    wHtml += `<tr>
-      <td><strong>${esc(r.t.name)}</strong></td>
-      <td>${esc(r.t.status)}</td>
-      <td class="mono">${r.count}</td>
-      <td class="mono">${r.Ai}</td>
-      <td class="mono gold">${r.Li} س</td>
-      <td class="mono">${r.Ti} س</td>
-      <td class="mono"><strong>${r.Ri}</strong></td>
-      <td class="mono">${r.morn} / ${r.aft}</td>
-      <td class="mono">${r.gaps} / ${r.moves}</td>
-      <td><span class="badge ${bc}">${r.status}</span></td>
-      <td style="font-size:11px;color:var(--mut)">${esc(r.alts.join('، ') || '—')}</td>
-    </tr>`;
-  });
-  wHtml += `</tbody></table></div>`;
-  document.getElementById('workloadBox').innerHTML = wHtml;
-
-  // Rooms
-  const rHtml = state.rooms.map(r => {
-    const used = assignments.filter(a => a.roomId===r.id);
-    const pct = Math.round((used.length / 20) * 100);
-    const avgFill = used.length ? Math.round(used.reduce((s,a)=>s+a.size,0)/(used.length*r.cap)*100) : 0;
-    const fCls = avgFill>=75 ? '' : (avgFill>=50 ? 'warn' : 'err');
-    return `<div style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;font-size:13px">
-        <strong>${esc(r.name)} — ${esc(r.type)} (سعة ${r.cap}) • ${esc(r.inst)}</strong>
-        <span class="mono">${used.length}/20 حصة (${pct}%) | إشغال المقاعد: ${avgFill}%</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fg ${fCls}" style="width:${Math.min(100,pct)}%"></div></div>
-    </div>`;
-  }).join('');
-  document.getElementById('roomsBox').innerHTML = rHtml;
-
-  // Appeals
-  const ap = state.appeals || [];
-  document.getElementById('appealsBox').innerHTML = ap.length
-    ? ap.map((x,i) => `<div style="padding:7px 0;border-bottom:1px solid var(--line2)"><strong>${esc(x.teacher)}</strong> — <span class="warn">${esc(x.reason)}</span>: ${esc(x.note)} <span class="mono" style="color:var(--mut);font-size:11px">(${esc(x.at)})</span></div>`).join('')
-    : 'لا توجد اعتراضات مسجلة حالياً.';
-
-  // Sources
-  document.getElementById('sourcesBox').innerHTML = `<table><thead><tr><th>الدولة</th><th>المؤسسة / المنظومة</th><th>القاعدة المعتمدة</th><th>المرجع</th></tr></thead><tbody>` +
-    GLOBAL_SOURCES.map(s => `<tr><td><strong>${esc(s.c)}</strong></td><td>${esc(s.name)}</td><td>${esc(s.rule)}</td><td><a class="src-link" href="${esc(s.url)}" target="_blank" rel="noopener">رابط</a></td></tr>`).join('') +
-    `</tbody></table>`;
-}
-
-window.showSlotDetail = (a) => {
-  document.getElementById('mTitle').textContent = `${a.subject} — ${a.group}`;
-  document.getElementById('mBody').innerHTML = `
-    <p><strong>الأستاذ:</strong> ${esc(a.teacherName)}</p>
-    <p><strong>اليوم والتوقيت:</strong> ${DAYS[a.day]} — ${SLOTS[a.slot]} (${a.slot<2?'صباحي':'مسائي'})</p>
-    <p><strong>القاعة / المؤسسة:</strong> ${esc(a.roomName)} (العدد ${a.size}/${a.roomCap}) — ${esc(a.inst)}</p>
-    <p><strong>نوع الحصة ووزنها:</strong> ${W_AR[a.workType]||a.workType} (${WEIGHTS[a.workType]||1.0}x)</p>
-    <p style="color:var(--ok)">سبب التوزيع: يحقق عدم التعارض، سعة القاعة، واحترام عدم التفرغ مع تقليص الفوارق بين قيم Rᵢ.</p>`;
-  document.getElementById('modalBg').style.display = 'flex';
-};
-document.getElementById('mClose').onclick = () => document.getElementById('modalBg').style.display = 'none';
-document.getElementById('modalBg').onclick = (e) => { if (e.target.id==='modalBg') e.target.style.display='none'; };
-
-document.querySelectorAll('.tab').forEach(btn => btn.onclick = () => {
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('v-'+btn.dataset.v).classList.add('active');
-});
-['fGroup','fTeacher','fInst'].forEach(id => document.getElementById(id).onchange = renderAll);
-document.getElementById('btnSolve').onclick = solveTimetable;
-document.getElementById('btnCheck').onclick = () => { const m = computeMetrics(assignments); toast(`التعارضات: ${m.conflicts} | الفراغات: ${m.totalGaps} | التنقلات: ${m.totalTravel} | العدالة: ${m.equity}%`); };
-document.getElementById('btnCsv').onclick = () => {
-  const rows = [['اليوم','التوقيت','الفوج','المادة','النوع','الأستاذ','القاعة','المؤسسة'], ...assignments.map(a=>[DAYS[a.day],SLOTS[a.slot],a.group,a.subject,W_AR[a.workType]||a.workType,a.teacherName,a.roomName,a.inst])];
-  const csv = '\uFEFF' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='omega_timetable.csv'; a.click(); toast('تم تصدير CSV لبرنامج Excel.');
-};
-document.getElementById('btnAppeal').onclick = () => {
-  const teacher = document.getElementById('apTeacher').value;
-  const reason = document.getElementById('apReason').value;
-  const note = document.getElementById('apNote').value.trim();
-  if (!note) { toast('اكتب تفاصيل طلب التعديل أولاً.'); return; }
-  state.appeals.unshift({ teacher, reason, note, at:new Date().toLocaleDateString('ar-DZ') });
-  saveState(); document.getElementById('apNote').value=''; renderAll(); toast('تم تسجيل الاعتراض.');
-};
-document.getElementById('btnBackupJson').onclick = () => {
-  const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='omega_timetable_data.json'; a.click(); toast('تم تنزيل نسخة JSON الاحتياطية.');
-};
-document.getElementById('btnResetDemo').onclick = () => { state = DEFAULT_DATA(); saveState(); solveTimetable(); toast('تمت استعادة البيانات التجريبية.'); };
-document.getElementById('importFile').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return;
+  // Priority 1: hot-swapped HTML in IndexedDB
   try {
-    const txt = await f.text();
-    if (f.name.toLowerCase().endsWith('.json')) {
-      const j = JSON.parse(txt);
-      if (j.teachers && j.rooms && j.courses) { state = j; saveState(); solveTimetable(); document.getElementById('importStatus').textContent = `تم استيراد بيانات JSON (${j.teachers.length} أستاذ، ${j.courses.length} حصة).`; }
-      else toast('ملف JSON لا يحتوي على الحقول teachers/rooms/courses.');
-    } else {
-      const lines = txt.replace(/\r/g,'').split('\n').filter(Boolean);
-      document.getElementById('importStatus').textContent = `تمت قراءة ملف CSV يحتوي على ${Math.max(0,lines.length-1)} صف بيانات. استخدم نسخه JSON للجدولة الكاملة أو اربطه بـ Google Colab/OR-Tools.`;
-      toast('تم فحص ملف CSV بنجاح.');
+    const rec = await idbGet('html_' + id);
+    if (rec && rec.html) {
+      frame.removeAttribute('src');
+      frame.srcdoc = rec.html;
+      document.getElementById('modal').classList.add('on');
+      return;
     }
-  } catch { toast('تعذر قراءة الملف.'); }
-};
+  } catch {}
 
-solveTimetable();
+  // Priority 2: embedded preview defaults (only in preview HTML)
+  if (window.SOLAR_EMBEDDED_DEFAULTS && window.SOLAR_EMBEDDED_DEFAULTS[id]) {
+    frame.removeAttribute('src');
+    frame.srcdoc = window.SOLAR_EMBEDDED_DEFAULTS[id];
+    document.getElementById('modal').classList.add('on');
+    return;
+  }
+
+  // Priority 3: independent standalone file beside index.html
+  frame.removeAttribute('srcdoc');
+  frame.src = b.file;
+  document.getElementById('modal').classList.add('on');
+}
+
+function openCurrentStandalone() {
+  const b = bodies.find(x => x.id === currentBodyId);
+  if (!b) return;
+  if (b.file && !window.SOLAR_EMBEDDED_DEFAULTS) {
+    window.open(b.file, '_blank', 'noopener');
+  } else {
+    const frame = document.getElementById('modalFrame');
+    if (frame.srcdoc) {
+      const blob = new Blob([frame.srcdoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener');
+    } else if (b.file) {
+      window.open(b.file, '_blank', 'noopener');
+    }
+  }
+}
+
+function closeSystem() {
+  document.getElementById('modal').classList.remove('on');
+  const frame = document.getElementById('modalFrame');
+  frame.removeAttribute('srcdoc');
+  frame.src = 'about:blank';
+}
+
+/* ---------- Manager UI (Hot-swap / Add / Reset) ---------- */
+async function openManager() {
+  await refreshMeta();
+  renderManager();
+  document.getElementById('mgr').classList.add('on');
+}
+function closeManager() {
+  document.getElementById('mgr').classList.remove('on');
+}
+
+function escapeText(s) { return String(s || ''); }
+
+function renderManager() {
+  const box = document.getElementById('modList');
+  box.innerHTML = '';
+  for (const b of bodies) {
+    const ov = overridesMeta[b.id];
+    const card = document.createElement('div');
+    card.className = 'mod-card';
+
+    const top = document.createElement('div');
+    top.className = 'mod-top';
+
+    const title = document.createElement('div');
+    title.className = 'mod-title';
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = b.c2;
+    title.appendChild(dot);
+    title.appendChild(document.createTextNode(escapeText(b.name)));
+
+    const badge = document.createElement('span');
+    badge.className = 'badge' + (ov ? ' swapped' : '');
+    badge.textContent = ov ? `مُحدَّث محلياً (${ov.sizeKB} KB)` : (b.isCustom ? 'كوكب مضاف' : `أصلي v${b.version || '1.0'}`);
+    top.appendChild(title);
+    top.appendChild(badge);
+
+    const meta = document.createElement('div');
+    meta.className = 'mod-meta';
+    meta.textContent = `المعرّف: ${b.id} | الملف: ${b.file || 'مدمج'} | بادئة التخزين: ${b.storagePrefix || (b.id + '_')}` + (ov ? ` | آخر تحديث: ${ov.updatedAt}` : '');
+
+    const actions = document.createElement('div');
+    actions.className = 'mod-actions';
+
+    const btnOpen = document.createElement('button');
+    btnOpen.className = 'btn gold';
+    btnOpen.textContent = 'تشغيل';
+    btnOpen.onclick = () => { closeManager(); launchSystem(b.id); };
+    actions.appendChild(btnOpen);
+
+    const fileIn = document.createElement('input');
+    fileIn.type = 'file'; fileIn.accept = '.html,.htm'; fileIn.style.display = 'none';
+    fileIn.onchange = async () => {
+      const f = fileIn.files[0]; if (!f) return;
+      const html = await f.text();
+      await idbSet('html_' + b.id, { html, fileName: f.name, updatedAt: new Date().toLocaleString('ar-DZ') });
+      await refreshMeta();
+      renderManager();
+      toast(`تم تحديث "${b.name}" وحده بنجاح دون مس باقي الكواكب.`);
+    };
+    card.appendChild(fileIn);
+
+    const btnSwap = document.createElement('button');
+    btnSwap.className = 'btn ok';
+    btnSwap.textContent = 'تحديث ملف .html';
+    btnSwap.onclick = () => fileIn.click();
+    actions.appendChild(btnSwap);
+
+    if (ov && !b.isCustom) {
+      const btnReset = document.createElement('button');
+      btnReset.className = 'btn danger';
+      btnReset.textContent = 'استعادة الأصلي';
+      btnReset.onclick = async () => {
+        await idbDel('html_' + b.id);
+        await refreshMeta();
+        renderManager();
+        toast(`تمت استعادة النسخة الأصلية من "${b.name}".`);
+      };
+      actions.appendChild(btnReset);
+    }
+
+    if (b.isCustom) {
+      const btnDel = document.createElement('button');
+      btnDel.className = 'btn danger';
+      btnDel.textContent = 'حذف الكوكب';
+      btnDel.onclick = async () => {
+        await idbDel('html_' + b.id);
+        saveCustomBodies(getCustomBodies().filter(x => x.id !== b.id));
+        rebuildBodies();
+        await refreshMeta();
+        renderManager();
+        toast(`تم حذف "${b.name}" وحده.`);
+      };
+      actions.appendChild(btnDel);
+    }
+
+    card.appendChild(top);
+    card.appendChild(meta);
+    card.appendChild(actions);
+    box.appendChild(card);
+  }
+}
+
+async function addNewPlanet() {
+  const name = document.getElementById('newName').value.trim();
+  const sym = (document.getElementById('newSym').value.trim() || '★').slice(0, 3);
+  const orbit = Math.max(110, Math.min(420, Number(document.getElementById('newOrbit').value) || 340));
+  const color = document.getElementById('newColor').value || '#a855f7';
+  const f = document.getElementById('newFile').files[0];
+  if (!name || !f) { toast('يرجى إدخال اسم الكوكب واختيار ملف .html مستقل.'); return; }
+  const id = 'p_' + Date.now();
+  const html = await f.text();
+  await idbSet('html_' + id, { html, fileName: f.name, updatedAt: new Date().toLocaleString('ar-DZ') });
+  const list = getCustomBodies();
+  list.push({
+    id, name, shortLabel: `${sym} ${name}`, file: './' + f.name,
+    version: '1.0', storagePrefix: id + '_',
+    r: 17, orbit, speed: 0.0028 + Math.random() * 0.002, ang: Math.random() * 6.28, tilt: (Math.random() - 0.5) * 0.35,
+    c1: '#f5f3ff', c2: color, c3: '#1e1b4b',
+    sym, ring: false, cls: 'custom', orbitColor: 'rgba(196,181,253,0.32)'
+  });
+  saveCustomBodies(list);
+  rebuildBodies();
+  await refreshMeta();
+  renderManager();
+  document.getElementById('newName').value = '';
+  document.getElementById('newFile').value = '';
+  toast(`تم إطلاق "${name}" في المدار مستقلاً عن باقي المنظومة.`);
+}
+
+/* ---------- 3D Canvas Engine ---------- */
+const cv = document.getElementById('space3d'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, rotX = 0.45, rotY = 0.25, zoom = 1.0;
+let dragging = false, lx = 0, ly = 0, moved = false;
+
+const stars = Array.from({ length: 280 }, () => ({
+  x: (Math.random() - 0.5) * 1800,
+  y: (Math.random() - 0.5) * 1400,
+  z: (Math.random() - 0.5) * 1800,
+  r: 0.7 + Math.random() * 1.5
+}));
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+
+function proj(x, y, z) {
+  const cy = Math.cos(rotY), sy = Math.sin(rotY);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cx - z1 * sx;
+  const z2 = y * sx + z1 * cx;
+  const fov = 720 * zoom;
+  const scale = fov / (fov + z2 + 420);
+  return { x: W / 2 + x1 * scale, y: H / 2 + y2 * scale, s: scale, z: z2 };
+}
+
+let lastProjected = [];
+function draw() {
+  ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(248,250,252,0.75)';
+  for (const st of stars) {
+    const p = proj(st.x, st.y, st.z);
+    if (p.s > 0.1) { ctx.beginPath(); ctx.arc(p.x, p.y, st.r * p.s, 0, Math.PI * 2); ctx.fill(); }
+  }
+
+  for (const b of bodies) {
+    if (b.orbit === 0) continue;
+    ctx.beginPath();
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const p = proj(Math.cos(a) * b.orbit, Math.sin(a) * b.orbit * b.tilt, Math.sin(a) * b.orbit);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = b.orbitColor || 'rgba(148,163,184,0.28)';
+    ctx.lineWidth = 1.2; ctx.stroke();
+  }
+
+  const projected = bodies.map(b => {
+    b.ang = (b.ang || 0) + (b.speed || 0);
+    const x = Math.cos(b.ang) * b.orbit;
+    const z = Math.sin(b.ang) * b.orbit;
+    const y = Math.sin(b.ang) * b.orbit * (b.tilt || 0);
+    return { b, p: proj(x, y, z) };
+  }).sort((a, b) => b.p.z - a.p.z);
+  lastProjected = projected;
+
+  for (const { b, p } of projected) {
+    const rr = Math.max(8, b.r * p.s * 1.4);
+    const glow = ctx.createRadialGradient(p.x, p.y, rr * 0.2, p.x, p.y, rr * 2.5);
+    glow.addColorStop(0, b.id === 'sun' ? 'rgba(251,191,36,0.75)' : b.id === 'gamma' ? 'rgba(56,189,248,0.55)' : b.id === 'shield' ? 'rgba(52,211,153,0.5)' : 'rgba(196,181,253,0.5)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, rr * 2.5, 0, Math.PI * 2); ctx.fill();
+
+    if (b.ring) {
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, rr * 1.75, rr * 0.44, -0.32, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(253,230,138,0.75)'; ctx.lineWidth = 2.2; ctx.stroke();
+    }
+
+    const g = ctx.createRadialGradient(p.x - rr * 0.3, p.y - rr * 0.3, 1, p.x, p.y, rr);
+    g.addColorStop(0, b.c1); g.addColorStop(0.55, b.c2); g.addColorStop(1, b.c3);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = b.id === 'sun' ? '#451a03' : '#fef3c7';
+    ctx.font = `bold ${Math.round(rr * 0.72)}px Georgia, Tahoma`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(b.sym, p.x, p.y + 1);
+
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11.5px Tahoma';
+    ctx.fillText(b.name, p.x, p.y - rr - 11);
+  }
+  requestAnimationFrame(draw);
+}
+
+cv.addEventListener('pointerdown', e => { dragging = true; moved = false; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lx, dy = e.clientY - ly;
+  if (Math.hypot(dx, dy) > 4) moved = true;
+  rotY += dx * 0.006; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.006));
+  lx = e.clientX; ly = e.clientY;
+});
+window.addEventListener('pointerup', e => {
+  if (!dragging) return;
+  dragging = false;
+  if (!moved) {
+    for (let i = lastProjected.length - 1; i >= 0; i--) {
+      const { b, p } = lastProjected[i];
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= Math.max(22, b.r * p.s * 1.8)) {
+        launchSystem(b.id); break;
+      }
+    }
+  }
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001)); }, { passive: false });
+
+rebuildBodies();
+refreshMeta();
+requestAnimationFrame(draw);
 </script>
 </body>
 </html>
