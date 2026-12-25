@@ -1,258 +1,108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.0</title>
+<title>🛡️ كوكب الدرع — الأمن السيبراني والخزنة المشفّرة</title>
 <style>
-  :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:radial-gradient(circle at 50% 0%,#10254a 0%,#040814 60%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 90px; min-height:100vh; }
-  .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--bd); padding-bottom:12px; margin-bottom:16px; }
-  .hdr h1 { font-size:20px; color:#bfdbfe; }
-  .btn { background:#172554; color:#e2e8f0; border:1px solid #3b82f6; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
-  .btn.ok { background:#065f46; border-color:#10b981; }
-  .btn.bad { background:#7f1d1d; border-color:#ef4444; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:16px; }
-  .card h2 { font-size:15px; color:#93c5fd; margin-bottom:8px; }
-  .muted { font-size:12px; color:#94a3b8; line-height:1.6; }
-  label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
-  input, select { width:100%; background:#060c18; color:#f8fafc; border:1px solid #334155; border-radius:9px; padding:9px 10px; font-size:13px; }
-  .gate { max-width:480px; margin:24px auto; background:#0b1326; border:1px solid #3b82f6; border-radius:18px; padding:20px; }
-  table { width:100%; border-collapse:collapse; font-size:11.5px; margin-top:8px; }
-  th, td { border-bottom:1px solid #1e293b; padding:6px 5px; text-align:right; vertical-align:top; }
-  th { color:#93c5fd; }
-  .hidden { display:none !important; }
-  .chk { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12px; }
-  .chk input { width:auto; }
+:root{--bg:#040a07;--card:rgba(8,22,15,.92);--line:rgba(52,211,153,.35);--em:#34d399;--txt:#ecfdf5;--dim:#a7f3d0;--err:#fb7185}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at 80% 0%,rgba(52,211,153,.14),transparent 50%),var(--bg);color:var(--txt);font:13px/1.6 Consolas,"Courier New",Tahoma,sans-serif;padding:14px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:16px;color:var(--em)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1040px;margin:0 auto}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.full{grid-column:1/-1}
+h3{color:var(--em);font-size:13px;margin-bottom:8px}
+input,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#020604;color:var(--txt);font:12px monospace;outline:none}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+button,a.btn{padding:8px 12px;border-radius:8px;border:none;background:var(--em);color:#03120b;font:800 12px Tahoma;cursor:pointer;text-decoration:none}
+button.alt,a.btn.alt{background:transparent;color:var(--em);border:1px solid var(--line)}
+.out{margin-top:8px;padding:9px;border-radius:8px;background:#010402;border:1px solid var(--line);font:11.5px/1.6 monospace;color:var(--dim);word-break:break-all}
+.chk{display:flex;gap:8px;padding:7px 9px;border-radius:8px;background:#020704;border:1px solid rgba(52,211,153,.2);margin-bottom:5px;cursor:pointer}
+.chk.done{opacity:.48;text-decoration:line-through}
+.chk input{width:15px;height:15px;accent-color:var(--em)}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.0)</h1>
-    <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
+<header>
+  <div><h1>🛡️ كوكب الدرع — منظومة مستقلة للأمن والخزنة</h1><div style="font:10px monospace;color:var(--dim)">INDEPENDENT TERMINAL · AES-256-GCM · PBKDF2 210,000 · HEURISTIC XSS-SAFE</div></div>
+  <a class="btn alt" href="./index.html">🌌 العودة للفضاء 3D</a>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h3>🔒 الخزنة النصية المشفّرة (AES-256-GCM)</h3>
+    <textarea id="secret" rows="3" placeholder="اكتب ملاحظة سرية أو بيانات حساسة للتشفير محلياً..."></textarea>
+    <input id="pass" type="password" placeholder="كلمة مرور التشفير (8+)" style="margin-top:7px">
+    <div class="row">
+      <button onclick="enc()">تشفير</button>
+      <button class="alt" onclick="dec()">فك تشفير</button>
+    </div>
+    <div class="out" id="vaultOut">— جاهز —</div>
   </div>
-  <div style="display:flex;gap:8px;">
-    <a class="btn" href="index.html">← المنظومة</a>
-    <a class="btn" href="sun_core.html">☀ الشمس</a>
-    <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
+
+  <div class="card">
+    <h3>🕵️ فاحص التصيّد والروابط (محمي ضد XSS)</h3>
+    <textarea id="scanIn" rows="3" placeholder="الصق رابطاً أو نص رسالة مشبوهة..."></textarea>
+    <div class="row"><button onclick="scan()">تحليل محلي</button></div>
+    <div class="out" id="scanOut">يتحقق من النطاقات الرسمية بدقة (بما فيها google.dz).</div>
+  </div>
+
+  <div class="card full">
+    <h3>📋 قائمة الأمان الشخصية (12 بنداً — تخزين معزول: shield_planet_chk_v1)</h3>
+    <div class="grid" id="chkBox" style="padding:0;gap:6px"></div>
+    <div class="out" id="chkOut">0 / 12</div>
   </div>
 </div>
 
-<!-- Owner-Only OR Gate (WebAuthn OR 2FA ONLY) -->
-<div id="shieldGate" class="gate">
-  <h2 style="color:#bfdbfe;margin-bottom:6px;">قفل كوكب الدرع (البصمة أو 2FA فقط)</h2>
-  <p class="muted">لا تُقبل كلمات المرور العادية ولا روابط الضيوف للدخول إلى كوكب الدرع.</p>
-  <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
-    <b>الخيار 1: البصمة (WebAuthn / Passkey)</b>
-    <div style="display:flex;gap:6px;margin-top:6px;">
-      <button class="btn" id="sBioReg">تسجيل البصمة</button>
-      <button class="btn ok" id="sBioVer">دخول بالبصمة</button>
-    </div>
-  </div>
-  <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
-    <b>الخيار 2: المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
-    <div style="display:flex;gap:6px;margin-top:6px;">
-      <button class="btn" id="sTotpGen">توليد سر 2FA</button>
-      <span id="sTotpSec" class="muted" style="align-self:center;"></span>
-    </div>
-    <input id="sTotpIn" maxlength="6" placeholder="000000" style="margin-top:6px;">
-    <button class="btn ok" id="sTotpVer" style="margin-top:6px;width:100%;">دخول برمز 2FA</button>
-  </div>
-  <div id="sGateMsg" class="muted" style="margin-top:10px;color:#fca5a5;"></div>
-</div>
-
-<!-- Main Shield Console -->
-<div id="shieldApp" class="grid hidden">
-  <!-- 1. Least-Privilege Guest Keys (Sun & Shield HARD-BLOCKED) -->
-  <div class="card">
-    <h2>🔑 توليد كلمات مرور محدودة جداً (لغاما فقط)</h2>
-    <p class="muted">الشمس وكوكب الدرع <b>محظوران برمجياً</b> من أي تفويض. يُخزَّن المفتاح بتجزئة <code>SHA-256</code> فقط ويظهر مرة واحدة.</p>
-    <label for="gkLabel">اسم الشخص أو المؤسسة</label>
-    <input id="gkLabel" placeholder="مثال: مصلحة البيداغوجيا — فرندة">
-    <label for="gkScope">نطاق الصلاحية (الحد الأدنى)</label>
-    <select id="gkScope">
-      <option value="READ_ONLY">عرض فقط (دون تعديل أو حذف أو تصدير)</option>
-      <option value="VIEW_TIMETABLE">عرض استعمال الزمن فقط</option>
-      <option value="VIEW_OFFERS">عرض قائمة العروض فقط</option>
-    </select>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <div><label for="gkHrs">المدة (ساعات)</label><input id="gkHrs" type="number" min="1" value="12"></div>
-      <div><label for="gkUses">أقصى استخدامات</label><input id="gkUses" type="number" min="1" value="2"></div>
-    </div>
-    <button class="btn ok" id="gkBtn" style="margin-top:10px;width:100%;">توليد مفتاح محدود الصلاحية</button>
-    <div id="gkOut" class="muted" style="margin-top:8px;color:#6ee7b7;font-weight:700;"></div>
-    <table id="gkTbl"><thead><tr><th>الشخص</th><th>الصلاحية</th><th>الاستخدام</th><th>إبطال</th></tr></thead><tbody></tbody></table>
-  </div>
-
-  <!-- 2. OWASP Suspicious File Blocker -->
-  <div class="card">
-    <h2>🧪 فاحص وحاجب الملفات المشبوهة (OWASP)</h2>
-    <p class="muted">يفحص القائمة البيضاء للامتدادات، البصمة الثنائية (<code>Magic Bytes</code>)، الامتدادات المزدوجة، مسارات <code>../</code>، حجم الملف، وأنماط <code>eval/&lt;script&gt;</code>. <b>تنبيه صريح:</b> الفيروسات المجهولة (Zero-Day) تتطلب فحصاً على خادم (<code>ClamAV</code>).</p>
-    <input type="file" id="scanFileIn" style="margin-top:8px;">
-    <div id="scanResult" class="muted" style="margin-top:10px;"></div>
-  </div>
-
-  <!-- 3. Strict Privacy Policy -->
-  <div class="card">
-    <h2>🕵️ سياسة الخصوصية الصارمة (Zero-Data-Leak)</h2>
-    <p class="muted">مفروضة محلياً مع ترويسة <code>CSP</code> صارمة ومرفقة بقواعد <code>firestore.rules</code> لمنع أي قراءة عامة.</p>
-    <div class="chk"><input type="checkbox" id="pCsp"><span>تفعيل سياسة منع التسريب الصارمة (CSP)</span></div>
-    <div class="chk"><input type="checkbox" id="pRedact"><span>حجب البيانات الحساسة افتراضياً (Redaction)</span></div>
-    <div class="chk"><input type="checkbox" id="pConsent"><span>موافقة صريحة إلزامية قبل أي تصدير أو مشاركة</span></div>
-    <div class="chk"><input type="checkbox" id="pMic"><span>منع الميكروفون في الخلفية (Push-to-Talk فقط)</span></div>
-    <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
-  </div>
-
-  <!-- 4. Immutable Hash-Chain Audit Log -->
-  <div class="card" style="grid-column:1/-1;">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>📜 سجل النشاط الدائم (Append-Only Hash Chain)</h2>
-      <div style="display:flex;gap:6px;">
-        <button class="btn" id="verifyChainBtn">التحقق من سلامة السلسلة</button>
-        <button class="btn" id="refreshLogBtn">تحديث</button>
-        <button class="btn ok" id="exportLogBtn">تصدير JSON</button>
-      </div>
-    </div>
-    <div id="chainStatus" class="muted" style="margin-top:6px;"></div>
-    <table id="auditTbl"><thead><tr><th>الوقت</th><th>العملية</th><th>المستوى</th><th>التفاصيل</th><th>البصمة</th></tr></thead><tbody></tbody></table>
-  </div>
-</div>
-
-<script src="solar_registry.js"></script>
-<script src="solar_security_core.js"></script>
 <script>
-(function () {
-  'use strict';
-  const S = window.SolarSec;
-  const esc = S.escapeHtml;
-
-  // Reject any delegated guest attempt immediately (Note #23)
-  if (location.search.includes('guest=') || location.search.includes('token=')) {
-    S.logAudit('SHIELD_DELEGATION_REJECT', 'CRITICAL', 'رُفض دخول رابط أو رمز ضيف إلى كوكب الدرع');
-    alert('ممنوع أمنياً: كوكب الدرع للمالك فقط ولا يقبل أي تفويض.');
-    location.href = 'index.html';
-    return;
-  }
-
-  function unlock() {
-    document.getElementById('shieldGate').classList.add('hidden');
-    document.getElementById('shieldApp').classList.remove('hidden');
-    renderGuestKeys(); renderAudit(); loadPrivacy();
-  }
-
-  document.getElementById('sBioReg').addEventListener('click', async () => {
-    const r = await S.registerBiometric('khaled-shield-owner');
-    document.getElementById('sGateMsg').textContent = r.ok ? 'تم تسجيل البصمة بنجاح. اضغط دخول بالبصمة.' : r.error;
-  });
-  document.getElementById('sBioVer').addEventListener('click', async () => {
-    const r = await S.verifyBiometric();
-    if (r.ok) unlock(); else document.getElementById('sGateMsg').textContent = r.error;
-  });
-  if (S.getTotpSecret()) document.getElementById('sTotpSec').textContent = 'سر 2FA مفعّل';
-  document.getElementById('sTotpGen').addEventListener('click', () => {
-    document.getElementById('sTotpSec').textContent = 'السر: ' + S.generateTotpSecret(20);
-  });
-  document.getElementById('sTotpVer').addEventListener('click', async () => {
-    const r = await S.verifyTotp(document.getElementById('sTotpIn').value);
-    if (r.ok) unlock(); else document.getElementById('sGateMsg').textContent = r.error;
-  });
-  document.getElementById('lockBtn').addEventListener('click', () => { S.lockSessionNow(); location.href = 'index.html'; });
-
-  // Guest Keys
-  function renderGuestKeys() {
-    const tb = document.querySelector('#gkTbl tbody');
-    tb.innerHTML = S.getGuestKeys().map(k =>
-      '<tr><td>' + esc(k.label) + '</td><td>' + esc(k.scope) + '</td><td>' + k.usedCount + '/' + k.maxUses + (k.revoked ? ' (مُبطَل)' : '') + '</td>' +
-      '<td><button class="btn bad" data-rv="' + esc(k.id) + '">إبطال</button></td></tr>'
-    ).join('') || '<tr><td colspan="4" class="muted">لا توجد مفاتيح ضيوف حالياً.</td></tr>';
-    tb.querySelectorAll('[data-rv]').forEach(b => b.addEventListener('click', async () => {
-      await S.revokeGuestKey(b.dataset.rv); renderGuestKeys(); renderAudit();
-    }));
-  }
-  document.getElementById('gkBtn').addEventListener('click', async () => {
+'use strict';
+const b64e = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function dKey(p, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function enc() {
+  const t = document.getElementById('secret').value, p = document.getElementById('pass').value;
+  if (!t || p.length < 8) { document.getElementById('vaultOut').textContent = 'أدخل النص وكلمة مرور 8 أحرف على الأقل.'; return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await dKey(p, salt), new TextEncoder().encode(t));
+  document.getElementById('vaultOut').textContent = JSON.stringify({ alg: 'AES-256-GCM', s: b64e(salt), i: b64e(iv), c: b64e(ct) });
+}
+async function dec() {
+  const p = document.getElementById('pass').value, raw = document.getElementById('vaultOut').textContent.trim();
+  try {
+    const o = JSON.parse(raw);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.i) }, await dKey(p, b64d(o.s)), b64d(o.c));
+    document.getElementById('vaultOut').textContent = '✓ ' + new TextDecoder().decode(pt);
+  } catch (e) { document.getElementById('vaultOut').textContent = 'فشل فك التشفير — تحقق من كلمة المرور أو النص المشفّر.'; }
+}
+const OFF = { google:['google.com','google.dz','google.fr'], facebook:['facebook.com','fb.com'], paypal:['paypal.com'], apple:['apple.com'], microsoft:['microsoft.com'], github:['github.com'] };
+function scan() {
+  const txt = (document.getElementById('scanIn').value || '').trim();
+  const hits = [];
+  if (/بطاق(ة|تك)|cvv|otp|رمز التحقق|كلمة المرور/i.test(txt)) hits.push('طلب بيانات حساسة');
+  if (/تهانينا|فزت|عاجل|آخر فرصة|سيُغلق/i.test(txt)) hits.push('أسلوب استعجال/إغراء');
+  (txt.match(/https?:\/\/[^\s]+/gi) || []).forEach(u => {
     try {
-      const res = await S.createGuestKey({
-        label: document.getElementById('gkLabel').value.trim(),
-        target: 'gamma',
-        scope: document.getElementById('gkScope').value,
-        expiresHours: Number(document.getElementById('gkHrs').value || 12),
-        maxUses: Number(document.getElementById('gkUses').value || 2)
-      });
-      document.getElementById('gkOut').textContent = 'انسخه الآن (يظهر مرة واحدة فقط): ' + res.plainOnce;
-      renderGuestKeys(); renderAudit();
-    } catch (err) {
-      document.getElementById('gkOut').textContent = err.message;
-    }
+      const o = new URL(u), h = o.hostname.toLowerCase();
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) hits.push('عنوان IP مباشر: ' + h);
+      if (/\.(tk|ml|ga|cf|xyz|top|click)$/i.test(h)) hits.push('امتداد مشبوه: ' + h);
+      Object.keys(OFF).forEach(b => { if (h.includes(b) && !OFF[b].some(d => h === d || h.endsWith('.' + d))) hits.push('تقليد محتمل لـ ' + b); });
+    } catch (e) { hits.push('رابط غير صالح'); }
   });
-
-  // OWASP File Scanner
-  document.getElementById('scanFileIn').addEventListener('change', async (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const r = await S.inspectUploadedFile(f);
-    const out = document.getElementById('scanResult');
-    if (r.blocked) {
-      out.style.color = '#f87171';
-      out.innerHTML = '<b>⛔ حُظر الملف فوراً:</b> ' + esc(r.reasons.join(' | '));
-    } else {
-      out.style.color = '#6ee7b7';
-      out.innerHTML = '<b>✓ ملف آمن مبدئياً:</b> ' + esc(r.name) + ' | Magic: ' + esc(r.magic);
-    }
-    renderAudit();
-  });
-
-  // Privacy Policy
-  function loadPrivacy() {
-    const p = S.getPrivacyPolicy();
-    document.getElementById('pCsp').checked = !!p.strictCsp;
-    document.getElementById('pRedact').checked = !!p.redactSensitive;
-    document.getElementById('pConsent').checked = !!p.requireConsentOnExport;
-    document.getElementById('pMic').checked = !!p.noBackgroundMic;
-  }
-  document.getElementById('pSaveBtn').addEventListener('click', () => {
-    S.savePrivacyPolicy({
-      strictCsp: document.getElementById('pCsp').checked,
-      redactSensitive: document.getElementById('pRedact').checked,
-      requireConsentOnExport: document.getElementById('pConsent').checked,
-      noBackgroundMic: document.getElementById('pMic').checked,
-      noThirdPartyTelemetry: true
-    });
-    renderAudit();
-    alert('تم حفظ وتطبيق سياسة الخصوصية الصارمة.');
-  });
-
-  // Audit Log
-  async function renderAudit() {
-    const rows = await S.getAuditLogs(120);
-    const tb = document.querySelector('#auditTbl tbody');
-    tb.innerHTML = rows.map(r =>
-      '<tr><td>' + esc((r.at || '').slice(0, 19).replace('T', ' ')) + '</td><td>' + esc(r.action) + '</td><td>' + esc(r.severity) + '</td><td>' + esc(r.detail) + '</td><td dir="ltr">' + esc((r.hash || '').slice(0, 10)) + '</td></tr>'
-    ).join('') || '<tr><td colspan="5" class="muted">السجل فارغ.</td></tr>';
-  }
-  document.getElementById('refreshLogBtn').addEventListener('click', renderAudit);
-  document.getElementById('verifyChainBtn').addEventListener('click', async () => {
-    const v = await S.verifyAuditChain();
-    const el = document.getElementById('chainStatus');
-    el.style.color = v.ok ? '#6ee7b7' : '#f87171';
-    el.textContent = v.ok ? '✓ سلسلة السجل سليمة تماماً (' + v.count + ' سجل موثّق).' : '⚠ تم اكتشاف كسر في السلسلة عند السجل رقم ' + v.brokenAt;
-  });
-  document.getElementById('exportLogBtn').addEventListener('click', async () => {
-    if (!confirm('موافقة خصوصية صريحة: هل تريد تصدير سجل النشاط الكامل كملف JSON إلى جهازك؟')) return;
-    const rows = await S.getAuditLogs(5000);
-    const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'solar_audit_log_v5.json';
-    a.click();
-    S.logAudit('AUDIT_EXPORT', 'INFO', 'تصدير سجل النشاط بموافقة صريحة');
-  });
-
-  S.initSilentVoiceNav();
-})();
+  document.getElementById('scanOut').textContent = hits.length ? 'مؤشرات: ' + hits.join(' · ') : '✓ لا مؤشرات واضحة.';
+}
+const LIST = ['2FA البريد الرئيسي','2FA البنك/البريد','2FA واتساب','تحديث النظام','كلمة مرور فريدة','12+ حرفاً','قفل PIN قوي','قفل تلقائي <1د','نسخة احتياطية','حماية البيانات الشخصية','تجنب الروابط المجهولة','عدم مشاركة OTP'];
+let sv = {}; try { sv = JSON.parse(localStorage.getItem('shield_planet_chk_v1') || '{}'); } catch (e) {}
+const box = document.getElementById('chkBox');
+box.innerHTML = LIST.map((t, i) => `<label class="chk ${sv[i]?'done':''}"><input type="checkbox" data-i="${i}" ${sv[i]?'checked':''}><span>${t}</span></label>`).join('');
+const upd = () => { const d = Object.keys(sv).filter(k => sv[k]).length; document.getElementById('chkOut').textContent = `${d} / 12 (${Math.round(d/12*100)}%)`; };
+box.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { if (inp.checked) sv[inp.dataset.i] = true; else delete sv[inp.dataset.i]; localStorage.setItem('shield_planet_chk_v1', JSON.stringify(sv)); inp.closest('.chk').classList.toggle('done', inp.checked); upd(); }));
+upd();
 </script>
 </body>
 </html>
