@@ -3,76 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#02040a">
+<meta name="theme-color" content="#010309">
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
-<title>المنظومة الشمسية ثلاثية الأبعاد — النواة المستقلة Γ</title>
+<title>المنظومة الشمسية ثلاثية الأبعاد — Γ V4.0</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#02040a;color:#f8fafc;font:13px Tahoma,Arial,sans-serif}
+html,body{height:100%;overflow:hidden;background:#010309;color:#f8fafc;font:13px Tahoma,Arial,sans-serif}
 #space3d{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
 .hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.brand{pointer-events:auto;background:rgba(4,8,18,.84);backdrop-filter:blur(12px);border:1px solid rgba(229,184,105,.38);border-radius:14px;padding:9px 14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.brand{pointer-events:auto;background:rgba(3,7,18,.82);backdrop-filter:blur(12px);border:1px solid rgba(229,184,105,.4);border-radius:14px;padding:9px 14px}
 .brand h1{font-size:15px;color:#fde68a;font-weight:900}
-.brand small{display:block;font:700 9.5px monospace;color:#94a3b8;letter-spacing:1px;margin-top:2px}
-.ctrls{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap}
-.btn{background:rgba(10,16,28,.9);border:1px solid rgba(148,163,184,.28);color:#cbd5e1;padding:7px 11px;border-radius:9px;font:700 11px Tahoma;cursor:pointer;text-decoration:none;transition:.15s}
+.brand small{display:block;font:700 9px monospace;color:#94a3b8;letter-spacing:.9px;margin-top:2px}
+.ctrls{pointer-events:auto;display:flex;gap:5px;flex-wrap:wrap}
+.btn{background:rgba(8,14,28,.9);border:1px solid rgba(148,163,184,.28);color:#cbd5e1;padding:7px 11px;border-radius:9px;font:700 11px Tahoma;cursor:pointer;transition:.15s}
 .btn:hover{border-color:#e5b869;color:#fde68a}
-.btn.gold{background:rgba(229,184,105,.18);border-color:#e5b869;color:#fde68a}
-.btn.danger{border-color:rgba(251,113,133,.5);color:#fda4af}
-.btn.ok{border-color:rgba(52,211,153,.5);color:#6ee7b7}
-.dock{pointer-events:auto;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(4,8,18,.88);backdrop-filter:blur(14px);border:1px solid rgba(229,184,105,.3);border-radius:14px;padding:6px}
+.btn.gold{background:rgba(229,184,105,.2);border-color:#e5b869;color:#fde68a}
+.dock{pointer-events:auto;margin:0 auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:rgba(3,7,18,.88);backdrop-filter:blur(14px);border:1px solid rgba(229,184,105,.32);border-radius:14px;padding:6px}
 .dock button{border:none;background:transparent;color:#cbd5e1;padding:8px 12px;border-radius:9px;font:800 11.5px Tahoma;cursor:pointer}
 .dock button:hover{background:rgba(229,184,105,.18);color:#fde68a}
-.dock button.sun{color:#fbbf24}
-.dock button.gam{color:#38bdf8}
-.dock button.shd{color:#34d399}
-.dock button.custom{color:#c4b5fd}
-#modal{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;background:#02040a}
-#modal.on{display:flex}
-#modalBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#070d1a;border-bottom:1px solid rgba(229,184,105,.3)}
-#modalBar b{color:#fde68a;font-size:13px}
-#modalFrame{flex:1;width:100%;border:none;background:#04070d}
-#mgr{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,4,10,.78);backdrop-filter:blur(8px);padding:12px}
-#mgr.on{display:flex}
-.mgr-box{width:100%;max-width:640px;max-height:90vh;overflow:auto;background:#070d1a;border:1px solid rgba(229,184,105,.45);border-radius:16px;padding:16px}
-.mgr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.mgr-head h2{color:#fde68a;font-size:15px}
-.mgr-note{font-size:11px;color:#94a3b8;line-height:1.7;background:rgba(15,23,42,.85);border:1px solid #1e293b;border-radius:10px;padding:9px 11px;margin-bottom:12px}
-.mod-card{background:#0b1324;border:1px solid #1e293b;border-radius:12px;padding:11px;margin-bottom:9px;display:flex;flex-direction:column;gap:7px}
-.mod-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.mod-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
-.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
-.badge{font:700 10px monospace;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
-.badge.swapped{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.4)}
-.mod-meta{font:10.5px monospace;color:#64748b}
-.mod-actions{display:flex;gap:6px;flex-wrap:wrap}
-.add-form{margin-top:12px;padding-top:12px;border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.add-form h3{grid-column:1/-1;color:#38bdf8;font-size:13px}
-.add-form input,.add-form select{background:#020617;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 10px;font:12px Tahoma;width:100%}
-.add-form .full{grid-column:1/-1}
+.dock button.sun{color:#fbbf24}.dock button.gam{color:#38bdf8}.dock button.shd{color:#34d399}.dock button.custom{color:#c4b5fd}
 .hint{text-align:center;color:#94a3b8;font-size:11px;margin-bottom:6px;text-shadow:0 1px 6px #000}
-#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:60;background:#0f172a;border:1px solid #34d399;color:#a7f3d0;padding:8px 14px;border-radius:10px;font-size:12px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+
+/* Login Gate */
+#loginGate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,rgba(245,158,11,.15),rgba(1,3,9,.94) 55%);backdrop-filter:blur(10px);padding:16px}
+#loginGate.hide{display:none}
+.login-box{width:100%;max-width:400px;background:rgba(7,13,26,.94);border:1px solid rgba(229,184,105,.5);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.login-box h2{color:#fde68a;font-size:18px;text-align:center;margin-bottom:4px}
+.login-box p{color:#94a3b8;font-size:11.5px;text-align:center;margin-bottom:14px}
+.login-box label{display:block;font-size:11px;color:#cbd5e1;margin:8px 0 4px;font-weight:700}
+.login-box input,.login-box select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid #334155;background:#020617;color:#f8fafc;font:12.5px Tahoma;outline:none}
+.login-box input:focus{border-color:#e5b869}
+.login-box .go{width:100%;margin-top:14px;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#fde68a,#e5b869);color:#0a0803;font:900 13px Tahoma;cursor:pointer}
+.login-err{color:#fb7185;font-size:11.5px;margin-top:8px;text-align:center;min-height:16px}
+.login-foot{font-size:10.5px;color:#64748b;margin-top:10px;line-height:1.6;text-align:center}
+
+/* Modal */
+#modal{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#010309}
+#modal.on{display:flex}
+#modalBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#070d1a;border-bottom:1px solid rgba(229,184,105,.35)}
+#modalBar b{color:#fde68a;font-size:13px}
+#modalFrame{flex:1;width:100%;border:none;background:#02040a}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:90;background:#0f172a;border:1px solid #34d399;color:#a7f3d0;padding:8px 14px;border-radius:10px;font-size:12px;display:none}
 </style>
 </head>
 <body>
 <canvas id="space3d"></canvas>
 
+<!-- Login Gate -->
+<div id="loginGate">
+  <div class="login-box">
+    <h2>🌌 بوابة المنظومة الشمسية — Γ</h2>
+    <p id="authSubtitle">سجّل دخولك للوصول إلى مركز القيادة والكواكب المستقلة</p>
+    <label>طريقة المصادقة</label>
+    <select id="authMode" onchange="toggleAuthMode()">
+      <option value="local">خزنة محلية مشفّرة (PBKDF2-SHA256)</option>
+      <option value="firebase">Firebase Auth الحقيقي (voctech-tiaret)</option>
+    </select>
+    <label>اسم المستخدم أو البريد الإلكتروني</label>
+    <input id="loginUser" placeholder="مثال: app14khaled@..." autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <div id="fbKeyWrap" style="display:none">
+      <label>مفتاح Firebase Web API Key (لمشروع voctech-tiaret)</label>
+      <input id="fbApiKey" placeholder="AIza...">
+    </div>
+    <button class="go" onclick="submitLogin()" id="loginBtn">دخول إلى المنظومة</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-foot">
+      في الوضع المحلي تُنشأ كلمة مرورك عند أول دخول وتُحفَظ ببصمة PBKDF2-SHA256 (لا توجد كلمة مرور مكشوفة داخل الكود). للحماية الحقيقية على الخادم اختر <b>Firebase Auth</b>.
+    </div>
+  </div>
+</div>
+
 <div class="hud">
   <div class="top">
     <div class="brand">
-      <h1>🌌 المنظومة الشمسية ثلاثية الأبعاد — النواة المستقلة Γ</h1>
-      <small>PLUG-IN MICRO-SYSTEMS · HOT-SWAP ANY PLANET WITHOUT TOUCHING OTHERS</small>
+      <h1>🌌 المنظومة الشمسية ثلاثية الأبعاد — Γ V4.0</h1>
+      <small id="userBadge">TRUE 3D PERSPECTIVE · PLANETARY SHIELDS · INDEPENDENT PLUG-INS</small>
     </div>
     <div class="ctrls">
-      <button class="btn gold" onclick="openManager()">🔌 إدارة الكواكب</button>
-      <button class="btn" onclick="zoom=Math.max(0.6,zoom-0.15)">−</button>
-      <button class="btn" onclick="zoom=Math.min(1.8,zoom+0.15)">+</button>
-      <button class="btn" onclick="rotX=0.45;rotY=0.25;zoom=1">⟲</button>
+      <button class="btn gold" onclick="openBody('sun', false)">☀ الشمس (إدارة وZIP)</button>
+      <button class="btn" onclick="zoom=Math.max(0.55,zoom-0.15)">−</button>
+      <button class="btn" onclick="zoom=Math.min(1.9,zoom+0.15)">+</button>
+      <button class="btn" onclick="rotX=0.42;rotY=0.25;zoom=1">⟲</button>
+      <button class="btn" onclick="logout()">🔒 قفل</button>
     </div>
   </div>
   <div>
-    <div class="hint">انقر على أي جِرم لفتح نظامه المستقل — واستخدم «🔌 إدارة الكواكب» لتحديث أو إضافة كوكب واحد دون حذف البقية</div>
+    <div class="hint">اسحب لتدوير الفضاء ثلاثي الأبعاد — انقر على أي كوكب لفتح درع حمايته أولاً ثم الدخول إلى برنامجه</div>
     <div class="dock" id="dock"></div>
   </div>
 </div>
@@ -81,33 +100,11 @@ html,body{height:100%;overflow:hidden;background:#02040a;color:#f8fafc;font:13px
   <div id="modalBar">
     <b id="modalTitle">—</b>
     <div style="display:flex;gap:6px">
-      <button class="btn" onclick="openCurrentStandalone()">↗ فتح مستقل</button>
-      <button class="btn gold" onclick="closeSystem()">🌌 العودة للمدار 3D</button>
+      <button class="btn gold" id="modalSwitchBtn" style="display:none" onclick="switchModalMode()">🚀 فتح البرنامج</button>
+      <button class="btn" onclick="closeSystem()">🌌 العودة للمدار 3D</button>
     </div>
   </div>
   <iframe id="modalFrame"></iframe>
-</div>
-
-<div id="mgr">
-  <div class="mgr-box">
-    <div class="mgr-head">
-      <h2>🔌 إدارة الكواكب المستقلة (تحديث دون حذف البقية)</h2>
-      <button class="btn" onclick="closeManager()">إغلاق</button>
-    </div>
-    <div class="mgr-note">
-      النواة <b>index.html</b> ثابتة ولا تحتاج للاستبدال. لتحديث <b>كوكب غاما</b> وحده، اختر ملف <code>planet_gamma.html</code> الجديد من جهازك عبر زر «تحديث ملف» — سيبقى كل من <b>الشمس</b> و<b>الدرع</b> وبياناتهما المحلية دون أي مساس.
-    </div>
-    <div id="modList"></div>
-    <div class="add-form">
-      <h3>+ إضافة كوكب جديد مستقل إلى المدار</h3>
-      <input id="newName" placeholder="اسم الكوكب (مثلاً: كوكب الميزان)">
-      <input id="newSym" maxlength="3" placeholder="رمز مختصر (مثلاً: Ω)">
-      <input id="newOrbit" type="number" min="110" max="420" value="340" placeholder="نصف قطر المدار (110-420)">
-      <input id="newColor" type="color" value="#a855f7">
-      <input id="newFile" type="file" accept=".html,.htm" class="full">
-      <button class="btn ok full" onclick="addNewPlanet()">إضافة الكوكب إلى المدار فوراً</button>
-    </div>
-  </div>
 </div>
 
 <div id="toast"></div>
@@ -117,300 +114,166 @@ html,body{height:100%;overflow:hidden;background:#02040a;color:#f8fafc;font:13px
 'use strict';
 
 
-/* ---------- Independent Plug-in Storage (IndexedDB) ---------- */
-const DB_NAME = 'solar_plugins_v1', STORE = 'modules', CUSTOM_KEY = 'solar_custom_bodies_v1';
-let overridesMeta = {};
-let currentBodyId = null;
-let currentBlobUrl = null;
+const CUSTOM_KEY = 'solar_custom_bodies_v1', OVR_KEY = 'solar_registry_overrides_v1', AUTH_KEY = 'solar_auth_pbkdf2_v1', FB_KEY = 'solar_fb_apikey_v1';
+let bodies = [], currentBodyId = null, currentInShield = false;
 
+function toast(m) { const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2800); }
+function loadJ(k,d) { try { return JSON.parse(localStorage.getItem(k)||'null')||d; } catch { return d; } }
+
+/* ---------- Auth Gate (PBKDF2-SHA256 Local + Firebase Auth REST) ---------- */
+function toggleAuthMode() {
+  const isFb = document.getElementById('authMode').value === 'firebase';
+  document.getElementById('fbKeyWrap').style.display = isFb ? 'block' : 'none';
+  if (isFb) document.getElementById('fbApiKey').value = localStorage.getItem(FB_KEY) || '';
+}
+async function pbkdf2Hex(pass, saltHex) {
+  const enc = new TextEncoder();
+  const salt = saltHex ? Uint8Array.from(saltHex.match(/.{2}/g).map(x=>parseInt(x,16))) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt, iterations:150000 }, key, 256);
+  const hash = [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const sHex = [...salt].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return { hash, salt: sHex };
+}
+function checkAuthInit() {
+  const saved = loadJ(AUTH_KEY, null);
+  const sess = sessionStorage.getItem('solar_session_user');
+  if (sess) {
+    document.getElementById('loginGate').classList.add('hide');
+    document.getElementById('userBadge').textContent = 'USER: ' + sess + ' · 3D INDEPENDENT SYSTEM';
+    return;
+  }
+  if (!saved) {
+    document.getElementById('authSubtitle').textContent = 'أول تشغيل: أنشئ اسم المستخدم وكلمة المرور للخزنة المحلية';
+    document.getElementById('loginBtn').textContent = 'إنشاء الحساب والدخول';
+  }
+}
+async function submitLogin() {
+  const mode = document.getElementById('authMode').value;
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.textContent = '';
+  if (!user || pass.length < 6) { err.textContent = 'أدخل اسم المستخدم/البريد وكلمة مرور من 6 أحرف على الأقل.'; return; }
+
+  if (mode === 'firebase') {
+    const apiKey = document.getElementById('fbApiKey').value.trim();
+    if (!apiKey) { err.textContent = 'أدخل Firebase Web API Key الخاص بمشروع voctech-tiaret.'; return; }
+    try {
+      const res = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(apiKey), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: user, password: pass, returnSecureToken: true })
+      });
+      const data = await res.json();
+      if (!res.ok) { err.textContent = 'رفض Firebase الدخول: ' + (data.error && data.error.message || 'تحقق من البيانات'); return; }
+      localStorage.setItem(FB_KEY, apiKey);
+      sessionStorage.setItem('solar_session_user', data.email || user);
+      document.getElementById('loginGate').classList.add('hide');
+      document.getElementById('userBadge').textContent = 'FIREBASE: ' + (data.email || user);
+    } catch (e) { err.textContent = 'تعذّر الاتصال بخادم Firebase.'; }
+  } else {
+    const saved = loadJ(AUTH_KEY, null);
+    if (!saved) {
+      const { hash, salt } = await pbkdf2Hex(pass, null);
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ user, hash, salt }));
+      sessionStorage.setItem('solar_session_user', user);
+      document.getElementById('loginGate').classList.add('hide');
+      document.getElementById('userBadge').textContent = 'USER: ' + user + ' · LOCAL PBKDF2';
+    } else {
+      const { hash } = await pbkdf2Hex(pass, saved.salt);
+      if (user === saved.user && hash === saved.hash) {
+        sessionStorage.setItem('solar_session_user', user);
+        document.getElementById('loginGate').classList.add('hide');
+        document.getElementById('userBadge').textContent = 'USER: ' + user + ' · LOCAL PBKDF2';
+      } else { err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.'; }
+    }
+  }
+}
+function logout() { sessionStorage.removeItem('solar_session_user'); location.reload(); }
+
+/* ---------- IndexedDB Loader ---------- */
 function openDB() {
   return new Promise((res, rej) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    const req = indexedDB.open('solar_plugins_v1', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('modules');
     req.onsuccess = () => res(req.result);
     req.onerror = () => rej(req.error);
   });
 }
-async function idbSet(key, val) {
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(val, key);
-    tx.oncomplete = () => res(true);
-    tx.onerror = () => rej(tx.error);
-  });
-}
 async function idbGet(key) {
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(STORE, 'readonly');
-    const r = tx.objectStore(STORE).get(key);
-    r.onsuccess = () => res(r.result || null);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function idbDel(key) {
-  const db = await openDB();
-  return new Promise((res, rej) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).delete(key);
-    tx.oncomplete = () => res(true);
-    tx.onerror = () => rej(tx.error);
-  });
+  try {
+    const db = await openDB();
+    return new Promise((res) => {
+      const r = db.transaction('modules', 'readonly').objectStore('modules').get(key);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => res(null);
+    });
+  } catch { return null; }
 }
 
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => el.style.display = 'none', 2800);
-}
-
-function getCustomBodies() {
-  try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); }
-  catch { return []; }
-}
-function saveCustomBodies(list) {
-  localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
-}
-
-let bodies = [];
+/* ---------- Registry Sync ---------- */
 function rebuildBodies() {
-  const base = (window.SOLAR_REGISTRY || []).map(b => ({ ...b, isCustom: false }));
-  const custom = getCustomBodies().map(b => ({ ...b, isCustom: true }));
-  bodies = [...base, ...custom];
-  renderDock();
-}
-
-function renderDock() {
-  const dock = document.getElementById('dock');
-  dock.innerHTML = '';
+  const base = window.SOLAR_REGISTRY || [];
+  const ovr = loadJ(OVR_KEY, {});
+  const custom = loadJ(CUSTOM_KEY, []);
+  bodies = [...base.map(b => ({ ...b, ...(ovr[b.id] || {}), isCustom: false })), ...custom.map(c => ({ ...c, isCustom: true }))];
+  const dock = document.getElementById('dock'); dock.innerHTML = '';
   for (const b of bodies) {
     const btn = document.createElement('button');
     btn.className = b.cls || 'custom';
     btn.textContent = b.shortLabel || (b.sym + ' ' + b.name);
-    btn.onclick = () => launchSystem(b.id);
+    btn.onclick = () => openBody(b.id, !!b.shieldFile && b.shieldFile !== b.file);
     dock.appendChild(btn);
   }
 }
 
-async function refreshMeta() {
-  overridesMeta = {};
-  for (const b of bodies) {
-    try {
-      const rec = await idbGet('html_' + b.id);
-      if (rec && rec.html) overridesMeta[b.id] = { updatedAt: rec.updatedAt, fileName: rec.fileName, sizeKB: (rec.html.length / 1024).toFixed(1) };
-    } catch {}
-  }
-}
-
-async function launchSystem(id) {
-  const b = bodies.find(x => x.id === id);
-  if (!b) return;
-  currentBodyId = id;
-  document.getElementById('modalTitle').textContent = b.name + (overridesMeta[id] ? ' · [نسخة مستبدلة محلياً]' : '');
+async function openBody(id, showShieldFirst) {
+  const b = bodies.find(x => x.id === id); if (!b) return;
+  currentBodyId = id; currentInShield = !!showShieldFirst;
   const frame = document.getElementById('modalFrame');
-  if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+  const swBtn = document.getElementById('modalSwitchBtn');
+  const hasShield = b.shieldFile && b.shieldFile !== b.file;
+  swBtn.style.display = hasShield ? 'inline-flex' : 'none';
+  swBtn.textContent = currentInShield ? '🚀 دخول إلى برنامج ' + b.sym : '🛡️ عرض درع الحماية';
+  document.getElementById('modalTitle').textContent = currentInShield ? `🛡️ درع ${b.name} — ${b.shieldLabel || ''}` : b.name;
 
-  // Priority 1: hot-swapped HTML in IndexedDB
-  try {
-    const rec = await idbGet('html_' + id);
-    if (rec && rec.html) {
-      frame.removeAttribute('src');
-      frame.srcdoc = rec.html;
-      document.getElementById('modal').classList.add('on');
-      return;
-    }
-  } catch {}
+  const dbKey = currentInShield ? 'shield_' + id : 'html_' + id;
+  const rec = await idbGet(dbKey);
+  if (rec && rec.html) { frame.removeAttribute('src'); frame.srcdoc = rec.html; document.getElementById('modal').classList.add('on'); return; }
 
-  // Priority 2: embedded preview defaults (only in preview HTML)
-  if (window.SOLAR_EMBEDDED_DEFAULTS && window.SOLAR_EMBEDDED_DEFAULTS[id]) {
-    frame.removeAttribute('src');
-    frame.srcdoc = window.SOLAR_EMBEDDED_DEFAULTS[id];
-    document.getElementById('modal').classList.add('on');
-    return;
+  const embKey = currentInShield ? id + '_shield' : id;
+  if (window.SOLAR_EMBEDDED_DEFAULTS && window.SOLAR_EMBEDDED_DEFAULTS[embKey]) {
+    frame.removeAttribute('src'); frame.srcdoc = window.SOLAR_EMBEDDED_DEFAULTS[embKey];
+    document.getElementById('modal').classList.add('on'); return;
   }
 
-  // Priority 3: independent standalone file beside index.html
   frame.removeAttribute('srcdoc');
-  frame.src = b.file;
+  frame.src = currentInShield ? b.shieldFile : b.file;
   document.getElementById('modal').classList.add('on');
 }
-
-function openCurrentStandalone() {
-  const b = bodies.find(x => x.id === currentBodyId);
-  if (!b) return;
-  if (b.file && !window.SOLAR_EMBEDDED_DEFAULTS) {
-    window.open(b.file, '_blank', 'noopener');
-  } else {
-    const frame = document.getElementById('modalFrame');
-    if (frame.srcdoc) {
-      const blob = new Blob([frame.srcdoc], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      window.open(url, '_blank', 'noopener');
-    } else if (b.file) {
-      window.open(b.file, '_blank', 'noopener');
-    }
-  }
-}
-
+function switchModalMode() { if (currentBodyId) openBody(currentBodyId, !currentInShield); }
 function closeSystem() {
   document.getElementById('modal').classList.remove('on');
-  const frame = document.getElementById('modalFrame');
-  frame.removeAttribute('srcdoc');
-  frame.src = 'about:blank';
+  const f = document.getElementById('modalFrame'); f.removeAttribute('srcdoc'); f.src = 'about:blank';
 }
 
-/* ---------- Manager UI (Hot-swap / Add / Reset) ---------- */
-async function openManager() {
-  await refreshMeta();
-  renderManager();
-  document.getElementById('mgr').classList.add('on');
-}
-function closeManager() {
-  document.getElementById('mgr').classList.remove('on');
-}
-
-function escapeText(s) { return String(s || ''); }
-
-function renderManager() {
-  const box = document.getElementById('modList');
-  box.innerHTML = '';
-  for (const b of bodies) {
-    const ov = overridesMeta[b.id];
-    const card = document.createElement('div');
-    card.className = 'mod-card';
-
-    const top = document.createElement('div');
-    top.className = 'mod-top';
-
-    const title = document.createElement('div');
-    title.className = 'mod-title';
-    const dot = document.createElement('span');
-    dot.className = 'dot';
-    dot.style.background = b.c2;
-    title.appendChild(dot);
-    title.appendChild(document.createTextNode(escapeText(b.name)));
-
-    const badge = document.createElement('span');
-    badge.className = 'badge' + (ov ? ' swapped' : '');
-    badge.textContent = ov ? `مُحدَّث محلياً (${ov.sizeKB} KB)` : (b.isCustom ? 'كوكب مضاف' : `أصلي v${b.version || '1.0'}`);
-    top.appendChild(title);
-    top.appendChild(badge);
-
-    const meta = document.createElement('div');
-    meta.className = 'mod-meta';
-    meta.textContent = `المعرّف: ${b.id} | الملف: ${b.file || 'مدمج'} | بادئة التخزين: ${b.storagePrefix || (b.id + '_')}` + (ov ? ` | آخر تحديث: ${ov.updatedAt}` : '');
-
-    const actions = document.createElement('div');
-    actions.className = 'mod-actions';
-
-    const btnOpen = document.createElement('button');
-    btnOpen.className = 'btn gold';
-    btnOpen.textContent = 'تشغيل';
-    btnOpen.onclick = () => { closeManager(); launchSystem(b.id); };
-    actions.appendChild(btnOpen);
-
-    const fileIn = document.createElement('input');
-    fileIn.type = 'file'; fileIn.accept = '.html,.htm'; fileIn.style.display = 'none';
-    fileIn.onchange = async () => {
-      const f = fileIn.files[0]; if (!f) return;
-      const html = await f.text();
-      await idbSet('html_' + b.id, { html, fileName: f.name, updatedAt: new Date().toLocaleString('ar-DZ') });
-      await refreshMeta();
-      renderManager();
-      toast(`تم تحديث "${b.name}" وحده بنجاح دون مس باقي الكواكب.`);
-    };
-    card.appendChild(fileIn);
-
-    const btnSwap = document.createElement('button');
-    btnSwap.className = 'btn ok';
-    btnSwap.textContent = 'تحديث ملف .html';
-    btnSwap.onclick = () => fileIn.click();
-    actions.appendChild(btnSwap);
-
-    if (ov && !b.isCustom) {
-      const btnReset = document.createElement('button');
-      btnReset.className = 'btn danger';
-      btnReset.textContent = 'استعادة الأصلي';
-      btnReset.onclick = async () => {
-        await idbDel('html_' + b.id);
-        await refreshMeta();
-        renderManager();
-        toast(`تمت استعادة النسخة الأصلية من "${b.name}".`);
-      };
-      actions.appendChild(btnReset);
-    }
-
-    if (b.isCustom) {
-      const btnDel = document.createElement('button');
-      btnDel.className = 'btn danger';
-      btnDel.textContent = 'حذف الكوكب';
-      btnDel.onclick = async () => {
-        await idbDel('html_' + b.id);
-        saveCustomBodies(getCustomBodies().filter(x => x.id !== b.id));
-        
-window.addEventListener('message', async (e) => {
-  if (e.data && e.data.type === 'SOLAR_PLUGIN_UPDATED') {
-    rebuildBodies();
-    await refreshMeta();
-    toast('تم تثبيت حزمة ZIP وتحديث الكوكب مباشرةً!');
-  }
+window.addEventListener('message', e => {
+  if (!e.data) return;
+  if (e.data.type === 'SOLAR_PLUGIN_UPDATED') { rebuildBodies(); toast('تم تحديث المنظومة والكواكب مباشرةً!'); }
+  if (e.data.type === 'SOLAR_OPEN_APP' && e.data.id) { openBody(e.data.id, false); }
 });
 
-rebuildBodies();
-        await refreshMeta();
-        renderManager();
-        toast(`تم حذف "${b.name}" وحده.`);
-      };
-      actions.appendChild(btnDel);
-    }
-
-    card.appendChild(top);
-    card.appendChild(meta);
-    card.appendChild(actions);
-    box.appendChild(card);
-  }
-}
-
-async function addNewPlanet() {
-  const name = document.getElementById('newName').value.trim();
-  const sym = (document.getElementById('newSym').value.trim() || '★').slice(0, 3);
-  const orbit = Math.max(110, Math.min(420, Number(document.getElementById('newOrbit').value) || 340));
-  const color = document.getElementById('newColor').value || '#a855f7';
-  const f = document.getElementById('newFile').files[0];
-  if (!name || !f) { toast('يرجى إدخال اسم الكوكب واختيار ملف .html مستقل.'); return; }
-  const id = 'p_' + Date.now();
-  const html = await f.text();
-  await idbSet('html_' + id, { html, fileName: f.name, updatedAt: new Date().toLocaleString('ar-DZ') });
-  const list = getCustomBodies();
-  list.push({
-    id, name, shortLabel: `${sym} ${name}`, file: './' + f.name,
-    version: '1.0', storagePrefix: id + '_',
-    r: 17, orbit, speed: 0.0028 + Math.random() * 0.002, ang: Math.random() * 6.28, tilt: (Math.random() - 0.5) * 0.35,
-    c1: '#f5f3ff', c2: color, c3: '#1e1b4b',
-    sym, ring: false, cls: 'custom', orbitColor: 'rgba(196,181,253,0.32)'
-  });
-  saveCustomBodies(list);
-  rebuildBodies();
-  await refreshMeta();
-  renderManager();
-  document.getElementById('newName').value = '';
-  document.getElementById('newFile').value = '';
-  toast(`تم إطلاق "${name}" في المدار مستقلاً عن باقي المنظومة.`);
-}
-
-/* ---------- 3D Canvas Engine ---------- */
+/* ---------- True 3D Solar System Renderer ---------- */
 const cv = document.getElementById('space3d'), ctx = cv.getContext('2d');
-let W = 0, H = 0, DPR = 1, rotX = 0.45, rotY = 0.25, zoom = 1.0;
+let W = 0, H = 0, DPR = 1, rotX = 0.42, rotY = 0.25, zoom = 1.0, tNow = 0;
 let dragging = false, lx = 0, ly = 0, moved = false;
 
-const stars = Array.from({ length: 280 }, () => ({
-  x: (Math.random() - 0.5) * 1800,
-  y: (Math.random() - 0.5) * 1400,
-  z: (Math.random() - 0.5) * 1800,
-  r: 0.7 + Math.random() * 1.5
+const stars = Array.from({ length: 340 }, () => ({
+  x: (Math.random() - 0.5) * 2000, y: (Math.random() - 0.5) * 1500, z: (Math.random() - 0.5) * 2000,
+  r: 0.6 + Math.random() * 1.6, tw: Math.random() * 6.28
+}));
+const asteroids = Array.from({ length: 140 }, () => ({
+  r: 215 + Math.random() * 26, ang: Math.random() * 6.28, sp: 0.0012 + Math.random() * 0.0015, y: (Math.random() - 0.5) * 14, s: 0.8 + Math.random() * 1.5
 }));
 
 function resize() {
@@ -422,71 +285,119 @@ function resize() {
 window.addEventListener('resize', resize); resize();
 
 function proj(x, y, z) {
-  const cy = Math.cos(rotY), sy = Math.sin(rotY);
-  const cx = Math.cos(rotX), sx = Math.sin(rotX);
-  const x1 = x * cy - z * sy;
-  const z1 = x * sy + z * cy;
-  const y2 = y * cx - z1 * sx;
-  const z2 = y * sx + z1 * cx;
-  const fov = 720 * zoom;
-  const scale = fov / (fov + z2 + 420);
+  const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+  const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+  const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+  const fov = 760 * zoom, scale = fov / Math.max(120, fov + z2 + 460);
   return { x: W / 2 + x1 * scale, y: H / 2 + y2 * scale, s: scale, z: z2 };
 }
 
 let lastProjected = [];
 function draw() {
-  ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(248,250,252,0.75)';
+  tNow += 0.016;
+  ctx.fillStyle = '#010309'; ctx.fillRect(0, 0, W, H);
+
+  // Subtle nebula glow
+  const neb = ctx.createRadialGradient(W*0.5, H*0.5, 40, W*0.5, H*0.5, Math.max(W,H)*0.65);
+  neb.addColorStop(0, 'rgba(245,158,11,0.10)'); neb.addColorStop(0.5, 'rgba(56,189,248,0.04)'); neb.addColorStop(1, 'rgba(1,3,9,0)');
+  ctx.fillStyle = neb; ctx.fillRect(0, 0, W, H);
+
+  // 3D Starfield with twinkle
   for (const st of stars) {
     const p = proj(st.x, st.y, st.z);
-    if (p.s > 0.1) { ctx.beginPath(); ctx.arc(p.x, p.y, st.r * p.s, 0, Math.PI * 2); ctx.fill(); }
+    if (p.s > 0.1) {
+      ctx.fillStyle = `rgba(248,250,252,${0.45 + Math.sin(tNow * 2 + st.tw) * 0.3})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, st.r * p.s, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
+  // 3D Orbits
   for (const b of bodies) {
-    if (b.orbit === 0) continue;
+    if (!b.orbit) continue;
     ctx.beginPath();
-    for (let i = 0; i <= 72; i++) {
-      const a = (i / 72) * Math.PI * 2;
-      const p = proj(Math.cos(a) * b.orbit, Math.sin(a) * b.orbit * b.tilt, Math.sin(a) * b.orbit);
+    for (let i = 0; i <= 84; i++) {
+      const a = (i / 84) * Math.PI * 2;
+      const p = proj(Math.cos(a)*b.orbit, Math.sin(a)*b.orbit*(b.tilt||0), Math.sin(a)*b.orbit);
       if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
     }
     ctx.strokeStyle = b.orbitColor || 'rgba(148,163,184,0.28)';
-    ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.lineWidth = 1.25; ctx.stroke();
   }
 
+  // Asteroid Belt
+  ctx.fillStyle = 'rgba(203,213,225,0.45)';
+  for (const ast of asteroids) {
+    ast.ang += ast.sp;
+    const p = proj(Math.cos(ast.ang)*ast.r, ast.y, Math.sin(ast.ang)*ast.r);
+    if (p.s > 0.2) ctx.fillRect(p.x, p.y, ast.s*p.s, ast.s*p.s);
+  }
+
+  // Project & Z-sort celestial bodies (Painter's Algorithm)
   const projected = bodies.map(b => {
     b.ang = (b.ang || 0) + (b.speed || 0);
-    const x = Math.cos(b.ang) * b.orbit;
-    const z = Math.sin(b.ang) * b.orbit;
-    const y = Math.sin(b.ang) * b.orbit * (b.tilt || 0);
-    return { b, p: proj(x, y, z) };
+    const x = Math.cos(b.ang) * (b.orbit || 0);
+    const z = Math.sin(b.ang) * (b.orbit || 0);
+    const y = Math.sin(b.ang) * (b.orbit || 0) * (b.tilt || 0);
+    return { b, wx: x, wy: y, wz: z, p: proj(x, y, z) };
   }).sort((a, b) => b.p.z - a.p.z);
   lastProjected = projected;
 
-  for (const { b, p } of projected) {
-    const rr = Math.max(8, b.r * p.s * 1.4);
-    const glow = ctx.createRadialGradient(p.x, p.y, rr * 0.2, p.x, p.y, rr * 2.5);
-    glow.addColorStop(0, b.id === 'sun' ? 'rgba(251,191,36,0.75)' : b.id === 'gamma' ? 'rgba(56,189,248,0.55)' : b.id === 'shield' ? 'rgba(52,211,153,0.5)' : 'rgba(196,181,253,0.5)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, rr * 2.5, 0, Math.PI * 2); ctx.fill();
-
-    if (b.ring) {
-      ctx.beginPath();
-      ctx.ellipse(p.x, p.y, rr * 1.75, rr * 0.44, -0.32, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(253,230,138,0.75)'; ctx.lineWidth = 2.2; ctx.stroke();
+  for (const { b, wx, wy, wz, p } of projected) {
+    const rr = Math.max(8, (b.r || 18) * p.s * 1.45);
+    if (b.id === 'sun') {
+      // Sun corona pulse
+      const pulse = 1 + Math.sin(tNow * 2.5) * 0.06;
+      const corona = ctx.createRadialGradient(p.x, p.y, rr * 0.5, p.x, p.y, rr * 3.1 * pulse);
+      corona.addColorStop(0, 'rgba(254,240,138,0.85)');
+      corona.addColorStop(0.35, 'rgba(245,158,11,0.35)');
+      corona.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = corona; ctx.beginPath(); ctx.arc(p.x, p.y, rr * 3.1 * pulse, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Atmospheric shield halo
+      const halo = ctx.createRadialGradient(p.x, p.y, rr * 0.85, p.x, p.y, rr * 1.8);
+      halo.addColorStop(0, b.id === 'gamma' ? 'rgba(56,189,248,0.45)' : 'rgba(52,211,153,0.42)');
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, rr * 1.8, 0, Math.PI * 2); ctx.fill();
     }
 
-    const g = ctx.createRadialGradient(p.x - rr * 0.3, p.y - rr * 0.3, 1, p.x, p.y, rr);
-    g.addColorStop(0, b.c1); g.addColorStop(0.55, b.c2); g.addColorStop(1, b.c3);
+    // Back ring half
+    if (b.ring) {
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, rr * 1.75, rr * 0.42, -0.3, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(253,230,138,0.65)'; ctx.lineWidth = 2.4; ctx.stroke();
+    }
+
+    // Directional lit 3D sphere shading from Sun (0,0,0)
+    const len = Math.hypot(wx, wy, wz) || 1;
+    const lxOff = b.id === 'sun' ? -rr * 0.25 : (-wx / len) * rr * 0.45;
+    const lyOff = b.id === 'sun' ? -rr * 0.25 : (-wy / len - 0.15) * rr * 0.45;
+    const g = ctx.createRadialGradient(p.x + lxOff, p.y + lyOff, rr * 0.08, p.x, p.y, rr);
+    g.addColorStop(0, b.c1 || '#fff');
+    g.addColorStop(0.55, b.c2 || '#38bdf8');
+    g.addColorStop(1, b.id === 'sun' ? '#b45309' : '#020617');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2); ctx.fill();
 
+    // Front ring half
+    if (b.ring) {
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, rr * 1.75, rr * 0.42, -0.3, 0, Math.PI);
+      ctx.strokeStyle = 'rgba(253,230,138,0.88)'; ctx.lineWidth = 2.6; ctx.stroke();
+    }
+
+    // Orbiting moon for Gamma
+    if (b.hasMoon) {
+      const ma = tNow * 1.8;
+      const mp = proj(wx + Math.cos(ma) * 44, wy + Math.sin(ma) * 10, wz + Math.sin(ma) * 44);
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(mp.x, mp.y, Math.max(2.5, 4.5 * mp.s), 0, Math.PI * 2); ctx.fill();
+    }
+
     ctx.fillStyle = b.id === 'sun' ? '#451a03' : '#fef3c7';
-    ctx.font = `bold ${Math.round(rr * 0.72)}px Georgia, Tahoma`;
+    ctx.font = `bold ${Math.round(rr * 0.68)}px Georgia, Tahoma`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(b.sym, p.x, p.y + 1);
+    ctx.fillText(b.sym || '●', p.x, p.y + 1);
 
     ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11.5px Tahoma';
-    ctx.fillText(b.name, p.x, p.y - rr - 11);
+    ctx.fillText(b.name, p.x, p.y - rr - 13);
   }
   requestAnimationFrame(draw);
 }
@@ -496,25 +407,24 @@ window.addEventListener('pointermove', e => {
   if (!dragging) return;
   const dx = e.clientX - lx, dy = e.clientY - ly;
   if (Math.hypot(dx, dy) > 4) moved = true;
-  rotY += dx * 0.006; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.006));
+  rotY += dx * 0.006; rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.006));
   lx = e.clientX; ly = e.clientY;
 });
 window.addEventListener('pointerup', e => {
-  if (!dragging) return;
-  dragging = false;
+  if (!dragging) return; dragging = false;
   if (!moved) {
     for (let i = lastProjected.length - 1; i >= 0; i--) {
       const { b, p } = lastProjected[i];
-      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= Math.max(22, b.r * p.s * 1.8)) {
-        launchSystem(b.id); break;
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= Math.max(24, (b.r || 18) * p.s * 1.9)) {
+        openBody(b.id, !!b.shieldFile && b.shieldFile !== b.file); break;
       }
     }
   }
 });
-cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001)); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.55, Math.min(1.9, zoom - e.deltaY * 0.001)); }, { passive: false });
 
+checkAuthInit();
 rebuildBodies();
-refreshMeta();
 requestAnimationFrame(draw);
 </script>
 </body>

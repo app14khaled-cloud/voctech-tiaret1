@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02040a">
+<title>كوكب غاما Γ — درع الغلاف الجوي الحي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#02040a;font-family:Tahoma,Arial,sans-serif}
+#canvas{display:block;width:100vw;height:100vh}
+.hud{position:fixed;inset:0;pointer-events:none;z-index:10;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.title{background:rgba(2,4,10,.82);backdrop-filter:blur(14px);border:1px solid rgba(229,184,105,.45);border-radius:12px;padding:11px 15px;pointer-events:auto}
+.title h1{font-size:14px;color:#e5b869;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:7px}
+.title h1 span{font-size:18px}
+.title .sub{font-size:9px;color:#64748b;letter-spacing:1.2px;font-family:monospace;margin-top:2px}
+.title .status{font-size:10.5px;color:#34d399;font-family:monospace;margin-top:6px;display:flex;align-items:center;gap:5px}
+.title .status::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.stats{background:rgba(2,4,10,.82);backdrop-filter:blur(14px);border:1px solid rgba(46,68,94,.75);border-radius:10px;padding:10px 14px;font-family:monospace;font-size:10.5px;color:#94a3b8;line-height:1.95;text-align:left;direction:ltr;pointer-events:auto;min-width:146px}
+.stats b{color:#e5b869;font-weight:700;display:inline-block;min-width:34px;text-align:right}
+.stats .row{display:flex;justify-content:space-between;gap:10px}
+.stats .row.danger b{color:#fb7185}
+.stats .row.ok b{color:#34d399}
+.bottom{display:flex;flex-direction:column;align-items:center;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+.btn{border:none;border-radius:11px;padding:10px 18px;font:800 12.5px Tahoma;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.16s}
+.btn.gold{background:linear-gradient(135deg,#fde68a,#e5b869);color:#0b0803;box-shadow:0 0 22px rgba(229,184,105,.38)}
+.btn.gold:hover{transform:translateY(-1px)}
+.btn.alt{background:rgba(2,4,10,.82);color:#e2e8f0;border:1px solid rgba(56,189,248,.45)}
+.caption{background:rgba(2,4,10,.78);backdrop-filter:blur(14px);border:1px solid rgba(229,184,105,.32);border-radius:10px;padding:8px 14px;font-size:11px;color:#94a3b8;text-align:center;max-width:460px;line-height:1.65;pointer-events:auto}
+.caption b{color:#e5b869}
+@media(max-width:520px){
+.title h1{font-size:12px}
+.stats{padding:8px 11px;font-size:9.5px;min-width:125px}
+.caption{font-size:10px;padding:7px 10px}
+}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="hud">
+  <div class="top">
+    <div class="title">
+      <h1><span>🌍</span> درع غاما Γ — الغلاف الجوي الحي</h1>
+      <div class="sub">GAMMA PLANET · 3-LAYER ATMOSPHERIC SHIELD</div>
+      <div class="status">الحماية البصرية نشطة · طبقات العزل تعمل</div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="row"><span>METEORS</span><b id="s-meteors">0</b></div>
+      <div class="row ok"><span>DEFLECTED</span><b id="s-deflected">0</b></div>
+      <div class="row danger"><span>SOLAR WIND</span><b id="s-wind">0</b></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="actions">
+      <button class="btn gold" onclick="enterGammaApp()">🚀 دخول إلى برنامج غاما Γ (V3.0)</button>
+      <a class="btn alt" href="./index.html" target="_top">🌌 المدار ثلاثي الأبعاد</a>
+    </div>
+    <div class="caption">
+      <b>3 طبقات حماية</b> · الغلاف الجوي الداخلي · الطبقة الوسطى · الدرع الذهبي الخارجي
+      <br>النيازك والرياح الشمسية تنحرف تلقائياً · اضغط الزر الذهبي للدخول إلى محرك غاما
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+function enterGammaApp() {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'SOLAR_OPEN_APP', id: 'gamma' }, '*');
+  } else {
+    location.href = './planet_gamma.html';
+  }
+}
+
+const cvs = document.getElementById('canvas');
+const ctx = cvs.getContext('2d');
+let W = 0, H = 0, DPR = 1, time = 0, rotationAngle = 0, moonAngle = 0, deflectedCount = 0;
+
+const sunDir = [0.85, 0.35, 0.4];
+(function normSun(){ const l = Math.hypot(...sunDir); sunDir[0]/=l; sunDir[1]/=l; sunDir[2]/=l; })();
+
+function hash(x, y) {
+  x = Math.floor(x); y = Math.floor(y);
+  let h = x * 374761393 + y * 668265263;
+  h = (h ^ (h >> 13)) * 1274126177;
+  return ((h ^ (h >> 16)) & 0x7fffffff) / 0x7fffffff;
+}
+function noise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+  return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
+}
+
+const TEX_W = 400, TEX_H = 200;
+const texData = new Uint8ClampedArray(TEX_W * TEX_H * 4);
+function generateEarthTexture() {
+  for (let v = 0; v < TEX_H; v++) {
+    for (let u = 0; u < TEX_W; u++) {
+      const i = (v * TEX_W + u) * 4;
+      const nu = (u / TEX_W) * 14, nv = (v / TEX_H) * 7;
+      const n = (noise(nu, nv) + noise(nu * 2.1, nv * 2.1) * 0.5 + noise(nu * 4.3, nv * 4.3) * 0.25) / 1.75;
+      const cloud = (noise(nu * 1.5 + 100, nv * 1.5 + 100) + noise(nu * 3.1 + 100, nv * 3.1 + 100) * 0.5) / 1.5;
+      let r, g, b;
+      if (n > 0.56) {
+        const alt = (n - 0.56) / 0.44;
+        r = 85 + alt * 95; g = 115 + alt * 75; b = 55 + alt * 40;
+        const desert = noise(nu * 3.5 + 200, nv * 3.5 + 200);
+        if (desert > 0.62) { const da = (desert - 0.62) / 0.38; r = r*(1-da)+195*da; g = g*(1-da)+165*da; b = b*(1-da)+105*da; }
+      } else {
+        const depth = (0.56 - n) / 0.56;
+        r = 12 + (1 - depth) * 28; g = 48 + (1 - depth) * 85; b = 115 + (1 - depth) * 105;
+      }
+      const lat = (v / TEX_H - 0.5) * 2;
+      if (Math.abs(lat) > 0.82) { const ice = (Math.abs(lat) - 0.82) / 0.18; r = r*(1-ice)+245*ice; g = g*(1-ice)+250*ice; b = b*(1-ice)+255*ice; }
+      if (cloud > 0.68) { const ca = Math.min(1, (cloud - 0.68) / 0.32) * 0.85; r = r*(1-ca)+255*ca; g = g*(1-ca)+255*ca; b = b*(1-ca)+255*ca; }
+      texData[i] = r; texData[i+1] = g; texData[i+2] = b; texData[i+3] = 255;
+    }
+  }
+}
+
+const EARTH_SIZE = 150;
+const earthCanvas = document.createElement('canvas');
+earthCanvas.width = EARTH_SIZE; earthCanvas.height = EARTH_SIZE;
+const earthCtx = earthCanvas.getContext('2d');
+const earthImg = earthCtx.createImageData(EARTH_SIZE, EARTH_SIZE);
+function renderEarth() {
+  const R = EARTH_SIZE / 2, data = earthImg.data, sn = sunDir;
+  let idx = 0;
+  for (let y = 0; y < EARTH_SIZE; y++) {
+    for (let x = 0; x < EARTH_SIZE; x++) {
+      const dx = (x - R) / R, dy = (y - R) / R, d2 = dx * dx + dy * dy;
+      if (d2 > 1) { data[idx + 3] = 0; idx += 4; continue; }
+      const dz = Math.sqrt(1 - d2), nx = dx, ny = -dy, nz = dz;
+      const light = Math.max(0, nx * sn[0] + ny * sn[1] + nz * sn[2]);
+      const theta = Math.atan2(nx, nz) + rotationAngle, phi = Math.asin(ny);
+      let tx = Math.floor(((theta + Math.PI) / (2 * Math.PI)) * TEX_W);
+      tx = ((tx % TEX_W) + TEX_W) % TEX_W;
+      let ty = Math.max(0, Math.min(TEX_H - 1, Math.floor(((phi + Math.PI / 2) / Math.PI) * TEX_H)));
+      const ti = (ty * TEX_W + tx) * 4;
+      const rim = Math.pow(1 - nz, 3) * 0.55;
+      const factor = 0.10 + light * 1.2;
+      data[idx] = Math.min(255, texData[ti] * factor + rim * 90);
+      data[idx+1] = Math.min(255, texData[ti+1] * factor + rim * 140);
+      data[idx+2] = Math.min(255, texData[ti+2] * factor + rim * 200);
+      data[idx+3] = 255; idx += 4;
+    }
+  }
+  earthCtx.putImageData(earthImg, 0, 0);
+}
+
+const stars = [];
+function initStars() {
+  stars.length = 0;
+  const n = Math.floor((W * H) / 3500);
+  for (let i = 0; i < n; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, size: Math.random()*1.4+0.3, brightness: Math.random()*0.7+0.3, twinkle: Math.random()*Math.PI*2, speed: Math.random()*0.04+0.02 });
+}
+function drawStars() {
+  for (const s of stars) {
+    const b = s.brightness * (Math.sin(time * s.speed * 60 + s.twinkle) * 0.35 + 0.65);
+    ctx.fillStyle = `rgba(255,255,255,${b})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+const meteors = []; let meteorSpawnTimer = 0;
+function spawnMeteor() {
+  const cx = W/2, cy = H/2, angle = Math.random()*Math.PI*2, dist = Math.max(W,H)*0.8, speed = 2.5+Math.random()*2.5;
+  meteors.push({ x: cx+Math.cos(angle)*dist, y: cy+Math.sin(angle)*dist, vx: -Math.cos(angle)*speed, vy: -Math.sin(angle)*speed, size: 2.5+Math.random()*2, hue: 25+Math.random()*35, trail: [], state: 'incoming', flash: null });
+}
+function updateMeteors() {
+  const cx = W/2, cy = H/2, shieldR = Math.min(W,H)*0.20*1.55;
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    if (m.state === 'incoming') {
+      m.x += m.vx; m.y += m.vy;
+      if (Math.hypot(m.x - cx, m.y - cy) < shieldR) {
+        m.state = 'deflected'; deflectedCount++;
+        const ang = Math.atan2(m.y - cy, m.x - cx);
+        const da = ang + (Math.random()-0.5)*2 + Math.PI*0.6;
+        const spd = Math.hypot(m.vx, m.vy)*0.9;
+        m.vx = Math.cos(da)*spd; m.vy = Math.sin(da)*spd;
+        m.flash = { x: m.x, y: m.y, age: 0 }; m.hue = 55;
+      }
+    } else {
+      m.x += m.vx; m.y += m.vy; m.vx *= 0.985; m.vy *= 0.985;
+      if (m.flash) m.flash.age += 0.04;
+      if (Math.hypot(m.x - cx, m.y - cy) > Math.max(W,H)*1.2 || (m.flash && m.flash.age > 1.5)) meteors.splice(i, 1);
+    }
+  }
+}
+function drawMeteors() {
+  for (const m of meteors) {
+    m.trail.push([m.x, m.y]); if (m.trail.length > 22) m.trail.shift();
+    for (let i = 0; i < m.trail.length; i++) {
+      ctx.fillStyle = `hsla(${m.hue},95%,60%,${(i/m.trail.length)*0.75})`;
+      ctx.beginPath(); ctx.arc(m.trail[i][0], m.trail[i][1], m.size*(i/m.trail.length)*0.8, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = `hsl(${m.hue},100%,78%)`; ctx.shadowBlur = 18; ctx.shadowColor = `hsl(${m.hue},100%,60%)`;
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.size, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+    if (m.flash && m.flash.age < 1) {
+      const fa = 1 - m.flash.age, fr = m.flash.age * 80;
+      ctx.strokeStyle = `rgba(229,184,105,${fa})`; ctx.lineWidth = 3*fa; ctx.shadowBlur = 20; ctx.shadowColor = '#e5b869';
+      ctx.beginPath(); ctx.arc(m.flash.x, m.flash.y, fr, 0, Math.PI*2); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,255,${fa*0.5})`; ctx.lineWidth = 1.5*fa;
+      ctx.beginPath(); ctx.arc(m.flash.x, m.flash.y, fr*0.7, 0, Math.PI*2); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+  }
+}
+
+const solarWind = [];
+function spawnSolarWind() {
+  const cx = W/2, cy = H/2, dist = Math.max(W,H)*0.85, angle = (Math.random()-0.5)*0.7;
+  solarWind.push({ x: cx+dist*Math.cos(angle), y: cy+dist*Math.sin(angle), vx: -3-Math.random()*1.5, vy: (Math.random()-0.5)*0.2, size: 1+Math.random()*0.8, hue: 35+Math.random()*30 });
+}
+function updateSolarWind() {
+  const cx = W/2, cy = H/2, shieldR = Math.min(W,H)*0.20*1.55;
+  for (let i = solarWind.length - 1; i >= 0; i--) {
+    const p = solarWind[i], dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) || 1;
+    if (dist < shieldR * 1.3) {
+      const dirX = dx/dist, dirY = dy/dist, tanX = -dirY, tanY = dirX;
+      p.vx += tanX*0.6 + dirX*0.25; p.vy += tanY*0.6 + dirY*0.25;
+    }
+    p.x += p.vx; p.y += p.vy;
+    if (dist > Math.max(W,H)*1.3 || p.x < -100 || p.y < -100 || p.y > H+100) solarWind.splice(i, 1);
+  }
+}
+function drawSolarWind() {
+  for (const p of solarWind) {
+    ctx.fillStyle = `hsla(${p.hue},95%,70%,0.75)`; ctx.shadowBlur = 5; ctx.shadowColor = `hsl(${p.hue},95%,60%)`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+
+const shieldParticles = [];
+function initShieldParticles() {
+  shieldParticles.length = 0;
+  for (let i = 0; i < 24; i++) shieldParticles.push({ angle: (i/24)*Math.PI*2, speed: 0.008+Math.random()*0.005, size: 1.2+Math.random()*1.5, hue: 40+Math.random()*30 });
+}
+function drawAtmosphere() {
+  const cx = W/2, cy = H/2, earthR = Math.min(W,H)*0.20, shieldR = earthR*1.55;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g1 = ctx.createRadialGradient(cx, cy, earthR*0.98, cx, cy, earthR*1.18);
+  g1.addColorStop(0, 'rgba(56,189,248,0.55)'); g1.addColorStop(0.5, 'rgba(56,189,248,0.18)'); g1.addColorStop(1, 'rgba(56,189,248,0)');
+  ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(cx, cy, earthR*1.18, 0, Math.PI*2); ctx.fill();
+  const pulse = Math.sin(time*2)*0.15 + 0.85;
+  const g2 = ctx.createRadialGradient(cx, cy, earthR*1.15, cx, cy, shieldR);
+  g2.addColorStop(0, 'rgba(52,211,153,0)'); g2.addColorStop(0.6, `rgba(52,211,153,${0.18*pulse})`); g2.addColorStop(0.9, `rgba(52,211,153,${0.08*pulse})`); g2.addColorStop(1, 'rgba(52,211,153,0)');
+  ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(cx, cy, shieldR, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = `rgba(229,184,105,${0.45*(Math.sin(time*3)*0.2+0.8)})`; ctx.lineWidth = 2; ctx.shadowBlur = 30; ctx.shadowColor = '#e5b869';
+  ctx.beginPath(); ctx.arc(cx, cy, shieldR, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+  for (const sp of shieldParticles) {
+    sp.angle += sp.speed;
+    ctx.fillStyle = `hsla(${sp.hue},95%,65%,0.9)`; ctx.shadowBlur = 12; ctx.shadowColor = `hsl(${sp.hue},95%,55%)`;
+    ctx.beginPath(); ctx.arc(cx+Math.cos(sp.angle)*shieldR, cy+Math.sin(sp.angle)*shieldR, sp.size, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+function drawMoon() {
+  const cx = W/2, cy = H/2, orbitR = Math.min(W,H)*0.44, mx = cx+Math.cos(moonAngle)*orbitR, my = cy+Math.sin(moonAngle)*orbitR, mr = Math.min(W,H)*0.022;
+  ctx.strokeStyle = 'rgba(148,163,184,0.06)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, orbitR, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.shadowBlur = 18; ctx.shadowColor = '#94a3b8'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(mx-mr*0.3, my-mr*0.15, mr*0.22, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(mx+mr*0.25, my+mr*0.3, mr*0.16, 0, Math.PI*2); ctx.fill();
+}
+function drawSunGlow() {
+  const g = ctx.createRadialGradient(W+Math.min(W,H)*0.25, H*0.25, 0, W+Math.min(W,H)*0.25, H*0.25, Math.max(W,H)*0.9);
+  g.addColorStop(0, 'rgba(255,225,145,0.22)'); g.addColorStop(0.25, 'rgba(255,200,100,0.10)'); g.addColorStop(0.6, 'rgba(255,180,60,0.03)'); g.addColorStop(1, 'rgba(255,180,60,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cvs.width = W*DPR; cvs.height = H*DPR; cvs.style.width = W+'px'; cvs.style.height = H+'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); initStars();
+}
+window.addEventListener('resize', resize);
+function loop() {
+  time += 0.016; rotationAngle += 0.0025; moonAngle += 0.0012;
+  if (++meteorSpawnTimer > 60 + Math.random()*60) { spawnMeteor(); meteorSpawnTimer = 0; }
+  if (Math.random() < 0.45) spawnSolarWind();
+  renderEarth(); updateMeteors(); updateSolarWind();
+  ctx.fillStyle = '#02040a'; ctx.fillRect(0, 0, W, H);
+  drawSunGlow(); drawStars(); drawSolarWind();
+  const earthR = Math.min(W, H) * 0.20;
+  ctx.drawImage(earthCanvas, W/2 - earthR, H/2 - earthR, earthR*2, earthR*2);
+  drawAtmosphere(); drawMeteors(); drawMoon();
+  document.getElementById('s-meteors').textContent = meteors.length;
+  document.getElementById('s-deflected').textContent = deflectedCount;
+  document.getElementById('s-wind').textContent = solarWind.length;
+  requestAnimationFrame(loop);
+}
+resize(); generateEarthTexture(); initShieldParticles(); loop();
+</script>
+</body>
+</html>
