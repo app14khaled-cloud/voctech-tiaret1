@@ -2,417 +2,1059 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>🪐 كوكب غاما Γ — النسخة المستخلصة الموحّدة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<title>كوكب غاما Γ — المحرك الكوني للتكوين والهندسة V3.0</title>
 <style>
 :root{
-  --bg:#040914;--card:rgba(8,20,38,.90);--card2:rgba(12,28,52,.92);
-  --line:rgba(56,189,248,.28);--ldim:rgba(148,163,184,.16);
-  --cyan:#38bdf8;--gold:#fde68a;--gold2:#e5b869;--ok:#34d399;--warn:#fbbf24;--err:#fb7185;
-  --txt:#f0f9ff;--dim:#bae6fd;--muted:#94a3b8;
+  --bg:#030712;--panel:rgba(9,16,32,.84);--panel-solid:#091020;--line:rgba(56,189,248,.18);
+  --line-gold:rgba(229,184,105,.38);--gold:#e5b869;--gold2:#fde68a;--cyan:#38bdf8;
+  --emerald:#34d399;--rose:#fb7185;--amber:#fbbf24;--violet:#a78bfa;--txt:#f1f5f9;--muted:#94a3b8;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 12% 8%,rgba(56,189,248,.16),transparent 46%),radial-gradient(circle at 90% 90%,rgba(229,184,105,.10),transparent 46%),var(--bg);color:var(--txt);font:12.8px/1.55 Tahoma,"Segoe UI",Arial,sans-serif;padding:12px 12px 26px;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px}
-.brand img{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover;box-shadow:0 0 18px rgba(229,184,105,.25)}
-h1{font-size:15.5px;color:var(--gold);font-weight:900}
-.sub{font:700 9.5px monospace;color:var(--cyan);letter-spacing:.9px}
-.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
-.btn,a.btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#0a182d;color:var(--txt);font:700 11.5px Tahoma;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.13s}
-.btn:hover{border-color:var(--gold);color:var(--gold)}
-.btn.on,.btn.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#06101d;border:none;font-weight:900}
-.btn.danger{color:var(--err);border-color:rgba(251,113,133,.38)}
-.btn.sm{padding:4px 8px;font-size:10.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px;backdrop-filter:blur(10px)}
-.card h3{font-size:13px;color:var(--gold);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-@media(max-width:760px){.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
-.kpi{background:rgba(2,8,18,.82);border:1px solid var(--ldim);border-radius:10px;padding:9px;text-align:center}
-.kpi b{display:block;font:900 19px monospace;color:var(--gold)}
-.kpi span{font-size:10px;color:var(--muted)}
-.icard{background:rgba(2,8,18,.82);border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:3px}
-.icard h4{color:var(--gold);font-size:12px}
-.icard p{color:var(--dim);font-size:11px;line-height:1.5}
-.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-input,select,textarea{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#030a16;color:var(--txt);font:12px Tahoma;outline:none;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
-table{width:100%;border-collapse:collapse;min-width:560px;font-size:11.3px}
-th,td{padding:7px;border-bottom:1px solid rgba(56,189,248,.16);text-align:right;vertical-align:top}
-th{background:rgba(56,189,248,.12);color:var(--gold);font-weight:800}
-.tag{font:700 10px monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ok)}
-.mono{font-family:monospace;direction:ltr;unicode-bidi:embed}
-.out{margin-top:8px;padding:8px 10px;border-radius:9px;background:#020711;border:1px solid var(--ldim);font-size:11.2px;color:var(--dim);line-height:1.6;word-break:break-word}
-canvas.ch{width:100%;height:175px;display:block;border-radius:9px;background:#020711;border:1px solid var(--ldim)}
-.preview-doc{background:#fff;color:#111;padding:16px;border-radius:10px;font:13px/1.8 Tahoma,Arial,sans-serif;border:2px solid var(--gold2);margin-top:8px}
-.view{display:none}.view.on{display:block}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:13.5px/1.6 Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+#cosmosBg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.62}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:12px 12px 54px}
+
+/* Header */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(12,22,42,.92),rgba(4,9,20,.9));
+  border:1px solid var(--line-gold);border-radius:18px;padding:14px 16px;margin-bottom:12px;
+  backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 18px rgba(229,184,105,.38)}
+.logo-fallback{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:900 28px Georgia;color:var(--gold2);border:2px solid var(--gold);background:#0a1224}
+.brand h1{font-size:18px;color:var(--gold2);font-weight:900;letter-spacing:.3px}
+.brand .sub{font:700 10.5px monospace;color:var(--cyan);letter-spacing:.8px;margin-top:2px}
+.hero-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ver-pill{font:800 10.5px monospace;padding:4px 10px;border-radius:99px;
+  background:rgba(229,184,105,.14);color:var(--gold2);border:1px solid var(--line-gold)}
+.status-dot{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--emerald);
+  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);padding:4px 9px;border-radius:99px}
+.status-dot i{width:7px;height:7px;border-radius:50%;background:var(--emerald);display:inline-block;box-shadow:0 0 8px var(--emerald)}
+
+/* Nav Tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin-bottom:12px;
+  background:rgba(6,12,24,.88);border:1px solid var(--line);border-radius:14px;
+  backdrop-filter:blur(12px);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:8px 13px;border-radius:10px;font:800 12px Tahoma;cursor:pointer;transition:.16s;white-space:nowrap}
+.tab:hover{color:var(--txt);background:rgba(56,189,248,.08)}
+.tab.on{background:linear-gradient(135deg,rgba(229,184,105,.22),rgba(56,189,248,.16));
+  color:var(--gold2);border-color:var(--line-gold);box-shadow:0 0 14px rgba(229,184,105,.18)}
+
+/* Panels & Cards */
+.sec{display:none}
+.sec.on{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px;
+  backdrop-filter:blur(12px);position:relative}
+.card::before{content:'';position:absolute;top:0;left:18px;right:18px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.45}
+.card h2{font-size:14.5px;color:var(--gold2);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:700 10px monospace;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+.tag.gold{background:rgba(229,184,105,.14);color:var(--gold2);border-color:var(--line-gold)}
+.tag.ok{background:rgba(52,211,153,.13);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
+.tag.bad{background:rgba(251,113,133,.13);color:#fda4af;border-color:rgba(251,113,133,.35)}
+
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-bottom:12px}
+.kpi{background:rgba(5,10,22,.82);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kpi b{display:block;font-size:21px;color:var(--cyan);font-family:monospace;line-height:1.2}
+.kpi.gold b{color:var(--gold2)}
+.kpi.ok b{color:var(--emerald)}
+.kpi.vio b{color:var(--violet)}
+.kpi small{color:var(--muted);font-size:11px}
+
+/* Forms & Buttons */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{width:100%;background:#020617;color:var(--txt);border:1px solid rgba(71,85,105,.65);
+  border-radius:9px;padding:8.5px 11px;font:12.5px Tahoma;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,184,105,.15)}
+textarea{min-height:105px;resize:vertical;line-height:1.65}
+label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:6px 0 4px}
+.btn{border:1px solid rgba(148,163,184,.3);background:#0f172a;color:var(--txt);padding:8px 13px;
+  border-radius:9px;font:800 11.5px Tahoma;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.gold{background:linear-gradient(135deg,#fde68a,#d9a441);color:#090805;border:none}
+.btn.cyan{background:rgba(56,189,248,.16);color:#7dd3fc;border-color:rgba(56,189,248,.4)}
+.btn.ok{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.4)}
+.btn.bad{background:rgba(251,113,133,.13);color:#fda4af;border-color:rgba(251,113,133,.4)}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border:1px solid rgba(51,65,85,.6);border-radius:10px;margin-top:10px;max-height:460px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{position:sticky;top:0;background:#0a1628;color:var(--gold2);padding:9px 8px;text-align:right;border-bottom:1px solid var(--line-gold);white-space:nowrap;z-index:2}
+td{padding:8px;border-bottom:1px solid rgba(30,41,59,.75);vertical-align:top}
+tr:hover td{background:rgba(56,189,248,.05)}
+
+/* Offer Cards */
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px;margin-top:10px;max-height:480px;overflow-y:auto}
+.o-card{background:#050c1a;border:1px solid rgba(51,65,85,.7);border-radius:12px;padding:11px;cursor:pointer;transition:.15s}
+.o-card:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.o-card h4{font-size:12.5px;color:var(--txt);margin-bottom:4px}
+.o-card .meta{font-size:11px;color:var(--muted);line-height:1.55}
+.o-card .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+
+/* RAG Result Card */
+.rag-item{background:#050c1a;border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:11px;margin-top:8px}
+.rag-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.score-bar{height:5px;border-radius:99px;background:#1e293b;overflow:hidden;margin-top:6px}
+.score-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+
+/* Canvas Boxes */
+canvas.viz{width:100%;display:block;background:#020617;border:1px solid rgba(56,189,248,.25);border-radius:12px;margin-top:10px}
+.mono-box{background:#020617;border:1px solid rgba(51,65,85,.8);border-radius:9px;padding:9px 11px;
+  font:11.5px/1.6 Consolas,monospace;color:#93c5fd;word-break:break-all;white-space:pre-wrap;margin-top:8px}
+
+/* Preview Box */
+.doc-preview{background:#fff;color:#0f172a;border-radius:10px;padding:22px;font-family:'Times New Roman',Tahoma,serif;
+  line-height:1.85;border:1px solid #cbd5e1;min-height:260px}
+.doc-preview h3{text-align:center;color:#0f172a;margin-bottom:10px}
+
+/* Modal */
+#detailModal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:rgba(2,4,10,.78);backdrop-filter:blur(8px);padding:12px}
+#detailModal.on{display:flex}
+.modal-box{width:100%;max-width:560px;background:#070f20;border:1px solid var(--line-gold);border-radius:16px;padding:16px;max-height:88vh;overflow:auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;background:#0b1730;
+  border:1px solid var(--emerald);color:#a7f3d0;padding:9px 16px;border-radius:11px;font-size:12px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:7px}
+a.link{color:var(--cyan);text-decoration:none}
+a.link:hover{text-decoration:underline}
+
 @media print{
-  body{background:#fff!important;color:#000!important;padding:0!important}
-  header,.nav,.no-print{display:none!important}
-  .card{background:#fff!important;border:1px solid #333!important;color:#000!important}
-  th,td{border:1px solid #444!important;color:#000!important}
+  #cosmosBg,.tabs,.hero-right,.no-print,#toast,#detailModal{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .card{background:#fff!important;border:1px solid #94a3b8!important;color:#000!important}
+  .card::before{display:none}
+  th{background:#e2e8f0!important;color:#000!important}
+  td{color:#000!important;border-color:#cbd5e1!important}
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <img src="data:image/jpeg;base64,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" alt="Γ">
-    <div>
-      <h1>🪐 كوكب غاما Γ — النسخة المستخلصة الموحّدة</h1>
-      <div class="sub">DISTILLED FROM V173 + PROGRES + CORRESPONDENCE + FINANCE + OR-TOOLS + GLOBAL BENCHMARKS</div>
-    </div>
-  </div>
-  <div class="row">
-    <span class="tag" id="topSeal">SHA-256 READY</span>
-    <a class="btn no-print" href="./index.html">🌌 المدار 3D</a>
-  </div>
-</header>
+<canvas id="cosmosBg"></canvas>
 
-<div class="nav no-print">
-  <button class="btn on" data-t="off" onclick="sw('off')">🧭 عروض تيارت (183)</button>
-  <button class="btn" data-t="rnfc" onclick="sw('rnfc')">📚 RNFC والقوانين</button>
-  <button class="btn" data-t="tt" onclick="sw('tt')">📅 الجدولة والعدالة</button>
-  <button class="btn" data-t="corr" onclick="sw('corr')">📝 المراسلات (.doc)</button>
-  <button class="btn" data-t="erp" onclick="sw('erp')">🏛 المالية والعتاد</button>
-  <button class="btn" data-t="bench" onclick="sw('bench')">🌍 المقارنة والتشخيص</button>
+<div class="wrap">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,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" alt="Γ" class="logo-img">
+      <div>
+        <h1>كوكب غاما Γ — المحرك الكوني للتكوين والهندسة</h1>
+        <div class="sub">COSMIC INDEPENDENT MICRO-SYSTEM · OFFLINE VECTOR RAG · FAIRNESS &amp; SHA-256 AUDIT</div>
+      </div>
+    </div>
+    <div class="hero-right no-print">
+      <span class="ver-pill">Γ-COSMOS V3.0</span>
+      <span class="status-dot"><i></i> يعمل دون إنترنت</span>
+      <button class="btn" id="bgToggle" onclick="toggleBg()">إيقاف الخلفية</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="tabs no-print" id="navTabs">
+    <button class="tab on" data-tab="offers">🧭 العروض الفعلية (183)</button>
+    <button class="tab" data-tab="rag">🔍 البحث الدلالي RAG</button>
+    <button class="tab" data-tab="rnfc">📚 RNFC والقوانين</button>
+    <button class="tab" data-tab="sched">📅 الجدولة والعدالة</button>
+    <button class="tab" data-tab="corr">📝 المراسلات (.doc)</button>
+    <button class="tab" data-tab="erp">🏛 المالية والعتاد</button>
+    <button class="tab" data-tab="lab">🌌 المختبر الكوني</button>
+    <button class="tab" data-tab="bench">🌍 المقارنة والتشخيص</button>
+  </nav>
+
+  <!-- 1. OFFERS -->
+  <section class="sec on" id="tab-offers">
+    <div class="kpis" id="mainKpis"></div>
+    <div class="card">
+      <h2>
+        <span>🧭 عروض التكوين الفعلية — ولاية تيارت (دورة فيفري 2027)</span>
+        <span class="tag gold" id="offersCountTag">0 عرض</span>
+      </h2>
+      <div class="grid3">
+        <input id="qOffer" placeholder="ابحث بالتخصص أو المؤسسة أو الرمز (عربي/فرنسي)...">
+        <select id="fBranch"><option value="">كل الشعب (24)</option></select>
+        <select id="fCert"><option value="">كل الشهادات</option></select>
+      </div>
+      <div class="row" style="margin-top:9px">
+        <button class="btn cyan" onclick="setOfferView('cards')">عرض بطاقات</button>
+        <button class="btn" onclick="setOfferView('table')">عرض جدول</button>
+        <button class="btn ok" onclick="exportOffersCSV()">⬇ تصدير CSV (Excel)</button>
+        <button class="btn" onclick="resetOfferFilters()">إعادة الضبط</button>
+      </div>
+      <div id="offersWrap"></div>
+    </div>
+  </section>
+
+  <!-- 2. OFFLINE VECTOR RAG -->
+  <section class="sec" id="tab-rag">
+    <div class="card">
+      <h2>
+        <span>🔍 محرك البحث الدلالي المحلي (Offline TF-IDF / Cosine Similarity)</span>
+        <span class="tag ok">يعمل 100% دون API</span>
+      </h2>
+      <p class="note" style="margin-top:0;margin-bottom:10px">
+        يبحث رياضياً في جميع <b>عروض تيارت (183)</b> و<b>الشعب (24)</b> و<b>النصوص القانونية (11)</b> و<b>مراسلاتك المحفوظة</b> باستخدام أوزان TF-IDF وجيب تمام الزاوية (Cosine Similarity).
+      </p>
+      <div class="row">
+        <input id="ragQuery" style="flex:1;min-width:220px" placeholder="اكتب سؤالاً أو مصطلحاً: مثل (تقني سامي إعلام آلي) أو (القانون الأساسي 09-93) أو (فرندة ترميم)...">
+        <button class="btn gold" onclick="runRagSearch()">بحث دلالي</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" onclick="quickRag('تقني سامي إعلام آلي')">تقني سامي إعلام آلي</button>
+        <button class="btn" onclick="quickRag('القانون الأساسي مرسوم')">القانون الأساسي</button>
+        <button class="btn" onclick="quickRag('محاسبة تسيير')">محاسبة وتسيير</button>
+        <button class="btn" onclick="quickRag('تمهين كهرباء')">تمهين كهرباء</button>
+      </div>
+      <div id="ragStats" class="note"></div>
+      <div id="ragResults"></div>
+    </div>
+  </section>
+
+  <!-- 3. RNFC & LAWS -->
+  <section class="sec" id="tab-rnfc">
+    <div class="card">
+      <h2><span>📚 شعب المرجع الوطني للتكوينات والكفاءات (RNFC)</span><span class="tag">24 شعبة · 16 قطاعاً</span></h2>
+      <input id="qBranch" placeholder="ابحث في الشعب بالرمز أو الاسم العربي أو الفرنسي...">
+      <div class="tbl-wrap"><table id="tblBranches"><thead><tr><th>الرمز</th><th>الشعبة (عربي)</th><th>Branche (FR)</th><th>التخصصات</th><th>مؤشر T</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2><span>⚖ النصوص القانونية الرسمية (JORADP)</span><span class="tag gold">11 نصاً موثّقاً</span></h2>
+      <input id="qLaw" placeholder="ابحث برقم المرسوم أو السنة أو الكلمة المفتاحية...">
+      <div class="tbl-wrap"><table id="tblLaws"><thead><tr><th>المرجع</th><th>النوع</th><th>السنة</th><th>العنوان</th><th>الرابط الرسمي</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 4. FAIR SCHEDULER -->
+  <section class="sec" id="tab-sched">
+    <div class="card">
+      <h2>
+        <span>📅 محرك الجدولة الأسبوعية العادلة ($L_i = \sum h_{ij}w_j + A_i$ · $R_i = L_i/T_i$)</span>
+        <span class="tag gold" id="fairBadge">جاهز</span>
+      </h2>
+      <div class="grid3">
+        <div><label>وزن النظري (w_th)</label><input id="wTh" type="number" step="0.1" value="1.0"></div>
+        <div><label>وزن التطبيقي (w_pr)</label><input id="wPr" type="number" step="0.1" value="1.2"></div>
+        <div><label>وزن الورشة/المخبر (w_lab)</label><input id="wLab" type="number" step="0.1" value="1.3"></div>
+      </div>
+      <div class="row no-print" style="margin-top:10px">
+        <button class="btn gold" onclick="runScheduler()">⚡ توليد جدول متوازن</button>
+        <button class="btn cyan" onclick="addTeacherRow()">+ إضافة أستاذ</button>
+        <button class="btn ok" onclick="exportScheduleCSV()">⬇ تصدير CSV</button>
+        <button class="btn" onclick="window.print()">🖨 طباعة A4</button>
+      </div>
+      <div class="kpis" id="schedKpis" style="margin-top:10px"></div>
+      <canvas id="fairChart" class="viz" width="900" height="220"></canvas>
+      <div class="mono-box" id="schedSeal">اضغط «توليد جدول متوازن» لحساب ختم SHA-256 ومؤشر العدالة CV%.</div>
+    </div>
+
+    <div class="card">
+      <h2><span>👨‍🏫 الأساتذة والأهداف الساعية (قابلة للتعديل الفوري)</span></h2>
+      <div class="tbl-wrap"><table id="tblTeachers"><thead><tr><th>الأستاذ</th><th>الهدف Tᵢ</th><th>ساعات إدارية Aᵢ</th><th>الحمل Lᵢ</th><th>النسبة Rᵢ</th><th class="no-print">إجراء</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2><span>🗓 الشبكة الأسبوعية المولّدة (الأحد → الخميس · حصة 1.5 ساعة)</span></h2>
+      <div class="tbl-wrap"><table id="tblSchedule"><thead><tr><th>اليوم</th><th>الفترة</th><th>الأستاذ</th><th>النوع</th><th>المعامل</th><th>القاعة</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 5. CORRESPONDENCE -->
+  <section class="sec" id="tab-corr">
+    <div class="grid2">
+      <div class="card no-print">
+        <h2><span>📝 محرر المراسلات الإدارية (سجل متسلسل محايد)</span><span class="tag ok" id="corrNumTag">—</span></h2>
+        <label>نوع الوثيقة</label>
+        <select id="cType" onchange="updateCorrPreview()">
+          <option value="صادر">رسالة صادرة</option>
+          <option value="وارد">مراسلة واردة</option>
+          <option value="جدول إرسال">جدول إرسال</option>
+          <option value="محضر">محضر اجتماع / تنسيق</option>
+          <option value="مذكرة">مذكرة مصلحية</option>
+        </select>
+        <div class="grid2">
+          <div><label>الجهة المرسلة / المصلحة</label><input id="cFrom" value="مصلحة التكوين والبرمجة" oninput="updateCorrPreview()"></div>
+          <div><label>المرسل إليه</label><input id="cTo" value="رئيس المصلحة التقنية" oninput="updateCorrPreview()"></div>
+        </div>
+        <label>الموضوع</label>
+        <input id="cSubj" value="توزيع الحصص الأسبوعية لدورة فيفري 2027" oninput="updateCorrPreview()">
+        <label>المحتوى</label>
+        <textarea id="cBody" oninput="updateCorrPreview()">يشرفني أن أوافيكم بجداول التوزيع الأسبوعي المعدّة وفق معادلة العدالة الساعية المعتمدة، مع حفظ نسخة مرجعية مختومة رقمياً في سجل المنظومة.</textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn gold" onclick="saveCorr()">💾 حفظ في السجل</button>
+          <button class="btn cyan" onclick="exportCorrDoc()">📄 تصدير Word (.doc)</button>
+          <button class="btn ok" onclick="exportCorrCSV()">⬇ تصدير السجل CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span>👁 معاينة فورية للوثيقة</span></h2>
+        <div class="doc-preview" id="corrPreview"></div>
+      </div>
+    </div>
+    <div class="card no-print">
+      <h2><span>🗂 أرشيف المراسلات المحفوظة (محلياً g_corr_v3)</span></h2>
+      <div class="tbl-wrap"><table id="tblCorr"><thead><tr><th>الرقم</th><th>النوع</th><th>التاريخ</th><th>المرسل إليه</th><th>الموضوع</th><th>إجراء</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 6. ERP FINANCE & ASSETS + CHAINED AUDIT -->
+  <section class="sec" id="tab-erp">
+    <div class="kpis" id="erpKpis"></div>
+    <div class="card">
+      <h2><span>🏛 المالية والعتاد (تسجيل فوري مع ختم تدقيق متسلسل)</span><span class="tag gold">g_erp_v3</span></h2>
+      <div class="grid3">
+        <div><label>الصنف</label><select id="eKind"><option value="ميزانية">بند ميزانية</option><option value="عتاد">عتاد / تجهيز</option><option value="صيانة">صيانة / مستلزمات</option></select></div>
+        <div><label>البيان</label><input id="eLabel" placeholder="مثال: تجهيز مخبر الإعلام الآلي"></div>
+        <div><label>القيمة (د.ج)</label><input id="eVal" type="number" min="0" placeholder="150000"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn gold" onclick="addErpItem()">+ إضافة قيد مختوم</button>
+        <button class="btn ok" onclick="exportErpCSV()">⬇ تصدير CSV</button>
+      </div>
+      <canvas id="erpChart" class="viz" width="900" height="190"></canvas>
+      <div class="tbl-wrap"><table id="tblErp"><thead><tr><th>التاريخ</th><th>الصنف</th><th>البيان</th><th>القيمة (د.ج)</th><th>حذف</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>
+        <span>⛓ سجل التدقيق المتسلسل (SHA-256 Hash Chain)</span>
+        <button class="btn cyan" onclick="verifyAuditChain()">🔍 تحقق من سلامة السلسلة</button>
+      </h2>
+      <div id="auditStatus" class="note">كل عملية حفظ أو حذف تضيف كتلة جديدة مرتبطة ببصمة الكتلة السابقة.</div>
+      <div class="tbl-wrap"><table id="tblAudit"><thead><tr><th>#</th><th>الوقت</th><th>الحدث</th><th>التفاصيل</th><th>البصمة SHA-256</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 7. COSMIC ALGORITHM LAB -->
+  <section class="sec" id="tab-lab">
+    <div class="grid2">
+      <div class="card">
+        <h2><span>🌀 جاذب لورنز ثلاثي الأبعاد (Chaos Theory · 1963)</span><span class="tag">dx/dt = σ(y−x)</span></h2>
+        <div class="grid3">
+          <div><label>σ (Sigma): <span id="vSig">10</span></label><input id="sSig" type="range" min="4" max="20" step="0.5" value="10"></div>
+          <div><label>ρ (Rho): <span id="vRho">28</span></label><input id="sRho" type="range" min="10" max="42" step="0.5" value="28"></div>
+          <div><label>β (Beta): <span id="vBet">2.67</span></label><input id="sBet" type="range" min="1" max="5" step="0.05" value="2.67"></div>
+        </div>
+        <canvas id="lorenzCv" class="viz" width="540" height="300"></canvas>
+        <div class="row" style="margin-top:8px">
+          <button class="btn gold" onclick="resetLorenz()">إعادة التعيين</button>
+          <button class="btn cyan" onclick="toggleLorenz()" id="btnLor">إيقاف مؤقت</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span>🔐 مختبر الإنتروبيا ومفاتيح CSPRNG (Shannon H)</span><span class="tag ok">Web Crypto</span></h2>
+        <label>طول المفتاح العشوائي</label>
+        <input id="keyLen" type="number" min="12" max="64" value="28">
+        <div class="row" style="margin-top:9px">
+          <button class="btn gold" onclick="genCosmicKey()">توليد مفتاح CSPRNG</button>
+          <button class="btn" onclick="copyCosmicKey()">نسخ</button>
+        </div>
+        <div class="mono-box" id="cosmicKeyOut">اضغط لتوليد مفتاح عشوائي وحساب إنتروبيا شانون الحقيقية.</div>
+        <label style="margin-top:12px">اختبر قوة أي نص / كلمة مرور (إنتروبيا شانون بالبت)</label>
+        <input id="entInput" placeholder="اكتب نصاً أو كلمة مرور لقياس عشوائيتها...">
+        <div class="mono-box" id="entOut">H = 0.00 bit/char · الطول: 0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BENCHMARK & DIAGNOSTICS -->
+  <section class="sec" id="tab-bench">
+    <div class="card">
+      <h2><span>🌍 مصفوفة المقارنة العالمية (مصادر عامة موثّقة)</span><span class="tag">12 مصدراً</span></h2>
+      <div class="tbl-wrap"><table id="tblSources"><thead><tr><th>الدولة</th><th>المؤسسة / المنظومة</th><th>القاعدة المرصودة</th><th>الروابط</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2><span>🛠 تشخيص المنظومة المستقلة والنسخ الاحتياطي (g_* فقط)</span></h2>
+      <div class="kpis" id="diagKpis"></div>
+      <div class="row">
+        <button class="btn gold" onclick="exportBackupJSON()">⬇ نسخ احتياطي JSON (بيانات غاما فقط)</button>
+        <button class="btn cyan" onclick="document.getElementById('impFile').click()">⬆ استعادة نسخة JSON</button>
+        <input id="impFile" type="file" accept=".json" style="display:none" onchange="importBackupJSON(this)">
+        <button class="btn bad" onclick="clearGammaData()">مسح بيانات غاما فقط</button>
+      </div>
+      <p class="note">
+        عزل كامل للتخزين: جميع العمليات هنا تستخدم بادئة <code>g_</code> فقط، ولا تمسّ أبداً بيانات <b>الشمس (sun_)</b> أو <b>كوكب الدرع (shield_)</b>. التحقق من الهوية والخادم يبقى في بيئة السيرفر (<code>Firebase Rules + App Check</code>) وليس داخل المتصفح.
+      </p>
+    </div>
+  </section>
 </div>
 
-<!-- 1. OFFERS -->
-<section id="v-off" class="view on">
-  <div class="g4" style="margin-bottom:9px">
-    <div class="kpi"><b id="kOff">0</b><span>عرض فيفري 2027</span></div>
-    <div class="kpi"><b id="kBr">0</b><span>شعبة RNFC</span></div>
-    <div class="kpi"><b id="kLaw">0</b><span>نص قانوني</span></div>
-    <div class="kpi"><b id="kArch">0</b><span>مراسلات مؤرشفة</span></div>
-  </div>
-  <div class="card">
-    <div class="g3">
-      <input id="qOff" placeholder="ابحث بالتخصص أو الرمز أو المركز..." oninput="renOff()">
-      <select id="brOff" onchange="renOff()"><option value="">كل الشعب</option></select>
-      <button class="btn pri" onclick="csvOff()">⬇ تصدير Excel/CSV</button>
+<!-- Offer Detail Modal -->
+<div id="detailModal" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="modal-box">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h3 style="color:var(--gold2);font-size:15px" id="dmTitle">—</h3>
+      <button class="btn" onclick="document.getElementById('detailModal').classList.remove('on')">إغلاق</button>
     </div>
-    <div class="g3" id="offG" style="margin-top:9px"></div>
+    <div id="dmBody" class="note" style="color:var(--txt);font-size:12.5px"></div>
   </div>
-</section>
+</div>
 
-<!-- 2. RNFC & LAWS -->
-<section id="v-rnfc" class="view">
-  <div class="card">
-    <h3>📚 الشعب التكوينية (RNFC) <span class="tag" id="brCnt">0</span></h3>
-    <input id="qBr" placeholder="ابحث في الشعب..." oninput="renRNFC()">
-    <div class="tw"><table id="brT"></table></div>
-  </div>
-  <div class="card">
-    <h3>⚖ النصوص والمراسيم القانونية (JORADP) <span class="tag" id="lwCnt">0</span></h3>
-    <div class="g2" id="lawG"></div>
-  </div>
-</section>
-
-<!-- 3. TIMETABLE & FAIRNESS -->
-<section id="v-tt" class="view">
-  <div class="card">
-    <h3>📅 الجدولة الأسبوعية العادلة (<span class="mono">Lᵢ = Σhᵢⱼwⱼ + Aᵢ</span>) <span class="tag" id="eqTag">العدالة: —</span></h3>
-    <div class="row no-print" style="margin-bottom:8px">
-      <button class="btn pri" onclick="autoTT()">⚡ توليد متوازن تلقائياً</button>
-      <button class="btn" onclick="window.print()">🖨 طباعة A4</button>
-      <button class="btn" onclick="csvTT()">📊 تصدير CSV</button>
-      <button class="btn" onclick="sealTT()">✓ ختم SHA-256</button>
-    </div>
-    <div class="tw"><table id="ttT"></table></div>
-    <div class="out mono" id="sealOut">الأوزان: نظري 1.0 · تطبيقي 1.2 · مخبر 1.3 · مدة الحصة 1.5 ساعة</div>
-  </div>
-  <div class="card">
-    <h3>📊 توزيع العبء النسبي <span class="mono">Rᵢ = Lᵢ / Tᵢ</span> للأساتذة</h3>
-    <canvas id="fairCv" class="ch"></canvas>
-  </div>
-</section>
-
-<!-- 4. CORRESPONDENCE PRO (DISTILLED) -->
-<section id="v-corr" class="view">
-  <div class="card">
-    <h3>📝 محرر المراسلات الإدارية المؤرشفة (مستخلص ومطوّر من correspondence-pro) <span class="tag" id="corrSeqTag">رقم القيد: 001/2026</span></h3>
-    <div class="g3">
-      <select id="cType" onchange="updCorrPreview()">
-        <option value="صادر">مراسلة صادرة</option>
-        <option value="وارد">مراسلة واردة</option>
-        <option value="إرسالية">إرسالية إدارية</option>
-        <option value="محضر">محضر اجتماع</option>
-      </select>
-      <input id="cTo" placeholder="الجهة المرسل إليها / المرسلة" oninput="updCorrPreview()">
-      <input id="cSubj" placeholder="موضوع المراسلة" oninput="updCorrPreview()">
-    </div>
-    <textarea id="cBody" rows="4" style="margin-top:7px" placeholder="نص المراسلة..." oninput="updCorrPreview()">يشرفنا أن نضع بين أيديكم النسخة المحيّنة من معطيات الدورة التكوينية قصد المراجعة والمتابعة الإدارية اللازمة.</textarea>
-    <div class="row" style="margin-top:8px">
-      <button class="btn pri" onclick="saveCorr()">💾 حفظ في الأرشيف</button>
-      <button class="btn" onclick="exportCorrDoc()">📄 تصدير Word (.doc)</button>
-      <button class="btn" onclick="exportCorrCsv()">📊 تصدير الأرشيف CSV</button>
-    </div>
-    <div class="preview-doc" id="cPrev"></div>
-  </div>
-  <div class="card">
-    <h3>🗂 سجل المراسلات المؤرشفة محلياً</h3>
-    <div class="tw"><table id="corrTbl"></table></div>
-  </div>
-</section>
-
-<!-- 5. FINANCE, ASSETS & AUDIT LOG (DISTILLED) -->
-<section id="v-erp" class="view">
-  <div class="g2">
-    <div class="card">
-      <h3>💰 بنود الميزانية والعتاد <span class="tag" id="erpTotTag">0 دج</span></h3>
-      <div class="g2">
-        <select id="eKind"><option value="ميزانية">بند ميزانية</option><option value="عتاد">عتاد / تجهيز</option></select>
-        <input id="eAmt" type="number" min="0" value="150000" placeholder="القيمة / الكمية">
-      </div>
-      <input id="eLabel" style="margin-top:7px" placeholder="الوصف (مثال: حواسيب مخبر C1 / صيانة)">
-      <div class="row" style="margin-top:7px">
-        <button class="btn pri" onclick="addErp()">➕ إضافة</button>
-        <button class="btn" onclick="exportErpCsv()">📊 CSV</button>
-      </div>
-      <div class="tw"><table id="erpTbl" style="min-width:340px"></table></div>
-    </div>
-
-    <div class="card">
-      <h3>🔐 سجل التدقيق المتسلسل (Audit Log · SHA-256)</h3>
-      <div id="auditList" style="max-height:240px;overflow-y:auto"></div>
-      <div class="out mono" id="auditTip">كل عملية إضافة/حفظ تُسجّل ببصمة SHA-256 محلية متسلسلة لكشف أي تعديل.</div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. BENCHMARKS & DIAGNOSTICS -->
-<section id="v-bench" class="view">
-  <div class="card">
-    <h3>🌍 المقارنة العالمية مع كوكب غاما Γ</h3>
-    <div class="tw">
-      <table>
-        <thead><tr><th>المنظومة</th><th>المحرك</th><th>معادلة العدالة</th><th>أوفلاين</th><th>المراسلات والمالية</th></tr></thead>
-        <tbody>
-          <tr style="background:rgba(229,184,105,.12)"><td><b style="color:var(--gold)">كوكب غاما Γ (النسخة المستخلصة)</b></td><td>CP-SAT + موازن</td><td>Lᵢ = Σhᵢⱼwⱼ + Aᵢ</td><td>100%</td><td>مدمجة (.doc + Audit)</td></tr>
-          <tr><td>ADE Campus (فرنسا)</td><td>مركزي</td><td>تتبع ساعات</td><td>خادم</td><td>خارجية</td></tr>
-          <tr><td>TimeEdit (السويد)</td><td>جدولة وحجز</td><td>حصص وتخصيص</td><td>سحابي</td><td>خارجية</td></tr>
-          <tr><td>Stanford SMP (أمريكا)</td><td>أنماط زمنية</td><td>سعة ≥75%</td><td>مؤسسي</td><td>خارجية</td></tr>
-          <tr><td>Humboldt (ألمانيا)</td><td>حوكمة</td><td>Lehrdeputat</td><td>جامعي</td><td>خارجية</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="g2" id="srcG" style="margin-top:9px"></div>
-  </div>
-
-  <div class="card">
-    <h3>🛠 لوحة التشخيص والنسخ الاحتياطي (مستخلصة من command-ai-hub)</h3>
-    <div class="row">
-      <button class="btn pri" onclick="backupGamma()">⬇ نسخ احتياطي شامل JSON</button>
-      <label class="btn" style="cursor:pointer">⬆ استعادة نسخة<input type="file" accept=".json" hidden onchange="restoreGamma(event)"></label>
-    </div>
-    <div class="out mono" id="diagOut"></div>
-  </div>
-</section>
+<div id="toast"></div>
 
 <script src="./gamma_data.js"></script>
 <script>
 'use strict';
-const D = window.GAMMA_DATA || { offers:[], branches:[], laws:[], sources:[] };
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dl = (b, n) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1200); };
+const GDATA = window.GAMMA_DATA || { offers: [], branches: [], sectors: [], laws: [], sources: [] };
+const K_CORR = 'g_corr_v3', K_ERP = 'g_erp_v3', K_AUDIT = 'g_audit_v3', K_TEACH = 'g_teachers_v3';
 
-function sw(k) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
-  document.getElementById('v-' + k).classList.add('on');
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.t === k));
-  if (k === 'tt') setTimeout(drawFair, 40);
-  if (k === 'bench') renderDiag();
-}
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display='none',2700); }
+function loadJ(k, def){ try{ const v=localStorage.getItem(k); return v ? JSON.parse(v) : def; }catch{ return def; } }
+function saveJ(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 
-/* AUDIT CHAIN (SHA-256) */
-let audit = [];
-try { audit = JSON.parse(localStorage.getItem('g_audit_v2') || '[]'); } catch (e) {}
-async function logAudit(action) {
-  const prev = audit.length ? audit[0].h : '0000';
-  const ts = new Date().toLocaleTimeString('ar-DZ', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(prev + '|' + ts + '|' + action));
-  const h = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 14);
-  audit.unshift({ ts, action, h });
-  audit = audit.slice(0, 30);
-  try { localStorage.setItem('g_audit_v2', JSON.stringify(audit)); } catch (e) {}
-  renAudit();
-}
-function renAudit() {
-  document.getElementById('auditList').innerHTML = audit.length
-    ? audit.map(a => `<div class="icard" style="margin-bottom:5px"><b>${esc(a.action)}</b><p class="mono" style="color:var(--ok)">${a.ts} · #${a.h}</p></div>`).join('')
-    : '<div class="out">لا توجد عمليات مسجّلة بعد.</div>';
+async function sha256Hex(str){
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  let h = 2166136261;
+  for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ('00000000' + (h>>>0).toString(16)).repeat(8).slice(0,64);
 }
 
-/* 1. OFFERS */
-const brs = [...new Set(D.offers.map(o => o.br).filter(Boolean))].sort();
-document.getElementById('brOff').innerHTML = '<option value="">كل الشعب</option>' + brs.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
-let fOff = [];
-function renOff() {
-  const q = (document.getElementById('qOff').value || '').trim().toLowerCase();
-  const b = document.getElementById('brOff').value;
-  fOff = D.offers.filter(o => (!b || o.br === b) && (!q || `${o.sa||''} ${o.sc||''} ${o.in||''}`.toLowerCase().includes(q)));
-  document.getElementById('offG').innerHTML = fOff.slice(0, 36).map(o => `<div class="icard"><h4>${esc(o.sa || o.sf)}</h4><p>${esc((o.in || '').split('|')[0])}</p><p class="mono" style="color:var(--cyan)">${esc(o.sc || '')} · ${esc(o.br || '')} · ${esc(o.c || '')}</p></div>`).join('');
-  document.getElementById('kOff').textContent = D.offers.length;
-  document.getElementById('kBr').textContent = D.branches.length;
-  document.getElementById('kLaw').textContent = D.laws.length;
-}
-function csvOff() {
-  const rows = [['الرمز','التخصص','الشعبة','المؤسسة','النمط']];
-  fOff.forEach(o => rows.push([o.sc||'', o.sa||'', o.br||'', o.in||'', o.m||'']));
-  dl(new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')], { type:'text/csv;charset=utf-8;' }), 'gamma_offers.csv');
-  logAudit('تصدير عروض تيارت CSV (' + fOff.length + ')');
+function csvDownload(filename, headers, rows){
+  const lines = [headers.join(',')].concat(rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/* 2. RNFC & LAWS */
-function renRNFC() {
-  const q = (document.getElementById('qBr').value || '').trim().toLowerCase();
-  const list = D.branches.filter(b => !q || `${b.code} ${b.ar} ${b.fr}`.toLowerCase().includes(q));
-  document.getElementById('brCnt').textContent = list.length;
-  document.getElementById('brT').innerHTML = '<thead><tr><th>الرمز</th><th>الشعبة</th><th>الفرنسي</th><th>التخصصات</th></tr></thead><tbody>' +
-    list.map(b => `<tr><td class="mono" style="color:var(--gold)"><b>${esc(b.code)}</b></td><td>${esc(b.ar)}</td><td class="mono" style="font-size:10px">${esc(b.fr)}</td><td class="mono">${esc(b.t ?? b.n ?? '')}</td></tr>`).join('') + '</tbody>';
-  document.getElementById('lwCnt').textContent = D.laws.length;
-  document.getElementById('lawG').innerHTML = D.laws.map(l => `<div class="icard"><h4>${esc(l.title || l.ref)}</h4><p>${esc(l.type||'')} · ${esc(l.year||'')}</p>${l.url ? `<a class="btn sm" style="margin-top:5px" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">JORADP ↗</a>` : ''}</div>`).join('');
+/* ---------- Audit Hash Chain ---------- */
+async function appendAudit(action, detail){
+  const chain = loadJ(K_AUDIT, []);
+  const prev = chain.length ? chain[chain.length-1].hash : '0'.repeat(64);
+  const ts = new Date().toISOString();
+  const hash = await sha256Hex(`${chain.length+1}|${ts}|${action}|${detail}|${prev}`);
+  chain.push({ idx: chain.length+1, ts, action, detail, prev, hash });
+  saveJ(K_AUDIT, chain.slice(-120));
+  renderAudit();
 }
-
-/* 3. TIMETABLE & FAIRNESS */
-const DAYS = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء'], SLOTS = ['08:00','09:45','11:30','13:30','15:15'];
-const W = { th:1.0, pr:1.2, lab:1.3 };
-const tch = [{id:'t1',n:'أستاذ 1',T:12},{id:'t2',n:'أستاذ 2',T:12},{id:'t3',n:'أستاذ 3',T:9},{id:'t4',n:'أستاذ 4',T:12}];
-let sess = [], lastLd = {t1:0.5,t2:0.5,t3:0.5,t4:0.5};
-function autoTT() {
-  const used = new Set(), ld = {t1:0.5,t2:0.5,t3:0.5,t4:0.5}, out = [], gs = ['G1','G2','G3'], typs = ['th','pr','lab'], sj = ['برمجة','شبكات','قواعد','صيانة','تطبيقات'];
-  gs.forEach((g, gi) => { for (let k = 0; k < 5; k++) {
-    const ty = typs[(k + gi) % 3];
-    const ord = [...tch].sort((a, b) => (ld[a.id] + 1.5 * W[ty]) / a.T - (ld[b.id] + 1.5 * W[ty]) / b.T);
-    let ok = false;
-    for (let d = 0; d < 5 && !ok; d++) for (let s = 0; s < 5 && !ok; s++) {
-      if (used.has(`g:${g}:${d}:${s}`)) continue;
-      for (const t of ord) { if (used.has(`t:${t.id}:${d}:${s}`)) continue;
-        out.push({ d, s, g, t: t.id, tn: t.n, ty, sj: sj[(k + gi) % 5] });
-        used.add(`g:${g}:${d}:${s}`); used.add(`t:${t.id}:${d}:${s}`); ld[t.id] += 1.5 * W[ty]; ok = true; break;
-      }
-    }
-  }});
-  sess = out; lastLd = ld;
-  const rs = tch.map(t => ld[t.id] / t.T), mx = Math.max(...rs), mn = Math.min(...rs);
-  document.getElementById('eqTag').textContent = 'العدالة: ' + Math.round((1 - (mx - mn) / mx) * 100) + '%';
-  let h = '<thead><tr><th>اليوم</th>' + SLOTS.map(s => `<th class="mono">${s}</th>`).join('') + '</tr></thead><tbody>';
-  DAYS.forEach((dn, di) => { h += `<tr><td><b>${dn}</b></td>`; SLOTS.forEach((_, si) => { const arr = sess.filter(x => x.d === di && x.s === si); h += `<td>${arr.map(x => `<div style="font-size:10px;color:var(--gold)">${esc(x.sj)} (${esc(x.g)})<br><span style="color:var(--dim)">${esc(x.tn)}</span></div>`).join('')}</td>`; }); h += '</tr>'; });
-  document.getElementById('ttT').innerHTML = h + '</tbody>';
-  drawFair();
-}
-function drawFair() {
-  const cv = document.getElementById('fairCv'); if (!cv) return;
-  const r = cv.getBoundingClientRect(); if (!r.width) return;
-  cv.width = Math.round(r.width); cv.height = 175;
-  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
-  ctx.clearRect(0, 0, w, h);
-  const vals = tch.map(t => lastLd[t.id] / t.T), maxV = Math.max(1.2, ...vals);
-  const ty = 16 + (h - 46) * (1 - 1 / maxV);
-  ctx.strokeStyle = 'rgba(229,184,105,.55)'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(20, ty); ctx.lineTo(w - 20, ty); ctx.stroke(); ctx.setLineDash([]);
-  const bw = Math.min(46, (w - 40) / tch.length - 12);
-  tch.forEach((t, i) => {
-    const x = 20 + (i + 0.5) * ((w - 40) / tch.length) - bw / 2, bh = Math.max(4, (vals[i] / maxV) * (h - 46)), y = h - 30 - bh;
-    ctx.fillStyle = vals[i] > 1.05 ? '#fb7185' : '#34d399'; ctx.fillRect(x, y, bw, bh);
-    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(vals[i].toFixed(2), x + bw / 2, y - 4);
-    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px Tahoma'; ctx.fillText(t.n, x + bw / 2, h - 10);
+function renderAudit(){
+  const chain = loadJ(K_AUDIT, []);
+  const tb = document.querySelector('#tblAudit tbody');
+  tb.innerHTML = '';
+  [...chain].reverse().forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${c.idx}</td><td>${esc(c.ts.slice(0,19).replace('T',' '))}</td><td>${esc(c.action)}</td><td>${esc(c.detail)}</td><td style="font-family:monospace;font-size:10.5px;color:#7dd3fc">${esc(c.hash.slice(0,18))}…</td>`;
+    tb.appendChild(tr);
   });
 }
-function csvTT() {
-  const rows = [['اليوم','التوقيت','المادة','النوع','الفوج','الأستاذ']];
-  sess.forEach(x => rows.push([DAYS[x.d], SLOTS[x.s], x.sj, x.ty, x.g, x.tn]));
-  dl(new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n')], { type:'text/csv;charset=utf-8;' }), 'gamma_timetable.csv');
-}
-async function sealTT() {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(sess)));
-  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  document.getElementById('sealOut').textContent = 'SHA-256: ' + hex;
-  document.getElementById('topSeal').textContent = 'SEALED #' + hex.slice(0, 6);
-  logAudit('ختم الجدول SHA-256');
-}
-
-/* 4. CORRESPONDENCE PRO */
-let corr = [];
-try { corr = JSON.parse(localStorage.getItem('g_corr_v2') || '[]'); } catch (e) {}
-function nextNum() { return String(corr.length + 1).padStart(3, '0') + '/' + new Date().getFullYear(); }
-function updCorrPreview() {
-  const num = nextNum(), tp = document.getElementById('cType').value;
-  const to = document.getElementById('cTo').value || 'الجهة المعنية';
-  const subj = document.getElementById('cSubj').value || 'الموضوع الإداري';
-  const body = document.getElementById('cBody').value || '';
-  document.getElementById('corrSeqTag').textContent = 'رقم القيد: ' + num;
-  document.getElementById('cPrev').innerHTML =
-    `<div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #aaa;padding-bottom:6px;margin-bottom:10px"><b>الرقم: ${esc(num)}</b><span>التاريخ: ${new Date().toLocaleDateString('ar-DZ')}</span></div>` +
-    `<div style="text-align:center;font-weight:900;margin-bottom:10px">${esc(tp)}</div>` +
-    `<div><b>إلى / من:</b> ${esc(to)}</div><div style="margin:6px 0"><b>الموضوع:</b> ${esc(subj)}</div>` +
-    `<p style="margin-top:10px;white-space:pre-wrap">${esc(body)}</p>`;
-}
-function saveCorr() {
-  const item = { num: nextNum(), dt: new Date().toLocaleDateString('ar-DZ'), type: document.getElementById('cType').value, to: document.getElementById('cTo').value || 'الجهة المعنية', subj: document.getElementById('cSubj').value || 'بدون موضوع', body: document.getElementById('cBody').value || '' };
-  corr.unshift(item);
-  try { localStorage.setItem('g_corr_v2', JSON.stringify(corr)); } catch (e) {}
-  renCorr(); updCorrPreview(); logAudit('أرشفة مراسلة ' + item.num);
-}
-function renCorr() {
-  document.getElementById('kArch').textContent = corr.length;
-  document.getElementById('corrTbl').innerHTML = '<thead><tr><th>الرقم</th><th>النوع</th><th>الجهة</th><th>الموضوع</th><th>التاريخ</th></tr></thead><tbody>' +
-    (corr.length ? corr.map(c => `<tr><td class="mono">${esc(c.num)}</td><td>${esc(c.type)}</td><td>${esc(c.to)}</td><td>${esc(c.subj)}</td><td class="mono">${esc(c.dt)}</td></tr>`).join('') : '<tr><td colspan="5">لا توجد مراسلات مؤرشفة بعد.</td></tr>') + '</tbody>';
-}
-function exportCorrDoc() {
-  const html = `<html dir="rtl" lang="ar"><head><meta charset="utf-8"></head><body>${document.getElementById('cPrev').innerHTML}</body></html>`;
-  dl(new Blob(['\uFEFF' + html], { type:'application/msword' }), 'correspondence_' + nextNum().replace('/', '-') + '.doc');
-  logAudit('تصدير مراسلة Word');
-}
-function exportCorrCsv() {
-  const rows = [['الرقم','النوع','الجهة','الموضوع','التاريخ']];
-  corr.forEach(c => rows.push([c.num, c.type, c.to, c.subj, c.dt]));
-  dl(new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')], { type:'text/csv;charset=utf-8;' }), 'correspondence_archive.csv');
+async function verifyAuditChain(){
+  const chain = loadJ(K_AUDIT, []);
+  if (!chain.length){ document.getElementById('auditStatus').textContent = 'السجل فارغ حالياً — أضف قيداً لبدء السلسلة.'; return; }
+  let ok = true, badIdx = -1;
+  for (let i=0;i<chain.length;i++){
+    const c = chain[i];
+    const expectPrev = i===0 ? '0'.repeat(64) : chain[i-1].hash;
+    const h = await sha256Hex(`${c.idx}|${c.ts}|${c.action}|${c.detail}|${expectPrev}`);
+    if (c.prev !== expectPrev || c.hash !== h){ ok = false; badIdx = c.idx; break; }
+  }
+  const el = document.getElementById('auditStatus');
+  el.innerHTML = ok
+    ? `<span class="tag ok">سلسلة سليمة 100% (${chain.length} كتلة مترابطة)</span>`
+    : `<span class="tag bad">تحذير: تم رصد تلاعب عند الكتلة رقم #${badIdx}</span>`;
 }
 
-/* 5. FINANCE & ASSETS */
-let erp = [];
-try { erp = JSON.parse(localStorage.getItem('g_erp_v2') || '[]'); } catch (e) {}
-function addErp() {
-  const lbl = (document.getElementById('eLabel').value || '').trim(); if (!lbl) return;
-  const kind = document.getElementById('eKind').value, amt = Math.max(0, +document.getElementById('eAmt').value || 0);
-  erp.unshift({ id: Date.now(), kind, lbl, amt });
-  try { localStorage.setItem('g_erp_v2', JSON.stringify(erp)); } catch (e) {}
-  document.getElementById('eLabel').value = ''; renErp(); logAudit('إضافة ' + kind + ': ' + lbl);
+/* ---------- Navigation ---------- */
+document.querySelectorAll('#navTabs .tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#navTabs .tab').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.sec').forEach(x => x.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('on');
+    if (btn.dataset.tab === 'sched') drawFairChart(currentTeachers);
+    if (btn.dataset.tab === 'erp') drawErpChart();
+    if (btn.dataset.tab === 'bench') renderDiagnostics();
+  });
+});
+
+/* ---------- 1. Offers ---------- */
+let offerView = 'cards', filteredOffers = [...GDATA.offers];
+function initOffersFilters(){
+  const fb = document.getElementById('fBranch'), fc = document.getElementById('fCert');
+  const brs = [...new Set(GDATA.offers.map(o => o.br).filter(Boolean))].sort();
+  brs.forEach(b => { const op=document.createElement('option'); op.value=b; op.textContent=b; fb.appendChild(op); });
+  const certs = [...new Set(GDATA.offers.map(o => o.c).filter(Boolean))].sort();
+  certs.forEach(c => { const op=document.createElement('option'); op.value=c; op.textContent=c; fc.appendChild(op); });
+  ['qOffer','fBranch','fCert'].forEach(id => document.getElementById(id).addEventListener('input', filterOffers));
+  renderMainKpis();
+  filterOffers();
 }
-function delErp(id) { erp = erp.filter(x => x.id !== id); try { localStorage.setItem('g_erp_v2', JSON.stringify(erp)); } catch (e) {} renErp(); }
-function renErp() {
-  const tot = erp.reduce((s, x) => s + x.amt, 0);
-  document.getElementById('erpTotTag').textContent = tot.toLocaleString('en-US') + ' دج';
-  document.getElementById('erpTbl').innerHTML = '<thead><tr><th>النوع</th><th>الوصف</th><th>القيمة</th><th></th></tr></thead><tbody>' +
-    (erp.length ? erp.map(x => `<tr><td>${esc(x.kind)}</td><td>${esc(x.lbl)}</td><td class="mono">${x.amt.toLocaleString('en-US')}</td><td><button class="btn danger sm" onclick="delErp(${x.id})">×</button></td></tr>`).join('') : '<tr><td colspan="4">لا توجد قيود مسجّلة.</td></tr>') + '</tbody>';
+function renderMainKpis(){
+  const corr = loadJ(K_CORR, []).length, erp = loadJ(K_ERP, []).length;
+  document.getElementById('mainKpis').innerHTML = `
+    <div class="kpi gold"><b>${GDATA.offers.length}</b><small>عرض تكوين فعلي (تيارت)</small></div>
+    <div class="kpi"><b>${GDATA.branches.length}</b><small>شعبة مهنية (RNFC)</small></div>
+    <div class="kpi"><b>${GDATA.sectors.length}</b><small>قطاعاً تكوينياً</small></div>
+    <div class="kpi ok"><b>${GDATA.laws.length}</b><small>نصاً قانونياً (JORADP)</small></div>
+    <div class="kpi vio"><b>${corr + erp}</b><small>سجل مراسلات وعهدات محلي</small></div>
+  `;
 }
-function exportErpCsv() {
-  const rows = [['النوع','الوصف','القيمة']]; erp.forEach(x => rows.push([x.kind, x.lbl, x.amt]));
-  dl(new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')], { type:'text/csv;charset=utf-8;' }), 'gamma_finance_assets.csv');
+function setOfferView(v){ offerView = v; renderOffers(); }
+function resetOfferFilters(){
+  document.getElementById('qOffer').value=''; document.getElementById('fBranch').value=''; document.getElementById('fCert').value='';
+  filterOffers();
+}
+function filterOffers(){
+  const q = document.getElementById('qOffer').value.trim().toLowerCase();
+  const br = document.getElementById('fBranch').value;
+  const ct = document.getElementById('fCert').value;
+  filteredOffers = GDATA.offers.filter(o => {
+    if (br && o.br !== br) return false;
+    if (ct && o.c !== ct) return false;
+    if (q) {
+      const hay = `${o.sa} ${o.sf} ${o.sc} ${o.in} ${o.br} ${o.m}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById('offersCountTag').textContent = `${filteredOffers.length} عرض`;
+  renderOffers();
+}
+function openOfferModal(o){
+  document.getElementById('dmTitle').textContent = o.sa || o.sc;
+  document.getElementById('dmBody').innerHTML = `
+    <p><b>الرمز:</b> ${esc(o.sc)} &nbsp;|&nbsp; <b>الشعبة:</b> ${esc(o.br)} &nbsp;|&nbsp; <b>الشهادة:</b> ${esc(o.cf || o.c)}</p>
+    <p><b>بالفرنسية:</b> ${esc(o.sf)}</p>
+    <p><b>المؤسسة:</b> ${esc(o.in)}</p>
+    <p><b>النمط:</b> ${esc(o.m)} &nbsp;|&nbsp; <b>المستوى:</b> ${esc(o.l)}</p>
+    <p><b>بداية التكوين:</b> ${esc(o.sd)} &nbsp;|&nbsp; <b>النهاية:</b> ${esc(o.ed)}</p>
+    <p><b>المعرّف:</b> ${esc(o.id)} &nbsp;|&nbsp; <b>رمز المؤسسة:</b> ${esc(o.ic)}</p>
+  `;
+  document.getElementById('detailModal').classList.add('on');
+}
+function renderOffers(){
+  const wrap = document.getElementById('offersWrap');
+  if (offerView === 'cards'){
+    const grid = document.createElement('div'); grid.className = 'offer-grid';
+    filteredOffers.forEach(o => {
+      const d = document.createElement('div'); d.className = 'o-card';
+      d.innerHTML = `<h4>${esc(o.sa)}</h4>
+        <div class="meta">${esc(o.in)}<br>${esc(o.m)} · ${esc(o.l)}</div>
+        <div class="chips"><span class="tag gold">${esc(o.sc)}</span><span class="tag">${esc(o.br)}</span><span class="tag ok">${esc(o.c)}</span></div>`;
+      d.onclick = () => openOfferModal(o);
+      grid.appendChild(d);
+    });
+    wrap.innerHTML = ''; wrap.appendChild(grid);
+  } else {
+    const tw = document.createElement('div'); tw.className = 'tbl-wrap';
+    const rows = filteredOffers.map((o,i) => `<tr style="cursor:pointer" data-i="${i}"><td>${esc(o.sc)}</td><td>${esc(o.sa)}</td><td>${esc(o.br)}</td><td>${esc(o.c)}</td><td>${esc(o.m)}</td><td>${esc(o.in)}</td></tr>`).join('');
+    tw.innerHTML = `<table><thead><tr><th>الرمز</th><th>التخصص</th><th>الشعبة</th><th>الشهادة</th><th>النمط</th><th>المؤسسة</th></tr></thead><tbody>${rows}</tbody></table>`;
+    tw.querySelectorAll('tr[data-i]').forEach(tr => tr.onclick = () => openOfferModal(filteredOffers[Number(tr.dataset.i)]));
+    wrap.innerHTML = ''; wrap.appendChild(tw);
+  }
+}
+function exportOffersCSV(){
+  csvDownload('gamma_tiaret_offers.csv', ['المعرف','الرمز','التخصص','بالفرنسية','الشعبة','الشهادة','النمط','المستوى','المؤسسة','البداية','النهاية'],
+    filteredOffers.map(o => [o.id,o.sc,o.sa,o.sf,o.br,o.c,o.m,o.l,o.in,o.sd,o.ed]));
+  toast('تم تصدير عروض تيارت بصيغة CSV.');
 }
 
-/* 6. SOURCES & DIAGNOSTICS */
-document.getElementById('srcG').innerHTML = D.sources.map(s => `<div class="icard"><h4>${esc(s.country)} — ${esc(s.institution)}</h4><p>${esc(s.verified_rules)}</p>${(s.urls||[]).slice(0,1).map(u=>`<a class="btn sm" style="margin-top:4px" href="${esc(u)}" target="_blank" rel="noopener noreferrer">المصدر ↗</a>`).join('')}</div>`).join('');
-function renderDiag() {
-  let bytes = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); bytes += (k.length + (localStorage.getItem(k)||'').length) * 2; }
-  document.getElementById('diagOut').textContent = `العروض: ${D.offers.length} | الشعب: ${D.branches.length} | القوانين: ${D.laws.length} | المراسلات: ${corr.length} | المالية/العتاد: ${erp.length} | مساحة التخزين المحلي: ${(bytes/1024).toFixed(1)} KB`;
+/* ---------- 2. Offline Vector RAG (Real TF-IDF + Cosine) ---------- */
+function normText(s){
+  return String(s || '').toLowerCase()
+    .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'')
+    .replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
 }
-function backupGamma() {
-  dl(new Blob([JSON.stringify({ corr, erp, audit, sess }, null, 2)], { type:'application/json' }), 'planet_gamma_backup.json');
-  logAudit('تصدير نسخة احتياطية JSON');
+function tokenize(s){
+  const stop = new Set(['في','من','على','الى','عن','مع','و','او','هذا','هذه','التي','الذي','de','la','le','du','en','et']);
+  return normText(s).split(' ').filter(t => t.length >= 2 && !stop.has(t));
 }
-function restoreGamma(ev) {
-  const f = ev.target.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = () => { try { const d = JSON.parse(rd.result); if (d.corr) corr = d.corr; if (d.erp) erp = d.erp; if (d.audit) audit = d.audit; if (d.sess) sess = d.sess; renCorr(); renErp(); renAudit(); renderDiag(); } catch (e) {} };
-  rd.readAsText(f); ev.target.value = '';
+let ragDocs = [], ragIdf = {};
+function buildRagIndex(){
+  const corr = loadJ(K_CORR, []);
+  ragDocs = [];
+  GDATA.offers.forEach(o => ragDocs.push({ type: 'عرض تكوين', title: o.sa, text: `${o.sa} ${o.sf} ${o.sc} ${o.br} ${o.c} ${o.m} ${o.l} ${o.in}`, ref: o }));
+  GDATA.branches.forEach(b => ragDocs.push({ type: 'شعبة RNFC', title: `${b.code} — ${b.ar}`, text: `${b.code} ${b.ar} ${b.fr}`, ref: b }));
+  GDATA.laws.forEach(l => ragDocs.push({ type: 'قانون JORADP', title: l.title, text: `${l.ref} ${l.type} ${l.year} ${l.title} ${(l.keywords||[]).join(' ')}`, ref: l }));
+  corr.forEach(c => ragDocs.push({ type: 'مراسلة محفوظة', title: `${c.num} — ${c.subj}`, text: `${c.type} ${c.to} ${c.subj} ${c.body}`, ref: c }));
+  const df = {};
+  ragDocs.forEach(d => {
+    const toks = tokenize(d.text);
+    const tf = {};
+    toks.forEach(t => tf[t] = (tf[t] || 0) + 1);
+    d.tf = tf; d.norm = Math.sqrt(Object.values(tf).reduce((a,v)=>a+v*v,0)) || 1;
+    Object.keys(tf).forEach(t => df[t] = (df[t] || 0) + 1);
+  });
+  const N = ragDocs.length || 1;
+  ragIdf = {};
+  Object.keys(df).forEach(t => ragIdf[t] = Math.log(1 + N / (1 + df[t])));
+  ragDocs.forEach(d => {
+    let s = 0;
+    Object.keys(d.tf).forEach(t => { const w = d.tf[t] * (ragIdf[t]||1); s += w*w; });
+    d.norm = Math.sqrt(s) || 1;
+  });
+}
+function quickRag(q){ document.getElementById('ragQuery').value = q; runRagSearch(); }
+function runRagSearch(){
+  const q = document.getElementById('ragQuery').value.trim();
+  if (!q){ toast('اكتب عبارة للبحث الدلالي.'); return; }
+  buildRagIndex();
+  const qToks = tokenize(q);
+  const qtf = {}; qToks.forEach(t => qtf[t] = (qtf[t]||0)+1);
+  let qn = 0; Object.keys(qtf).forEach(t => { const w = qtf[t]*(ragIdf[t]||1); qn += w*w; }); qn = Math.sqrt(qn)||1;
+  const t0 = performance.now();
+  const scored = ragDocs.map(d => {
+    let dot = 0; const hits = [];
+    Object.keys(qtf).forEach(t => {
+      if (d.tf[t]){ dot += (qtf[t]*(ragIdf[t]||1)) * (d.tf[t]*(ragIdf[t]||1)); hits.push(t); }
+    });
+    const sim = dot / (qn * d.norm);
+    return { d, sim, hits };
+  }).filter(x => x.sim > 0).sort((a,b) => b.sim - a.sim).slice(0, 14);
+  const dt = (performance.now()-t0).toFixed(1);
+  document.getElementById('ragStats').textContent = `تم فحص ${ragDocs.length} وثيقة في ${dt} مللي ثانية — أعلى ${scored.length} نتائج مطابقة.`;
+  const box = document.getElementById('ragResults'); box.innerHTML = '';
+  if (!scored.length){ box.innerHTML = '<div class="note">لا توجد مطابقات كافية — جرّب مصطلحات أخرى.</div>'; return; }
+  scored.forEach(({d, sim, hits}) => {
+    const pct = Math.min(100, Math.round(sim * 100));
+    const el = document.createElement('div'); el.className = 'rag-item';
+    el.innerHTML = `<div class="rag-top"><b>${esc(d.title)}</b><span class="tag ${pct>=50?'ok':'gold'}">${esc(d.type)} · ${pct}%</span></div>
+      <div class="note" style="margin:0">${esc(d.text.slice(0,160))}…</div>
+      <div class="score-bar"><i style="width:${pct}%"></i></div>
+      <div class="note" style="margin-top:4px">الكلمات المطابقة: ${hits.map(h=>`<code>${esc(h)}</code>`).join(' ')}</div>`;
+    box.appendChild(el);
+  });
 }
 
-renOff(); renRNFC(); autoTT(); updCorrPreview(); renCorr(); renErp(); renAudit(); renderDiag();
+/* ---------- 3. RNFC & Laws ---------- */
+function renderBranches(){
+  const q = document.getElementById('qBranch').value.trim().toLowerCase();
+  const tb = document.querySelector('#tblBranches tbody'); tb.innerHTML = '';
+  GDATA.branches.filter(b => !q || `${b.code} ${b.ar} ${b.fr}`.toLowerCase().includes(q)).forEach(b => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="tag gold">${esc(b.code)}</span></td><td>${esc(b.ar)}</td><td>${esc(b.fr)}</td><td>${esc(b.n)}</td><td>${esc(b.t)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderLaws(){
+  const q = document.getElementById('qLaw').value.trim().toLowerCase();
+  const tb = document.querySelector('#tblLaws tbody'); tb.innerHTML = '';
+  GDATA.laws.filter(l => !q || `${l.ref} ${l.title} ${l.year} ${(l.keywords||[]).join(' ')}`.toLowerCase().includes(q)).forEach(l => {
+    const tr = document.createElement('tr');
+    const url = /^https?:\/\//i.test(l.url||'') ? l.url : '';
+    tr.innerHTML = `<td><b>${esc(l.ref)}</b></td><td>${esc(l.type)}</td><td>${esc(l.year)}</td><td>${esc(l.title)}</td><td>${url?`<a class="link" href="${esc(url)}" target="_blank" rel="noopener">PDF الرسمي ↗</a>`:''}</td>`;
+    tb.appendChild(tr);
+  });
+}
+document.getElementById('qBranch').addEventListener('input', renderBranches);
+document.getElementById('qLaw').addEventListener('input', renderLaws);
+
+/* ---------- 4. Fair Scheduler ---------- */
+const defaultTeachers = [
+  { name: 'الأستاذ 01 — إعلام آلي', T: 18, A: 1.5, L: 0, R: 0 },
+  { name: 'الأستاذ 02 — محاسبة', T: 18, A: 0, L: 0, R: 0 },
+  { name: 'الأستاذ 03 — كهرباء', T: 16, A: 1.5, L: 0, R: 0 },
+  { name: 'الأستاذ 04 — ميكانيك', T: 18, A: 0, L: 0, R: 0 },
+  { name: 'الأستاذ 05 — ترميم وبناء', T: 15, A: 1.0, L: 0, R: 0 }
+];
+let currentTeachers = loadJ(K_TEACH, defaultTeachers), currentSchedule = [];
+
+function renderTeachers(){
+  const tb = document.querySelector('#tblTeachers tbody'); tb.innerHTML = '';
+  currentTeachers.forEach((t, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input value="${esc(t.name)}" data-i="${i}" data-f="name"></td>
+      <td><input type="number" step="0.5" min="1" value="${t.T}" data-i="${i}" data-f="T" style="width:76px"></td>
+      <td><input type="number" step="0.5" min="0" value="${t.A}" data-i="${i}" data-f="A" style="width:76px"></td>
+      <td style="font-family:monospace">${t.L.toFixed(2)}</td>
+      <td style="font-family:monospace;color:${t.R>1.05?'#fb7185':t.R<0.7?'#fbbf24':'#34d399'}"><b>${(t.R*100).toFixed(1)}%</b></td>
+      <td class="no-print"><button class="btn bad" data-del="${i}">×</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('input').forEach(inp => inp.onchange = () => {
+    const idx = Number(inp.dataset.i), f = inp.dataset.f;
+    currentTeachers[idx][f] = f==='name' ? inp.value : Math.max(0, Number(inp.value)||0);
+    saveJ(K_TEACH, currentTeachers);
+  });
+  tb.querySelectorAll('button[data-del]').forEach(b => b.onclick = () => {
+    if (currentTeachers.length <= 2){ toast('أبقِ أستاذين على الأقل.'); return; }
+    currentTeachers.splice(Number(b.dataset.del), 1); saveJ(K_TEACH, currentTeachers); runScheduler();
+  });
+}
+function addTeacherRow(){
+  currentTeachers.push({ name: `الأستاذ 0${currentTeachers.length+1}`, T: 18, A: 0, L: 0, R: 0 });
+  saveJ(K_TEACH, currentTeachers); renderTeachers();
+}
+async function runScheduler(){
+  const wTh = Number(document.getElementById('wTh').value)||1.0;
+  const wPr = Number(document.getElementById('wPr').value)||1.2;
+  const wLab = Number(document.getElementById('wLab').value)||1.3;
+  const SESSION = 1.5;
+  const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
+  const slots = ['08:00-09:30','09:45-11:15','11:15-12:45','14:00-15:30','15:30-17:00'];
+  const types = [{k:'نظري',w:wTh},{k:'تطبيقي',w:wPr},{k:'ورشة/مخبر',w:wLab}];
+  const rooms = ['قاعة A1','قاعة A2','مخبر 01','ورشة 02','مدرج 01'];
+
+  currentTeachers.forEach(t => { t.L = Number(t.A)||0; t.R = t.T>0 ? t.L/t.T : 0; });
+  currentSchedule = [];
+  let sIdx = 0;
+  for (const d of days){
+    for (const sl of slots){
+      const picked = [...currentTeachers].sort((a,b) => a.R - b.R)[0];
+      const ty = types[sIdx % types.length];
+      picked.L += SESSION * ty.w;
+      picked.R = picked.T > 0 ? picked.L / picked.T : 0;
+      currentSchedule.push({ day: d, slot: sl, teacher: picked.name, type: ty.k, w: ty.w, room: rooms[sIdx % rooms.length] });
+      sIdx++;
+    }
+  }
+  const rs = currentTeachers.map(t => t.R);
+  const mean = rs.reduce((a,b)=>a+b,0)/rs.length;
+  const std = Math.sqrt(rs.reduce((a,r)=>a+(r-mean)*(r-mean),0)/rs.length);
+  const cv = mean > 0 ? (std / mean) * 100 : 0;
+
+  document.getElementById('fairBadge').textContent = `CV = ${cv.toFixed(1)}%`;
+  document.getElementById('schedKpis').innerHTML = `
+    <div class="kpi gold"><b>${currentSchedule.length}</b><small>حصة موزّعة</small></div>
+    <div class="kpi"><b>${(mean*100).toFixed(1)}%</b><small>متوسط نسبة الحمل Rᵢ</small></div>
+    <div class="kpi ${cv<10?'ok':'gold'}"><b>${cv.toFixed(1)}%</b><small>معامل التباين CV% (أقل = أعدل)</small></div>
+    <div class="kpi vio"><b>${(Math.max(...rs)-Math.min(...rs)).toFixed(2)}</b><small>الفجوة ΔR</small></div>
+  `;
+  const tb = document.querySelector('#tblSchedule tbody'); tb.innerHTML = '';
+  currentSchedule.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${esc(s.day)}</td><td style="font-family:monospace">${esc(s.slot)}</td><td>${esc(s.teacher)}</td><td><span class="tag">${esc(s.type)}</span></td><td>${s.w}</td><td>${esc(s.room)}</td>`;
+    tb.appendChild(tr);
+  });
+  renderTeachers(); drawFairChart(currentTeachers);
+  const seal = await sha256Hex(JSON.stringify({ wTh, wPr, wLab, t: currentTeachers, s: currentSchedule }));
+  document.getElementById('schedSeal').textContent = `SHA-256 SEAL: ${seal}\nCV%=${cv.toFixed(2)}% | النطاق=[${(Math.min(...rs)*100).toFixed(1)}% .. ${(Math.max(...rs)*100).toFixed(1)}%]`;
+  appendAudit('جدولة عادلة', `CV=${cv.toFixed(1)}% · ${currentSchedule.length} حصة`);
+}
+function drawFairChart(teachers){
+  const cv = document.getElementById('fairChart'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#020617'; ctx.fillRect(0,0,W,H);
+  if (!teachers.length) return;
+  const maxR = Math.max(1.2, ...teachers.map(t => t.R)) * 1.1;
+  const pad = 42, bw = Math.min(90, (W - pad*2) / teachers.length - 18);
+  // Target line 100%
+  const y100 = H - 38 - (1.0 / maxR) * (H - 68);
+  ctx.strokeStyle = 'rgba(229,184,105,.55)'; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(pad, y100); ctx.lineTo(W-pad, y100); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px Tahoma'; ctx.fillText('الهدف 100%', pad, y100 - 6);
+  teachers.forEach((t,i) => {
+    const x = pad + i * ((W - pad*2) / teachers.length) + 12;
+    const bh = (t.R / maxR) * (H - 68);
+    const y = H - 38 - bh;
+    const g = ctx.createLinearGradient(0, y, 0, H-38);
+    g.addColorStop(0, t.R > 1.05 ? '#fb7185' : '#38bdf8');
+    g.addColorStop(1, '#0c4a6e');
+    ctx.fillStyle = g; ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+    ctx.fillText((t.R*100).toFixed(0)+'%', x + bw/2, y - 6);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px Tahoma';
+    ctx.fillText((t.name||'').slice(0,12), x + bw/2, H - 16);
+  });
+  ctx.textAlign = 'start';
+}
+function exportScheduleCSV(){
+  csvDownload('gamma_fair_schedule.csv', ['اليوم','الفترة','الأستاذ','النوع','المعامل','القاعة'],
+    currentSchedule.map(s => [s.day,s.slot,s.teacher,s.type,s.w,s.room]));
+  toast('تم تصدير الجدول الأسبوعي CSV.');
+}
+
+/* ---------- 5. Correspondence ---------- */
+function nextCorrNum(){
+  const list = loadJ(K_CORR, []);
+  return `Γ-${new Date().getFullYear()}-${String(list.length+1).padStart(4,'0')}`;
+}
+function updateCorrPreview(){
+  const num = nextCorrNum();
+  document.getElementById('corrNumTag').textContent = num;
+  const type = document.getElementById('cType').value;
+  const from = document.getElementById('cFrom').value;
+  const to = document.getElementById('cTo').value;
+  const subj = document.getElementById('cSubj').value;
+  const body = document.getElementById('cBody').value;
+  const dt = new Date().toLocaleDateString('ar-DZ');
+  document.getElementById('corrPreview').innerHTML = `
+    <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:14px">
+      <strong>${esc(from)}</strong><br><small>المرجع: ${esc(num)} — التاريخ: ${esc(dt)}</small>
+    </div>
+    <h3>${esc(type)}</h3>
+    <p><strong>إلى:</strong> ${esc(to)}</p>
+    <p><strong>الموضوع:</strong> ${esc(subj)}</p>
+    <p style="margin-top:14px;white-space:pre-wrap">${esc(body)}</p>
+    <div style="margin-top:34px;text-align:left"><strong>التوقيع والختم</strong></div>
+  `;
+}
+function saveCorr(){
+  const list = loadJ(K_CORR, []);
+  const rec = {
+    num: nextCorrNum(),
+    type: document.getElementById('cType').value,
+    date: new Date().toLocaleDateString('ar-DZ'),
+    from: document.getElementById('cFrom').value.trim(),
+    to: document.getElementById('cTo').value.trim(),
+    subj: document.getElementById('cSubj').value.trim(),
+    body: document.getElementById('cBody').value.trim()
+  };
+  list.push(rec); saveJ(K_CORR, list); renderCorr(); updateCorrPreview(); renderMainKpis();
+  appendAudit('مراسلة', `${rec.num} — ${rec.subj}`);
+  toast(`تم حفظ المراسلة ${rec.num}.`);
+}
+function renderCorr(){
+  const list = loadJ(K_CORR, []);
+  const tb = document.querySelector('#tblCorr tbody'); tb.innerHTML = '';
+  [...list].reverse().forEach((c, idx) => {
+    const realIdx = list.length - 1 - idx;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b>${esc(c.num)}</b></td><td>${esc(c.type)}</td><td>${esc(c.date)}</td><td>${esc(c.to)}</td><td>${esc(c.subj)}</td><td><button class="btn bad" data-del="${realIdx}">حذف</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button[data-del]').forEach(b => b.onclick = () => {
+    const list = loadJ(K_CORR, []);
+    const rem = list.splice(Number(b.dataset.del), 1)[0];
+    saveJ(K_CORR, list); renderCorr(); renderMainKpis();
+    appendAudit('حذف مراسلة', rem ? rem.num : '');
+  });
+}
+function exportCorrDoc(){
+  const html = `<html><head><meta charset="utf-8"></head><body dir="rtl" style="font-family:Tahoma,serif">${document.getElementById('corrPreview').innerHTML}</body></html>`;
+  const blob = new Blob([html], { type: 'application/msword' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${nextCorrNum()}.doc`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('تم تصدير الوثيقة بصيغة Word (.doc).');
+}
+function exportCorrCSV(){
+  const list = loadJ(K_CORR, []);
+  csvDownload('gamma_correspondence.csv', ['الرقم','النوع','التاريخ','المرسل','المرسل إليه','الموضوع'],
+    list.map(c => [c.num,c.type,c.date,c.from,c.to,c.subj]));
+}
+
+/* ---------- 6. ERP Finance & Assets ---------- */
+function addErpItem(){
+  const label = document.getElementById('eLabel').value.trim();
+  const val = Number(document.getElementById('eVal').value)||0;
+  const kind = document.getElementById('eKind').value;
+  if (!label){ toast('أدخل البيان أولاً.'); return; }
+  const list = loadJ(K_ERP, []);
+  list.push({ date: new Date().toLocaleDateString('ar-DZ'), kind, label, val });
+  saveJ(K_ERP, list);
+  document.getElementById('eLabel').value=''; document.getElementById('eVal').value='';
+  renderErp(); renderMainKpis();
+  appendAudit('قيد مالي/عتاد', `${kind}: ${label} (${val} د.ج)`);
+  toast('تمت الإضافة وختم القيد في سجل التدقيق.');
+}
+function renderErp(){
+  const list = loadJ(K_ERP, []);
+  const tot = list.reduce((a,x)=>a+(Number(x.val)||0),0);
+  const byK = { 'ميزانية':0, 'عتاد':0, 'صيانة':0 };
+  list.forEach(x => byK[x.kind] = (byK[x.kind]||0) + (Number(x.val)||0));
+  document.getElementById('erpKpis').innerHTML = `
+    <div class="kpi gold"><b>${tot.toLocaleString('fr-DZ')}</b><small>الإجمالي الكلي (د.ج)</small></div>
+    <div class="kpi"><b>${byK['ميزانية'].toLocaleString('fr-DZ')}</b><small>بنود الميزانية</small></div>
+    <div class="kpi ok"><b>${byK['عتاد'].toLocaleString('fr-DZ')}</b><small>العتاد والتجهيز</small></div>
+    <div class="kpi vio"><b>${list.length}</b><small>عدد القيود المسجلة</small></div>
+  `;
+  const tb = document.querySelector('#tblErp tbody'); tb.innerHTML = '';
+  [...list].reverse().forEach((x, idx) => {
+    const realIdx = list.length - 1 - idx;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${esc(x.date)}</td><td><span class="tag">${esc(x.kind)}</span></td><td>${esc(x.label)}</td><td style="font-family:monospace">${Number(x.val).toLocaleString('fr-DZ')}</td><td><button class="btn bad" data-del="${realIdx}">حذف</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button[data-del]').forEach(b => b.onclick = () => {
+    const list = loadJ(K_ERP, []); const rem = list.splice(Number(b.dataset.del), 1)[0];
+    saveJ(K_ERP, list); renderErp(); renderMainKpis();
+    appendAudit('حذف قيد ERP', rem ? rem.label : '');
+  });
+  drawErpChart();
+}
+function drawErpChart(){
+  const list = loadJ(K_ERP, []);
+  const byK = { 'ميزانية':0, 'عتاد':0, 'صيانة':0 };
+  list.forEach(x => byK[x.kind] = (byK[x.kind]||0) + (Number(x.val)||0));
+  const cv = document.getElementById('erpChart'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle = '#020617'; ctx.fillRect(0,0,W,H);
+  const vals = Object.entries(byK);
+  const max = Math.max(1000, ...vals.map(v=>v[1])) * 1.15;
+  const cols = ['#e5b869','#38bdf8','#34d399'];
+  vals.forEach(([k,v],i) => {
+    const x = 120 + i * 240, bh = (v/max)*(H-64), y = H - 36 - bh;
+    ctx.fillStyle = cols[i]; ctx.fillRect(x, y, 120, bh);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(v.toLocaleString('fr-DZ')+' د.ج', x+60, y-8);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Tahoma';
+    ctx.fillText(k, x+60, H-14);
+  });
+  ctx.textAlign = 'start';
+}
+function exportErpCSV(){
+  csvDownload('gamma_erp_assets.csv', ['التاريخ','الصنف','البيان','القيمة (د.ج)'],
+    loadJ(K_ERP, []).map(x => [x.date,x.kind,x.label,x.val]));
+}
+
+/* ---------- 7. Cosmic Lab (Lorenz + Shannon Entropy) ---------- */
+let lorRunning = true, lx=0.1, ly=0, lz=0, lPts = [];
+const lCv = document.getElementById('lorenzCv'), lCtx = lCv.getContext('2d');
+function resetLorenz(){ lx=0.1; ly=0; lz=0; lPts=[]; lCtx.fillStyle='#020617'; lCtx.fillRect(0,0,lCv.width,lCv.height); }
+function toggleLorenz(){ lorRunning = !lorRunning; document.getElementById('btnLor').textContent = lorRunning ? 'إيقاف مؤقت' : 'استئناف'; }
+function stepLorenz(){
+  if (lorRunning && document.getElementById('tab-lab').classList.contains('on')){
+    const s = Number(document.getElementById('sSig').value);
+    const r = Number(document.getElementById('sRho').value);
+    const b = Number(document.getElementById('sBet').value);
+    document.getElementById('vSig').textContent = s;
+    document.getElementById('vRho').textContent = r;
+    document.getElementById('vBet').textContent = b.toFixed(2);
+    const dt = 0.008;
+    for (let k=0;k<4;k++){
+      const dx = s*(ly-lx), dy = lx*(r-lz)-ly, dz = lx*ly - b*lz;
+      lx += dx*dt; ly += dy*dt; lz += dz*dt;
+      lPts.push([lx, ly, lz]);
+      if (lPts.length > 900) lPts.shift();
+    }
+    lCtx.fillStyle = 'rgba(2,6,23,0.18)'; lCtx.fillRect(0,0,lCv.width,lCv.height);
+    const cx = lCv.width/2, cy = lCv.height/2 + 120;
+    lCtx.beginPath();
+    lPts.forEach((p,i) => {
+      const px = cx + p[0]*9.5, py = cy - p[2]*5.1;
+      if (i===0) lCtx.moveTo(px,py); else lCtx.lineTo(px,py);
+    });
+    lCtx.strokeStyle = '#38bdf8'; lCtx.lineWidth = 1.4; lCtx.stroke();
+  }
+  requestAnimationFrame(stepLorenz);
+}
+function shannonEntropy(str){
+  if (!str) return 0;
+  const f = {}; for (const c of str) f[c] = (f[c]||0)+1;
+  let H = 0; const n = str.length;
+  Object.values(f).forEach(v => { const p = v/n; H -= p * Math.log2(p); });
+  return H;
+}
+function genCosmicKey(){
+  const len = Math.max(12, Math.min(64, Number(document.getElementById('keyLen').value)||28));
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+  const buf = new Uint32Array(len);
+  crypto.getRandomValues(buf);
+  let out = '';
+  for (let i=0;i<len;i++) out += chars[buf[i] % chars.length];
+  const H = shannonEntropy(out);
+  document.getElementById('cosmicKeyOut').textContent = `${out}\n\nالإنتروبيا: ${H.toFixed(2)} bit/char | المجموع: ${(H*len).toFixed(1)} bits`;
+}
+function copyCosmicKey(){
+  const t = document.getElementById('cosmicKeyOut').textContent.split('\n')[0];
+  if (t && !t.includes('اضغط') && navigator.clipboard){ navigator.clipboard.writeText(t).then(()=>toast('تم النسخ.')).catch(()=>toast('تعذّر النسخ.')); }
+}
+document.getElementById('entInput').addEventListener('input', e => {
+  const s = e.target.value, H = shannonEntropy(s);
+  document.getElementById('entOut').textContent = `H = ${H.toFixed(2)} bit/char | الطول: ${s.length} | الإجمالي: ${(H*s.length).toFixed(1)} bits`;
+});
+
+/* ---------- 8. Benchmark & Diagnostics ---------- */
+function renderSources(){
+  const tb = document.querySelector('#tblSources tbody'); tb.innerHTML = '';
+  GDATA.sources.forEach(s => {
+    const links = (s.urls||[]).slice(0,2).filter(u=>/^https?:\/\//i.test(u)).map((u,i)=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">مصدر ${i+1} ↗</a>`).join(' · ');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b>${esc(s.country)}</b></td><td>${esc(s.institution)}</td><td>${esc((s.verified_rules||'').slice(0,150))}</td><td>${links}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderDiagnostics(){
+  let gammaBytes = 0, gammaKeys = 0;
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.startsWith('g_')){ gammaKeys++; gammaBytes += (localStorage.getItem(k)||'').length; }
+  }
+  const webCryptoOk = !!(window.crypto && crypto.subtle);
+  document.getElementById('diagKpis').innerHTML = `
+    <div class="kpi gold"><b>${gammaKeys}</b><small>مفاتيح معزولة (g_*)</small></div>
+    <div class="kpi"><b>${(gammaBytes/1024).toFixed(1)} KB</b><small>استهلاك غاما من localStorage</small></div>
+    <div class="kpi ok"><b>${webCryptoOk?'نشط':'بديل'}</b><small>Web Crypto SHA-256</small></div>
+    <div class="kpi vio"><b>${loadJ(K_AUDIT,[]).length}</b><small>كتل التدقيق المتسلسل</small></div>
+  `;
+}
+function exportBackupJSON(){
+  const dump = {};
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.startsWith('g_')) dump[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify({ app:'planet_gamma_cosmos_v3', exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gamma_backup_v3.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('تم تنزيل نسخة احتياطية خاصة بغاما فقط.');
+}
+function importBackupJSON(inp){
+  const f = inp.files[0]; if (!f) return;
+  f.text().then(txt => {
+    try{
+      const j = JSON.parse(txt);
+      const data = j.data || j;
+      let n = 0;
+      Object.keys(data).forEach(k => { if (k.startsWith('g_')){ localStorage.setItem(k, data[k]); n++; } });
+      toast(`تمت استعادة ${n} مفاتيح لغاما بنجاح.`);
+      renderCorr(); renderErp(); renderAudit(); renderMainKpis(); renderDiagnostics();
+    }catch{ toast('ملف JSON غير صالح.'); }
+  });
+}
+function clearGammaData(){
+  if (!confirm('هل تريد مسح بيانات كوكب غاما (g_*) فقط؟ لن تتأثر الشمس أو الدرع.')) return;
+  const rm = [];
+  for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (k && k.startsWith('g_')) rm.push(k); }
+  rm.forEach(k => localStorage.removeItem(k));
+  currentTeachers = [...defaultTeachers];
+  renderCorr(); renderErp(); renderAudit(); renderMainKpis(); renderTeachers(); renderDiagnostics();
+  toast('تم تنظيف بيانات غاما فقط.');
+}
+
+/* ---------- Subtle Cosmic Starfield Background ---------- */
+let bgOn = true;
+const bgCv = document.getElementById('cosmosBg'), bgCtx = bgCv.getContext('2d');
+let bgW = 0, bgH = 0;
+const bgStars = Array.from({length: 110}, () => ({
+  x: Math.random(), y: Math.random(), r: 0.5 + Math.random()*1.6, v: 0.00015 + Math.random()*0.00045,
+  c: Math.random() > 0.72 ? '#fde68a' : '#bae6fd'
+}));
+function resizeBg(){ bgW = bgCv.width = window.innerWidth; bgH = bgCv.height = window.innerHeight; }
+window.addEventListener('resize', resizeBg); resizeBg();
+function toggleBg(){ bgOn = !bgOn; document.getElementById('bgToggle').textContent = bgOn ? 'إيقاف الخلفية' : 'تشغيل الخلفية'; }
+function drawBg(){
+  if (bgOn){
+    bgCtx.clearRect(0,0,bgW,bgH);
+    const g = bgCtx.createRadialGradient(bgW*0.8, bgH*0.15, 20, bgW*0.8, bgH*0.15, Math.max(bgW,bgH)*0.75);
+    g.addColorStop(0, 'rgba(56,189,248,0.12)');
+    g.addColorStop(0.5, 'rgba(229,184,105,0.05)');
+    g.addColorStop(1, 'rgba(3,7,18,0)');
+    bgCtx.fillStyle = g; bgCtx.fillRect(0,0,bgW,bgH);
+    bgStars.forEach(st => {
+      st.y += st.v; if (st.y > 1) st.y = 0;
+      bgCtx.fillStyle = st.c; bgCtx.globalAlpha = 0.65;
+      bgCtx.beginPath(); bgCtx.arc(st.x*bgW, st.y*bgH, st.r, 0, Math.PI*2); bgCtx.fill();
+    });
+    bgCtx.globalAlpha = 1;
+  }
+  requestAnimationFrame(drawBg);
+}
+
+/* ---------- Boot ---------- */
+initOffersFilters();
+renderBranches();
+renderLaws();
+renderTeachers();
+runScheduler();
+updateCorrPreview();
+renderCorr();
+renderErp();
+renderAudit();
+renderSources();
+renderDiagnostics();
+resetLorenz();
+requestAnimationFrame(drawBg);
+requestAnimationFrame(stepLorenz);
 </script>
 </body>
 </html>

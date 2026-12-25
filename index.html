@@ -350,7 +350,16 @@ function renderManager() {
       btnDel.onclick = async () => {
         await idbDel('html_' + b.id);
         saveCustomBodies(getCustomBodies().filter(x => x.id !== b.id));
-        rebuildBodies();
+        
+window.addEventListener('message', async (e) => {
+  if (e.data && e.data.type === 'SOLAR_PLUGIN_UPDATED') {
+    rebuildBodies();
+    await refreshMeta();
+    toast('تم تثبيت حزمة ZIP وتحديث الكوكب مباشرةً!');
+  }
+});
+
+rebuildBodies();
         await refreshMeta();
         renderManager();
         toast(`تم حذف "${b.name}" وحده.`);

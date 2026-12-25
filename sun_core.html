@@ -44,6 +44,27 @@ canvas{width:100%;height:160px;display:block;border-radius:10px;background:#0503
 </header>
 
 <div class="grid">
+  <div class="card full" style="border-color:rgba(253,230,138,.62);box-shadow:0 0 24px rgba(245,158,11,.14)">
+    <h3>📦 استيراد حزمة ZIP مباشرةً إلى المنظومة (دون فك ضغط خارجي) <span class="tag">OFFLINE ZIP ENGINE</span></h3>
+    <div class="g4">
+      <input id="zipFile" type="file" accept=".zip,application/zip" onchange="inspectZip(this.files[0])">
+      <select id="zipTarget">
+        <option value="gamma">تثبيت في: كوكب غاما Γ</option>
+        <option value="shield">تثبيت في: كوكب الدرع</option>
+        <option value="sun">تثبيت في: الشمس (القيادة)</option>
+        <option value="new">+ إطلاق كوكب جديد في المدار</option>
+      </select>
+      <input id="zipNewName" placeholder="اسم الكوكب (فقط عند إطلاق جديد)">
+      <select id="zipEntry"></select>
+    </div>
+    <div class="row">
+      <button onclick="installZip()">🚀 استخراج وتثبيت الحزمة مباشرةً</button>
+      <button class="alt" onclick="downloadMergedHtml()">⬇ تنزيل ملف .html مدمج واحد (لـ GitHub)</button>
+      <button class="alt" onclick="previewInstalled()">👁 فتح المثبَّت الآن</button>
+    </div>
+    <div class="out" id="zipOut">اختر أي ملف .zip (مثل كوكب_غاما_مستقل.zip) وسيقوم مركز القيادة بفك ضغطه محلياً ودمج ملفات JS/CSS التابعة له وتثبيته داخل IndexedDB في المنظومة مباشرةً.</div>
+  </div>
+
   <div class="card">
     <h3>🦋 محرك لورنز الرياضي الحي (1963) <span class="tag">dx/dt = σ(y-x)</span></h3>
     <canvas id="lorenzCv"></canvas>
@@ -143,6 +164,196 @@ async function forge() {
   document.getElementById('forgeOut').textContent = lastForge;
 }
 function copyOut() { if (lastForge && navigator.clipboard) navigator.clipboard.writeText(lastForge).catch(() => {}); }
+
+/* ---------- Offline Pure-JS ZIP Importer (STORE + DEFLATE via DecompressionStream) ---------- */
+let parsedZipEntries = {}; // filename -> Uint8Array
+let lastMergedHtml = '';
+let lastMergedName = 'planet_merged.html';
+
+function readU16(dv, o) { return dv.getUint16(o, true); }
+function readU32(dv, o) { return dv.getUint32(o, true); }
+
+async function inflateRaw(bytes) {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('المتصفح لا يدعم DecompressionStream — استخدم Chrome/Edge/Android حديثاً.');
+  }
+  const ds = new DecompressionStream('deflate-raw');
+  const writer = ds.writable.getWriter();
+  writer.write(bytes);
+  writer.close();
+  const ab = await new Response(ds.readable).arrayBuffer();
+  return new Uint8Array(ab);
+}
+
+async function parseZipFile(file) {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  // Locate End of Central Directory (EOCD)
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65558); i--) {
+    if (readU32(dv, i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd === -1) throw new Error('ملف ZIP غير صالح أو تالف.');
+  const total = readU16(dv, eocd + 10);
+  const cdOff = readU32(dv, eocd + 16);
+  const dec = new TextDecoder('utf-8');
+  const entries = {};
+  let p = cdOff;
+  for (let i = 0; i < total; i++) {
+    if (readU32(dv, p) !== 0x02014b50) break;
+    const method = readU16(dv, p + 10);
+    const compSize = readU32(dv, p + 20);
+    const nameLen = readU16(dv, p + 28);
+    const extraLen = readU16(dv, p + 30);
+    const cmtLen = readU16(dv, p + 32);
+    const lfhOff = readU32(dv, p + 42);
+    const name = dec.decode(buf.subarray(p + 46, p + 46 + nameLen));
+    p += 46 + nameLen + extraLen + cmtLen;
+    if (name.endsWith('/')) continue;
+    const lNameLen = readU16(dv, lfhOff + 26);
+    const lExtraLen = readU16(dv, lfhOff + 28);
+    const dataStart = lfhOff + 30 + lNameLen + lExtraLen;
+    const compBytes = buf.subarray(dataStart, dataStart + compSize);
+    if (method === 0) entries[name] = compBytes.slice();
+    else if (method === 8) entries[name] = await inflateRaw(compBytes);
+    else entries[name] = null;
+  }
+  return entries;
+}
+
+function getBaseName(p) { return p.split('/').pop(); }
+
+async function inspectZip(file) {
+  const out = document.getElementById('zipOut');
+  const sel = document.getElementById('zipEntry');
+  sel.innerHTML = '';
+  if (!file) return;
+  out.textContent = 'جارٍ فك وتحليل الحزمة محلياً...';
+  try {
+    parsedZipEntries = await parseZipFile(file);
+    const names = Object.keys(parsedZipEntries);
+    const htmls = names.filter(n => /\.html?$/i.test(n));
+    if (!htmls.length) {
+      out.textContent = `تم فك ${names.length} ملفاً، لكن لا يوجد ملف .html رئيسي داخل الحزمة.`;
+      return;
+    }
+    htmls.sort((a, b) => {
+      const score = x => /planet_gamma|index|gamma/i.test(x) ? 0 : 1;
+      return score(a) - score(b);
+    });
+    htmls.forEach(h => {
+      const op = document.createElement('option');
+      op.value = h;
+      op.textContent = 'الرئيسي: ' + h;
+      sel.appendChild(op);
+    });
+    // Auto-select target planet by filename hint
+    const tgt = document.getElementById('zipTarget');
+    if (htmls.some(h => /gamma/i.test(h))) tgt.value = 'gamma';
+    else if (htmls.some(h => /shield/i.test(h))) tgt.value = 'shield';
+    else if (htmls.some(h => /sun/i.test(h))) tgt.value = 'sun';
+
+    const list = names.map(n => `• ${n} (${parsedZipEntries[n] ? (parsedZipEntries[n].length/1024).toFixed(1) + ' KB' : 'ضغط غير مدعوم'})`).join('\n');
+    out.textContent = `تم تحليل "${file.name}" بنجاح (${names.length} ملفاً):\n${list}\n\nاضغط الآن «🚀 استخراج وتثبيت الحزمة مباشرةً».`;
+  } catch (e) {
+    out.textContent = 'تعذّر فك الحزمة: ' + e.message;
+  }
+}
+
+function buildMergedHtmlFromZip(entryName) {
+  const dec = new TextDecoder('utf-8');
+  let html = dec.decode(parsedZipEntries[entryName]);
+  const byBase = {};
+  Object.keys(parsedZipEntries).forEach(k => { if (parsedZipEntries[k]) byBase[getBaseName(k)] = parsedZipEntries[k]; });
+  // Inline local external script tags
+  html = html.replace(/<script\s+[^>]*src=["'](?:\.\/)?([^"':?#]+)["'][^>]*>\s*<\/script>/gi, (m, ref) => {
+    const key = parsedZipEntries[ref] ? ref : (byBase[getBaseName(ref)] ? getBaseName(ref) : null);
+    const bytes = parsedZipEntries[key] || byBase[key];
+    if (!bytes) return m;
+    const code = dec.decode(bytes).replace(/<\/script>/gi, '<\\/script>');
+    return '<scr' + 'ipt>\n' + code + '\n</scr' + 'ipt>';
+  });
+  // Inline local <link rel="stylesheet" href="./foo.css">
+  html = html.replace(/<link\s+[^>]*href=["'](?:\.\/)?([^"':?#]+\.css)["'][^>]*>/gi, (m, ref) => {
+    if (!/stylesheet/i.test(m)) return m;
+    const bytes = parsedZipEntries[ref] || byBase[getBaseName(ref)];
+    if (!bytes) return m;
+    return `<style>\n${dec.decode(bytes)}\n</style>`;
+  });
+  return html;
+}
+
+function openSolarDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open('solar_plugins_v1', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('modules');
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+async function savePluginToDB(id, html, fileName) {
+  const db = await openSolarDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('modules', 'readwrite');
+    tx.objectStore('modules').put({ html, fileName, updatedAt: new Date().toLocaleString('ar-DZ') }, 'html_' + id);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function installZip() {
+  const out = document.getElementById('zipOut');
+  const entry = document.getElementById('zipEntry').value;
+  if (!entry || !parsedZipEntries[entry]) {
+    out.textContent = 'اختر ملف .zip أولاً ثم انتظر انتهاء التحليل.';
+    return;
+  }
+  try {
+    const merged = buildMergedHtmlFromZip(entry);
+    lastMergedHtml = merged;
+    let targetId = document.getElementById('zipTarget').value;
+    let targetLabel = targetId;
+    if (targetId === 'new') {
+      const name = (document.getElementById('zipNewName').value || '').trim() || getBaseName(entry).replace(/\.html?$/i, '');
+      targetId = 'p_' + Date.now();
+      targetLabel = name;
+      const customKey = 'solar_custom_bodies_v1';
+      const list = JSON.parse(localStorage.getItem(customKey) || '[]');
+      list.push({
+        id: targetId, name, shortLabel: '✦ ' + name, file: './' + getBaseName(entry),
+        version: '1.0', storagePrefix: targetId + '_',
+        r: 17, orbit: 340, speed: 0.003, ang: Math.random() * 6.28, tilt: 0.16,
+        c1: '#f5f3ff', c2: '#a855f7', c3: '#1e1b4b', sym: '✦', ring: false, cls: 'custom',
+        orbitColor: 'rgba(196,181,253,0.34)'
+      });
+      localStorage.setItem(customKey, JSON.stringify(list));
+    }
+    lastMergedName = `${targetId}_merged.html`;
+    await savePluginToDB(targetId, merged, getBaseName(entry));
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'SOLAR_PLUGIN_UPDATED', id: targetId }, '*');
+    }
+    out.textContent = `✅ تم الاستخراج والدمج والتثبيت بنجاح!\nالهدف: ${targetLabel} (${targetId})\nالملف الرئيسي: ${entry}\nالحجم المدمج: ${(merged.length/1024).toFixed(1)} KB\n\nافتح الكوكب من المدار 3D أو اضغط «👁 فتح المثبَّت الآن». (لا تُمسّ باقي الكواكب.)`;
+  } catch (e) {
+    out.textContent = 'خطأ أثناء التثبيت: ' + e.message;
+  }
+}
+
+function downloadMergedHtml() {
+  const entry = document.getElementById('zipEntry').value;
+  if (!lastMergedHtml && entry && parsedZipEntries[entry]) lastMergedHtml = buildMergedHtmlFromZip(entry);
+  if (!lastMergedHtml) { document.getElementById('zipOut').textContent = 'اختر ملف .zip أولاً.'; return; }
+  const blob = new Blob([lastMergedHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = lastMergedName; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function previewInstalled() {
+  if (!lastMergedHtml) { document.getElementById('zipOut').textContent = 'ثبّت حزمة أولاً لفتحها.'; return; }
+  const blob = new Blob([lastMergedHtml], { type: 'text/html;charset=utf-8' });
+  window.open(URL.createObjectURL(blob), '_blank', 'noopener');
+}
+
 </script>
 </body>
 </html>
