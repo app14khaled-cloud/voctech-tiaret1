@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#04070d">
 <link rel="manifest" href="./manifest.json">
-<title>تيارت PROGRES ERP — OMEGA V2.2</title>
+<title>تيارت PROGRES ERP — OMEGA V2.7 TIMETABLE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://firestore.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://www.google.com/recaptcha/ https://content-firebaseappcheck.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="./omega.css">
 </head>
 <body>
@@ -15,7 +17,7 @@
     <div class="logo">Ω</div>
     <div>
       <h1>تيارت PROGRES ERP</h1>
-      <div class="sub">OMEGA OS · V2.2 · WILAYA 14</div>
+      <div class="sub">OMEGA OS · V2.7 TIMETABLE · WILAYA 14</div>
     </div>
   </div>
   <div class="header-right">
@@ -30,22 +32,29 @@
 
 <div class="app">
   <aside class="sidebar">
-    <button class="nav-btn active" data-view="dashboard"><span>◈ لوحة القيادة</span><span class="nav-cnt">V2.2</span></button>
+    <button class="nav-btn active" data-view="dashboard"><span>◈ لوحة القيادة</span><span class="nav-cnt">V2.7</span></button>
+    <button class="nav-btn" data-view="soc"><span>🛡 الرصد السيبراني</span><span class="nav-cnt" id="cnt-soc">0</span></button>
     <button class="nav-btn" data-view="offers"><span>📋 عروض تيارت</span><span class="nav-cnt" id="cnt-offers">183</span></button>
     <button class="nav-btn" data-view="insts"><span>🏛 المؤسسات</span><span class="nav-cnt" id="cnt-insts">35</span></button>
     <button class="nav-btn" data-view="rnfc"><span>📚 التخصصات وRNFC</span><span class="nav-cnt" id="cnt-ns">670</span></button>
     <button class="nav-btn" data-view="trainees"><span>🎓 المتربصون والمداولات</span><span class="nav-cnt" id="cnt-etu">0</span></button>
+    <button class="nav-btn" data-view="timetable"><span>🗓 استعمال الزمن العادل</span><span class="nav-cnt" id="cnt-tt">0</span></button>
     <button class="nav-btn" data-view="letters"><span>✉ المراسلات الرسمية</span><span class="nav-cnt">14</span></button>
     <button class="nav-btn" data-view="finance"><span>💰 المالية والعتاد</span><span class="nav-cnt" id="cnt-fin">0</span></button>
+    <button class="nav-btn" data-view="hr"><span>👥 الموارد البشرية والساعات</span><span class="nav-cnt" id="cnt-hr">0</span></button>
+    <button class="nav-btn" data-view="appeals"><span>⚖ الطعون والعرائض</span><span class="nav-cnt" id="cnt-app">0</span></button>
+    <button class="nav-btn" data-view="laws"><span>📜 المراسيم والنصوص</span><span class="nav-cnt">5</span></button>
+    <button class="nav-btn" data-view="cloud"><span>☁ المزامنة السحابية</span><span class="nav-cnt">FB</span></button>
     <button class="nav-btn" data-view="security"><span>🔐 التشفير والصلاحيات</span><span class="nav-cnt">AES</span></button>
   </aside>
 
   <main class="main">
     <div class="page-bar">
       <h2 id="page-title">◈ لوحة القيادة التنفيذية</h2>
-      <span class="card-tag">OMEGA V2.2</span>
+      <span class="card-tag">OMEGA V2.7 TIMETABLE</span>
     </div>
 
+    <div id="soc-banner" style="display:none;margin-bottom:12px" class="out bad"></div>
     <!-- 1. DASHBOARD -->
     <section class="view active" id="view-dashboard">
       <div class="grid" id="dash-kpis"></div>
@@ -300,6 +309,145 @@
       </div>
     </section>
 
+
+    <!-- 9. HR & OVERTIME -->
+    <section class="view" id="view-hr">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>تسيير الموظفين والساعات الإضافية</h3>
+            <span class="card-tag">GRH</span>
+          </div>
+          <div class="controls">
+            <input id="hr-name" placeholder="الاسم الكامل للموظف / الأستاذ">
+            <input id="hr-role" placeholder="الرتبة / الوظيفة">
+            <select id="hr-inst"></select>
+            <input id="hr-hours" type="number" min="0" step="0.5" placeholder="عدد الساعات الإضافية">
+            <input id="hr-rate" type="number" min="0" placeholder="سعر الساعة (دج)">
+          </div>
+          <div class="actions">
+            <button id="hr-add">+ تسجيل موظف / ساعات</button>
+            <button class="alt" id="hr-csv">⬇ تصدير CSV</button>
+          </div>
+          <div class="out" id="hr-out">جاهز لتسجيل الموظفين وحساب مستحقات الساعات الإضافية تلقائياً.</div>
+        </div>
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>كشف الموظفين والساعات الإضافية</h3>
+            <span class="card-tag" id="hr-total">0 دج</span>
+          </div>
+          <div class="table-wrap" id="hr-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. APPEALS & COMPLAINTS -->
+    <section class="view" id="view-appeals">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>تسجيل طعن أو عريضة</h3>
+            <span class="card-tag">APPEALS</span>
+          </div>
+          <div class="controls">
+            <input id="ap-name" placeholder="اسم صاحب الطعن">
+            <select id="ap-type"><option>طعن في النقاط / المداولة</option><option>طعن في التسجيل / التوجيه</option><option>عريضة إدارية</option><option>طلب تحويل</option></select>
+            <select id="ap-inst"></select>
+            <select id="ap-status"><option>قيد الدراسة</option><option>مقبول</option><option>مرفوض</option></select>
+          </div>
+          <label class="field-lbl">موضوع الطعن / التفاصيل</label>
+          <textarea id="ap-note" placeholder="اكتب تفاصيل الطعن أو العريضة..."></textarea>
+          <div class="actions">
+            <button id="ap-add">+ تسجيل الطعن</button>
+            <button class="alt" id="ap-csv">⬇ تصدير السجل CSV</button>
+          </div>
+          <div class="out" id="ap-out">جاهز لتلقي ومعالجة الطعون والعرائض.</div>
+        </div>
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>سجل الطعون والعرائض</h3>
+            <span class="card-tag" id="ap-badge">0</span>
+          </div>
+          <div class="table-wrap" id="ap-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. STRUCTURED JORADP DECREES -->
+    <section class="view" id="view-laws">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>المرجع القانوني المنظّم (5 نصوص موثّقة)</h3>
+            <span class="card-tag">JORADP</span>
+          </div>
+          <div class="controls">
+            <input id="law-q" placeholder="ابحث في رقم المرسوم أو الموضوع...">
+          </div>
+          <div class="table-wrap" id="laws-table"></div>
+          <div class="out" id="law-out">اضغط «نسخ» لنسخ الديباجة أو «إدراج بالمراسلة» لنقلها مباشرةً إلى استوديو المراسلات.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FIREBASE CLOUD SYNC -->
+    <section class="view" id="view-cloud">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>المزامنة السحابية الموحّدة — voctech-tiaret</h3>
+            <span class="card-tag">FIREBASE</span>
+          </div>
+          <div class="controls">
+            <input id="fb-apikey" placeholder="Firebase Web API Key (يُحفظ محلياً في المتصفح فقط)">
+            <input id="fb-email" type="email" placeholder="البريد الإلكتروني (مثال: app14khaled@gmail.com)">
+            <input id="fb-pass" type="password" placeholder="كلمة المرور السحابية">
+          </div>
+          <div class="actions">
+            <button id="fb-login-btn">☁ تسجيل الدخول السحابي</button>
+            <button class="green" id="fb-push-btn">⬆ رفع لقطة البيانات للسحابة</button>
+            <button class="alt" id="fb-pull-btn">⬇ سحب أحدث لقطة من السحابة</button>
+            <button class="dark" id="fb-bot-btn">🛡 فحص درع الروبوتات</button>
+            <button class="dark" id="fb-logout-btn">تسجيل الخروج</button>
+          </div>
+          <div class="out" id="fb-out">المشروع: voctech-tiaret (غير متصل حالياً). أدخل مفتاح Web API وبيانات حسابك للمزامنة عبر الأجهزة بعد نشر firestore.rules.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 13. CYBER DEFENSE & INTRUSION ALERT CENTER (SOC) -->
+    <section class="view" id="view-soc">
+      <div class="grid">
+        <div class="card col-3"><div class="kpi"><b id="soc-level" style="color:var(--green)">آمن</b><span>مستوى التهديد</span></div></div>
+        <div class="card col-3"><div class="kpi"><b id="soc-fails">0</b><span>محاولات دخول/فك فاشلة</span></div></div>
+        <div class="card col-3"><div class="kpi"><b id="soc-inj">0</b><span>محاولات حقن / تلاعب</span></div></div>
+        <div class="card col-3"><div class="kpi"><b id="soc-chain" style="color:var(--green)">سليمة</b><span>سلسلة SHA-256d</span></div></div>
+
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>لوحة الرصد والتنبيه لمحاولات الاختراق</h3>
+            <span class="card-tag">SOC</span>
+          </div>
+          <div class="actions">
+            <button id="soc-scan-btn">🛡 تشغيل فحص أمني شامل الآن</button>
+            <button class="alt" id="soc-csv-btn">⬇ تصدير تقرير الحوادث CSV</button>
+            <button class="amber" id="soc-test-btn">⚡ اختبار تنبيه</button>
+            <button class="danger" id="soc-clear-btn">مسح الحوادث</button>
+          </div>
+          <div class="out" id="soc-out">يرصد المتصفح: محاولات فك التشفير/الدخول الفاشلة (قفل مؤقت 30 ثانية بعد 3 محاولات)، تلاعب سلسلة سجل التدقيق SHA-256d، ومحاولات الحقن البرمجي XSS/SQLi في الحقول. CSP مفعّلة + قفل تلقائي فعلي 30 ثانية بعد 3 محاولات فاشلة + حجب عناوين IP خارج الجزائر (DZ) يتم على حافة الشبكة عبر قاعدة Cloudflare WAF المرفقة في README_CLOUDFLARE_DZ_ONLY.md.</div>
+        </div>
+
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>سجل التنبيهات والحوادث الأمنية</h3>
+            <span class="card-tag" id="soc-badge">0</span>
+          </div>
+          <div class="table-wrap" id="soc-table"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. SECURITY (1 card = 1 crypto task) -->
     <section class="view" id="view-security">
       <div class="grid">
@@ -393,6 +541,117 @@
         </div>
       </div>
     </section>
+
+    <!-- 14. FAIR TIMETABLE SOLVER (UniTime/FET Hard & Soft Constraints) -->
+    <section class="view" id="view-timetable">
+      <div class="grid">
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>محرّك استعمال الزمن العادل (قيود صلبة + مرنة)</h3>
+            <span class="card-tag">SOLVER V2.7</span>
+          </div>
+          <div class="grid" id="tt-kpis" style="margin-bottom:10px"></div>
+          <div class="actions">
+            <button id="tt-solve">⚡ توليد استعمال الزمن العادل</button>
+            <button class="alt" id="tt-demo">📥 تحميل نموذج تطبيقي جاهز</button>
+            <button class="alt" id="tt-csv">⬇ تصدير الجدول CSV</button>
+            <button class="alt" id="tt-print">🖨 طباعة A4</button>
+            <button class="alt" id="tt-clear">مسح الجداول</button>
+          </div>
+          <div class="out" id="tt-out">جاهز لتوليد جدول أسبوعي خالٍ من التعارضات بأعلى مؤشر عدالة بين الأساتذة (من الأحد إلى الخميس).</div>
+        </div>
+
+        <div class="card col-4">
+          <div class="card-head">
+            <h3>الأساتذة والنصاب الساعي</h3>
+            <span class="card-tag">HARD</span>
+          </div>
+          <div class="controls">
+            <input id="tt-pname" placeholder="اسم الأستاذ">
+            <input id="tt-pmax" type="number" min="1" max="20" value="10" placeholder="أقصى حصص/أسبوع">
+            <select id="tt-pblock">
+              <option value="">بلا حظر</option>
+              <option value="0">غير متاح: الأحد</option>
+              <option value="1">غير متاح: الإثنين</option>
+              <option value="2">غير متاح: الثلاثاء</option>
+              <option value="3">غير متاح: الأربعاء</option>
+              <option value="4">غير متاح: الخميس</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="tt-padd">+ إضافة أستاذ</button>
+          </div>
+          <div class="table-wrap" id="tt-plist" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card col-4">
+          <div class="card-head">
+            <h3>القاعات والورشات</h3>
+            <span class="card-tag">ROOMS</span>
+          </div>
+          <div class="controls">
+            <input id="tt-rname" placeholder="اسم القاعة أو الورشة">
+            <select id="tt-rtype">
+              <option value="نظرية">قاعة نظرية</option>
+              <option value="ورشة">ورشة تطبيقية</option>
+              <option value="مخبر">مخبر إعلام آلي</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="tt-radd">+ إضافة قاعة</button>
+          </div>
+          <div class="table-wrap" id="tt-rlist" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card col-4">
+          <div class="card-head">
+            <h3>الأفواج والحصص الأسبوعية</h3>
+            <span class="card-tag">COURSES</span>
+          </div>
+          <div class="controls">
+            <input id="tt-cg" placeholder="الفوج (مثال: INT-01)">
+            <input id="tt-cs" placeholder="المادة / المقياس">
+            <select id="tt-cp"></select>
+            <input id="tt-ch" type="number" min="1" max="10" value="3" placeholder="عدد الحصص">
+            <select id="tt-ct">
+              <option value="نظرية">قاعة نظرية</option>
+              <option value="ورشة">ورشة تطبيقية</option>
+              <option value="مخبر">مخبر إعلام آلي</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="tt-cadd">+ إضافة حصة</button>
+          </div>
+          <div class="table-wrap" id="tt-clist" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>تقرير العدالة وتوزيع العبء بين الأساتذة</h3>
+            <span class="card-tag">EQUITY</span>
+          </div>
+          <div class="table-wrap" id="tt-equity"></div>
+        </div>
+
+        <div class="card col-12">
+          <div class="card-head">
+            <h3>الجدول الأسبوعي (الأحد – الخميس)</h3>
+            <span class="card-tag">GRID</span>
+          </div>
+          <div class="controls" style="margin-bottom:8px">
+            <select id="tt-filter-type">
+              <option value="all">عرض الكل</option>
+              <option value="prof">تصفية حسب الأستاذ</option>
+              <option value="group">تصفية حسب الفوج</option>
+              <option value="room">تصفية حسب القاعة</option>
+            </select>
+            <select id="tt-filter-val"></select>
+          </div>
+          <div class="table-wrap" id="tt-grid"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 </div>
 
@@ -408,7 +667,17 @@ const LS = {
   ast: "tp_erp_assets",
   certs: "tp_erp_certs",
   audit: "tp_erp_audit",
-  role: "tp_erp_role"
+  role: "tp_erp_role",
+  hr: "tp_erp_hr",
+  appeals: "tp_erp_appeals",
+  fbKey: "tp_erp_fb_key",
+  fbEmail: "tp_erp_fb_email",
+  soc: "tp_erp_soc_incidents",
+  socFails: "tp_erp_soc_fails",
+  ttProfs: "tp_erp_tt_profs",
+  ttRooms: "tp_erp_tt_rooms",
+  ttCourses: "tp_erp_tt_courses",
+  ttSched: "tp_erp_tt_sched"
 };
 
 const TEMPLATES = {
@@ -483,6 +752,11 @@ const TITLES = {
   trainees: "🎓 المتربصون والمداولات الآلية (PROGRES)",
   letters: "✉ استوديو المراسلات الرسمية (14 قالباً)",
   finance: "💰 الميزانية والمحاسبة وجرد العتاد",
+  hr: "👥 الموارد البشرية والساعات الإضافية",
+  appeals: "⚖ سجل الطعون والعرائض",
+  laws: "📜 المراسيم والنصوص التنظيمية الموثّقة",
+  cloud: "☁ المزامنة السحابية — voctech-tiaret",
+  soc: "🛡 مركز الرصد والتنبيه السيبراني (SOC)",
   security: "🔐 التشفير متعدد الطبقات والصلاحيات"
 };
 document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -774,7 +1048,7 @@ let _ecdsaPair = null, _lastSig = null, _lastSignedPayload = null;
 $("enc-export-btn").addEventListener("click", async () => {
   const pass = ($("enc-pass").value || "").trim();
   if (pass.length < 12) { out("enc-out", "✕ أدخل عبارة مرور من 12 حرفاً على الأقل.", "bad"); return toast("كلمة المرور 12 حرفاً على الأقل", "bad"); }
-  const data = { app: "TIARET PROGRES ERP V2.2", exportedAt: new Date().toISOString(), data: {} };
+  const data = { app: "TIARET PROGRES ERP V2.7 TIMETABLE", exportedAt: new Date().toISOString(), data: {} };
   Object.values(LS).forEach(k => { const v = localStorage.getItem(k); if (v !== null) data.data[k] = v; });
   const pkg = await encrypt(pass, JSON.stringify(data));
   download("tiaret_erp_ENCRYPTED_" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(pkg, null, 2), "application/json");
@@ -783,6 +1057,7 @@ $("enc-export-btn").addEventListener("click", async () => {
 });
 
 $("enc-import-input").addEventListener("change", e => {
+  if (Date.now() < _socLockUntil) { const s = Math.ceil((_socLockUntil - Date.now())/1000); out("enc-out", "⛔ الحماية مفعّلة: يرجى الانتظار " + s + " ثانية قبل إعادة المحاولة.", "bad"); e.target.value = ""; return toast("حظر مؤقت: " + s + " ث", "bad"); }
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const pass = ($("enc-pass").value || "").trim();
   if (!pass) { out("enc-out", "✕ اكتب عبارة المرور أولاً.", "bad"); return toast("اكتب عبارة المرور أولاً", "bad"); }
@@ -794,10 +1069,11 @@ $("enc-import-input").addEventListener("change", e => {
       const parsed = JSON.parse(pt);
       Object.entries(parsed.data || {}).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(k, v); });
       initAll();
+      localStorage.setItem(LS.socFails, "0"); _socLockUntil = 0;
       out("enc-out", "✓ تم فك التشفير واستعادة جميع البيانات بنجاح.", "good");
       toast("✓ تمت الاستعادة المشفرة", "good");
     } catch {
-      out("enc-out", "✕ فشل فك التشفير: عبارة المرور خاطئة أو الملف معدّل.", "bad");
+      out("enc-out", "✕ فشل فك التشفير: عبارة المرور خاطئة أو الملف معدّل.", "bad"); if (window.socRecordFail) socRecordFail("فشل فك تشفير نسخة احتياطية (AES-256-GCM)");
       toast("✕ فشل فك التشفير", "bad");
     }
   };
@@ -876,7 +1152,7 @@ function renderAudit() {
 
 /* Global Backup / Restore */
 $("global-backup-btn").addEventListener("click", () => {
-  const pkg = { app: "TIARET PROGRES ERP V2.2", exportedAt: new Date().toISOString(), data: {} };
+  const pkg = { app: "TIARET PROGRES ERP V2.7 TIMETABLE", exportedAt: new Date().toISOString(), data: {} };
   Object.values(LS).forEach(k => { const v = localStorage.getItem(k); if (v !== null) pkg.data[k] = v; });
   download("tiaret_progres_erp_backup_" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(pkg, null, 2), "application/json");
   toast("✓ تم تنزيل النسخة الاحتياطية", "good");
@@ -894,6 +1170,680 @@ $("global-restore-input").addEventListener("change", e => {
   r.readAsText(f, "utf-8");
 });
 
+
+/* ═══ V2.3 EXTRA MODULES: HR, APPEALS, LAWS, FIREBASE CLOUD SYNC ═══ */
+$("hr-inst").innerHTML = instOptsHtml;
+$("ap-inst").innerHTML = instOptsHtml;
+
+// HR & Overtime
+function renderHR() {
+  const list = load(LS.hr);
+  const total = list.reduce((s, x) => s + ((Number(x.hours) || 0) * (Number(x.rate) || 0)), 0);
+  $("cnt-hr").textContent = list.length;
+  $("hr-total").textContent = fmtDA(total);
+  $("hr-table").innerHTML = list.length ? `<table><thead><tr><th>الاسم</th><th>الوظيفة</th><th>المؤسسة</th><th>الساعات</th><th>سعر الساعة</th><th>المستحق</th><th>حذف</th></tr></thead><tbody>` +
+    list.map(x => {
+      const sub = (Number(x.hours) || 0) * (Number(x.rate) || 0);
+      return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.role)}</td><td>${esc(x.inst)}</td><td class="num">${esc(x.hours)}</td><td class="num">${fmtDA(x.rate)}</td><td class="num"><span class="pill green">${fmtDA(sub)}</span></td><td><button class="danger sm" data-del-hr="${esc(x.id)}">×</button></td></tr>`;
+    }).join("") + `</tbody></table>`
+    : `<div class="out">لا توجد سجلات موظفين أو ساعات إضافية بعد.</div>`;
+  $("hr-table").querySelectorAll("[data-del-hr]").forEach(b => b.addEventListener("click", () => {
+    save(LS.hr, load(LS.hr).filter(x => x.id !== b.dataset.delHr));
+    renderHR(); logAudit("حذف سجل موظف", b.dataset.delHr); toast("✓ حُذف السجل", "warn");
+  }));
+}
+$("hr-add").addEventListener("click", () => {
+  const name = $("hr-name").value.trim(); if (!name) return toast("أدخل اسم الموظف", "bad");
+  const list = load(LS.hr);
+  const rec = { id: "HR-" + Date.now(), name, role: $("hr-role").value.trim() || "—", inst: $("hr-inst").value || "—", hours: Number($("hr-hours").value) || 0, rate: Number($("hr-rate").value) || 0 };
+  list.unshift(rec); save(LS.hr, list);
+  $("hr-name").value = ""; $("hr-role").value = ""; $("hr-hours").value = ""; $("hr-rate").value = "";
+  renderHR(); logAudit("تسجيل موظف / ساعات", name + " (" + rec.hours + " س)");
+  out("hr-out", "✓ سُجّل الموظف: " + name + " — المستحق: " + fmtDA(rec.hours * rec.rate), "good");
+  toast("✓ تم الحفظ", "good");
+});
+$("hr-csv").addEventListener("click", () => csvDownload("الموارد_البشرية_تيارت.csv", ["الاسم","الوظيفة","المؤسسة","الساعات","سعر_الساعة","المستحق"], load(LS.hr).map(x => [x.name, x.role, x.inst, x.hours, x.rate, (Number(x.hours)||0)*(Number(x.rate)||0)])));
+
+// Appeals
+function renderAppeals() {
+  const list = load(LS.appeals);
+  $("cnt-app").textContent = list.length;
+  $("ap-badge").textContent = list.length;
+  $("ap-table").innerHTML = list.length ? `<table><thead><tr><th>المرجع</th><th>صاحب الطعن</th><th>النوع</th><th>المؤسسة</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody>` +
+    list.map(x => {
+      const cls = x.status === "مقبول" ? "green" : x.status === "مرفوض" ? "red" : "amber";
+      return `<tr><td class="num">${esc(x.ref)}</td><td><b>${esc(x.name)}</b><div class="muted">${esc(x.note)}</div></td><td>${esc(x.type)}</td><td>${esc(x.inst)}</td><td><span class="pill ${cls}">${esc(x.status)}</span></td><td class="num">${esc(x.date)}</td><td style="white-space:nowrap"><button class="dark sm" data-tog-ap="${esc(x.id)}">تبديل</button> <button class="danger sm" data-del-ap="${esc(x.id)}">×</button></td></tr>`;
+    }).join("") + `</tbody></table>`
+    : `<div class="out">لا توجد طعون أو عرائض مسجّلة بعد.</div>`;
+  $("ap-table").querySelectorAll("[data-del-ap]").forEach(b => b.addEventListener("click", () => {
+    save(LS.appeals, load(LS.appeals).filter(x => x.id !== b.dataset.delAp));
+    renderAppeals(); logAudit("حذف طعن", b.dataset.delAp); toast("✓ حُذف الطعن", "warn");
+  }));
+  $("ap-table").querySelectorAll("[data-tog-ap]").forEach(b => b.addEventListener("click", () => {
+    const order = ["قيد الدراسة", "مقبول", "مرفوض"];
+    const l = load(LS.appeals);
+    const it = l.find(x => x.id === b.dataset.togAp);
+    if (it) { it.status = order[(order.indexOf(it.status) + 1) % order.length]; save(LS.appeals, l); renderAppeals(); toast("✓ حُدّثت الحالة: " + it.status, "good"); }
+  }));
+}
+$("ap-add").addEventListener("click", () => {
+  const name = $("ap-name").value.trim(); if (!name) return toast("أدخل اسم صاحب الطعن", "bad");
+  const list = load(LS.appeals);
+  const ref = "AP-" + String(list.length + 1).padStart(3, "0") + "/" + new Date().getFullYear();
+  list.unshift({ id: "AP_" + Date.now(), ref, name, type: $("ap-type").value, inst: $("ap-inst").value || "—", status: $("ap-status").value, note: $("ap-note").value.trim() || "—", date: new Date().toISOString().slice(0, 10) });
+  save(LS.appeals, list); $("ap-name").value = ""; $("ap-note").value = "";
+  renderAppeals(); logAudit("تسجيل طعن", ref + " — " + name);
+  out("ap-out", "✓ سُجّل الطعن برقم مرجعي: " + ref, "good"); toast("✓ تم تسجيل الطعن", "good");
+});
+$("ap-csv").addEventListener("click", () => csvDownload("الطعون_تيارت.csv", ["المرجع","الاسم","النوع","المؤسسة","الحالة","التاريخ","التفاصيل"], load(LS.appeals).map(x => [x.ref, x.name, x.type, x.inst, x.status, x.date, x.note])));
+
+// Structured JORADP Decrees
+function renderLaws() {
+  const q = ($("law-q").value || "").trim().toLowerCase();
+  const rows = DECREES.map((d, i) => ({ i, title: d[0], text: d[1] })).filter(x => !q || (x.title + " " + x.text).toLowerCase().includes(q));
+  $("laws-table").innerHTML = `<table><thead><tr><th>النص التنظيمي</th><th>الديباجة</th><th>إجراء</th></tr></thead><tbody>` +
+    rows.map(x => `<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.text)}</td><td style="white-space:nowrap"><button class="dark sm" data-copy-law="${x.i}">نسخ</button> <button class="alt sm" data-ins-law="${x.i}">إدراج بالمراسلة</button></td></tr>`).join("") + `</tbody></table>`;
+  $("laws-table").querySelectorAll("[data-copy-law]").forEach(b => b.addEventListener("click", () => copy(DECREES[b.dataset.copyLaw][1])));
+  $("laws-table").querySelectorAll("[data-ins-law]").forEach(b => b.addEventListener("click", () => {
+    const txt = DECREES[b.dataset.insLaw][1];
+    $("lt-body").value = txt + "\n\n" + $("lt-body").value;
+    syncLetter();
+    document.querySelector('.nav-btn[data-view="letters"]').click();
+    out("law-out", "✓ أُدرج النص في استوديو المراسلات.", "good");
+    toast("✓ أُدرج في المراسلة", "good");
+  }));
+}
+$("law-q").addEventListener("input", renderLaws);
+
+// Firebase Cloud Sync (REST API — voctech-tiaret)
+const FB_PROJECT = "voctech-tiaret";
+let _fbIdToken = null, _fbUid = null;
+$("fb-apikey").value = localStorage.getItem(LS.fbKey) || "";
+$("fb-email").value = localStorage.getItem(LS.fbEmail) || "";
+
+$("fb-login-btn").addEventListener("click", async () => {
+  if (Date.now() < _socLockUntil) { const s = Math.ceil((_socLockUntil - Date.now())/1000); out("fb-out", "⛔ الحماية مفعّلة: يرجى الانتظار " + s + " ثانية قبل إعادة المحاولة.", "bad"); return toast("حظر مؤقت: " + s + " ث", "bad"); }
+  const key = $("fb-apikey").value.trim();
+  const email = $("fb-email").value.trim();
+  const pass = $("fb-pass").value;
+  if (!key || !email || !pass) return toast("أدخل مفتاح API والبريد وكلمة المرور", "bad");
+  localStorage.setItem(LS.fbKey, key);
+  localStorage.setItem(LS.fbEmail, email);
+  try {
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(key)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error((j.error && j.error.message) || "AUTH_FAILED");
+    _fbIdToken = j.idToken; _fbUid = j.localId;
+    out("fb-out", `✓ متصل سحابياً بمشروع ${FB_PROJECT}\\nالمستخدم: ${email}`, "good");
+    toast("✓ تم الاتصال السحابي", "good");
+  } catch (e) {
+    out("fb-out", "✕ تعذّر تسجيل الدخول السحابي: " + e.message, "bad"); if (window.socRecordFail) socRecordFail("فشل دخول سحابي Firebase: " + e.message);
+    toast("✕ فشل الاتصال السحابي", "bad");
+  }
+});
+
+$("fb-push-btn").addEventListener("click", async () => {
+  if (!_fbIdToken) return toast("سجّل الدخول السحابي أولاً", "warn");
+  const snap = {};
+  Object.values(LS).forEach(k => { if (k !== LS.fbKey) { const v = localStorage.getItem(k); if (v !== null) snap[k] = v; } });
+  const docUrl = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/erp_v23_sync/${_fbUid}`;
+  try {
+    const res = await fetch(docUrl, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + _fbIdToken, ...(await getRecaptchaEnterpriseToken("firestore_push").then(t => t ? {"X-Recaptcha-Token": t} : {}).catch(() => ({}))) },
+      body: JSON.stringify({ fields: { payload: { stringValue: JSON.stringify(snap) }, updatedAt: { stringValue: new Date().toISOString() }, version: { stringValue: "V2.7" } } })
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error((j.error && j.error.message) || "PUSH_FAILED");
+    out("fb-out", "✓ رُفعت لقطة البيانات بنجاح إلى Firestore (" + FB_PROJECT + ").", "good");
+    toast("✓ تمت المزامنة للرفع", "good");
+  } catch (e) {
+    out("fb-out", "✕ فشل الرفع (تأكد من نشر firestore.rules): " + e.message, "bad");
+    toast("✕ فشل الرفع السحابي", "bad");
+  }
+});
+
+$("fb-pull-btn").addEventListener("click", async () => {
+  if (!_fbIdToken) return toast("سجّل الدخول السحابي أولاً", "warn");
+  const docUrl = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/erp_v23_sync/${_fbUid}`;
+  try {
+    const res = await fetch(docUrl, { headers: { "Authorization": "Bearer " + _fbIdToken } });
+    const j = await res.json();
+    if (!res.ok) throw new Error((j.error && j.error.message) || "PULL_FAILED");
+    const raw = j.fields && j.fields.payload && j.fields.payload.stringValue;
+    if (!raw) throw new Error("لا توجد لقطة محفوظة بعد");
+    const parsed = JSON.parse(raw);
+    Object.entries(parsed).forEach(([k, v]) => { if (typeof v === "string" && k !== LS.fbKey) localStorage.setItem(k, v); });
+    initAll();
+    out("fb-out", "✓ سُحبت أحدث لقطة من Firestore وطُبّقت بنجاح.", "good");
+    toast("✓ تم سحب البيانات", "good");
+  } catch (e) {
+    out("fb-out", "✕ فشل السحب: " + e.message, "bad");
+    toast("✕ فشل السحب السحابي", "bad");
+  }
+});
+
+$("fb-bot-btn").addEventListener("click", () => verifyBotShield());
+$("fb-logout-btn").addEventListener("click", () => {
+  _fbIdToken = null; _fbUid = null; $("fb-pass").value = "";
+  out("fb-out", "تم تسجيل الخروج من الجلسة السحابية.", "warn");
+  toast("✓ تم تسجيل الخروج", "warn");
+});
+
+
+/* ═══ V2.4 REAL CLIENT-SIDE CYBER DEFENSE & INTRUSION ALERT (SOC) ═══ */
+let _socLockUntil = 0;
+
+function _socList() { return load(LS.soc); }
+function _socAdd(severity, kind, detail) {
+  const list = _socList();
+  const ev = {
+    id: "SEC-" + Date.now().toString(36).toUpperCase(),
+    ts: new Date().toISOString().replace("T", " ").slice(0, 19),
+    severity, // "CRITICAL" | "HIGH" | "WARN"
+    kind,
+    detail
+  };
+  list.unshift(ev);
+  save(LS.soc, list.slice(0, 150));
+  renderSOC();
+  ttBindEvents();
+  ttRenderAll();
+  if (severity === "CRITICAL") {
+    const bn = $("soc-banner");
+    if (bn) { bn.style.display = "block"; bn.textContent = "🚨 تنبيه أمني حرج: " + kind + " — " + detail + " (" + ev.ts + ")"; }
+    toast("🚨 تنبيه اختراق/تلاعب حرج!", "bad");
+  } else {
+    toast("⚠ تنبيه أمني: " + kind, "warn");
+  }
+}
+
+window.socRecordFail = function(reason) {
+  const fails = (parseInt(localStorage.getItem(LS.socFails) || "0", 10) + 1);
+  localStorage.setItem(LS.socFails, String(fails));
+  if (fails >= 3) {
+    _socLockUntil = Date.now() + 30000;
+    _socAdd("CRITICAL", "تخمين متكرر (Brute Force)", reason + " — العدد: " + fails + " (تفعيل حظر مؤقت 30 ثانية)");
+  } else {
+    _socAdd("WARN", "محاولة مصادقة/فك فاشلة", reason + " — محاولة رقم " + fails);
+  }
+};
+
+// Lightweight input injection detector (XSS / SQLi signatures)
+const _INJ_RE = /(<\s*script|javascript:|onerror\s*=|onload\s*=|eval\s*\(|'\s*or\s+1\s*=\s*1|union\s+select|drop\s+table)/i;
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (!el || !("value" in el) || el.type === "password") return;
+  const val = String(el.value || "");
+  if (val && _INJ_RE.test(val)) {
+    const hit = val.match(_INJ_RE)[0];
+    _socAdd("HIGH", "محاولة حقن مشبوهة (XSS/SQLi)", `حقل "${el.id || el.tagName}" — نمط: ${hit}`);
+    out("soc-out", `⚠ تم رصد نمط حقن مشبوه (${hit}) في الحقل "${el.id || "غير مسمى"}". لم يُنفَّذ أي كود لأن جميع المخرجات معقّمة عبر esc().`, "warn");
+  }
+});
+
+async function runSocFullScan(silent = false) {
+  const list = load(LS.audit);
+  const chained = list.filter(x => x.hash);
+  let chainOk = true;
+  let brokenAt = "";
+  for (let i = 0; i < chained.length; i++) {
+    const x = chained[i];
+    const expected = await sha256d(x.prevHash + "|" + x.ts + "|" + x.role + "|" + x.action + "|" + x.detail);
+    if (expected !== x.hash) { chainOk = false; brokenAt = x.ts + " (بصمة غير مطابقة)"; break; }
+    if (i + 1 < chained.length && x.prevHash !== chained[i + 1].hash) { chainOk = false; brokenAt = x.ts + " (انقطاع السلسلة)"; break; }
+  }
+  const chEl = $("soc-chain");
+  if (chEl) {
+    chEl.textContent = chainOk ? "سليمة" : "مُتلاعب بها!";
+    chEl.style.color = chainOk ? "var(--green)" : "var(--red)";
+  }
+  if (!chainOk) {
+    _socAdd("CRITICAL", "تلاعب في سلسلة التدقيق SHA-256d", brokenAt);
+    out("soc-out", "🚨 تحذير حرج: اكتُشف تلاعب أو تلف في سجل التدقيق عند " + brokenAt, "bad");
+  } else if (!silent) {
+    out("soc-out", `✓ اكتمل الفحص الأمني الشامل: سلسلة SHA-256d سليمة (${chained.length} عملية)، ولا توجد علامات تلاعب محلية.`, "good");
+    toast("✓ الفحص الأمني سليم", "good");
+  }
+  renderSOC();
+}
+
+function renderSOC() {
+  const list = _socList();
+  const fails = parseInt(localStorage.getItem(LS.socFails) || "0", 10);
+  const inj = list.filter(x => x.severity === "HIGH" || x.severity === "CRITICAL").length;
+  const hasCrit = list.some(x => x.severity === "CRITICAL");
+  const lvl = hasCrit ? ["حرج", "var(--red)"] : (inj > 0 || fails >= 2 ? ["مرتفع", "var(--amber)"] : ["آمن", "var(--green)"]);
+
+  if ($("cnt-soc")) $("cnt-soc").textContent = list.length;
+  if ($("soc-badge")) $("soc-badge").textContent = list.length;
+  if ($("soc-fails")) $("soc-fails").textContent = fails;
+  if ($("soc-inj")) $("soc-inj").textContent = inj;
+  if ($("soc-level")) { $("soc-level").textContent = lvl[0]; $("soc-level").style.color = lvl[1]; }
+
+  if ($("soc-table")) {
+    $("soc-table").innerHTML = list.length ? `<table><thead><tr><th>الرمز</th><th>الوقت</th><th>الخطورة</th><th>النوع</th><th>التفاصيل</th></tr></thead><tbody>` +
+      list.map(x => {
+        const cls = x.severity === "CRITICAL" ? "red" : x.severity === "HIGH" ? "amber" : "gold";
+        const lbl = x.severity === "CRITICAL" ? "حرج" : x.severity === "HIGH" ? "مرتفع" : "تنبيه";
+        return `<tr><td class="num"><code>${esc(x.id)}</code></td><td class="num">${esc(x.ts)}</td><td><span class="pill ${cls}">${lbl}</span></td><td><b>${esc(x.kind)}</b></td><td>${esc(x.detail)}</td></tr>`;
+      }).join("") + `</tbody></table>`
+      : `<div class="out good">لا توجد حوادث أو محاولات اختراق مسجّلة.</div>`;
+  }
+}
+
+$("soc-scan-btn").addEventListener("click", () => runSocFullScan(false));
+$("soc-test-btn").addEventListener("click", () => _socAdd("WARN", "اختبار تنبيه أمني", "تم تشغيل هذا التنبيه يدوياً للتأكد من عمل لوحة الرصد."));
+$("soc-clear-btn").addEventListener("click", () => {
+  localStorage.removeItem(LS.soc);
+  localStorage.setItem(LS.socFails, "0");
+  const bn = $("soc-banner"); if (bn) bn.style.display = "none";
+  renderSOC();
+  out("soc-out", "✓ مُسح سجل الحوادث وصُفّرت العدّادات.", "good");
+  toast("✓ صُفّرت التنبيهات", "good");
+});
+$("soc-csv-btn").addEventListener("click", () => csvDownload("تقرير_الحوادث_السيبرانية_تيارت.csv", ["الرمز","الوقت","الخطورة","النوع","التفاصيل"], _socList().map(x => [x.id, x.ts, x.severity, x.kind, x.detail])));
+
+
+/* ═══ V2.6 REAL reCAPTCHA ENTERPRISE + FIREBASE APP CHECK ═══ */
+const RECAPTCHA_SITE_KEY = "6LdRkFAuAAAAABm9x_OGSb-ExePGrRqq5eXClVno";
+const FB_APP_ID_HINT = "1:385803274204:web:";
+
+function ensureRecaptchaScript() {
+  if (window.grecaptcha && window.grecaptcha.enterprise) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    if (document.getElementById("rc-ent-script")) return setTimeout(resolve, 600);
+    const s = document.createElement("script");
+    s.id = "rc-ent-script";
+    s.src = "https://www.google.com/recaptcha/enterprise.js?render=" + encodeURIComponent(RECAPTCHA_SITE_KEY);
+    s.async = true;
+    s.defer = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("RECAPTCHA_LOAD_FAILED"));
+    document.head.appendChild(s);
+  });
+}
+
+async function getRecaptchaEnterpriseToken(action = "firestore_sync") {
+  await ensureRecaptchaScript();
+  return new Promise((resolve, reject) => {
+    if (!window.grecaptcha || !window.grecaptcha.enterprise) return reject(new Error("RECAPTCHA_UNAVAILABLE"));
+    window.grecaptcha.enterprise.ready(async () => {
+      try {
+        const tok = await window.grecaptcha.enterprise.execute(RECAPTCHA_SITE_KEY, { action });
+        resolve(tok);
+      } catch (err) { reject(err); }
+    });
+  });
+}
+
+// Show App Check status inside cloud & SOC cards
+async function verifyBotShield() {
+  try {
+    const tok = await getRecaptchaEnterpriseToken("app_check_ping");
+    if (tok && tok.length > 20) {
+      if ($("fb-out")) out("fb-out", "✓ درع الروبوتات reCAPTCHA Enterprise مفعّل وجاهز (طول التوكن: " + tok.length + ").", "good");
+      return tok;
+    }
+  } catch (e) {
+    if ($("soc-out")) out("soc-out", "ℹ تعذّر تحميل reCAPTCHA Enterprise حالياً (تأكد من الاتصال أو النطاق app14khaled-cloud.github.io).", "warn");
+  }
+  return null;
+}
+
+
+/* ═══ V2.7 FAIR TIMETABLE SOLVER (Hard & Soft Constraints) ═══ */
+const TT_DAYS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس"];
+const TT_SLOTS = ["08:00-09:30", "09:45-11:15", "11:30-13:00", "14:00-15:30"];
+
+function ttGetProfs() { return load(LS.ttProfs, []); }
+function ttGetRooms() { return load(LS.ttRooms, []); }
+function ttGetCourses() { return load(LS.ttCourses, []); }
+function ttGetSched() { return load(LS.ttSched, { items: [], stats: null }); }
+
+function ttPopulateSelects() {
+  const cp = $("tt-cp");
+  if (cp) {
+    const profs = ttGetProfs();
+    cp.innerHTML = profs.length
+      ? profs.map(p => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("")
+      : '<option value="">أضف أستاذاً أولاً</option>';
+  }
+  ttPopulateFilterVals();
+}
+
+function ttPopulateFilterVals() {
+  const ft = $("tt-filter-type") ? $("tt-filter-type").value : "all";
+  const fv = $("tt-filter-val");
+  if (!fv) return;
+  if (ft === "all") {
+    fv.innerHTML = '<option value="">جميع الحصص</option>';
+    return;
+  }
+  let vals = [];
+  if (ft === "prof") vals = ttGetProfs().map(x => x.name);
+  if (ft === "room") vals = ttGetRooms().map(x => x.name);
+  if (ft === "group") vals = [...new Set(ttGetCourses().map(x => x.group))];
+  fv.innerHTML = vals.length
+    ? vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")
+    : '<option value="">لا توجد عناصر</option>';
+}
+
+function ttRenderAll() {
+  ttPopulateSelects();
+  const profs = ttGetProfs();
+  const rooms = ttGetRooms();
+  const courses = ttGetCourses();
+  const sched = ttGetSched();
+  const items = sched.items || [];
+  const cntEl = $("cnt-tt");
+  if (cntEl) cntEl.textContent = String(items.length);
+
+  const st = sched.stats;
+  const kpiEl = $("tt-kpis");
+  if (kpiEl) {
+    kpiEl.innerHTML = [
+      ["الأساتذة", profs.length, ""],
+      ["القاعات / الورشات", rooms.length, ""],
+      ["الحصص المبرمجة", items.length, st && st.unplaced === 0 ? "good" : (items.length ? "warn" : "")],
+      ["مؤشر العدالة", st ? st.equity + "%" : "—", st ? (st.equity >= 85 ? "good" : st.equity >= 65 ? "warn" : "bad") : ""]
+    ].map(([lbl, val, cls]) =>
+      `<div class="col-3"><div class="kpi"><div class="l">${esc(lbl)}</div><div class="v ${cls}" style="font-family:monospace">${esc(val)}</div></div></div>`
+    ).join("");
+  }
+
+  if ($("tt-plist")) {
+    $("tt-plist").innerHTML = profs.length
+      ? `<table><thead><tr><th>الأستاذ</th><th>النصاب</th><th>الحظر</th><th>حذف</th></tr></thead><tbody>` +
+        profs.map((p, i) => `<tr><td>${esc(p.name)}</td><td style="font-family:monospace">${esc(p.max)}</td><td>${p.blocked === "" ? "—" : esc(TT_DAYS[Number(p.blocked)] || "—")}</td><td><button class="alt" data-tt-delp="${i}">×</button></td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا يوجد أساتذة مضافون.</div>';
+  }
+  if ($("tt-rlist")) {
+    $("tt-rlist").innerHTML = rooms.length
+      ? `<table><thead><tr><th>القاعة</th><th>النوع</th><th>حذف</th></tr></thead><tbody>` +
+        rooms.map((r, i) => `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td><button class="alt" data-tt-delr="${i}">×</button></td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا توجد قاعات مضافة.</div>';
+  }
+  if ($("tt-clist")) {
+    $("tt-clist").innerHTML = courses.length
+      ? `<table><thead><tr><th>الفوج</th><th>المادة</th><th>الأستاذ</th><th>ح</th><th>النوع</th><th>حذف</th></tr></thead><tbody>` +
+        courses.map((c, i) => `<tr><td>${esc(c.group)}</td><td>${esc(c.subject)}</td><td>${esc(c.prof)}</td><td style="font-family:monospace">${esc(c.hours)}</td><td>${esc(c.roomType)}</td><td><button class="alt" data-tt-delc="${i}">×</button></td></tr>`).join("") +
+        `</tbody></table>`
+      : '<div class="out">لا توجد حصص مضافة.</div>';
+  }
+
+  // Equity report per professor
+  if ($("tt-equity")) {
+    if (!profs.length || !items.length) {
+      $("tt-equity").innerHTML = '<div class="out">اضغط "⚡ توليد استعمال الزمن العادل" لعرض تقرير العدالة.</div>';
+    } else {
+      const rows = profs.map(p => {
+        const mine = items.filter(x => x.prof === p.name);
+        const daysSet = new Set(mine.map(x => x.day));
+        let gaps = 0;
+        daysSet.forEach(d => {
+          const sl = mine.filter(x => x.day === d).map(x => x.slot).sort((a, b) => a - b);
+          for (let i = 1; i < sl.length; i++) gaps += Math.max(0, sl[i] - sl[i - 1] - 1);
+        });
+        const ratio = p.max > 0 ? Math.round((mine.length / p.max) * 100) : 0;
+        const badge = gaps === 0 && mine.length <= p.max ? '<span style="color:#34d399">عادل</span>'
+          : (gaps <= 1 && mine.length <= p.max ? '<span style="color:#f59e0b">مقبول</span>'
+          : '<span style="color:#fb7185">يحتاج مراجعة</span>');
+        return `<tr><td>${esc(p.name)}</td><td style="font-family:monospace">${mine.length} / ${esc(p.max)}</td><td style="font-family:monospace">${ratio}%</td><td style="font-family:monospace">${daysSet.size}</td><td style="font-family:monospace">${gaps}</td><td>${badge}</td></tr>`;
+      }).join("");
+      $("tt-equity").innerHTML = `<table><thead><tr><th>الأستاذ</th><th>المبرمج / النصاب</th><th>نسبة الاستغلال</th><th>أيام العمل</th><th>الفراغات</th><th>العدالة</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+  }
+
+  // Weekly grid
+  if ($("tt-grid")) {
+    const ft = $("tt-filter-type") ? $("tt-filter-type").value : "all";
+    const fv = $("tt-filter-val") ? $("tt-filter-val").value : "";
+    const filtered = ft === "all" || !fv ? items : items.filter(x => {
+      if (ft === "prof") return x.prof === fv;
+      if (ft === "group") return x.group === fv;
+      if (ft === "room") return x.room === fv;
+      return true;
+    });
+    if (!filtered.length) {
+      $("tt-grid").innerHTML = '<div class="out">لا توجد حصص معروضة حالياً.</div>';
+    } else {
+      let head = '<tr><th>الفترة \\ اليوم</th>' + TT_DAYS.map(d => `<th>${esc(d)}</th>`).join("") + '</tr>';
+      let body = TT_SLOTS.map((sl, si) => {
+        const tds = TT_DAYS.map((dn, di) => {
+          const cellItems = filtered.filter(x => x.day === di && x.slot === si);
+          if (!cellItems.length) return '<td style="opacity:0.4">—</td>';
+          return '<td>' + cellItems.map(it =>
+            `<div style="border:1px solid rgba(212,175,55,0.45);padding:4px 6px;margin:2px 0;border-radius:4px"><b>${esc(it.group)}</b> · ${esc(it.subject)}<br><span style="font-size:0.85em;opacity:0.85">${esc(it.prof)} | ${esc(it.room)}</span></div>`
+          ).join("") + '</td>';
+        }).join("");
+        return `<tr><th style="font-family:monospace;white-space:nowrap">${esc(sl)}</th>${tds}</tr>`;
+      }).join("");
+      $("tt-grid").innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    }
+  }
+}
+
+function ttComputeMetrics(items, profs, unplaced) {
+  let gapsTotal = 0;
+  const loads = [];
+  profs.forEach(p => {
+    const mine = items.filter(x => x.prof === p.name);
+    loads.push(p.max > 0 ? mine.length / p.max : 0);
+    const days = new Set(mine.map(x => x.day));
+    days.forEach(d => {
+      const sl = mine.filter(x => x.day === d).map(x => x.slot).sort((a, b) => a - b);
+      for (let i = 1; i < sl.length; i++) gapsTotal += Math.max(0, sl[i] - sl[i - 1] - 1);
+    });
+  });
+  const avg = loads.length ? loads.reduce((a, b) => a + b, 0) / loads.length : 0;
+  const variance = loads.length ? loads.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / loads.length : 0;
+  const std = Math.sqrt(variance);
+  let score = 100 - (unplaced * 18) - (gapsTotal * 4) - Math.round(std * 40);
+  if (score < 0) score = 0;
+  if (score > 100) score = 100;
+  return { unplaced, gapsTotal, equity: score };
+}
+
+function ttSolveOnce(profs, rooms, tasks) {
+  const profMap = {};
+  profs.forEach(p => profMap[p.name] = p);
+  const usedP = new Set(), usedG = new Set(), usedR = new Set();
+  const profCount = {};
+  const profDayCount = {};
+  const items = [];
+  let unplaced = 0;
+
+  // Shuffle tasks with slight priority to harder constraints (blocked profs / workshops)
+  const order = tasks.slice().sort((a, b) => {
+    const pa = profMap[a.prof] && profMap[a.prof].blocked !== "" ? 1 : 0;
+    const pb = profMap[b.prof] && profMap[b.prof].blocked !== "" ? 1 : 0;
+    return (pb - pa) + (Math.random() - 0.5) * 1.4;
+  });
+
+  const slotsAll = [];
+  for (let d = 0; d < TT_DAYS.length; d++) {
+    for (let s = 0; s < TT_SLOTS.length; s++) slotsAll.push({ d, s });
+  }
+
+  for (const t of order) {
+    const pObj = profMap[t.prof];
+    if (!pObj) { unplaced++; continue; }
+    const pUsed = profCount[t.prof] || 0;
+    if (pUsed >= pObj.max) { unplaced++; continue; }
+    const compatRooms = rooms.filter(r => r.type === t.roomType);
+    if (!compatRooms.length) { unplaced++; continue; }
+
+    let best = null, bestPenalty = 1e9;
+    for (const sl of slotsAll) {
+      if (pObj.blocked !== "" && Number(pObj.blocked) === sl.d) continue;
+      if (usedP.has(t.prof + "|" + sl.d + "|" + sl.s)) continue;
+      if (usedG.has(t.group + "|" + sl.d + "|" + sl.s)) continue;
+      const freeRoom = compatRooms.find(r => !usedR.has(r.name + "|" + sl.d + "|" + sl.s));
+      if (!freeRoom) continue;
+
+      // Soft constraint penalty: spread days + avoid gaps + mild randomization
+      const pdKey = t.prof + "|" + sl.d;
+      const dayLoad = profDayCount[pdKey] || 0;
+      let gapPen = 0;
+      const sameDaySlots = items.filter(x => x.prof === t.prof && x.day === sl.d).map(x => x.slot);
+      if (sameDaySlots.length) {
+        const minDist = Math.min(...sameDaySlots.map(v => Math.abs(v - sl.s)));
+        if (minDist > 1) gapPen = (minDist - 1) * 3;
+      }
+      const pen = dayLoad * 2 + gapPen + Math.random() * 0.6;
+      if (pen < bestPenalty) {
+        bestPenalty = pen;
+        best = { day: sl.d, slot: sl.s, room: freeRoom.name };
+      }
+    }
+    if (best) {
+      usedP.add(t.prof + "|" + best.day + "|" + best.slot);
+      usedG.add(t.group + "|" + best.day + "|" + best.slot);
+      usedR.add(best.room + "|" + best.day + "|" + best.slot);
+      profCount[t.prof] = pUsed + 1;
+      const pdKey = t.prof + "|" + best.day;
+      profDayCount[pdKey] = (profDayCount[pdKey] || 0) + 1;
+      items.push({ day: best.day, slot: best.slot, group: t.group, subject: t.subject, prof: t.prof, room: best.room });
+    } else {
+      unplaced++;
+    }
+  }
+  return { items, stats: ttComputeMetrics(items, profs, unplaced) };
+}
+
+function ttSolveFair() {
+  const t0 = performance.now();
+  const profs = ttGetProfs();
+  const rooms = ttGetRooms();
+  const courses = ttGetCourses();
+  if (!profs.length || !rooms.length || !courses.length) {
+    out("tt-out", "أضف أستاذاً وقاعة وحصة واحدة على الأقل، أو اضغط «تحميل نموذج تطبيقي جاهز».", "warn");
+    return;
+  }
+  const tasks = [];
+  courses.forEach(c => {
+    for (let i = 0; i < (Number(c.hours) || 1); i++) tasks.push(c);
+  });
+  let best = null;
+  for (let iter = 0; iter < 40; iter++) {
+    const res = ttSolveOnce(profs, rooms, tasks);
+    if (!best || res.stats.unplaced < best.stats.unplaced ||
+        (res.stats.unplaced === best.stats.unplaced && res.stats.equity > best.stats.equity)) {
+      best = res;
+    }
+  }
+  const ms = Math.max(1, Math.round(performance.now() - t0));
+  best.stats.ms = ms;
+  save(LS.ttSched, best);
+  logAudit("TIMETABLE_SOLVE", `items=${best.items.length} unplaced=${best.stats.unplaced} equity=${best.stats.equity}% ms=${ms}`);
+  ttRenderAll();
+  const cls = best.stats.unplaced === 0 && best.stats.equity >= 80 ? "good" : (best.stats.unplaced === 0 ? "warn" : "bad");
+  out("tt-out", `✓ تم التوليد في ${ms} مللي ثانية · حصص مبرمجة: ${best.items.length} · غير مبرمجة: ${best.stats.unplaced} · فراغات إجمالية: ${best.stats.gapsTotal} · مؤشر العدالة: ${best.stats.equity}%.`, cls);
+  toast("✓ تم توليد استعمال الزمن العادل (" + best.stats.equity + "%)", cls);
+}
+
+function ttLoadDemo() {
+  save(LS.ttProfs, [
+    { name: "أ. بن علي", max: 10, blocked: "4" },
+    { name: "أ. مزياني", max: 10, blocked: "0" },
+    { name: "أ. قادري", max: 8, blocked: "" },
+    { name: "أ. بوعلام", max: 8, blocked: "2" }
+  ]);
+  save(LS.ttRooms, [
+    { name: "قاعة 01", type: "نظرية" },
+    { name: "قاعة 02", type: "نظرية" },
+    { name: "مخبر الإعلام الآلي 1", type: "مخبر" },
+    { name: "ورشة الكهرباء 1", type: "ورشة" }
+  ]);
+  save(LS.ttCourses, [
+    { group: "INT-01", subject: "خوارزميات", prof: "أ. بن علي", hours: 3, roomType: "مخبر" },
+    { group: "INT-01", subject: "شبكات", prof: "أ. قادري", hours: 2, roomType: "مخبر" },
+    { group: "INT-01", subject: "تشريع ومهنية", prof: "أ. بوعلام", hours: 2, roomType: "نظرية" },
+    { group: "ELE-01", subject: "كهرباء معمارية", prof: "أ. مزياني", hours: 4, roomType: "ورشة" },
+    { group: "ELE-01", subject: "قياسات كهربائية", prof: "أ. بن علي", hours: 2, roomType: "نظرية" },
+    { group: "TAG-01", subject: "محاسبة عامة", prof: "أ. قادري", hours: 3, roomType: "نظرية" },
+    { group: "TAG-01", subject: "تسيير موارد بشرية", prof: "أ. بوعلام", hours: 3, roomType: "نظرية" }
+  ]);
+  save(LS.ttSched, { items: [], stats: null });
+  ttRenderAll();
+  out("tt-out", "✓ تم تحميل النموذج التطبيقي لولاية تيارت (4 أساتذة، 4 قاعات، 7 مواد / 19 حصة). اضغط الآن «⚡ توليد استعمال الزمن العادل».", "good");
+  toast("✓ تم تحميل النموذج التطبيقي", "good");
+}
+
+function ttBindEvents() {
+  if ($("tt-padd")) $("tt-padd").addEventListener("click", () => {
+    const name = ($("tt-pname").value || "").trim();
+    const max = Math.max(1, Number($("tt-pmax").value) || 10);
+    const blocked = $("tt-pblock").value;
+    if (!name) return toast("أدخل اسم الأستاذ", "warn");
+    const arr = ttGetProfs();
+    if (arr.some(x => x.name === name)) return toast("الأستاذ موجود مسبقاً", "warn");
+    arr.push({ name, max, blocked });
+    save(LS.ttProfs, arr);
+    $("tt-pname").value = "";
+    ttRenderAll();
+    toast("✓ أُضيف الأستاذ", "good");
+  });
+  if ($("tt-radd")) $("tt-radd").addEventListener("click", () => {
+    const name = ($("tt-rname").value || "").trim();
+    const type = $("tt-rtype").value;
+    if (!name) return toast("أدخل اسم القاعة", "warn");
+    const arr = ttGetRooms();
+    if (arr.some(x => x.name === name)) return toast("القاعة موجودة مسبقاً", "warn");
+    arr.push({ name, type });
+    save(LS.ttRooms, arr);
+    $("tt-rname").value = "";
+    ttRenderAll();
+    toast("✓ أُضيفت القاعة", "good");
+  });
+  if ($("tt-cadd")) $("tt-cadd").addEventListener("click", () => {
+    const group = ($("tt-cg").value || "").trim();
+    const subject = ($("tt-cs").value || "").trim();
+    const prof = $("tt-cp").value;
+    const hours = Math.max(1, Number($("tt-ch").value) || 1);
+    const roomType = $("tt-ct").value;
+    if (!group || !subject || !prof) return toast("أكمل الفوج والمادة والأستاذ", "warn");
+    const arr = ttGetCourses();
+    arr.push({ group, subject, prof, hours, roomType });
+    save(LS.ttCourses, arr);
+    $("tt-cs").value = "";
+    ttRenderAll();
+    toast("✓ أُضيفت الحصة", "good");
+  });
+  if ($("tt-solve")) $("tt-solve").addEventListener("click", ttSolveFair);
+  if ($("tt-demo")) $("tt-demo").addEventListener("click", ttLoadDemo);
+  if ($("tt-clear")) $("tt-clear").addEventListener("click", () => {
+    save(LS.ttSched, { items: [], stats: null });
+    ttRenderAll();
+    out("tt-out", "تم مسح الجدول المولّد فقط مع الإبقاء على قوائم الأساتذة والقاعات.", "warn");
+  });
+  if ($("tt-print")) $("tt-print").addEventListener("click", () => window.print());
+  if ($("tt-csv")) $("tt-csv").addEventListener("click", () => {
+    const items = (ttGetSched().items || []);
+    if (!items.length) return toast("لا يوجد جدول لتصديره", "warn");
+    const csv = "\uFEFFاليوم,الفترة,الفوج,المادة,الأستاذ,القاعة\n" +
+      items.map(x => [TT_DAYS[x.day], TT_SLOTS[x.slot], x.group, x.subject, x.prof, x.room].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    download("tiaret_timetable_v2_7.csv", csv, "text/csv;charset=utf-8");
+    toast("✓ تم تصدير الجدول CSV", "good");
+  });
+  if ($("tt-filter-type")) $("tt-filter-type").addEventListener("change", () => { ttPopulateFilterVals(); ttRenderAll(); });
+  if ($("tt-filter-val")) $("tt-filter-val").addEventListener("change", ttRenderAll);
+  document.addEventListener("click", e => {
+    const dp = e.target.closest("[data-tt-delp]");
+    if (dp) { const a = ttGetProfs(); a.splice(Number(dp.dataset.ttDelp), 1); save(LS.ttProfs, a); ttRenderAll(); }
+    const dr = e.target.closest("[data-tt-delr]");
+    if (dr) { const a = ttGetRooms(); a.splice(Number(dr.dataset.ttDelr), 1); save(LS.ttRooms, a); ttRenderAll(); }
+    const dc = e.target.closest("[data-tt-delc]");
+    if (dc) { const a = ttGetCourses(); a.splice(Number(dc.dataset.ttDelc), 1); save(LS.ttCourses, a); ttRenderAll(); }
+  });
+}
+
 function initAll() {
   populateOfferFilters();
   renderOffers();
@@ -906,8 +1856,13 @@ function initAll() {
   renderAssets();
   renderCerts();
   renderRBAC();
+  renderHR();
+  renderAppeals();
+  renderLaws();
   renderAudit();
+  renderSOC();
   renderDashboard();
+  runSocFullScan(true);
 }
 initAll();
 if ("serviceWorker" in navigator) {
