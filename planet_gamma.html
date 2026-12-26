@@ -1068,7 +1068,7 @@ requestAnimationFrame(stepLorenz);
 <style>
   #gammaV5Bar{position:fixed;top:0;left:0;right:0;z-index:9980;background:rgba(4,12,24,.94);border-bottom:1px solid #0d9488;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;direction:rtl;font-family:system-ui,sans-serif;font-size:12px;}
   #gammaV5Bar button,#gammaV5Bar a{background:#0f172a;color:#99f6e4;border:1px solid #14b8a6;border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;text-decoration:none;font-weight:700;}
-  body{padding-top:46px !important;}
+  body{padding-top:56px !important;padding-bottom:78px !important;}
   #gammaV5Gate{position:fixed;inset:0;z-index:9995;background:rgba(2,8,18,.95);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:system-ui,sans-serif;}
   #gammaV5Gate .box{max-width:440px;width:100%;background:#0b1526;border:1px solid #14b8a6;border-radius:18px;padding:20px;color:#e2e8f0;}
   #gammaV5Gate input{width:100%;background:#050b16;color:#fff;border:1px solid #334155;border-radius:9px;padding:9px;margin-top:6px;}
@@ -1078,7 +1078,609 @@ requestAnimationFrame(stepLorenz);
   #csvPanel th,#csvPanel td{border-bottom:1px solid #1e293b;padding:5px;text-align:right;}
 </style>
 <div id="gammaV5Bar">
-  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.3</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
+  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.5</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <a href="index.html">← المنظومة</a>
+    <a href="gamma_shield.html">🌍 الدرع الجوي</a>
+    <button id="openCsvBtn" type="button">📥 مستورد CSV الرسمي (18 عموداً)</button>
+    <button id="gLockBtn" type="button">🔒 قفل</button>
+  </div>
+</div>
+<div id="gammaV5Gate">
+  <div class="box">
+    <h2 style="font-size:17px;color:#5eead4;margin-bottom:6px;">قفل كوكب غاما Γ (مرن OR)</h2>
+    <p style="font-size:12px;color:#94a3b8;line-height:1.6;">ادخل بـ <b>البصمة (WebAuthn)</b> أو <b>رمز 2FA</b>، أو برمز ضيف محدود الصلاحية (للعرض فقط).</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+      <button id="gBioBtn" type="button">دخول بالبصمة</button>
+      <button id="gOwnerBackBtn" type="button" style="background:#1e293b;border-color:#64748b;">← دخول المالك عبر البوابة (Firebase)</button>
+    </div>
+    <input id="gTotpIn" maxlength="6" placeholder="أو أدخل رمز 2FA (6 أرقام)">
+    <button id="gTotpBtn" type="button" style="width:100%;">دخول برمز 2FA</button>
+    <input id="gGuestIn" placeholder="أو رمز ضيف محدود: GT-XXXX-XXXX">
+    <button id="gGuestBtn" type="button" style="width:100%;background:#1e3a8a;border-color:#3b82f6;">دخول ضيف (عرض فقط)</button>
+    <div id="gGateMsg" style="font-size:12px;color:#fca5a5;margin-top:8px;"></div>
+  </div>
+</div>
+<div id="csvPanel" style="display:none;position:fixed;inset:54px 8px 66px 8px;z-index:9975;background:#06101e;border:1px solid #14b8a6;border-radius:16px;padding:16px;overflow:auto;direction:rtl;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.75);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+    <div>
+      <h3 style="color:#5eead4;font-size:16px;margin:0;">📥 مركز عروض التكوين — استخراج تيارت + الإحصائيات الوطنية</h3>
+      <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">يدعم ملف <code>offers_public_*.csv</code> (18 عموداً، يتخطى الأسطر 1–3 تلقائياً) ويحفظ النتائج في ذاكرة الهاتف (<code>IndexedDB</code>).</div>
+    </div>
+    <button id="closeCsvBtn" type="button" style="background:#7f1d1d;color:#fff;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:700;">✕ إغلاق</button>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+    <input type="file" id="csvFileIn" accept=".csv" style="background:#0b172a;color:#e2e8f0;border:1px dashed #14b8a6;border-radius:10px;padding:8px;font-size:12px;max-width:100%;">
+    <button id="exportTiaretBtn" type="button" style="background:#0f766e;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;">⬇ تصدير تيارت CSV</button>
+    <button id="clearOffersDbBtn" type="button" style="background:#1e293b;color:#fca5a5;border:1px solid #7f1d1d;border-radius:10px;padding:8px 12px;font-size:12px;cursor:pointer;">🗑 مسح الذاكرة</button>
+  </div>
+  <div id="csvStats" style="font-size:12px;color:#6ee7b7;margin-top:8px;font-weight:600;"></div>
+
+  <!-- Live KPI Strip -->
+  <div id="csvKpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:12px;">
+    <div style="background:#0b192c;border:1px solid #1e3a5f;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#94a3b8;">الإجمالي الوطني</div><div id="kNatTotal" style="font-size:20px;font-weight:800;color:#38bdf8;">0</div></div>
+    <div style="background:#082026;border:1px solid #0d9488;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#99f6e4;">عروض ولاية تيارت</div><div id="kTiaretTotal" style="font-size:20px;font-weight:800;color:#5eead4;">0</div></div>
+    <div style="background:#0b192c;border:1px solid #1e3a5f;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#94a3b8;">حصة تيارت وطنياً</div><div id="kTiaretPct" style="font-size:20px;font-weight:800;color:#fcd34d;">0%</div></div>
+    <div style="background:#0b192c;border:1px solid #1e3a5f;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#94a3b8;">عدد الولايات</div><div id="kWilayaCnt" style="font-size:20px;font-weight:800;color:#c4b5fd;">0</div></div>
+    <div style="background:#082026;border:1px solid #0d9488;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#99f6e4;">مؤسسات تيارت</div><div id="kTiaretInst" style="font-size:20px;font-weight:800;color:#6ee7b7;">0</div></div>
+    <div style="background:#082026;border:1px solid #0d9488;border-radius:12px;padding:10px;"><div style="font-size:11px;color:#99f6e4;">تخصصات تيارت</div><div id="kTiaretSpec" style="font-size:20px;font-weight:800;color:#a7f3d0;">0</div></div>
+  </div>
+
+  <!-- Clean Tabs: Tiaret vs National Stats -->
+  <div style="display:flex;gap:8px;margin-top:14px;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+    <button id="tabTiaretBtn" type="button" style="background:#0f766e;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">📍 عروض ولاية تيارت (التشغيلية)</button>
+    <button id="tabNatBtn" type="button" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">🇩🇿 الإحصائيات الوطنية (باقي الولايات)</button>
+  </div>
+
+  <!-- Tab 1: Tiaret Operational Offers -->
+  <div id="tabTiaretView" style="margin-top:10px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <input id="csvSearchIn" placeholder="بحث في تخصصات أو مؤسسات تيارت..." style="background:#040b16;color:#fff;border:1px solid #334155;border-radius:8px;padding:7px 10px;width:230px;max-width:100%;">
+      <select id="csvInstFilter" style="background:#040b16;color:#fff;border:1px solid #334155;border-radius:8px;padding:7px 10px;max-width:260px;"><option value="">كل مؤسسات تيارت</option></select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="csvTbl" style="width:100%;border-collapse:collapse;font-size:11.5px;">
+        <thead><tr style="background:#0c1c30;color:#99f6e4;"><th style="padding:7px 6px;">الرمز</th><th style="padding:7px 6px;">المؤسسة</th><th style="padding:7px 6px;">التخصص</th><th style="padding:7px 6px;">الشهادة</th><th style="padding:7px 6px;">النمط</th><th style="padding:7px 6px;">الداخلية</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tab 2: National Statistics (All Other Wilayas + Comparative Bars) -->
+  <div id="tabNatView" style="display:none;margin-top:10px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      <div style="background:#0a1628;border:1px solid #1e293b;border-radius:12px;padding:12px;">
+        <h4 style="color:#7dd3fc;margin:0 0 8px 0;font-size:13px;">ترتيب أعلى 15 ولاية (مع تمييز تيارت)</h4>
+        <div id="natWilayaBars" style="font-size:12px;line-height:1.9;"></div>
+      </div>
+      <div style="background:#0a1628;border:1px solid #1e293b;border-radius:12px;padding:12px;">
+        <h4 style="color:#7dd3fc;margin:0 0 8px 0;font-size:13px;">توزيع أنماط التكوين وطنياً</h4>
+        <div id="natModeBars" style="font-size:12px;line-height:1.9;"></div>
+        <h4 style="color:#7dd3fc;margin:14px 0 8px 0;font-size:13px;">أعلى 10 تخصصات طلباً وطنياً</h4>
+        <div id="natSpecBars" style="font-size:12px;line-height:1.9;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const S = window.SolarSec;
+  const esc = S.escapeHtml;
+  const gate = document.getElementById('gammaV5Gate');
+  const msg = document.getElementById('gGateMsg');
+
+  // Allow owner session from portal OR verified guest key
+  try {
+    const ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
+    if (ss && (ss.role === 'owner' || (ss.role === 'guest' && ss.target === 'gamma'))) {
+      gate.style.display = 'none';
+      document.getElementById('gModeTag').textContent = ss.role === 'owner' ? '· المالك (' + (ss.email || 'Firebase') + ')' : '· وضع ضيف محدود (' + ss.scope + ')';
+    }
+  } catch {}
+
+  const gOb = document.getElementById('gOwnerBackBtn');
+  if (gOb) gOb.addEventListener('click', () => location.href = 'index.html');
+  document.getElementById('gBioBtn').addEventListener('click', async () => {
+    const r = await S.verifyBiometric();
+    if (r.ok) { gate.style.display = 'none'; document.getElementById('gModeTag').textContent = '· المالك (بصمة)'; }
+    else msg.textContent = r.error;
+  });
+  document.getElementById('gTotpBtn').addEventListener('click', async () => {
+    const r = await S.verifyTotp(document.getElementById('gTotpIn').value);
+    if (r.ok) { gate.style.display = 'none'; document.getElementById('gModeTag').textContent = '· المالك (2FA)'; }
+    else msg.textContent = r.error;
+  });
+  document.getElementById('gGuestBtn').addEventListener('click', async () => {
+    const r = await S.verifyGuestKey(document.getElementById('gGuestIn').value, 'gamma');
+    if (r.ok) {
+      gate.style.display = 'none';
+      document.getElementById('gModeTag').textContent = '· ضيف محدود (' + r.key.scope + ')';
+      sessionStorage.setItem(S.KEYS.SESSION_KEY, JSON.stringify({ role:'guest', scope:r.key.scope, target:'gamma', at:Date.now() }));
+    } else msg.textContent = r.error;
+  });
+  document.getElementById('gLockBtn').addEventListener('click', () => { S.lockSessionNow(); location.href = 'index.html'; });
+
+  // ---- IndexedDB Persistence for Tiaret Offers + National Stats ----
+  const OFFERS_DB = 'gamma_offers_db_v5';
+  function openOffersDb() {
+    return new Promise((res, rej) => {
+      const rq = indexedDB.open(OFFERS_DB, 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('state', { keyPath: 'id' });
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => rej(rq.error);
+    });
+  }
+  async function saveOffersState(stateObj) {
+    try {
+      const db = await openOffersDb();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('state', 'readwrite');
+        tx.objectStore('state').put(Object.assign({ id: 'latest' }, stateObj));
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+      db.close();
+    } catch {}
+  }
+  async function loadOffersState() {
+    try {
+      const db = await openOffersDb();
+      const val = await new Promise((res) => {
+        const tx = db.transaction('state', 'readonly');
+        const r = tx.objectStore('state').get('latest');
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => res(null);
+      });
+      db.close();
+      return val;
+    } catch { return null; }
+  }
+  async function clearOffersState() {
+    try {
+      const db = await openOffersDb();
+      await new Promise((res) => {
+        const tx = db.transaction('state', 'readwrite');
+        tx.objectStore('state').clear();
+        tx.oncomplete = res;
+      });
+      db.close();
+    } catch {}
+  }
+
+  let currentState = { tiaret: [], national: null, updatedAt: '' };
+  const panel = document.getElementById('csvPanel');
+  document.getElementById('openCsvBtn').addEventListener('click', () => { panel.style.display = 'block'; });
+  document.getElementById('closeCsvBtn').addEventListener('click', () => { panel.style.display = 'none'; });
+
+  // Tabs
+  const t1Btn = document.getElementById('tabTiaretBtn');
+  const t2Btn = document.getElementById('tabNatBtn');
+  const t1View = document.getElementById('tabTiaretView');
+  const t2View = document.getElementById('tabNatView');
+  t1Btn.addEventListener('click', () => {
+    t1View.style.display = 'block'; t2View.style.display = 'none';
+    t1Btn.style.background = '#0f766e'; t1Btn.style.color = '#fff';
+    t2Btn.style.background = '#1e293b'; t2Btn.style.color = '#cbd5e1';
+  });
+  t2Btn.addEventListener('click', () => {
+    t1View.style.display = 'none'; t2View.style.display = 'block';
+    t2Btn.style.background = '#0284c7'; t2Btn.style.color = '#fff';
+    t1Btn.style.background = '#1e293b'; t1Btn.style.color = '#cbd5e1';
+  });
+
+  function parseCsvLine(line) {
+    const out = []; let cur = ''; let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { if (q && line[i+1] === '"') { cur += '"'; i++; } else q = !q; }
+      else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function barHtml(label, val, maxVal, total, highlight) {
+    const w = maxVal > 0 ? Math.max(2, Math.round((val / maxVal) * 100)) : 0;
+    const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+    return '<div style="margin-bottom:6px;">' +
+      '<div style="display:flex;justify-content:space-between;font-size:11.5px;">' +
+      '<span style="color:' + (highlight ? '#5eead4;font-weight:800' : '#e2e8f0') + ';">' + esc(label) + (highlight ? ' ★' : '') + '</span>' +
+      '<span style="color:#94a3b8;">' + val.toLocaleString('en-US') + ' (' + pct + '%)</span></div>' +
+      '<div style="background:#0f1f36;border-radius:999px;height:7px;overflow:hidden;margin-top:2px;">' +
+      '<div style="height:100%;width:' + w + '%;background:' + (highlight ? 'linear-gradient(90deg,#14b8a6,#5eead4)' : 'linear-gradient(90deg,#0284c7,#38bdf8)') + ';"></div></div></div>';
+  }
+
+  function renderDashboard(st) {
+    currentState = st || { tiaret: [], national: null };
+    const nat = currentState.national;
+    const tiaret = currentState.tiaret || [];
+    const totalNat = nat ? nat.total : 0;
+    document.getElementById('kNatTotal').textContent = totalNat.toLocaleString('en-US');
+    document.getElementById('kTiaretTotal').textContent = tiaret.length.toLocaleString('en-US');
+    document.getElementById('kTiaretPct').textContent = totalNat > 0 ? ((tiaret.length / totalNat) * 100).toFixed(2) + '%' : '0%';
+    document.getElementById('kWilayaCnt').textContent = nat ? String(nat.wilayaCount) : '0';
+    const instSet = new Set(tiaret.map(o => o.inst).filter(Boolean));
+    const specSet = new Set(tiaret.map(o => o.spec).filter(Boolean));
+    document.getElementById('kTiaretInst').textContent = String(instSet.size);
+    document.getElementById('kTiaretSpec').textContent = String(specSet.size);
+
+    // Populate Tiaret institution dropdown
+    const sel = document.getElementById('csvInstFilter');
+    sel.innerHTML = '<option value="">كل مؤسسات تيارت (' + instSet.size + ')</option>' +
+      Array.from(instSet).sort().map(i => '<option value="' + esc(i) + '">' + esc(i) + '</option>').join('');
+
+    renderTiaretTable();
+
+    // Render National Stats Bars
+    if (nat) {
+      const wTop = nat.topWilayas || [];
+      const wMax = wTop.length ? wTop[0][1] : 1;
+      document.getElementById('natWilayaBars').innerHTML = wTop.map(([k, v]) => barHtml(k, v, wMax, totalNat, /تيارت|tiaret/i.test(k))).join('');
+      const mTop = nat.topModes || [];
+      const mMax = mTop.length ? mTop[0][1] : 1;
+      document.getElementById('natModeBars').innerHTML = mTop.map(([k, v]) => barHtml(k, v, mMax, totalNat, false)).join('');
+      const sTop = nat.topSpecs || [];
+      const sMax = sTop.length ? sTop[0][1] : 1;
+      document.getElementById('natSpecBars').innerHTML = sTop.map(([k, v]) => barHtml(k, v, sMax, totalNat, false)).join('');
+    } else {
+      document.getElementById('natWilayaBars').innerHTML = '<div style="color:#94a3b8;">لا توجد إحصائيات بعد — استورد ملف CSV الرسمي.</div>';
+    }
+  }
+
+  function renderTiaretTable() {
+    const q = document.getElementById('csvSearchIn').value.trim().toLowerCase();
+    const instF = document.getElementById('csvInstFilter').value;
+    const rows = (currentState.tiaret || []).filter(o => {
+      if (instF && o.inst !== instF) return false;
+      if (q && !(o.spec + ' ' + o.inst + ' ' + o.diploma + ' ' + o.mode + ' ' + o.code).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    document.querySelector('#csvTbl tbody').innerHTML = rows.map(o =>
+      '<tr style="border-bottom:1px solid #16243a;"><td style="padding:6px;">' + esc(o.code) + '</td><td style="padding:6px;">' + esc(o.inst) + '</td><td style="padding:6px;color:#e2e8f0;font-weight:600;">' + esc(o.spec) + '</td><td style="padding:6px;">' + esc(o.diploma) + '</td><td style="padding:6px;">' + esc(o.mode) + '</td><td style="padding:6px;">' + esc(o.internat || '—') + '</td></tr>'
+    ).join('') || '<tr><td colspan="6" style="padding:14px;color:#94a3b8;text-align:center;">لا توجد عروض مطابقة. استورد ملف offers_public_*.csv الرسمي.</td></tr>';
+  }
+  document.getElementById('csvSearchIn').addEventListener('input', renderTiaretTable);
+  document.getElementById('csvInstFilter').addEventListener('change', renderTiaretTable);
+
+  // Restore saved state automatically on load!
+  loadOffersState().then(st => {
+    if (st && (st.tiaret?.length || st.national?.total)) {
+      renderDashboard(st);
+      document.getElementById('csvStats').textContent = '✓ تم استرجاع آخر استيراد محفوظ تلقائياً (' + st.national.total.toLocaleString('en-US') + ' عرضاً وطنياً — ' + st.tiaret.length + ' لتيارت).';
+    }
+  });
+
+  // CSV Import Handler
+  document.getElementById('csvFileIn').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const stEl = document.getElementById('csvStats');
+    stEl.style.color = '#fde68a';
+    stEl.textContent = '⏳ جارٍ فحص الملف واستخراج عروض تيارت وحساب الإحصائيات الوطنية...';
+    const scan = await S.inspectUploadedFile(f, { maxBytes: 40 * 1024 * 1024 });
+    if (scan.blocked) {
+      stEl.style.color = '#f87171';
+      stEl.textContent = '⛔ حُظر الملف: ' + scan.reasons.join(' | ');
+      return;
+    }
+    const text = await f.text();
+    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    let hdrIdx = 0;
+    for (let i = 0; i < Math.min(8, lines.length); i++) {
+      if (lines[i].includes('رمز العرض') || lines[i].includes('Nom_Specialite') || lines[i].includes('الولاية')) { hdrIdx = i; break; }
+    }
+    const tiaret = [];
+    const byWilaya = {}, byMode = {}, bySpec = {};
+    let total = 0;
+    for (let i = hdrIdx + 1; i < lines.length; i++) {
+      const c = parseCsvLine(lines[i]);
+      if (c.length < 6) continue;
+      total++;
+      const wilaya = c[1] || 'غير محددة';
+      const inst = c[2] || '';
+      const spec = c[4] || c[16] || '';
+      const diploma = c[5] || '';
+      const mode = c[8] || 'غير محدد';
+      const internat = c[9] || '';
+      byWilaya[wilaya] = (byWilaya[wilaya] || 0) + 1;
+      byMode[mode] = (byMode[mode] || 0) + 1;
+      if (spec) bySpec[spec] = (bySpec[spec] || 0) + 1;
+      if (/تيارت|tiaret/i.test(wilaya) || /تيارت|tiaret|فرندة|قصر الشلالة|السوقر/i.test(inst)) {
+        tiaret.push({ code: c[0] || '', wilaya, inst, spec, diploma, mode, internat });
+      }
+    }
+    const topWilayas = Object.entries(byWilaya).sort((a, b) => b[1] - a[1]).slice(0, 15);
+    const topModes = Object.entries(byMode).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const topSpecs = Object.entries(bySpec).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const stateObj = {
+      tiaret,
+      national: { total, wilayaCount: Object.keys(byWilaya).length, topWilayas, topModes, topSpecs },
+      updatedAt: new Date().toISOString()
+    };
+    await saveOffersState(stateObj);
+    renderDashboard(stateObj);
+    stEl.style.color = '#6ee7b7';
+    stEl.textContent = '✓ تم التحديث والحفظ بنجاح: ' + total.toLocaleString('en-US') + ' عرضاً وطنياً ← استُخرج منها ' + tiaret.length + ' عرضاً لولاية تيارت (الترويسة في السطر ' + (hdrIdx + 1) + ').';
+    S.logAudit('CSV_OFFERS_IMPORT_SPLIT', 'INFO', 'وطني: ' + total + ' | تيارت: ' + tiaret.length);
+  });
+
+  // Export Tiaret-only CSV
+  document.getElementById('exportTiaretBtn').addEventListener('click', () => {
+    const rows = currentState.tiaret || [];
+    if (!rows.length) return alert('لا توجد عروض لتيارت للتصدير بعد.');
+    const hdr = 'رمز العرض,الولاية,المؤسسة,التخصص,الشهادة,النمط,الداخلية\n';
+    const body = rows.map(o => [o.code, o.wilaya, o.inst, o.spec, o.diploma, o.mode, o.internat].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + hdr + body], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tiaret_offers_filtered.csv'; a.click();
+  });
+
+  document.getElementById('clearOffersDbBtn').addEventListener('click', async () => {
+    if (!confirm('هل تريد مسح العروض المحفوظة محلياً من ذاكرة الهاتف؟')) return;
+    await clearOffersState();
+    renderDashboard({ tiaret: [], national: null });
+    document.getElementById('csvStats').textContent = 'تم مسح الذاكرة المحلية.';
+  });
+
+  S.initSilentVoiceNav();
+})();
+</script>
+
+</body></html>`;
+  const blob = new Blob([html], { type: 'application/msword' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${nextCorrNum()}.doc`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('تم تصدير الوثيقة بصيغة Word (.doc).');
+}
+function exportCorrCSV(){
+  const list = loadJ(K_CORR, []);
+  csvDownload('gamma_correspondence.csv', ['الرقم','النوع','التاريخ','المرسل','المرسل إليه','الموضوع'],
+    list.map(c => [c.num,c.type,c.date,c.from,c.to,c.subj]));
+}
+
+/* ---------- 6. ERP Finance & Assets ---------- */
+function addErpItem(){
+  const label = document.getElementById('eLabel').value.trim();
+  const val = Number(document.getElementById('eVal').value)||0;
+  const kind = document.getElementById('eKind').value;
+  if (!label){ toast('أدخل البيان أولاً.'); return; }
+  const list = loadJ(K_ERP, []);
+  list.push({ date: new Date().toLocaleDateString('ar-DZ'), kind, label, val });
+  saveJ(K_ERP, list);
+  document.getElementById('eLabel').value=''; document.getElementById('eVal').value='';
+  renderErp(); renderMainKpis();
+  appendAudit('قيد مالي/عتاد', `${kind}: ${label} (${val} د.ج)`);
+  toast('تمت الإضافة وختم القيد في سجل التدقيق.');
+}
+function renderErp(){
+  const list = loadJ(K_ERP, []);
+  const tot = list.reduce((a,x)=>a+(Number(x.val)||0),0);
+  const byK = { 'ميزانية':0, 'عتاد':0, 'صيانة':0 };
+  list.forEach(x => byK[x.kind] = (byK[x.kind]||0) + (Number(x.val)||0));
+  document.getElementById('erpKpis').innerHTML = `
+    <div class="kpi gold"><b>${tot.toLocaleString('fr-DZ')}</b><small>الإجمالي الكلي (د.ج)</small></div>
+    <div class="kpi"><b>${byK['ميزانية'].toLocaleString('fr-DZ')}</b><small>بنود الميزانية</small></div>
+    <div class="kpi ok"><b>${byK['عتاد'].toLocaleString('fr-DZ')}</b><small>العتاد والتجهيز</small></div>
+    <div class="kpi vio"><b>${list.length}</b><small>عدد القيود المسجلة</small></div>
+  `;
+  const tb = document.querySelector('#tblErp tbody'); tb.innerHTML = '';
+  [...list].reverse().forEach((x, idx) => {
+    const realIdx = list.length - 1 - idx;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${esc(x.date)}</td><td><span class="tag">${esc(x.kind)}</span></td><td>${esc(x.label)}</td><td style="font-family:monospace">${Number(x.val).toLocaleString('fr-DZ')}</td><td><button class="btn bad" data-del="${realIdx}">حذف</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button[data-del]').forEach(b => b.onclick = () => {
+    const list = loadJ(K_ERP, []); const rem = list.splice(Number(b.dataset.del), 1)[0];
+    saveJ(K_ERP, list); renderErp(); renderMainKpis();
+    appendAudit('حذف قيد ERP', rem ? rem.label : '');
+  });
+  drawErpChart();
+}
+function drawErpChart(){
+  const list = loadJ(K_ERP, []);
+  const byK = { 'ميزانية':0, 'عتاد':0, 'صيانة':0 };
+  list.forEach(x => byK[x.kind] = (byK[x.kind]||0) + (Number(x.val)||0));
+  const cv = document.getElementById('erpChart'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle = '#020617'; ctx.fillRect(0,0,W,H);
+  const vals = Object.entries(byK);
+  const max = Math.max(1000, ...vals.map(v=>v[1])) * 1.15;
+  const cols = ['#e5b869','#38bdf8','#34d399'];
+  vals.forEach(([k,v],i) => {
+    const x = 120 + i * 240, bh = (v/max)*(H-64), y = H - 36 - bh;
+    ctx.fillStyle = cols[i]; ctx.fillRect(x, y, 120, bh);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(v.toLocaleString('fr-DZ')+' د.ج', x+60, y-8);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Tahoma';
+    ctx.fillText(k, x+60, H-14);
+  });
+  ctx.textAlign = 'start';
+}
+function exportErpCSV(){
+  csvDownload('gamma_erp_assets.csv', ['التاريخ','الصنف','البيان','القيمة (د.ج)'],
+    loadJ(K_ERP, []).map(x => [x.date,x.kind,x.label,x.val]));
+}
+
+/* ---------- 7. Cosmic Lab (Lorenz + Shannon Entropy) ---------- */
+let lorRunning = true, lx=0.1, ly=0, lz=0, lPts = [];
+const lCv = document.getElementById('lorenzCv'), lCtx = lCv.getContext('2d');
+function resetLorenz(){ lx=0.1; ly=0; lz=0; lPts=[]; lCtx.fillStyle='#020617'; lCtx.fillRect(0,0,lCv.width,lCv.height); }
+function toggleLorenz(){ lorRunning = !lorRunning; document.getElementById('btnLor').textContent = lorRunning ? 'إيقاف مؤقت' : 'استئناف'; }
+function stepLorenz(){
+  if (lorRunning && document.getElementById('tab-lab').classList.contains('on')){
+    const s = Number(document.getElementById('sSig').value);
+    const r = Number(document.getElementById('sRho').value);
+    const b = Number(document.getElementById('sBet').value);
+    document.getElementById('vSig').textContent = s;
+    document.getElementById('vRho').textContent = r;
+    document.getElementById('vBet').textContent = b.toFixed(2);
+    const dt = 0.008;
+    for (let k=0;k<4;k++){
+      const dx = s*(ly-lx), dy = lx*(r-lz)-ly, dz = lx*ly - b*lz;
+      lx += dx*dt; ly += dy*dt; lz += dz*dt;
+      lPts.push([lx, ly, lz]);
+      if (lPts.length > 900) lPts.shift();
+    }
+    lCtx.fillStyle = 'rgba(2,6,23,0.18)'; lCtx.fillRect(0,0,lCv.width,lCv.height);
+    const cx = lCv.width/2, cy = lCv.height/2 + 120;
+    lCtx.beginPath();
+    lPts.forEach((p,i) => {
+      const px = cx + p[0]*9.5, py = cy - p[2]*5.1;
+      if (i===0) lCtx.moveTo(px,py); else lCtx.lineTo(px,py);
+    });
+    lCtx.strokeStyle = '#38bdf8'; lCtx.lineWidth = 1.4; lCtx.stroke();
+  }
+  requestAnimationFrame(stepLorenz);
+}
+function shannonEntropy(str){
+  if (!str) return 0;
+  const f = {}; for (const c of str) f[c] = (f[c]||0)+1;
+  let H = 0; const n = str.length;
+  Object.values(f).forEach(v => { const p = v/n; H -= p * Math.log2(p); });
+  return H;
+}
+function genCosmicKey(){
+  const len = Math.max(12, Math.min(64, Number(document.getElementById('keyLen').value)||28));
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+  const buf = new Uint32Array(len);
+  crypto.getRandomValues(buf);
+  let out = '';
+  for (let i=0;i<len;i++) out += chars[buf[i] % chars.length];
+  const H = shannonEntropy(out);
+  document.getElementById('cosmicKeyOut').textContent = `${out}\n\nالإنتروبيا: ${H.toFixed(2)} bit/char | المجموع: ${(H*len).toFixed(1)} bits`;
+}
+function copyCosmicKey(){
+  const t = document.getElementById('cosmicKeyOut').textContent.split('\n')[0];
+  if (t && !t.includes('اضغط') && navigator.clipboard){ navigator.clipboard.writeText(t).then(()=>toast('تم النسخ.')).catch(()=>toast('تعذّر النسخ.')); }
+}
+document.getElementById('entInput').addEventListener('input', e => {
+  const s = e.target.value, H = shannonEntropy(s);
+  document.getElementById('entOut').textContent = `H = ${H.toFixed(2)} bit/char | الطول: ${s.length} | الإجمالي: ${(H*s.length).toFixed(1)} bits`;
+});
+
+/* ---------- 8. Benchmark & Diagnostics ---------- */
+function renderSources(){
+  const tb = document.querySelector('#tblSources tbody'); tb.innerHTML = '';
+  GDATA.sources.forEach(s => {
+    const links = (s.urls||[]).slice(0,2).filter(u=>/^https?:\/\//i.test(u)).map((u,i)=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">مصدر ${i+1} ↗</a>`).join(' · ');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b>${esc(s.country)}</b></td><td>${esc(s.institution)}</td><td>${esc((s.verified_rules||'').slice(0,150))}</td><td>${links}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderDiagnostics(){
+  let gammaBytes = 0, gammaKeys = 0;
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.startsWith('g_')){ gammaKeys++; gammaBytes += (localStorage.getItem(k)||'').length; }
+  }
+  const webCryptoOk = !!(window.crypto && crypto.subtle);
+  document.getElementById('diagKpis').innerHTML = `
+    <div class="kpi gold"><b>${gammaKeys}</b><small>مفاتيح معزولة (g_*)</small></div>
+    <div class="kpi"><b>${(gammaBytes/1024).toFixed(1)} KB</b><small>استهلاك غاما من localStorage</small></div>
+    <div class="kpi ok"><b>${webCryptoOk?'نشط':'بديل'}</b><small>Web Crypto SHA-256</small></div>
+    <div class="kpi vio"><b>${loadJ(K_AUDIT,[]).length}</b><small>كتل التدقيق المتسلسل</small></div>
+  `;
+}
+function exportBackupJSON(){
+  const dump = {};
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.startsWith('g_')) dump[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify({ app:'planet_gamma_cosmos_v3', exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gamma_backup_v3.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('تم تنزيل نسخة احتياطية خاصة بغاما فقط.');
+}
+function importBackupJSON(inp){
+  const f = inp.files[0]; if (!f) return;
+  f.text().then(txt => {
+    try{
+      const j = JSON.parse(txt);
+      const data = j.data || j;
+      let n = 0;
+      Object.keys(data).forEach(k => { if (k.startsWith('g_')){ localStorage.setItem(k, data[k]); n++; } });
+      toast(`تمت استعادة ${n} مفاتيح لغاما بنجاح.`);
+      renderCorr(); renderErp(); renderAudit(); renderMainKpis(); renderDiagnostics();
+    }catch{ toast('ملف JSON غير صالح.'); }
+  });
+}
+function clearGammaData(){
+  if (!confirm('هل تريد مسح بيانات كوكب غاما (g_*) فقط؟ لن تتأثر الشمس أو الدرع.')) return;
+  const rm = [];
+  for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if (k && k.startsWith('g_')) rm.push(k); }
+  rm.forEach(k => localStorage.removeItem(k));
+  currentTeachers = [...defaultTeachers];
+  renderCorr(); renderErp(); renderAudit(); renderMainKpis(); renderTeachers(); renderDiagnostics();
+  toast('تم تنظيف بيانات غاما فقط.');
+}
+
+/* ---------- Subtle Cosmic Starfield Background ---------- */
+let bgOn = true;
+const bgCv = document.getElementById('cosmosBg'), bgCtx = bgCv.getContext('2d');
+let bgW = 0, bgH = 0;
+const bgStars = Array.from({length: 110}, () => ({
+  x: Math.random(), y: Math.random(), r: 0.5 + Math.random()*1.6, v: 0.00015 + Math.random()*0.00045,
+  c: Math.random() > 0.72 ? '#fde68a' : '#bae6fd'
+}));
+function resizeBg(){ bgW = bgCv.width = window.innerWidth; bgH = bgCv.height = window.innerHeight; }
+window.addEventListener('resize', resizeBg); resizeBg();
+function toggleBg(){ bgOn = !bgOn; document.getElementById('bgToggle').textContent = bgOn ? 'إيقاف الخلفية' : 'تشغيل الخلفية'; }
+function drawBg(){
+  if (bgOn){
+    bgCtx.clearRect(0,0,bgW,bgH);
+    const g = bgCtx.createRadialGradient(bgW*0.8, bgH*0.15, 20, bgW*0.8, bgH*0.15, Math.max(bgW,bgH)*0.75);
+    g.addColorStop(0, 'rgba(56,189,248,0.12)');
+    g.addColorStop(0.5, 'rgba(229,184,105,0.05)');
+    g.addColorStop(1, 'rgba(3,7,18,0)');
+    bgCtx.fillStyle = g; bgCtx.fillRect(0,0,bgW,bgH);
+    bgStars.forEach(st => {
+      st.y += st.v; if (st.y > 1) st.y = 0;
+      bgCtx.fillStyle = st.c; bgCtx.globalAlpha = 0.65;
+      bgCtx.beginPath(); bgCtx.arc(st.x*bgW, st.y*bgH, st.r, 0, Math.PI*2); bgCtx.fill();
+    });
+    bgCtx.globalAlpha = 1;
+  }
+  requestAnimationFrame(drawBg);
+}
+
+/* ---------- Boot ---------- */
+initOffersFilters();
+renderBranches();
+renderLaws();
+renderTeachers();
+runScheduler();
+updateCorrPreview();
+renderCorr();
+renderErp();
+renderAudit();
+renderSources();
+renderDiagnostics();
+resetLorenz();
+requestAnimationFrame(drawBg);
+requestAnimationFrame(stepLorenz);
+</script>
+
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<style>
+  #gammaV5Bar{position:fixed;top:0;left:0;right:0;z-index:9980;background:rgba(4,12,24,.94);border-bottom:1px solid #0d9488;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;direction:rtl;font-family:system-ui,sans-serif;font-size:12px;}
+  #gammaV5Bar button,#gammaV5Bar a{background:#0f172a;color:#99f6e4;border:1px solid #14b8a6;border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;text-decoration:none;font-weight:700;}
+  body{padding-top:56px !important;padding-bottom:78px !important;}
+  #gammaV5Gate{position:fixed;inset:0;z-index:9995;background:rgba(2,8,18,.95);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:system-ui,sans-serif;}
+  #gammaV5Gate .box{max-width:440px;width:100%;background:#0b1526;border:1px solid #14b8a6;border-radius:18px;padding:20px;color:#e2e8f0;}
+  #gammaV5Gate input{width:100%;background:#050b16;color:#fff;border:1px solid #334155;border-radius:9px;padding:9px;margin-top:6px;}
+  #gammaV5Gate button{margin-top:8px;padding:9px 12px;border-radius:9px;border:1px solid #14b8a6;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;}
+  #csvPanel{display:none;position:fixed;inset:52px 12px 68px 12px;z-index:9970;background:#071221;border:1px solid #14b8a6;border-radius:16px;padding:16px;overflow:auto;direction:rtl;color:#e2e8f0;font-family:system-ui,sans-serif;}
+  #csvPanel table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px;}
+  #csvPanel th,#csvPanel td{border-bottom:1px solid #1e293b;padding:5px;text-align:right;}
+</style>
+<div id="gammaV5Bar">
+  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.5</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a href="index.html">← المنظومة</a>
     <a href="gamma_shield.html">🌍 الدرع الجوي</a>

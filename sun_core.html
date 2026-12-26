@@ -9,11 +9,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>الشمس — النواة السيادية (للمالك فقط) V5.3</title>
+<title>الشمس — النواة السيادية (للمالك فقط) V5.5</title>
 <style>
   :root { --bg:#07050a; --card:#11131d; --bd:#3f2d14; --gold:#f59e0b; --ok:#10b981; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:radial-gradient(circle at 50% 0%,#2a1804 0%,#07050a 58%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 90px; min-height:100vh; }
+  body { background:radial-gradient(circle at 50% 0%,#2a1804 0%,#07050a 58%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 86px; min-height:100vh; }
   .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--bd); padding-bottom:12px; margin-bottom:16px; }
   .hdr h1 { font-size:20px; color:#fde68a; }
   .btn { background:#1f2937; color:#f8fafc; border:1px solid #4b5563; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
@@ -38,7 +38,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — النواة السيادية (V5.3)</h1>
+    <h1>☀ الشمس — النواة السيادية (V5.5)</h1>
     <div class="muted">حصري بخالد فقط — لا تفويض ولا روابط ضيوف إطلاقاً — القفل الثلاثي الإلزامي (AND)</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -76,7 +76,7 @@
   <div class="step" id="st3">
     <b>3. المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
     <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <span class="muted" style="color:#fde68a;">مغلق أمنياً: يُربط 2FA من داخل حسابك في Firebase فقط (لا يُولَّد على صفحة عامة).</span><button class="btn gold hidden" id="totpGenBtn">توليد سر TOTP</button>
+      <span class="muted" id="totpLockNote" style="color:#fde68a;">يتطلب جلسة مالك موثّقة من البوابة لتوليد سر 2FA جديد.</span><button class="btn gold hidden" id="totpGenBtn">ربط Google Authenticator جديد</button>
       <span class="muted" id="totpSecretView" style="align-self:center;"></span>
     </div>
     <input id="totpIn" type="text" maxlength="6" placeholder="000000" style="margin-top:6px;">
@@ -187,6 +187,18 @@
     document.getElementById('st2Msg').textContent = r.ok ? '✓ كلمة المرور صحيحة.' : r.error;
     updateGate();
   });
+
+
+  // V5.5: Reveal 2FA enrollment button ONLY for verified Owner session from Firebase Auth
+  try {
+    const _ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
+    if (_ss && _ss.role === 'owner' && _ss.uid) {
+      const _tb = document.getElementById('totpGenBtn');
+      const _tn = document.getElementById('totpLockNote');
+      if (_tb && !S.getTotpSecret()) _tb.classList.remove('hidden');
+      if (_tn) _tn.textContent = S.getTotpSecret() ? '✓ سر 2FA مفعّل محلياً على جهازك.' : 'جلسة المالك موثقة — اضغط الزر لربط تطبيق Google Authenticator مرة واحدة.';
+    }
+  } catch {}
 
   const existingSecret = S.getTotpSecret();
   if (existingSecret) document.getElementById('totpSecretView').textContent = 'سر مفعّل محلياً';

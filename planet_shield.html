@@ -9,11 +9,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.3</title>
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.5</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:radial-gradient(circle at 50% 0%,#10254a 0%,#040814 60%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 90px; min-height:100vh; }
+  body { background:radial-gradient(circle at 50% 0%,#10254a 0%,#040814 60%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:16px 16px 86px; min-height:100vh; }
   .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--bd); padding-bottom:12px; margin-bottom:16px; }
   .hdr h1 { font-size:20px; color:#bfdbfe; }
   .btn { background:#172554; color:#e2e8f0; border:1px solid #3b82f6; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
@@ -37,7 +37,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.3)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.5)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -61,7 +61,7 @@
   <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
     <b>الخيار 2: المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
     <div style="display:flex;gap:6px;margin-top:6px;">
-      <span class="muted" style="color:#93c5fd;">مغلق أمنياً: لا يُسمح بتوليد سر 2FA للزوار من شاشة القفل العامة.</span><button class="btn hidden" id="sTotpGen">توليد سر 2FA</button>
+      <span class="muted" id="sTotpLockNote" style="color:#93c5fd;">يتطلب جلسة مالك موثّقة من البوابة لربط 2FA.</span><button class="btn hidden" id="sTotpGen">ربط Google Authenticator جديد</button>
       <span id="sTotpSec" class="muted" style="align-self:center;"></span>
     </div>
     <input id="sTotpIn" maxlength="6" placeholder="000000" style="margin-top:6px;">
@@ -112,10 +112,10 @@
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
   </div>
 
-  <!-- 5. Live Security Self-Audit (V5.3) -->
+  <!-- 5. Live Security Self-Audit (V5.5) -->
   <div class="card" style="grid-column:1/-1;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.3)</h2>
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.5)</h2>
       <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
     </div>
     <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
@@ -166,6 +166,17 @@
     const r = await S.verifyBiometric();
     if (r.ok) unlock(); else document.getElementById('sGateMsg').textContent = r.error;
   });
+
+  try {
+    const _ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
+    if (_ss && _ss.role === 'owner' && _ss.uid) {
+      const _tb = document.getElementById('sTotpGen');
+      const _tn = document.getElementById('sTotpLockNote');
+      if (_tb && !S.getTotpSecret()) _tb.classList.remove('hidden');
+      if (_tn) _tn.textContent = S.getTotpSecret() ? '✓ سر 2FA مفعّل محلياً.' : 'جلسة المالك موثقة — اربط تطبيق Google Authenticator مرة واحدة.';
+    }
+  } catch {}
+
   if (S.getTotpSecret()) document.getElementById('sTotpSec').textContent = 'سر 2FA مفعّل';
   document.getElementById('sTotpGen').addEventListener('click', () => {
     document.getElementById('sTotpSec').textContent = 'السر: ' + S.generateTotpSecret(20);

@@ -493,10 +493,10 @@
 
     const wrap = document.createElement('div');
     wrap.id = 'silentVoiceHud';
-    wrap.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9990;display:flex;align-items:center;gap:8px;direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;';
+    wrap.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9960;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;max-width:calc(100vw - 24px);direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;';
     wrap.innerHTML =
       '<button id="svMicBtn" type="button" title="أوامر صوتية صامتة بالعربية (اضغط للتحدث)" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45);">🎤 أمر صوتي صامت</button>' +
-      '<input id="svTextCmd" type="text" placeholder="قل/اكتب: النظام الشمسي / غاما / الشمس / الدرع" style="background:rgba(15,23,42,.92);color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:8px 12px;font-size:12px;width:190px;outline:none;">' +
+      '<input id="svTextCmd" type="text" placeholder="قل/اكتب: النظام الشمسي / غاما / الشمس / الدرع" style="background:rgba(15,23,42,.92);color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:8px 12px;font-size:12px;width:140px;max-width:36vw;outline:none;">' +
       '<span id="svToast" style="display:none;background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid #10b981;border-radius:999px;padding:6px 12px;font-size:12px;"></span>';
     document.body.appendChild(wrap);
 
