@@ -1,11 +1,11 @@
 {
-  "name": "المنظومة الشمسية ثلاثية الأبعاد — V6.0",
-  "short_name": "المنظومة 3D",
+  "name": "المنظومة الشمسية 3D — V7.2",
+  "short_name": "المنظومة V7.2",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#04070d",
-  "theme_color": "#04070d",
+  "theme_color": "#0d9488",
   "orientation": "any"
 }

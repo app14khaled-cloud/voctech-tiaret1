@@ -8,7 +8,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-<title>الشمس — غرفة عمليات مجلس الأمن القومي V6.0</title>
+<title>الشمس — غرفة عمليات مجلس الأمن القومي V7.2</title>
 <style>
   :root { --bg:#06070d; --card:#0f1420; --bd:#332615; --gold:#f59e0b; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -50,13 +50,13 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — غرفة عمليات مجلس الأمن القومي (V6.0)</h1>
+    <h1>☀ الشمس — غرفة عمليات مجلس الأمن القومي (V7.2)</h1>
     <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a class="btn" href="index.html">← النظام الشمسي</a>
     <a class="btn" href="planet_shield.html">🛡 الدرع</a>
-    <a class="btn" href="planet_gamma.html">🪐 غاما</a>
+    <a class="btn" href="planet_gamma.html?v=7.2">🪐 غاما</a>
     <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
   </div>
 </div>
@@ -228,8 +228,8 @@
   </div>
 </div>
 
-<script src="solar_registry.js"></script>
-<script src="solar_security_core.js"></script>
+<script src="solar_registry.js?v=7.2"></script>
+<script src="solar_security_core.js?v=7.2"></script>
 <script>
 (function () {
   'use strict';
@@ -249,7 +249,7 @@
   function openSunApp() {
     gate.classList.add('hidden');
     app.classList.remove('hidden');
-    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V6.0)');
+    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V7.2)');
     loadPolicyUI(); renderSoc(); renderLinks(); renderBans(); renderVault();
   }
 

@@ -1,14 +1,27 @@
-const CACHE = 'solar-cosmos-v6-0';
-const CORE = ['index.html','solar_registry.js','solar_security_core.js','sun_core.html','planet_shield.html','planet_gamma.html','gamma_shield.html','manifest.json'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
+const CACHE_NAME = 'solar-cosmos-v7.2';
+const ASSETS = [
+  'index.html',
+  'sun_core.html',
+  'planet_shield.html',
+  'planet_gamma.html',
+  'gamma_real_offers.js',
+  'gamma_data.js',
+  'gamma_shield.html',
+  'solar_registry.js',
+  'solar_security_core.js',
+  'manifest.json'
+];
+self.addEventListener('install', (e) => {
   self.skipWaiting();
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
-  self.clients.claim();
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+self.addEventListener('fetch', (e) => {
+  e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
 });
