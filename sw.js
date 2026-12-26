@@ -1,4 +1,4 @@
-const CACHE = 'solar-cosmos-v5-6';
+const CACHE = 'solar-cosmos-v6-0';
 const CORE = ['index.html','solar_registry.js','solar_security_core.js','sun_core.html','planet_shield.html','planet_gamma.html','gamma_shield.html','manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));

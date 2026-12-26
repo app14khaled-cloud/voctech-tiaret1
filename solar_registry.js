@@ -1,5 +1,5 @@
-/* المنظومة الشمسية ثلاثية الأبعاد — سجل الكواكب V5.0 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '5.0.0';
+/* المنظومة الشمسية ثلاثية الأبعاد — سجل الكواكب V6.0 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '6.0.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: 'app14khale***',
   shortDomain: '24.khaled.dz',

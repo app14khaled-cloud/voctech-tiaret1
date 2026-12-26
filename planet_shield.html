@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.6</title>
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V6.0</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -37,7 +37,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.6)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V6.0)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -72,6 +72,41 @@
 
 <!-- Main Shield Console -->
 <div id="shieldApp" class="grid hidden">
+  <!-- V6.0 NOTE #30: Panic Lockdown + Real Security Score -->
+  <div class="card" style="border-color:#ef4444;">
+    <h2>🚨 زر الإغلاق الطارئ (Panic Lockdown)</h2>
+    <p class="muted">بضغطة واحدة يُبطل جميع مفاتيح الضيوف والروابط النشطة، ويمسح الجلسة فوراً، ويسجّل حادثة <code>CRITICAL</code>.</p>
+    <button class="btn bad" id="panicBtn" style="width:100%;margin-top:10px;padding:11px;font-size:13.5px;">⛔ تفعيل الإغلاق الطارئ الآن</button>
+    <div id="panicMsg" class="muted" style="margin-top:6px;"></div>
+  </div>
+
+  <div class="card" style="border-color:#10b981;">
+    <h2>📊 مؤشر الصلابة الأمنية الحقيقي</h2>
+    <div id="realScoreNum" style="font-size:32px;font-weight:800;color:#6ee7b7;margin:4px 0;">—</div>
+    <div id="realScoreDetail" class="muted"></div>
+    <button class="btn ok" id="calcScoreBtn" style="margin-top:8px;width:100%;">حساب المؤشر الحقيقي</button>
+  </div>
+
+  <div class="card">
+    <h2>🔍 كاشف التلاعب بالملفات (SHA-256)</h2>
+    <p class="muted">ارفع أي ملف (<code>.html/.js/.zip</code>) لحساب بصمته ومقارنتها بالبصمة المرجعية لكشف أي تعديل.</p>
+    <input type="file" id="hashFileIn" style="margin-top:6px;">
+    <input id="refHashIn" placeholder="ألصق بصمة SHA-256 المرجعية للمقارنة (اختياري)" style="margin-top:6px;" dir="ltr">
+    <div id="hashOut" class="muted" style="margin-top:6px;word-break:break-all;"></div>
+  </div>
+
+  <div class="card">
+    <h2>📘 كتيّب الاستجابة للحوادث</h2>
+    <ol class="muted" style="padding-right:18px;line-height:1.8;">
+      <li>اضغط <b>الإغلاق الطارئ</b> لإبطال كل الروابط والمفاتيح.</li>
+      <li>صدّر <b>سجل النشاط الدائم</b> كدليل رقمي (<code>JSON</code>).</li>
+      <li>عطّل الحساب المشتبه فيه من <b>Firebase Auth</b>.</li>
+      <li>أضف حظر <b>IP</b> دائم من <b>Cloudflare WAF</b>.</li>
+      <li>استبدل كلمة المرور واربط سر <code>2FA</code> جديداً.</li>
+    </ol>
+    <button class="btn" id="backupPolBtn" style="margin-top:8px;width:100%;">⬇ نسخة احتياطية لسياسات الأمان (دون أسرار)</button>
+  </div>
+
   <!-- 1. Least-Privilege Guest Keys (Sun & Shield HARD-BLOCKED) -->
   <div class="card">
     <h2>🔑 توليد كلمات مرور محدودة جداً (لغاما فقط)</h2>
@@ -112,10 +147,10 @@
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
   </div>
 
-  <!-- 5. Live Security Self-Audit (V5.6) -->
+  <!-- 5. Live Security Self-Audit (V6.0) -->
   <div class="card" style="grid-column:1/-1;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.6)</h2>
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V6.0)</h2>
       <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
     </div>
     <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
@@ -158,7 +193,7 @@
     renderGuestKeys(); renderAudit(); loadPrivacy();
   }
 
-  // V5.6: Follow centralized security policy configured INSIDE Sun!
+  // V6.0: Follow centralized security policy configured INSIDE Sun!
   if (!S.hasOwnerSession()) {
     document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً من بوابة النظام الشمسي (index.html).';
   } else {
@@ -307,6 +342,65 @@
       document.getElementById('selfAuditOut').innerHTML = lines.map(l => '<div>' + esc(l) + '</div>').join('');
     });
   }
+
+  
+  // V6.0 Note #30 handlers
+  const _pBtn = document.getElementById('panicBtn');
+  if (_pBtn) _pBtn.addEventListener('click', async () => {
+    if (!confirm('تحذير: سيُبطل هذا الإجراء كل مفاتيح الضيوف والروابط النشطة ويقفل الجلسة فوراً. هل أنت متأكد؟')) return;
+    const gks = S.getGuestKeys().map(k => Object.assign({}, k, { revoked: true }));
+    localStorage.setItem(S.KEYS.GUEST_KEYS, JSON.stringify(gks));
+    try {
+      const lns = JSON.parse(localStorage.getItem(S.KEYS.LINKS_KEY) || '[]').map(l => Object.assign({}, l, { revoked: true }));
+      localStorage.setItem(S.KEYS.LINKS_KEY, JSON.stringify(lns));
+    } catch {}
+    await S.logAudit('PANIC_LOCKDOWN', 'CRITICAL', 'تفعيل الإغلاق الطارئ وإبطال كل المفاتيح والروابط النشطة');
+    S.lockSessionNow();
+    location.href = 'index.html';
+  });
+
+  const _scBtn = document.getElementById('calcScoreBtn');
+  if (_scBtn) _scBtn.addEventListener('click', async () => {
+    const checks = [
+      ['CSP', !!document.querySelector('meta[http-equiv="Content-Security-Policy"]')],
+      ['no-referrer', !!document.querySelector('meta[name="referrer"]')],
+      ['nosniff', !!document.querySelector('meta[http-equiv="X-Content-Type-Options"]')],
+      ['Framebuster', window.top === window.self],
+      ['سلسلة السجل سليمة', (await S.verifyAuditChain()).ok],
+      ['تفعيل البصمة أو 2FA للشمس', !!(S.getSecPolicy().sun.bio || S.getSecPolicy().sun.totp)],
+      ['تفعيل البصمة أو 2FA للدرع', !!(S.getSecPolicy().shield.bio || S.getSecPolicy().shield.totp)]
+    ];
+    const pass = checks.filter(c => c[1]).length;
+    const pct = Math.round((pass / checks.length) * 100);
+    document.getElementById('realScoreNum').textContent = pct + '% (' + pass + '/' + checks.length + ')';
+    document.getElementById('realScoreDetail').innerHTML = checks.map(c => '<div>' + (c[1] ? '✓ ' : '✗ ') + esc(c[0]) + '</div>').join('');
+  });
+
+  const _hf = document.getElementById('hashFileIn');
+  if (_hf) _hf.addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const buf = await f.arrayBuffer();
+    const dig = await crypto.subtle.digest('SHA-256', buf);
+    const hex = Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const ref = document.getElementById('refHashIn').value.trim().toLowerCase();
+    const out = document.getElementById('hashOut');
+    if (ref) {
+      out.style.color = (hex === ref) ? '#6ee7b7' : '#f87171';
+      out.textContent = (hex === ref ? '✓ مطابقة تامة — الملف سليم: ' : '⛔ اختلاف! الملف معدّل أو متلاعب به: ') + hex;
+    } else {
+      out.style.color = '#7dd3fc';
+      out.textContent = 'SHA-256: ' + hex;
+    }
+    S.logAudit('FILE_HASH_CHECK', 'INFO', 'فحص SHA-256 للملف: ' + f.name);
+  });
+
+  const _bkBtn = document.getElementById('backupPolBtn');
+  if (_bkBtn) _bkBtn.addEventListener('click', () => {
+    const data = { privacy: S.getPrivacyPolicy(), securityPolicy: S.getSecPolicy(), exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'solar_shield_policy_backup.json'; a.click();
+    S.logAudit('POLICY_BACKUP', 'INFO', 'تصدير نسخة احتياطية لسياسات الأمان (دون أسرار)');
+  });
 
   S.initSilentVoiceNav();
 })();
