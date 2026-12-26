@@ -7,8 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الماسي Γ — V7.2</title>
-  <link rel="manifest" href="manifest.json?v=7.2" />
+  <title>كوكب غاما الماسي Γ — V7.3</title>
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="manifest.json?v=7.3" />
   <style>
     :root {
       --bg: #050914;
@@ -414,7 +417,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الماسي V7.2</h2>
+      <h2>قفل كوكب غاما الماسي V7.3</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -442,7 +445,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الماسي V7.2</h1>
+          <h1>كوكب غاما الماسي V7.3</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -758,9 +761,9 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=7.2"></script>
-  <script src="solar_security_core.js?v=7.2"></script>
-  <script src="gamma_real_offers.js?v=7.2"></script>
+  <script src="solar_registry.js?v=7.3"></script>
+  <script src="solar_security_core.js?v=7.3"></script>
+  <script src="gamma_real_offers.js?v=7.3"></script>
   <script>
   (function () {
     'use strict';
@@ -1591,14 +1594,14 @@
     async function boot() {
       initSecurityGate();
 
-      // Live Update Verification Badge inside Gamma V7.2
+      // Live Update Verification Badge inside Gamma V7.3
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '7.2.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '7.3.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V7.2 بنجاح';
+            db.textContent = '✅ تم التحديث V7.3 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -1611,10 +1614,10 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=7.2').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=7.3').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
-        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v7.2') caches.delete(k); })).catch(() => {});
+        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v7.3') caches.delete(k); })).catch(() => {});
       }
 
       // Tabs

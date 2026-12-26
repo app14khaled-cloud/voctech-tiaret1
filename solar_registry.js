@@ -1,5 +1,5 @@
-/* المنظومة الشمسية ثلاثية الأبعاد — سجل الكواكب V7.2 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '7.2.0';
+/* المنظومة الشمسية ثلاثية الأبعاد — سجل الكواكب V7.3 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '7.3.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: 'app14khale***',
   shortDomain: '24.khaled.dz',
@@ -26,7 +26,7 @@ window.SOLAR_BODIES = [
   },
   {
     id: 'gamma',
-    nameAr: 'كوكب غاما الماسي V7.2 Γ',
+    nameAr: 'كوكب غاما الماسي V7.3 Γ',
     file: 'planet_gamma.html',
     ownerOnly: false,
     delegable: true,

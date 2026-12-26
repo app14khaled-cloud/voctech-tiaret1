@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V7.2</title>
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V7.3</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -37,7 +37,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V7.2)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V7.3)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -72,7 +72,7 @@
 
 <!-- Main Shield Console -->
 <div id="shieldApp" class="grid hidden">
-  <!-- V7.2 NOTE #30: Panic Lockdown + Real Security Score -->
+  <!-- V7.3 NOTE #30: Panic Lockdown + Real Security Score -->
   <div class="card" style="border-color:#ef4444;">
     <h2>🚨 زر الإغلاق الطارئ (Panic Lockdown)</h2>
     <p class="muted">بضغطة واحدة يُبطل جميع مفاتيح الضيوف والروابط النشطة، ويمسح الجلسة فوراً، ويسجّل حادثة <code>CRITICAL</code>.</p>
@@ -147,10 +147,10 @@
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
   </div>
 
-  <!-- 5. Live Security Self-Audit (V7.2) -->
+  <!-- 5. Live Security Self-Audit (V7.3) -->
   <div class="card" style="grid-column:1/-1;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V7.2)</h2>
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V7.3)</h2>
       <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
     </div>
     <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
@@ -171,8 +171,8 @@
   </div>
 </div>
 
-<script src="solar_registry.js?v=7.2"></script>
-<script src="solar_security_core.js?v=7.2"></script>
+<script src="solar_registry.js?v=7.3"></script>
+<script src="solar_security_core.js?v=7.3"></script>
 <script>
 (function () {
   'use strict';
@@ -193,7 +193,7 @@
     renderGuestKeys(); renderAudit(); loadPrivacy();
   }
 
-  // V7.2: Follow centralized security policy configured INSIDE Sun!
+  // V7.3: Follow centralized security policy configured INSIDE Sun!
   if (!S.hasOwnerSession()) {
     document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً من بوابة النظام الشمسي (index.html).';
   } else {
@@ -344,7 +344,7 @@
   }
 
   
-  // V7.2 Note #30 handlers
+  // V7.3 Note #30 handlers
   const _pBtn = document.getElementById('panicBtn');
   if (_pBtn) _pBtn.addEventListener('click', async () => {
     if (!confirm('تحذير: سيُبطل هذا الإجراء كل مفاتيح الضيوف والروابط النشطة ويقفل الجلسة فوراً. هل أنت متأكد؟')) return;

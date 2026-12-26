@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-cosmos-v7.2';
+const CACHE_NAME = 'solar-cosmos-v7.3';
 const ASSETS = [
   'index.html',
   'sun_core.html',
@@ -9,7 +9,9 @@ const ASSETS = [
   'gamma_shield.html',
   'solar_registry.js',
   'solar_security_core.js',
-  'manifest.json'
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png'
 ];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
