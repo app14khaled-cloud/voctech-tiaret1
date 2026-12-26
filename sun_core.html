@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>الشمس — النواة السيادية (للمالك فقط) V5.5</title>
+<title>الشمس — النواة السيادية (للمالك فقط) V5.6</title>
 <style>
   :root { --bg:#07050a; --card:#11131d; --bd:#3f2d14; --gold:#f59e0b; --ok:#10b981; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -18,19 +17,22 @@
   .hdr h1 { font-size:20px; color:#fde68a; }
   .btn { background:#1f2937; color:#f8fafc; border:1px solid #4b5563; border-radius:10px; padding:8px 12px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
   .btn.gold { background:linear-gradient(135deg,#d97706,#b45309); border-color:#f59e0b; }
+  .btn.ok { background:#065f46; border-color:#10b981; }
   .btn.bad { background:#7f1d1d; border-color:#ef4444; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }
   .card { background:var(--card); border:1px solid #2b2218; border-radius:16px; padding:16px; }
   .card h2 { font-size:15px; color:#fcd34d; margin-bottom:8px; }
-  .card p, .muted { font-size:12px; color:#94a3b8; line-height:1.6; }
+  .muted { font-size:12px; color:#94a3b8; line-height:1.6; }
   label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
   input, select { width:100%; background:#060810; color:#f8fafc; border:1px solid #334155; border-radius:9px; padding:9px 10px; font-size:13px; }
-  .gate { max-width:520px; margin:24px auto; background:#120f0b; border:1px solid #b45309; border-radius:18px; padding:20px; }
+  .gate { max-width:480px; margin:24px auto; background:#120f0b; border:1px solid #b45309; border-radius:18px; padding:20px; }
   .step { border:1px solid #334155; border-radius:12px; padding:10px 12px; margin-top:10px; background:#090b12; }
   .step.ok { border-color:#10b981; background:rgba(16,185,129,.08); }
   table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
   th, td { border-bottom:1px solid #1f2937; padding:7px 6px; text-align:right; }
   th { color:#fde68a; }
+  .chk { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12.5px; }
+  .chk input { width:auto; }
   .hidden { display:none !important; }
   .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(245,158,11,.15); color:#fde68a; border:1px solid #d97706; }
 </style>
@@ -38,60 +40,86 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — النواة السيادية (V5.5)</h1>
-    <div class="muted">حصري بخالد فقط — لا تفويض ولا روابط ضيوف إطلاقاً — القفل الثلاثي الإلزامي (AND)</div>
+    <h1>☀ الشمس — النواة السيادية (V5.6)</h1>
+    <div class="muted">حصري بخالد فقط — نفس بريد وكلمة مرور البوابة + تحكم مركزي في البصمة و2FA بعد الدخول</div>
   </div>
-  <div style="display:flex;gap:8px;">
-    <a class="btn" href="index.html">← المنظومة</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn" href="index.html">← النظام الشمسي</a>
     <a class="btn" href="planet_shield.html">🛡 الدرع</a>
+    <a class="btn" href="planet_gamma.html">🪐 غاما</a>
     <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
   </div>
 </div>
 
-<!-- Triple Mandatory AND Gate -->
-<div id="sunGate" class="gate">
-  <span class="pill">قفل ثلاثي إلزامي (AND): 1 + 2 + 3</span>
-  <h2 style="margin-top:8px;color:#fde68a;">تحقق المالك الوحيد للدخول إلى الشمس</h2>
-  <p class="muted">لا يُقبل أي رمز ضيف أو رابط مولّد هنا. يجب اجتياز العوامل الثلاثة معاً.</p>
+<!-- Verification-ONLY Gate (shown ONLY if Owner session missing OR if Bio/2FA toggled ON inside Sun) -->
+<div id="sunGate" class="gate hidden">
+  <span class="pill" id="sunGatePill">تحقق إضافي مفعّل</span>
+  <h2 style="margin-top:8px;color:#fde68a;" id="sunGateTitle">تحقق المالك للدخول إلى الشمس</h2>
+  <p class="muted" id="sunGateDesc">أكمل عوامل الحماية التي فعّلتها من داخل الشمس.</p>
 
-  <div class="step" id="st1">
-    <b>1. البصمة (WebAuthn / Passkey)</b>
-    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <button class="btn gold" id="bioRegBtn" title="يتطلب جلسة مالك موثقة">تسجيل بصمة (للمالك الموثق)</button>
-      <button class="btn" id="bioVerBtn">تحقق بالبصمة</button>
-    </div>
-    <div class="muted" id="st1Msg">لم يتم التحقق بعد.</div>
+  <div class="step hidden" id="stNoSession">
+    <b>يلزم الدخول أولاً بنفس بريدك وكلمة مرورك من البوابة (`index.html`).</b>
+    <a href="index.html" class="btn gold" style="display:inline-block;margin-top:8px;">← الذهاب إلى بوابة الدخول</a>
   </div>
 
-  <div class="step" id="st2">
-    <b>2. كلمة المرور الخاصة (محلية على جهازك فقط — لا تُرسل لأي مكان)</b>
-    <input id="ownerPassIn" type="password" autocomplete="off" placeholder="أدخل كلمة مرور المالك (8+ أحرف)" style="margin-top:6px;">
-    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <button class="btn gold" id="passSetBtn">تعيين / تحديث</button>
-      <button class="btn" id="passVerBtn">تحقق كلمة المرور</button>
-    </div>
-    <div class="muted" id="st2Msg">لم يتم التحقق بعد.</div>
+  <div class="step hidden" id="stBio">
+    <b>البصمة (WebAuthn / Passkey)</b>
+    <button class="btn gold" id="bioVerBtn" style="margin-top:6px;width:100%;">تحقق بالبصمة</button>
+    <div class="muted" id="stBioMsg">في انتظار التحقق...</div>
   </div>
 
-  <div class="step" id="st3">
-    <b>3. المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
-    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <span class="muted" id="totpLockNote" style="color:#fde68a;">يتطلب جلسة مالك موثّقة من البوابة لتوليد سر 2FA جديد.</span><button class="btn gold hidden" id="totpGenBtn">ربط Google Authenticator جديد</button>
-      <span class="muted" id="totpSecretView" style="align-self:center;"></span>
-    </div>
-    <input id="totpIn" type="text" maxlength="6" placeholder="000000" style="margin-top:6px;">
-    <button class="btn" id="totpVerBtn" style="margin-top:6px;">تحقق رمز 2FA</button>
-    <div class="muted" id="st3Msg">لم يتم التحقق بعد.</div>
+  <div class="step hidden" id="stTotp">
+    <b>المصادقة الثنائية (Google Authenticator — 6 أرقام)</b>
+    <input id="totpIn" type="text" maxlength="6" autocomplete="off" placeholder="000000" style="margin-top:6px;">
+    <button class="btn gold" id="totpVerBtn" style="margin-top:6px;width:100%;">تحقق رمز 2FA</button>
+    <div class="muted" id="stTotpMsg">في انتظار التحقق...</div>
   </div>
 
-  <button class="btn gold" id="enterSunBtn" style="width:100%;margin-top:14px;padding:11px;font-size:14px;" disabled>دخول إلى نواة الشمس (مقفول حتى اكتمال 3/3)</button>
+  <button class="btn ok hidden" id="enterSunBtn" style="width:100%;margin-top:14px;padding:11px;font-size:14px;" disabled>دخول إلى نواة الشمس</button>
 </div>
 
-<!-- Main Sun Dashboard -->
+<!-- Main Sun Dashboard (Inside after Owner Auth) -->
 <div id="sunApp" class="grid hidden">
+  <!-- CENTRAL SECURITY SWITCHES (Bio + 2FA for ALL planets!) -->
+  <div class="card" style="grid-column:1/-1;border-color:#d97706;">
+    <h2>🔐 مركز تفعيل البصمة والمصادقة الثنائية (لكل الكواكب — بعد الدخول فقط)</h2>
+    <p class="muted">نفس بريدك وكلمة مرورك من البوابة يكفيان للدخول. ومن هنا فقط تختار أنت تفعيل أو تعطيل <b>البصمة</b> و<b>Google Authenticator</b> للشمس والدرع وغاما.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;">
+      <!-- Enrollment -->
+      <div style="background:#0a0e18;border:1px solid #334155;border-radius:12px;padding:12px;">
+        <b style="color:#fde68a;font-size:13px;">1. إعداد المفاتيح (مرة واحدة)</b>
+        <div style="margin-top:8px;">
+          <button class="btn gold" id="inBioRegBtn" style="width:100%;">👆 تسجيل / تحديث البصمة</button>
+          <div id="inBioMsg" class="muted" style="margin-top:4px;"></div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn gold" id="inTotpGenBtn" style="width:100%;">🔑 توليد / ربط Google Authenticator</button>
+          <div id="inTotpMsg" class="muted" style="margin-top:4px;word-break:break-all;"></div>
+        </div>
+      </div>
+
+      <!-- Per-planet ON/OFF switches -->
+      <div style="background:#0a0e18;border:1px solid #334155;border-radius:12px;padding:12px;">
+        <b style="color:#fde68a;font-size:13px;">2. تفعيل / تعطيل لكل كوكب</b>
+        <div style="margin-top:8px;font-size:12px;">
+          <div style="color:#fcd34d;margin-bottom:2px;">☀ الشمس:</div>
+          <div class="chk"><input type="checkbox" id="polSunBio"><span>طلب البصمة</span><input type="checkbox" id="polSunTotp" style="margin-right:12px;"><span>طلب 2FA</span></div>
+          <div style="color:#93c5fd;margin:6px 0 2px;">🛡 كوكب الدرع:</div>
+          <div class="chk"><input type="checkbox" id="polShBio"><span>طلب البصمة</span><input type="checkbox" id="polShTotp" style="margin-right:12px;"><span>طلب 2FA</span></div>
+          <div style="color:#5eead4;margin:6px 0 2px;">🪐 كوكب غاما Γ:</div>
+          <div class="chk"><input type="checkbox" id="polGBio"><span>طلب البصمة</span><input type="checkbox" id="polGTotp" style="margin-right:12px;"><span>طلب 2FA</span></div>
+        </div>
+        <button class="btn ok" id="savePolBtn" style="margin-top:8px;width:100%;">حفظ إعدادات الحماية المركزية</button>
+        <div id="polMsg" class="muted" style="margin-top:4px;color:#6ee7b7;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short Links -->
   <div class="card">
     <h2>🔗 مولّد الروابط المختصرة (دون رابط GitHub)</h2>
-    <p class="muted">يستثني الشمس وكوكب الدرع كلياً. الصيغة قابلة للتبديل عند تفعيل نطاقك الخاص.</p>
+    <p class="muted">يستثني الشمس وكوكب الدرع كلياً.</p>
     <label for="shortDom">النطاق المختصر</label>
     <input id="shortDom" value="24.khaled.dz">
     <label for="instSel">المؤسسة المستهدفة (ولاية تيارت)</label>
@@ -104,10 +132,6 @@
       <option value="OTHER">شخص أو مؤسسة أخرى (اسم إلزامي)</option>
     </select>
     <input id="otherName" class="hidden" placeholder="اكتب اسم الشخص أو المؤسسة..." style="margin-top:6px;">
-    <label for="linkTarget">الهدف المسموح</label>
-    <select id="linkTarget">
-      <option value="gamma">كوكب غاما Γ (عرض فقط)</option>
-    </select>
     <label for="linkHours">مدة الصلاحية (ساعات)</label>
     <input id="linkHours" type="number" min="1" value="24">
     <button class="btn gold" id="genLinkBtn" style="margin-top:10px;width:100%;">إنشاء رابط مختصر وتسجيله</button>
@@ -115,25 +139,27 @@
     <table id="linksTbl"><thead><tr><th>المؤسسة/الشخص</th><th>الرابط</th><th>الصلاحية</th><th>إجراء</th></tr></thead><tbody></tbody></table>
   </div>
 
+  <!-- Banned Devices -->
   <div class="card">
     <h2>🚫 الأجهزة المحظورة (بعد الثقب الأسود)</h2>
-    <p class="muted">تنبيه صريح: حظر المتصفح المحلي يمكن تجاوزه بمسح التخزين؛ الحظر النهائي الدائم يكون عبر Cloudflare WAF و Firebase Auth.</p>
+    <p class="muted">حظر المتصفح المحلي قابل للتجاوز بمسح التخزين؛ الحظر الدائم يكون عبر Cloudflare WAF و Firebase Auth.</p>
     <table id="banTbl"><thead><tr><th>المعرّف</th><th>السبب</th><th>إجراء</th></tr></thead><tbody></tbody></table>
   </div>
 
+  <!-- Vault Archive -->
   <div class="card">
     <h2>🗄 الأرشيف الدائم في الهاتف (solar_vault_archive_v1)</h2>
-    <p class="muted">قبل أي حذف لكوكب أو بياناته، تُحفظ نسخة دائمة هنا لاستردادها لاحقاً بنقرة واحدة.</p>
     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-      <button class="btn gold" id="snapGammaBtn">حفظ لقطة أرشيفية لكوكب غاما</button>
-      <button class="btn bad" id="purgePlanetBtn">حذف بيانات كوكب (مع موافقة صريحة)</button>
+      <button class="btn gold" id="snapGammaBtn">حفظ لقطة لكوكب غاما</button>
+      <button class="btn bad" id="purgePlanetBtn">حذف بيانات كوكب (بموافقة صريحة)</button>
     </div>
-    <table id="vaultTbl"><thead><tr><th>الكوكب</th><th>التاريخ</th><th>استرداد</th></tr></thead><tbody></tbody></table>
+    <table id="vaultTbl"><thead><tr><th>الكوكب</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody></tbody></table>
   </div>
 
+  <!-- ZIP Update Scanner -->
   <div class="card">
     <h2>🛡 تحديث حزمة (.zip) مع الفحص الأمني</h2>
-    <p class="muted">يمر أي ملف عبر فاحص OWASP (قائمة بيضاء + Magic Bytes + حد الحجم + حظر الملفات المشبوهة) مع تأكيد صريح قبل حذف أي ملف قديم.</p>
+    <p class="muted">يمر أي ملف عبر فاحص OWASP قبل أي استبدال.</p>
     <input type="file" id="zipUpdateIn" accept=".zip">
     <div id="zipScanOut" class="muted" style="margin-top:8px;"></div>
   </div>
@@ -147,7 +173,7 @@
   const S = window.SolarSec;
   const esc = S.escapeHtml;
 
-  // Reject any delegated guest attempt immediately (Note #23)
+  // Reject any delegated guest attempt immediately
   if (location.search.includes('guest=') || location.search.includes('token=')) {
     S.logAudit('SUN_DELEGATION_REJECT', 'CRITICAL', 'رُفض دخول رابط أو رمز ضيف إلى الشمس');
     alert('ممنوع أمنياً: الشمس للمالك فقط ولا تقبل أي رابط أو رمز ضيف.');
@@ -155,85 +181,103 @@
     return;
   }
 
-  const state = { bio: false, pass: false, totp: false };
-  function updateGate() {
-    const ok = state.bio && state.pass && state.totp;
-    document.getElementById('st1').classList.toggle('ok', state.bio);
-    document.getElementById('st2').classList.toggle('ok', state.pass);
-    document.getElementById('st3').classList.toggle('ok', state.totp);
-    const btn = document.getElementById('enterSunBtn');
-    btn.disabled = !ok;
-    btn.textContent = ok ? '✓ دخول إلى نواة الشمس (3/3 مكتمل)' : 'دخول إلى نواة الشمس (مقفول حتى اكتمال 3/3)';
+  const gate = document.getElementById('sunGate');
+  const app = document.getElementById('sunApp');
+
+  function openSunApp() {
+    gate.classList.add('hidden');
+    app.classList.remove('hidden');
+    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى نواة الشمس');
+    loadPolicyUI(); renderLinks(); renderBans(); renderVault();
   }
 
-  document.getElementById('bioRegBtn').addEventListener('click', async () => {
-    const r = await S.registerBiometric('khaled-sun-owner');
-    document.getElementById('st1Msg').textContent = r.ok ? 'تم تسجيل البصمة بنجاح. اضغط تحقق بالبصمة.' : r.error;
-  });
-  document.getElementById('bioVerBtn').addEventListener('click', async () => {
-    const r = await S.verifyBiometric();
-    state.bio = !!r.ok;
-    document.getElementById('st1Msg').textContent = r.ok ? '✓ تم التحقق بالبصمة.' : r.error;
-    updateGate();
-  });
-
-  document.getElementById('passSetBtn').addEventListener('click', async () => {
-    const r = await S.setOwnerPassword(document.getElementById('ownerPassIn').value);
-    document.getElementById('st2Msg').textContent = r.ok ? 'تم حفظ تجزئة كلمة المرور محلياً فقط.' : r.error;
-  });
-  document.getElementById('passVerBtn').addEventListener('click', async () => {
-    const r = await S.verifyOwnerPassword(document.getElementById('ownerPassIn').value);
-    state.pass = !!r.ok;
-    document.getElementById('st2Msg').textContent = r.ok ? '✓ كلمة المرور صحيحة.' : r.error;
-    updateGate();
-  });
-
-
-  // V5.5: Reveal 2FA enrollment button ONLY for verified Owner session from Firebase Auth
-  try {
-    const _ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
-    if (_ss && _ss.role === 'owner' && _ss.uid) {
-      const _tb = document.getElementById('totpGenBtn');
-      const _tn = document.getElementById('totpLockNote');
-      if (_tb && !S.getTotpSecret()) _tb.classList.remove('hidden');
-      if (_tn) _tn.textContent = S.getTotpSecret() ? '✓ سر 2FA مفعّل محلياً على جهازك.' : 'جلسة المالك موثقة — اضغط الزر لربط تطبيق Google Authenticator مرة واحدة.';
+  // Gate Logic (Modern app style: NO enrollment on outside lock screen!)
+  if (!S.hasOwnerSession()) {
+    gate.classList.remove('hidden');
+    document.getElementById('sunGateTitle').textContent = 'يلزم تسجيل الدخول أولاً';
+    document.getElementById('sunGateDesc').textContent = 'استخدم نفس بريدك وكلمة مرورك في بوابة النظام الشمسي.';
+    document.getElementById('stNoSession').classList.remove('hidden');
+  } else {
+    const pol = S.getSecPolicy().sun;
+    const needBio = !!pol.bio;
+    const needTotp = !!pol.totp && !!S.getTotpSecret();
+    if (!needBio && !needTotp) {
+      openSunApp();
+    } else {
+      gate.classList.remove('hidden');
+      const enterBtn = document.getElementById('enterSunBtn');
+      enterBtn.classList.remove('hidden');
+      const done = { bio: !needBio, totp: !needTotp };
+      if (needBio) document.getElementById('stBio').classList.remove('hidden');
+      if (needTotp) document.getElementById('stTotp').classList.remove('hidden');
+      function refreshGate() {
+        const ok = done.bio && done.totp;
+        enterBtn.disabled = !ok;
+        enterBtn.textContent = ok ? '✓ دخول إلى نواة الشمس' : 'أكمل التحقق المطلوب';
+      }
+      document.getElementById('bioVerBtn').addEventListener('click', async () => {
+        const r = await S.verifyBiometric();
+        done.bio = !!r.ok;
+        document.getElementById('stBio').classList.toggle('ok', done.bio);
+        document.getElementById('stBioMsg').textContent = r.ok ? '✓ تم التحقق بالبصمة.' : r.error;
+        refreshGate();
+      });
+      document.getElementById('totpVerBtn').addEventListener('click', async () => {
+        const r = await S.verifyTotp(document.getElementById('totpIn').value);
+        done.totp = !!r.ok;
+        document.getElementById('stTotp').classList.toggle('ok', done.totp);
+        document.getElementById('stTotpMsg').textContent = r.ok ? '✓ رمز 2FA صحيح.' : r.error;
+        refreshGate();
+      });
+      enterBtn.addEventListener('click', () => { if (done.bio && done.totp) openSunApp(); });
+      refreshGate();
     }
-  } catch {}
+  }
 
-  const existingSecret = S.getTotpSecret();
-  if (existingSecret) document.getElementById('totpSecretView').textContent = 'سر مفعّل محلياً';
-  document.getElementById('totpGenBtn').addEventListener('click', () => {
+  document.getElementById('lockBtn').addEventListener('click', () => { S.lockSessionNow(); location.href = 'index.html'; });
+
+  // Inside Sun: Centralized Security Settings (Bio + 2FA enrollment & toggles for ALL planets)
+  function loadPolicyUI() {
+    const p = S.getSecPolicy();
+    document.getElementById('polSunBio').checked = !!p.sun.bio;
+    document.getElementById('polSunTotp').checked = !!p.sun.totp;
+    document.getElementById('polShBio').checked = !!p.shield.bio;
+    document.getElementById('polShTotp').checked = !!p.shield.totp;
+    document.getElementById('polGBio').checked = !!p.gamma.bio;
+    document.getElementById('polGTotp').checked = !!p.gamma.totp;
+    if (S.getTotpSecret()) document.getElementById('inTotpMsg').textContent = '✓ سر Google Authenticator مربوط ومفعّل محلياً.';
+  }
+  document.getElementById('inBioRegBtn').addEventListener('click', async () => {
+    const r = await S.registerBiometric('khaled-solar-owner');
+    document.getElementById('inBioMsg').textContent = r.ok ? '✓ تم تسجيل البصمة بنجاح.' : r.error;
+  });
+  document.getElementById('inTotpGenBtn').addEventListener('click', () => {
+    if (S.getTotpSecret() && !confirm('لديك سر 2FA مفعّل بالفعل. هل تريد توليد سر جديد واستبداله؟')) return;
     const sec = S.generateTotpSecret(20);
-    document.getElementById('totpSecretView').textContent = 'السر (أضفه لتطبيق 2FA): ' + sec;
+    document.getElementById('inTotpMsg').textContent = 'أضف هذا السر في Google Authenticator الآن (لا تشاركه مع أحد): ' + sec;
   });
-  document.getElementById('totpVerBtn').addEventListener('click', async () => {
-    const r = await S.verifyTotp(document.getElementById('totpIn').value);
-    state.totp = !!r.ok;
-    document.getElementById('st3Msg').textContent = r.ok ? '✓ رمز 2FA صحيح.' : r.error;
-    updateGate();
-  });
-
-  document.getElementById('enterSunBtn').addEventListener('click', () => {
-    if (!(state.bio && state.pass && state.totp)) return;
-    document.getElementById('sunGate').classList.add('hidden');
-    document.getElementById('sunApp').classList.remove('hidden');
-    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى نواة الشمس (3/3 AND)');
-    renderLinks(); renderBans(); renderVault();
-  });
-
-  document.getElementById('lockBtn').addEventListener('click', () => {
-    S.lockSessionNow();
-    location.href = 'index.html';
+  document.getElementById('savePolBtn').addEventListener('click', () => {
+    const pol = {
+      sun: { bio: document.getElementById('polSunBio').checked, totp: document.getElementById('polSunTotp').checked },
+      shield: { bio: document.getElementById('polShBio').checked, totp: document.getElementById('polShTotp').checked },
+      gamma: { bio: document.getElementById('polGBio').checked, totp: document.getElementById('polGTotp').checked }
+    };
+    if ((pol.sun.totp || pol.shield.totp || pol.gamma.totp) && !S.getTotpSecret()) {
+      document.getElementById('polMsg').style.color = '#fde68a';
+      document.getElementById('polMsg').textContent = '⚠ اربط Google Authenticator أولاً من الزر على اليمين قبل تفعيل طلب 2FA.';
+      return;
+    }
+    S.saveSecPolicy(pol);
+    document.getElementById('polMsg').style.color = '#6ee7b7';
+    document.getElementById('polMsg').textContent = '✓ تم حفظ إعدادات الحماية المركزية لكل الكواكب.';
   });
 
-  // Short Link Generator (NO GitHub URL embedded!)
+  // Short Links
   const instSel = document.getElementById('instSel');
   const otherName = document.getElementById('otherName');
   instSel.addEventListener('change', () => otherName.classList.toggle('hidden', instSel.value !== 'OTHER'));
-
   function getLinks() { try { return JSON.parse(localStorage.getItem(S.KEYS.LINKS_KEY) || '[]'); } catch { return []; } }
   function saveLinks(l) { localStorage.setItem(S.KEYS.LINKS_KEY, JSON.stringify(l)); }
-
   function renderLinks() {
     const tb = document.querySelector('#linksTbl tbody');
     tb.innerHTML = getLinks().map(l =>
@@ -246,25 +290,16 @@
       renderLinks();
     }));
   }
-
   document.getElementById('genLinkBtn').addEventListener('click', () => {
     const dom = document.getElementById('shortDom').value.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
     const tName = instSel.value === 'OTHER' ? otherName.value.trim() : instSel.value;
     if (!tName) { document.getElementById('linkOut').textContent = 'اكتب اسم الشخص أو المؤسسة أولاً.'; return; }
     const slug = 'ad-' + Math.floor(10 + Math.random() * 89) + '-' + S.randomHex(2);
     const shortUrl = dom + '/' + slug;
-    const rec = {
-      id: 'LN-' + S.randomHex(3).toUpperCase(),
-      targetName: tName,
-      planet: 'gamma',
-      shortUrl,
-      hours: Number(document.getElementById('linkHours').value || 24),
-      createdAt: new Date().toISOString(),
-      revoked: false
-    };
+    const rec = { id: 'LN-' + S.randomHex(3).toUpperCase(), targetName: tName, planet: 'gamma', shortUrl, hours: Number(document.getElementById('linkHours').value || 24), createdAt: new Date().toISOString(), revoked: false };
     const list = getLinks(); list.unshift(rec); saveLinks(list);
-    document.getElementById('linkOut').textContent = '✓ تم توليد الرابط المختصر: ' + shortUrl;
-    S.logAudit('LINK_CREATE', 'INFO', 'توليد رابط مختصر لـ: ' + tName + ' → ' + shortUrl, 'gamma');
+    document.getElementById('linkOut').textContent = '✓ تم توليد الرابط: ' + shortUrl;
+    S.logAudit('LINK_CREATE', 'INFO', 'توليد رابط لـ: ' + tName + ' → ' + shortUrl, 'gamma');
     renderLinks();
   });
 
@@ -274,47 +309,32 @@
       '<tr><td>' + esc(d.id) + '</td><td>' + esc(d.reason) + '</td>' +
       '<td>' + (d.active === false ? 'مرفوع' : '<button class="btn gold" data-ub="' + esc(d.id) + '">رفع الحظر</button>') + '</td></tr>'
     ).join('') || '<tr><td colspan="3" class="muted">لا توجد أجهزة محظورة.</td></tr>';
-    tb.querySelectorAll('[data-ub]').forEach(b => b.addEventListener('click', () => {
-      S.unbanDevice(b.dataset.ub); renderBans();
-    }));
+    tb.querySelectorAll('[data-ub]').forEach(b => b.addEventListener('click', () => { S.unbanDevice(b.dataset.ub); renderBans(); }));
   }
 
   async function renderVault() {
     const rows = await S.listVaultSnapshots();
-    const tb = document.querySelector('#vaultTbl tbody');
-    tb.innerHTML = rows.map(r =>
-      '<tr><td>' + esc(r.label) + '</td><td>' + esc((r.at || '').slice(0, 16).replace('T', ' ')) + '</td>' +
-      '<td><button class="btn" data-rst="' + esc(r.seq) + '">استرداد</button></td></tr>'
-    ).join('') || '<tr><td colspan="3" class="muted">لا توجد لقطات أرشيفية بعد.</td></tr>';
+    document.querySelector('#vaultTbl tbody').innerHTML = rows.map(r =>
+      '<tr><td>' + esc(r.label) + '</td><td>' + esc((r.at || '').slice(0, 16).replace('T', ' ')) + '</td><td>محفوظ</td></tr>'
+    ).join('') || '<tr><td colspan="3" class="muted">لا توجد لقطات بعد.</td></tr>';
   }
-
   document.getElementById('snapGammaBtn').addEventListener('click', async () => {
-    const payload = { keys: Object.keys(localStorage).filter(k => k.includes('gamma') || k.includes('tiaret')) };
-    await S.saveVaultSnapshot('gamma', 'كوكب غاما Γ', payload);
+    await S.saveVaultSnapshot('gamma', 'كوكب غاما Γ', { savedAt: new Date().toISOString() });
     renderVault();
   });
-
   document.getElementById('purgePlanetBtn').addEventListener('click', async () => {
-    const ok = confirm('تأكيد صريح: سيتم أخذ نسخة دائمة في هاتفك أولاً ثم مسح بيانات كوكب غاما المحلية. هل توافق؟');
-    if (!ok) return;
+    if (!confirm('تأكيد صريح: سيتم حفظ نسخة دائمة أولاً ثم مسح بيانات كوكب غاما المحلية.')) return;
     await S.saveVaultSnapshot('gamma', 'نسخة ما قبل الحذف — غاما', { savedAt: new Date().toISOString() });
-    await S.logAudit('PLANET_DATA_PURGE', 'WARN', 'حذف بيانات كوكب غاما بموافقة صريحة من المالك', 'gamma');
-    alert('تم حفظ النسخة الدائمة في solar_vault_archive_v1.');
+    await S.logAudit('PLANET_DATA_PURGE', 'WARN', 'حذف بيانات كوكب غاما بموافقة المالك', 'gamma');
+    alert('تم حفظ النسخة الدائمة في الهاتف.');
     renderVault();
   });
-
   document.getElementById('zipUpdateIn').addEventListener('change', async (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
+    const f = e.target.files && e.target.files[0]; if (!f) return;
     const res = await S.inspectUploadedFile(f);
     const out = document.getElementById('zipScanOut');
-    if (res.blocked) {
-      out.style.color = '#f87171';
-      out.textContent = '⛔ حُظر الملف المشبوه: ' + res.reasons.join(' | ');
-    } else {
-      out.style.color = '#6ee7b7';
-      out.textContent = '✓ الملف اجتاز الفحص المبدئي (Magic Bytes: ' + res.magic + '). لن يُحذف أي ملف قديم إلا بعد تأكيدك الصريح.';
-    }
+    out.style.color = res.blocked ? '#f87171' : '#6ee7b7';
+    out.textContent = res.blocked ? ('⛔ حُظر الملف: ' + res.reasons.join(' | ')) : ('✓ آمن مبدئياً (Magic: ' + res.magic + ').');
   });
 
   S.initSilentVoiceNav();

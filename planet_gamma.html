@@ -1078,7 +1078,7 @@ requestAnimationFrame(stepLorenz);
   #csvPanel th,#csvPanel td{border-bottom:1px solid #1e293b;padding:5px;text-align:right;}
 </style>
 <div id="gammaV5Bar">
-  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.5</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
+  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.6</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a href="index.html">← المنظومة</a>
     <a href="gamma_shield.html">🌍 الدرع الجوي</a>
@@ -1175,7 +1175,9 @@ requestAnimationFrame(stepLorenz);
   // Allow owner session from portal OR verified guest key
   try {
     const ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
-    if (ss && (ss.role === 'owner' || (ss.role === 'guest' && ss.target === 'gamma'))) {
+    const _gp = S.getSecPolicy().gamma;
+    const _gNeedExtra = (_gp.bio || (_gp.totp && S.getTotpSecret()));
+    if (ss && ((ss.role === 'owner' && !_gNeedExtra) || (ss.role === 'guest' && ss.target === 'gamma'))) {
       gate.style.display = 'none';
       document.getElementById('gModeTag').textContent = ss.role === 'owner' ? '· المالك (' + (ss.email || 'Firebase') + ')' : '· وضع ضيف محدود (' + ss.scope + ')';
     }
@@ -1680,7 +1682,7 @@ requestAnimationFrame(stepLorenz);
   #csvPanel th,#csvPanel td{border-bottom:1px solid #1e293b;padding:5px;text-align:right;}
 </style>
 <div id="gammaV5Bar">
-  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.5</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
+  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.6</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a href="index.html">← المنظومة</a>
     <a href="gamma_shield.html">🌍 الدرع الجوي</a>

@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.gstatic.com; base-uri 'self'; object-src 'none';">
-<title>المنظومة الشمسية ثلاثية الأبعاد — V5.5</title>
+<title>المنظومة الشمسية ثلاثية الأبعاد — V5.6</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04070d">
 <style>
@@ -57,7 +57,7 @@
 <div class="topbar">
   <div class="brand">
     <img src="data:image/jpeg;base64,data:image/jpeg;base64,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" alt="logo">
-    <div><b>المنظومة الشمسية 3D</b><small>V5.5 · Zero-Trust</small></div>
+    <div><b>المنظومة الشمسية 3D</b><small>V5.6 · Zero-Trust</small></div>
   </div>
   <div class="controls">
     <button class="btn" id="toggleOrbit">⏸ إيقاف الدوران</button>
@@ -765,7 +765,7 @@ window.SOLAR_BODIES = [
   }
 
   
-  // V5.5: Automatic Inactivity Session Lock (15 minutes)
+  // V5.6: Automatic Inactivity Session Lock (15 minutes)
   let _idleTimer = null;
   function resetIdleTimer() {
     clearTimeout(_idleTimer);
@@ -781,6 +781,35 @@ window.SOLAR_BODIES = [
   ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdleTimer, { passive: true }));
   resetIdleTimer();
 
+  
+  // V5.6: Centralized Security Toggles (managed ONLY INSIDE Sun after Owner login!)
+  const SEC_POL_KEY = 'solar_sec_policy_v56';
+  function getSecPolicy() {
+    try {
+      return Object.assign({
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      }, JSON.parse(localStorage.getItem(SEC_POL_KEY) || '{}'));
+    } catch {
+      return {
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      };
+    }
+  }
+  function saveSecPolicy(pol) {
+    localStorage.setItem(SEC_POL_KEY, JSON.stringify(pol));
+    logAudit('SEC_POLICY_UPDATE', 'INFO', 'تحديث سياسة البصمة و2FA المركزية من داخل الشمس');
+  }
+  function hasOwnerSession() {
+    try {
+      const ss = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      return !!(ss && ss.role === 'owner' && ss.uid);
+    } catch { return false; }
+  }
+
   window.SolarSec = {
     escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId,
     getBannedDevices, isCurrentDeviceBanned, banCurrentDevice, unbanDevice,
@@ -791,6 +820,7 @@ window.SOLAR_BODIES = [
     setOwnerPassword, hasOwnerPassword, verifyOwnerPassword,
     getGuestKeys, createGuestKey, verifyGuestKey, revokeGuestKey,
     inspectUploadedFile,
+    getSecPolicy, saveSecPolicy, hasOwnerSession,
     getPrivacyPolicy, savePrivacyPolicy, lockSessionNow,
     initSilentVoiceNav,
     KEYS: { BANNED_KEY, GUEST_KEYS, LINKS_KEY, OWNER_PASS_KEY, TOTP_SECRET_KEY, WEBAUTHN_CRED_KEY, SESSION_KEY, PRIVACY_KEY }
@@ -1101,7 +1131,7 @@ window.SOLAR_BODIES = [
     }
   });
 
-  // V5.5: Wire card voice button directly to silent voice HUD mic
+  // V5.6: Wire card voice button directly to silent voice HUD mic
   const cardVoiceBtn = document.getElementById('cardVoiceBtn');
   if (cardVoiceBtn) {
     cardVoiceBtn.addEventListener('click', () => {
@@ -1117,7 +1147,7 @@ window.SOLAR_BODIES = [
       }
     });
   }
-  // V5.5: Firebase Auth Email Link (passwordless, sent to user's own email inbox)
+  // V5.6: Firebase Auth Email Link (passwordless, sent to user's own email inbox)
   const emailLinkBtn = document.getElementById('emailLinkBtn');
   if (emailLinkBtn) {
     emailLinkBtn.addEventListener('click', async () => {

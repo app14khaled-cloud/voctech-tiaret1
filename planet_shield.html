@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.5</title>
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.6</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -37,7 +37,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.5)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.6)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -112,10 +112,10 @@
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
   </div>
 
-  <!-- 5. Live Security Self-Audit (V5.5) -->
+  <!-- 5. Live Security Self-Audit (V5.6) -->
   <div class="card" style="grid-column:1/-1;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.5)</h2>
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.6)</h2>
       <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
     </div>
     <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
@@ -158,6 +158,16 @@
     renderGuestKeys(); renderAudit(); loadPrivacy();
   }
 
+  // V5.6: Follow centralized security policy configured INSIDE Sun!
+  if (!S.hasOwnerSession()) {
+    document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً من بوابة النظام الشمسي (index.html).';
+  } else {
+    const _sp = S.getSecPolicy().shield;
+    if (!_sp.bio && !(_sp.totp && S.getTotpSecret())) {
+      unlock();
+    }
+  }
+  document.getElementById('sBioReg').classList.add('hidden');
   document.getElementById('sBioReg').addEventListener('click', async () => {
     const r = await S.registerBiometric('khaled-shield-owner');
     document.getElementById('sGateMsg').textContent = r.ok ? 'تم تسجيل البصمة بنجاح. اضغط دخول بالبصمة.' : r.error;

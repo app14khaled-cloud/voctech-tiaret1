@@ -611,6 +611,35 @@
   ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdleTimer, { passive: true }));
   resetIdleTimer();
 
+  
+  // V5.6: Centralized Security Toggles (managed ONLY INSIDE Sun after Owner login!)
+  const SEC_POL_KEY = 'solar_sec_policy_v56';
+  function getSecPolicy() {
+    try {
+      return Object.assign({
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      }, JSON.parse(localStorage.getItem(SEC_POL_KEY) || '{}'));
+    } catch {
+      return {
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      };
+    }
+  }
+  function saveSecPolicy(pol) {
+    localStorage.setItem(SEC_POL_KEY, JSON.stringify(pol));
+    logAudit('SEC_POLICY_UPDATE', 'INFO', 'تحديث سياسة البصمة و2FA المركزية من داخل الشمس');
+  }
+  function hasOwnerSession() {
+    try {
+      const ss = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      return !!(ss && ss.role === 'owner' && ss.uid);
+    } catch { return false; }
+  }
+
   window.SolarSec = {
     escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId,
     getBannedDevices, isCurrentDeviceBanned, banCurrentDevice, unbanDevice,
@@ -621,6 +650,7 @@
     setOwnerPassword, hasOwnerPassword, verifyOwnerPassword,
     getGuestKeys, createGuestKey, verifyGuestKey, revokeGuestKey,
     inspectUploadedFile,
+    getSecPolicy, saveSecPolicy, hasOwnerSession,
     getPrivacyPolicy, savePrivacyPolicy, lockSessionNow,
     initSilentVoiceNav,
     KEYS: { BANNED_KEY, GUEST_KEYS, LINKS_KEY, OWNER_PASS_KEY, TOTP_SECRET_KEY, WEBAUTHN_CRED_KEY, SESSION_KEY, PRIVACY_KEY }
