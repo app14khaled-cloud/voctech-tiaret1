@@ -594,6 +594,23 @@
     });
   }
 
+  
+  // V5.3: Automatic Inactivity Session Lock (15 minutes)
+  let _idleTimer = null;
+  function resetIdleTimer() {
+    clearTimeout(_idleTimer);
+    _idleTimer = setTimeout(() => {
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        lockSessionNow();
+        if (!location.pathname.endsWith('index.html') && location.pathname !== '/') {
+          location.href = 'index.html';
+        }
+      }
+    }, 15 * 60 * 1000);
+  }
+  ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdleTimer, { passive: true }));
+  resetIdleTimer();
+
   window.SolarSec = {
     escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId,
     getBannedDevices, isCurrentDeviceBanned, banCurrentDevice, unbanDevice,

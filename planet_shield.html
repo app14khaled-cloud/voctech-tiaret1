@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.1</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.3</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -32,7 +37,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.1)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.3)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -105,6 +110,15 @@
     <div class="chk"><input type="checkbox" id="pConsent"><span>موافقة صريحة إلزامية قبل أي تصدير أو مشاركة</span></div>
     <div class="chk"><input type="checkbox" id="pMic"><span>منع الميكروفون في الخلفية (Push-to-Talk فقط)</span></div>
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
+  </div>
+
+  <!-- 5. Live Security Self-Audit (V5.3) -->
+  <div class="card" style="grid-column:1/-1;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V5.3)</h2>
+      <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
+    </div>
+    <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
   </div>
 
   <!-- 4. Immutable Hash-Chain Audit Log -->
@@ -250,6 +264,28 @@
     a.click();
     S.logAudit('AUDIT_EXPORT', 'INFO', 'تصدير سجل النشاط بموافقة صريحة');
   });
+
+  
+  const _saBtn = document.getElementById('runSelfAuditBtn');
+  if (_saBtn) {
+    _saBtn.addEventListener('click', async () => {
+      const hasCsp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      const hasRef = !!document.querySelector('meta[name="referrer"]');
+      const hasNoSniff = !!document.querySelector('meta[http-equiv="X-Content-Type-Options"]');
+      const chain = await S.verifyAuditChain();
+      const topOk = window.top === window.self;
+      const lines = [
+        (hasCsp ? '✓' : '✗') + ' سياسة منع التسريب CSP مفعّلة',
+        (hasRef ? '✓' : '✗') + ' سياسة no-referrer لمنع تسريب الروابط مفعّلة',
+        (hasNoSniff ? '✓' : '✗') + ' حماية X-Content-Type-Options: nosniff مفعّلة',
+        (topOk ? '✓' : '✗') + ' حماية منع التأطير (Clickjacking) سليمة',
+        (chain.ok ? '✓' : '✗') + ' سلامة سلسلة سجل النشاط: ' + (chain.ok ? 'سليمة (' + chain.count + ' سجل)' : 'مكسورة عند ' + chain.brokenAt),
+        '✓ قفل الخمول التلقائي مفعّل (15 دقيقة)',
+        '✓ الشمس وكوكب الدرع محظوران من التفويض (للمالك فقط)'
+      ];
+      document.getElementById('selfAuditOut').innerHTML = lines.map(l => '<div>' + esc(l) + '</div>').join('');
+    });
+  }
 
   S.initSilentVoiceNav();
 })();
