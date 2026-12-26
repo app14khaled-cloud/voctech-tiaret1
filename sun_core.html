@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
-<title>الشمس — النواة السيادية (للمالك فقط) V5.0</title>
+<title>الشمس — النواة السيادية (للمالك فقط) V5.1</title>
 <style>
   :root { --bg:#07050a; --card:#11131d; --bd:#3f2d14; --gold:#f59e0b; --ok:#10b981; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -33,7 +33,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — النواة السيادية (V5.0)</h1>
+    <h1>☀ الشمس — النواة السيادية (V5.1)</h1>
     <div class="muted">حصري بخالد فقط — لا تفويض ولا روابط ضيوف إطلاقاً — القفل الثلاثي الإلزامي (AND)</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -52,7 +52,7 @@
   <div class="step" id="st1">
     <b>1. البصمة (WebAuthn / Passkey)</b>
     <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <button class="btn gold" id="bioRegBtn">تسجيل البصمة</button>
+      <button class="btn gold" id="bioRegBtn" title="يتطلب جلسة مالك موثقة">تسجيل بصمة (للمالك الموثق)</button>
       <button class="btn" id="bioVerBtn">تحقق بالبصمة</button>
     </div>
     <div class="muted" id="st1Msg">لم يتم التحقق بعد.</div>
@@ -71,7 +71,7 @@
   <div class="step" id="st3">
     <b>3. المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
     <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-      <button class="btn gold" id="totpGenBtn">توليد سر TOTP</button>
+      <span class="muted" style="color:#fde68a;">مغلق أمنياً: يُربط 2FA من داخل حسابك في Firebase فقط (لا يُولَّد على صفحة عامة).</span><button class="btn gold hidden" id="totpGenBtn">توليد سر TOTP</button>
       <span class="muted" id="totpSecretView" style="align-self:center;"></span>
     </div>
     <input id="totpIn" type="text" maxlength="6" placeholder="000000" style="margin-top:6px;">

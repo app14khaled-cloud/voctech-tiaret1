@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
-<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.0</title>
+<title>كوكب الدرع — مركز الحماية والخصوصية (للمالك فقط) V5.1</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -32,7 +32,7 @@
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.0)</h1>
+    <h1>🛡 كوكب الدرع — مركز الحماية والخصوصية (V5.1)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -56,7 +56,7 @@
   <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
     <b>الخيار 2: المصادقة الثنائية (2FA / TOTP — 6 أرقام)</b>
     <div style="display:flex;gap:6px;margin-top:6px;">
-      <button class="btn" id="sTotpGen">توليد سر 2FA</button>
+      <span class="muted" style="color:#93c5fd;">مغلق أمنياً: لا يُسمح بتوليد سر 2FA للزوار من شاشة القفل العامة.</span><button class="btn hidden" id="sTotpGen">توليد سر 2FA</button>
       <span id="sTotpSec" class="muted" style="align-self:center;"></span>
     </div>
     <input id="sTotpIn" maxlength="6" placeholder="000000" style="margin-top:6px;">

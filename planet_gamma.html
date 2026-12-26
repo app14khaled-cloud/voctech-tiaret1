@@ -1073,7 +1073,7 @@ requestAnimationFrame(stepLorenz);
   #csvPanel th,#csvPanel td{border-bottom:1px solid #1e293b;padding:5px;text-align:right;}
 </style>
 <div id="gammaV5Bar">
-  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.0</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
+  <div><b style="color:#5eead4;">🪐 كوكب غاما Γ · V5.1</b> <span id="gModeTag" style="color:#94a3b8;font-size:11px;"></span></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a href="index.html">← المنظومة</a>
     <a href="gamma_shield.html">🌍 الدرع الجوي</a>
@@ -1087,6 +1087,7 @@ requestAnimationFrame(stepLorenz);
     <p style="font-size:12px;color:#94a3b8;line-height:1.6;">ادخل بـ <b>البصمة (WebAuthn)</b> أو <b>رمز 2FA</b>، أو برمز ضيف محدود الصلاحية (للعرض فقط).</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
       <button id="gBioBtn" type="button">دخول بالبصمة</button>
+      <button id="gOwnerBackBtn" type="button" style="background:#1e293b;border-color:#64748b;">← دخول المالك عبر البوابة (Firebase)</button>
     </div>
     <input id="gTotpIn" maxlength="6" placeholder="أو أدخل رمز 2FA (6 أرقام)">
     <button id="gTotpBtn" type="button" style="width:100%;">دخول برمز 2FA</button>
@@ -1117,12 +1118,13 @@ requestAnimationFrame(stepLorenz);
   // If already logged in as guest from portal
   try {
     const ss = JSON.parse(sessionStorage.getItem(S.KEYS.SESSION_KEY) || 'null');
-    if (ss && ss.role === 'guest' && ss.target === 'gamma') {
+    if (ss && (ss.role === 'owner' || (ss.role === 'guest' && ss.target === 'gamma'))) {
       gate.style.display = 'none';
-      document.getElementById('gModeTag').textContent = '· وضع ضيف محدود (' + ss.scope + ')';
+      document.getElementById('gModeTag').textContent = ss.role === 'owner' ? '· المالك (' + (ss.email || 'Firebase') + ')' : '· وضع ضيف محدود (' + ss.scope + ')';
     }
   } catch {}
 
+  const gOb = document.getElementById('gOwnerBackBtn'); if(gOb) gOb.addEventListener('click', () => location.href='index.html');
   document.getElementById('gBioBtn').addEventListener('click', async () => {
     const r = await S.verifyBiometric();
     if (r.ok) { gate.style.display = 'none'; document.getElementById('gModeTag').textContent = '· المالك (بصمة)'; }
