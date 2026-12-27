@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V8.1</title>
+  <title>كوكب غاما الكمي الماسي Γ — V8.2</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=8.1" />
+  <link rel="manifest" href="manifest.json?v=8.2" />
   <style>
     :root {
       --bg: #050914;
@@ -302,7 +302,12 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #0d9488, #2dd4bf);
     }
-    .bar-fill.gold { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .bar-fill.teal { background: linear-gradient(90deg, #0d9488, #2dd4bf); box-shadow: 0 0 10px rgba(45,212,191,0.28); }
+    .bar-fill.gold { background: linear-gradient(90deg, #d97706, #fbbf24); box-shadow: 0 0 10px rgba(251,191,36,0.25); }
+    .card { transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+    .card:hover { border-color: rgba(45, 212, 191, 0.34); }
+    .omni-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; background: rgba(13,22,42,0.82); border: 1px solid rgba(45,212,191,0.32); border-radius: 14px; padding: 7px 10px; }
+    .omni-bar input { border: none; background: transparent; padding: 4px 6px; font-size: 13px; }
     .bar-fill.violet { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
     .bar-fill.sky { background: linear-gradient(90deg, #0284c7, #38bdf8); }
     .bar-row.is-tiaret .bar-meta { color: #fde68a; font-weight: 800; }
@@ -417,7 +422,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V8.1</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V8.2</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -445,7 +450,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V8.1</h1>
+          <h1>كوكب غاما الكمي الماسي V8.2</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -460,6 +465,13 @@
   </header>
 
   <main class="container">
+    <!-- Global Omni-Search Bar (V8.2) -->
+    <div class="omni-bar no-print">
+      <span style="color:var(--teal);font-size:15px;">⚡</span>
+      <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
+      <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
+    </div>
+
     <!-- Tabs -->
     <nav class="tabs-wrap" id="tabsNav" aria-label="أقسام كوكب غاما">
       <button class="tab-btn active" data-tab="home">🏠 الرئيسية وتحديث CSV</button>
@@ -531,7 +543,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.1 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.2 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -541,6 +553,8 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span class="badge teal" id="syncStatusBadge">⏱ المزامنة: يدوية فورية CSV + قالب GitHub Actions</span>
+            <button id="btnDataQuality" class="btn-sm">🩺 تدقيق جودة البيانات</button>
+            <button id="btnExecReport" class="btn-sm btn-primary">🖨 تقرير تنفيذي</button>
             <button id="btnExportAnalyticsCsv" class="btn-sm btn-gold">⬇ تصدير جدول التحليل CSV</button>
           </div>
         </div>
@@ -859,10 +873,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=8.1"></script>
-  <script src="solar_security_core.js?v=8.1"></script>
-  <script src="gamma_real_offers.js?v=8.1"></script>
-  <script src="rnfc_user_staged.js?v=8.1"></script>
+  <script src="solar_registry.js?v=8.2"></script>
+  <script src="solar_security_core.js?v=8.2"></script>
+  <script src="gamma_real_offers.js?v=8.2"></script>
+  <script src="rnfc_user_staged.js?v=8.2"></script>
   <script>
   (function () {
     'use strict';
@@ -1134,6 +1148,7 @@
       const decoder = new TextDecoder('utf-8');
       let offset = 0;
       let leftover = '';
+      let inQuotes = false;
       let headerIdx = null;
       let colsMap = {};
 
@@ -1222,9 +1237,17 @@
         const buf = await blob.arrayBuffer();
         const chunkText = decoder.decode(buf, { stream: offset + CHUNK < file.size });
         const combined = leftover + chunkText;
-        const lines = combined.split('\n');
-        leftover = lines.pop() || '';
-        for (let i = 0; i < lines.length; i++) processLine(lines[i]);
+        let lineStart = 0;
+        for (let i = 0; i < combined.length; i++) {
+          const ch = combined[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === '\n' && !inQuotes) {
+            processLine(combined.slice(lineStart, i));
+            lineStart = i + 1;
+          }
+        }
+        leftover = combined.slice(lineStart);
         offset += CHUNK;
         const pct = Math.min(99, Math.round((offset / file.size) * 100));
         progBar.style.width = pct + '%';
@@ -1457,7 +1480,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V8.1) ----------------
+    // ---------------- Analytics & Visualization Hub (V8.2) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -1855,14 +1878,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V8.1
+      // Live Update Verification Badge inside Gamma V8.2
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '8.1.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '8.2.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V8.1 بنجاح';
+            db.textContent = '✅ تم التحديث V8.2 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -1875,10 +1898,10 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=8.1').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=8.2').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
-        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.1') caches.delete(k); })).catch(() => {});
+        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
       }
 
       // Tabs
@@ -2061,6 +2084,58 @@
           toast('أمر: ' + t);
         };
         rec.start();
+      };
+
+      // V8.2 Omni-Search
+      const runOmni = () => {
+        const q = (document.getElementById('omniSearch').value || '').trim();
+        if (!q) return;
+        switchTab('tiaret');
+        document.getElementById('fSearch').value = q;
+        applyTiaretFilters();
+        toast('نتائج البحث الشامل: ' + q);
+      };
+      document.getElementById('btnOmniGo').onclick = runOmni;
+      document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
+
+      // V8.2 Live Data Quality Scanner
+      const btnDQ = document.getElementById('btnDataQuality');
+      if (btnDQ) btnDQ.onclick = () => {
+        const t = STATE.tiaret;
+        const seen = new Set();
+        let dupCodes = 0, missDates = 0, missBranch = 0, missDip = 0;
+        t.forEach((o) => {
+          const c = String(o.code || '').trim();
+          if (c && seen.has(c)) dupCodes++;
+          if (c) seen.add(c);
+          if (!o.start || !o.end) missDates++;
+          if (!o.branch) missBranch++;
+          if (!o.diploma) missDip++;
+        });
+        const issues = dupCodes + missDates + missBranch + missDip;
+        const score = t.length ? Math.max(0, 100 - Math.round((issues / t.length) * 100)) : 100;
+        const box = document.getElementById('anDiffBox');
+        if (box) {
+          box.innerHTML = `<strong>🩺 نتيجة تدقيق سلامة بيانات تيارت (${t.length} عرض): جودة ${score}%</strong><br>`
+            + `• رموز مكرّرة: <strong>${dupCodes}</strong> · تواريخ ناقصة: <strong>${missDates}</strong> · شعبة فارغة: <strong>${missBranch}</strong> · شهادة فارغة: <strong>${missDip}</strong>`;
+        }
+        toast(`جودة بيانات تيارت: ${score}%`);
+      };
+
+      // V8.2 Executive Report Export (printable HTML)
+      const btnExec = document.getElementById('btnExecReport');
+      if (btnExec) btnExec.onclick = () => {
+        const t = STATE.tiaret;
+        const mMap = new Map();
+        t.forEach((o) => incMap(mMap, shortMode(o.mode)));
+        const modeRows = topEntries(mMap, 10).map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${v}</strong></td></tr>`).join('');
+        const matRows = (window.__AN_MATRIX__ || []).map((r, i) => `<tr><td>#${i+1}</td><td>${esc(r.bc)} — ${esc(r.name)}</td><td>${r.specs.size}</td><td>${r.total}</td><td>${r.cqp}</td><td>${r.cap}</td><td>${r.cmp}</td><td>${r.bt}</td></tr>`).join('');
+        const docHtml = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير تنفيذي — ولاية تيارت</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;color:#0f172a;line-height:1.6}h1{margin:0 0 6px;color:#0f766e}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:right}th{background:#f1f5f9}</style></head><body>'
+          + `<h1>التقرير التنفيذي لعروض التكوين — ولاية تيارت</h1><p>المصدر: <strong>${esc(STATE.sourceFile)}</strong> | تاريخ التقرير: ${new Date().toISOString().slice(0,10)} | إجمالي تيارت: <strong>${t.length}</strong> | الإجمالي الوطني: <strong>${(STATE.national.total||0).toLocaleString('fr-FR')}</strong> (${STATE.national.wilayaCount||0} ولاية)</p>`
+          + `<h3>توزيع أنماط التكوين</h3><table><thead><tr><th>النمط</th><th>العدد</th></tr></thead><tbody>${modeRows}</tbody></table>`
+          + `<h3>ترتيب الشُعب × الشهادات</h3><table><thead><tr><th>#</th><th>الشعبة</th><th>التخصصات</th><th>العروض</th><th>CQP</th><th>CAP</th><th>CMP</th><th>BT/BTS</th></tr></thead><tbody>${matRows}</tbody></table></body></html>`;
+        downloadBlob(docHtml, `tiaret_executive_report_${new Date().toISOString().slice(0,10)}.html`, 'text/html;charset=utf-8');
+        toast('تم تصدير التقرير التنفيذي القابل للطباعة');
       };
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data

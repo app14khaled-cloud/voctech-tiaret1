@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-cosmos-v8.1';
+const CACHE_NAME = 'solar-cosmos-v8.2';
 const ASSETS = [
   'index.html',
   'sun_core.html',
