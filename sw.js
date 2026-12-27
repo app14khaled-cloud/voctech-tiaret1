@@ -1,10 +1,11 @@
-const CACHE_NAME = 'solar-cosmos-v7.3';
+const CACHE_NAME = 'solar-cosmos-v8.1';
 const ASSETS = [
   'index.html',
   'sun_core.html',
   'planet_shield.html',
   'planet_gamma.html',
   'gamma_real_offers.js',
+  'rnfc_user_staged.js',
   'gamma_data.js',
   'gamma_shield.html',
   'solar_registry.js',

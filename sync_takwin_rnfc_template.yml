@@ -1,0 +1,38 @@
+# ضع هذا الملف في مستودعك ضمن المسار: .github/workflows/sync_takwin_rnfc.yml
+# يقوم بفحص دوري مسؤول (كل 6 ساعات) بدلاً من الضغط كل ثانية على الخوادم الرسمية.
+name: Periodic Takwin & RNFC Check
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check official reachability and stamp sync log
+        run: |
+          STAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          TAKWIN=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://www.takwin.dz/ || echo "000")
+          RNFC=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://rnfc.dz/ || echo "000")
+          printf '{
+  "checked_at": "%s",
+  "takwin_http": "%s",
+  "rnfc_http": "%s"
+}
+' "$STAMP" "$TAKWIN" "$RNFC" > sync_status.json
+
+      - name: Commit status if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sync_status.json
+          git diff --staged --quiet || git commit -m "chore: periodic takwin/rnfc status check"
+          git push

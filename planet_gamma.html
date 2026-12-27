@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الماسي Γ — V7.3</title>
+  <title>كوكب غاما الكمي الماسي Γ — V8.1</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=7.3" />
+  <link rel="manifest" href="manifest.json?v=8.1" />
   <style>
     :root {
       --bg: #050914;
@@ -417,7 +417,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الماسي V7.3</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V8.1</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -445,7 +445,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الماسي V7.3</h1>
+          <h1>كوكب غاما الكمي الماسي V8.1</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -463,6 +463,7 @@
     <!-- Tabs -->
     <nav class="tabs-wrap" id="tabsNav" aria-label="أقسام كوكب غاما">
       <button class="tab-btn active" data-tab="home">🏠 الرئيسية وتحديث CSV</button>
+      <button class="tab-btn" data-tab="analytics">📈 التحليل البياني والمقارن</button>
       <button class="tab-btn" data-tab="tiaret">📍 عروض ولاية تيارت (<span id="tabTiaretCount">0</span>)</button>
       <button class="tab-btn" data-tab="national">🇩🇿 الإحصائيات الوطنية (<span id="tabWilayaCount">58</span>)</button>
       <button class="tab-btn" data-tab="rnfc">📚 المُدوّنة RNFC والفجوات</button>
@@ -512,9 +513,93 @@
         </div>
       </div>
 
+      <div class="card highlight">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <h3>🏅 ترتيب جميع الشُعب والتخصصات في ولاية تيارت (من الأول إلى الأخير)</h3>
+            <p class="subtext" style="margin:0;">ترتيب تنازلي كامل لكل الشُعب النشطة (<code>TAG</code>، <code>AGR</code>، <code>ELE</code>، <code>INT</code>...) حسب <strong>عدد التخصصات الفريدة</strong> مع إجمالي العروض لكل شعبة — يتحدّث تلقائياً عند كل رفع CSV.</p>
+          </div>
+          <span class="badge gold" id="homeBranchCountBadge">0 شعبة</span>
+        </div>
+        <div id="homeTiaretBranchesRanked"></div>
+      </div>
+
       <div class="card">
         <h3>ℹ️ مصدر البيانات النشطة حالياً</h3>
         <div id="activeDataMeta" style="font-size:12.8px;color:var(--muted);"></div>
+      </div>
+    </section>
+
+    
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.1 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <section id="tab-analytics" class="tab-panel hidden">
+      <div class="card highlight">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>📈 المنظومة التحليلية والبيانية المتقدمة (تيارت مقابل الوطني)</h2>
+            <p class="subtext" style="margin:0;">رسوم بيانية تفاعلية مدمجة بالكامل (SVG/Canvas بلا مكتبات خارجية) + كاشف الفروقات الزمني بين آخر ملفين مرفوعين.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge teal" id="syncStatusBadge">⏱ المزامنة: يدوية فورية CSV + قالب GitHub Actions</span>
+            <button id="btnExportAnalyticsCsv" class="btn-sm btn-gold">⬇ تصدير جدول التحليل CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="anKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🍩 مخطط دائري: حصص أنماط التكوين في تيارت</h3>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
+            <svg id="anDonutSvg" viewBox="0 0 220 220" width="210" height="210" aria-label="توزيع أنماط التكوين في تيارت"></svg>
+            <div id="anDonutLegend" style="flex:1;min-width:170px;font-size:12px;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📊 توزيع الشهادات في تيارت (تأهيلي مقابل متوّج بشهادة)</h3>
+          <div id="anDiplomaBars"></div>
+          <div style="margin-top:12px;border-top:1px solid var(--border-soft);padding-top:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span>نسبة تغطية الداخلية في عروض تيارت</span>
+              <strong id="anInternatPct">0%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill sky" id="anInternatBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧬 مصفوفة الشُعب × الشهادات في ولاية تيارت (مرتّبة من الأول إلى الأخير)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الشعبة</th>
+                <th>التخصصات الفريدة</th>
+                <th>إجمالي العروض</th>
+                <th>تأهيلي (CQP)</th>
+                <th>كفاءة (CAP)</th>
+                <th>تحكم (CMP)</th>
+                <th>تقني (BT/BTS)</th>
+                <th>أخرى</th>
+              </tr>
+            </thead>
+            <tbody id="anMatrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔄 كاشف الفروقات الزمني (آخر تحديث مقابل اللقطة السابقة)</h3>
+        <p class="subtext" style="margin-bottom:8px;">عند رفع ملف CSV جديد يحتفظ غاما تلقائياً بالنسخة السابقة في المتصفح ويعرض لك بدقة العروض التي أُضيفت أو حُذفت.</p>
+        <div id="anDiffBox" style="font-size:12.8px;color:var(--muted);">ارفع ملف CSV جديداً مرة أخرى لتفعيل المقارنة التلقائية بين نسختين.</div>
+      </div>
+
+      <div class="card">
+        <h3>ℹ️ ملاحظة تقنية شفافة حول المزامنة الحية مع <code>takwin.dz</code> و<code>rnfc.dz</code></h3>
+        <p class="subtext" style="margin:0;">لا يوفر موقعا <code>takwin.dz</code> و<code>rnfc.dz</code> واجهة برمجية لحظية عامة (<code>WebSocket / API</code>)، كما يمنع المتصفح عبر سياسة <code>CORS</code> سحب بياناتهما كل ثانية مباشرةً. لذلك جُهّزت الحزمة بقالب <strong><code>sync_takwin_rnfc_template.yml</code></strong> لجدولة الفحص الآمن عبر <strong>GitHub Actions</strong> (كل عدة ساعات/يومياً)، بالإضافة إلى الاستيراد الفوري لملفات <code>CSV</code> وحفظها الدائم في <code>IndexedDB</code>.</p>
       </div>
     </section>
 
@@ -593,6 +678,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
             <h2>📚 المُدوّنة الوطنية للتكوين المهني (RNFC) وكاشف الفجوات</h2>
+            <div id="rnfcStagedSummary" class="subtext" style="margin:4px 0 0;color:#fcd34d;font-weight:700;"></div>
             <p class="subtext" style="margin:0;" id="rnfcSummary">جارٍ تحميل الكتالوج الرسمي...</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -667,6 +753,18 @@
           <h2>📄 تحرير مراسلة إدارية رسمية (A4)</h2>
           <div class="gate-stack" style="text-align:right;">
             <input id="cNum" type="text" placeholder="الرقم (مثال: 142/م.ت.م.ت/2026)" />
+            <select id="cTemplate" aria-label="اختر قالباً جاهزاً">
+              <option value="مراسلة إدارية">قالب: مراسلة إدارية</option>
+              <option value="طلب رسمي">قالب: طلب رسمي</option>
+              <option value="تقرير إداري">قالب: تقرير إداري</option>
+              <option value="محضر اجتماع">قالب: محضر اجتماع</option>
+              <option value="استدعاء">قالب: استدعاء</option>
+              <option value="إشعار">قالب: إشعار</option>
+              <option value="تذكير">قالب: تذكير</option>
+              <option value="طلب توضيحات">قالب: طلب توضيحات</option>
+              <option value="بطاقة متابعة">قالب: بطاقة متابعة</option>
+              <option value="مراسلة إرسال وثائق">قالب: مراسلة إرسال وثائق</option>
+            </select>
             <input id="cType" type="text" value="إرسال إداري" placeholder="نوع المراسلة" />
             <input id="cTo" type="text" placeholder="المرسل إليه (مثال: السيد مدير التكوين والتعليم المهنيين لولاية تيارت)" />
             <input id="cSubject" type="text" placeholder="الموضوع" />
@@ -761,9 +859,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=7.3"></script>
-  <script src="solar_security_core.js?v=7.3"></script>
-  <script src="gamma_real_offers.js?v=7.3"></script>
+  <script src="solar_registry.js?v=8.1"></script>
+  <script src="solar_security_core.js?v=8.1"></script>
+  <script src="gamma_real_offers.js?v=8.1"></script>
+  <script src="rnfc_user_staged.js?v=8.1"></script>
   <script>
   (function () {
     'use strict';
@@ -1066,6 +1165,7 @@
             start: findCol(['تاريخ البداية', 'debut', 'البداية'], 10),
             end: findCol(['تاريخ النهاية', 'fin', 'النهاية'], 11),
             branch: findCol(['nom_branche', 'branche', 'الشعبة', 'فرع'], 12),
+            codeBranch: findCol(['code_branche', 'code_branch'], 14),
             codeSpec: findCol(['codespec', 'code_spec'], 15)
           };
         }
@@ -1111,6 +1211,7 @@
             start: (fields[colsMap.start] || '').trim(),
             end: (fields[colsMap.end] || '').trim(),
             branch,
+            codeBranch: (colsMap.codeBranch != null && fields[colsMap.codeBranch] ? fields[colsMap.codeBranch] : '').trim().toUpperCase(),
             codeSpec
           });
         }
@@ -1156,6 +1257,17 @@
         tiaret: tiaretOffers
       };
 
+      try {
+        localStorage.setItem('gamma_v81_prev_summary', JSON.stringify({
+          sourceFile: STATE.sourceFile,
+          extractedAt: STATE.extractedAt,
+          natTotal: STATE.national.total || 0,
+          tiaretTotal: STATE.tiaret.length,
+          tiaretSpecs: new Set(STATE.tiaret.map((o) => o.codeSpec || o.spec)).size,
+          chomage: STATE.tiaret.filter((o) => (o.mode || '').includes('بطالة')).length,
+          codes: STATE.tiaret.map((o) => String(o.code || '')).filter(Boolean)
+        }));
+      } catch (e) {}
       const saved = await idbSave(dataset);
       progBar.style.width = '100%';
       applyDataset(dataset);
@@ -1181,6 +1293,7 @@
       populateTiaretFilters();
       renderTiaretTable();
       renderNational();
+      renderAnalytics();
       if (STATE.rnfcAll.length) renderRnfc();
     }
 
@@ -1222,6 +1335,34 @@
       });
       renderBarList('homeTiaretModes', topEntries(mMap, 8), null, '');
       renderBarList('homeTiaretInsts', topEntries(iMap, 8), null, 'sky');
+      // Note #31: Full Ranked Tiaret Branches by UNIQUE SPECIALTIES (from #1 to last)
+      const brSpecMap = new Map();
+      const brOffMap = new Map();
+      const brLabelMap = new Map();
+      STATE.tiaret.forEach((o) => {
+        const bc = String(o.codeBranch || (o.codeSpec || '').replace(/\d.*$/, '') || 'OTHER').trim().toUpperCase();
+        const sp = String(o.codeSpec || o.spec || '').trim().toUpperCase();
+        if (!brSpecMap.has(bc)) brSpecMap.set(bc, new Set());
+        if (sp) brSpecMap.get(bc).add(sp);
+        brOffMap.set(bc, (brOffMap.get(bc) || 0) + 1);
+        if (o.branch && !brLabelMap.has(bc)) brLabelMap.set(bc, o.branch);
+      });
+      const rankedBranches = [...brSpecMap.entries()]
+        .map(([bc, sset]) => [bc, sset.size, brOffMap.get(bc) || 0, brLabelMap.get(bc) || bc])
+        .sort((a, b) => (b[1] - a[1]) || (b[2] - a[2]));
+      const bBadge = document.getElementById('homeBranchCountBadge');
+      if (bBadge) bBadge.textContent = `${rankedBranches.length} شعبة نشطة`;
+      const maxSp = Math.max(1, ...rankedBranches.map((x) => x[1]));
+      const brBox = document.getElementById('homeTiaretBranchesRanked');
+      if (brBox) {
+        brBox.innerHTML = rankedBranches.map(([bc, spN, offN, label], i) => {
+          const pct = Math.max(4, Math.round((spN / maxSp) * 100));
+          return `<div class="bar-row${i < 3 ? ' is-tiaret' : ''}">
+            <div class="bar-meta"><span><strong>#${i + 1}</strong> <code>${esc(bc)}</code> — ${esc(label)}</span><strong>${spN} تخصص · ${offN} عرض</strong></div>
+            <div class="bar-track"><div class="bar-fill ${i === 0 ? 'gold' : (i < 3 ? 'violet' : 'teal')}" style="width:${pct}%"></div></div>
+          </div>`;
+        }).join('') || '<div class="subtext">لا توجد شُعب حالياً.</div>';
+      }
 
       document.getElementById('activeDataMeta').innerHTML =
         `الملف المصدري: <strong>${esc(STATE.sourceFile)}</strong> · تاريخ الاستخراج: <strong>${esc(STATE.extractedAt)}</strong> · إجمالي تيارت: <strong>${STATE.tiaret.length}</strong> عرض · الإجمالي الوطني: <strong>${(STATE.national.total || 0).toLocaleString('fr-FR')}</strong> عرض عبر <strong>${STATE.national.wilayaCount || 0}</strong> ولاية.`;
@@ -1313,6 +1454,117 @@
       renderBarList('natModesChart', (n.topModes || []).map(([k, v]) => [shortMode(k), v]), null, 'sky');
       renderBarList('natBranchesChart', n.topBranches || [], null, 'violet');
       renderBarList('natSpecsChart', (n.topSpecs || []).map(([k, v]) => [String(k).split('|')[0].trim(), v]), null, 'gold');
+    }
+
+
+    // ---------------- Analytics & Visualization Hub (V8.1) ----------------
+    const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
+
+    function renderAnalytics() {
+      const t = STATE.tiaret;
+      const totalT = t.length || 1;
+      const qCount = t.filter((o) => (o.diploma || '').includes('CQP') || (o.diploma || '').includes('تأهيل')).length;
+      const cCount = t.length - qCount;
+      const intCount = t.filter((o) => (o.internat || '').trim() === 'نعم').length;
+      const chomCount = t.filter((o) => (o.mode || '').includes('بطالة')).length;
+      const natPct = STATE.national.total ? ((t.length / STATE.national.total) * 100).toFixed(2) : '0.00';
+
+      const kEl = document.getElementById('anKpis');
+      if (kEl) {
+        kEl.innerHTML = [
+          { label: 'التأهيلي (CQP)', val: qCount, note: `${((qCount / totalT) * 100).toFixed(1)}% من تيارت`, accent: 'var(--teal)' },
+          { label: 'المتوّج بشهادة', val: cCount, note: `${((cCount / totalT) * 100).toFixed(1)}% من تيارت`, accent: 'var(--sky)' },
+          { label: 'عروض منحة البطالة', val: chomCount, note: `${((chomCount / totalT) * 100).toFixed(1)}% من تيارت`, accent: 'var(--gold)' },
+          { label: 'عروض مع داخلية', val: intCount, note: `${((intCount / totalT) * 100).toFixed(1)}% من تيارت`, accent: 'var(--emerald)' },
+          { label: 'حصة تيارت وطنياً', val: natPct + '%', note: `من ${(STATE.national.total || 0).toLocaleString('fr-FR')}`, accent: 'var(--violet)' }
+        ].map((k) => `<div class="kpi" style="--accent:${k.accent};"><div class="k-label">${esc(k.label)}</div><div class="k-val">${esc(k.val)}</div><div class="k-note">${esc(k.note)}</div></div>`).join('');
+      }
+
+      // SVG Donut Chart for Training Modes
+      const mMap = new Map();
+      t.forEach((o) => incMap(mMap, shortMode(o.mode)));
+      const mEntries = topEntries(mMap, 7);
+      const svg = document.getElementById('anDonutSvg');
+      const leg = document.getElementById('anDonutLegend');
+      if (svg && leg) {
+        const R = 74, C = 2 * Math.PI * R;
+        let offsetAcc = 0;
+        let circles = `<circle cx="110" cy="110" r="${R}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="28"/>`;
+        mEntries.forEach(([label, val], idx) => {
+          const frac = val / totalT;
+          const dash = Math.max(0.5, frac * C);
+          const col = DONUT_COLORS[idx % DONUT_COLORS.length];
+          circles += `<circle cx="110" cy="110" r="${R}" fill="none" stroke="${col}" stroke-width="28" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offsetAcc).toFixed(2)}" transform="rotate(-90 110 110)"><title>${esc(label)}: ${val}</title></circle>`;
+          offsetAcc += dash;
+        });
+        circles += `<text x="110" y="106" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="800">${t.length}</text>`;
+        circles += `<text x="110" y="128" text-anchor="middle" fill="#94a3b8" font-size="11">عرض تيارت</text>`;
+        svg.innerHTML = circles;
+        leg.innerHTML = mEntries.map(([label, val], idx) =>
+          `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
+            <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:3px;background:${DONUT_COLORS[idx % DONUT_COLORS.length]};display:inline-block;"></span>${esc(label)}</span>
+            <strong>${val} (${((val / totalT) * 100).toFixed(1)}%)</strong>
+          </div>`
+        ).join('');
+      }
+
+      // Diploma bars
+      const dMap = new Map();
+      t.forEach((o) => incMap(dMap, (o.diploma || 'أخرى').split('|')[0].trim()));
+      renderBarList('anDiplomaBars', topEntries(dMap, 8), null, 'violet');
+      const intPct = ((intCount / totalT) * 100).toFixed(1);
+      const ip = document.getElementById('anInternatPct');
+      const ib = document.getElementById('anInternatBar');
+      if (ip) ip.textContent = `${intCount} / ${t.length} (${intPct}%)`;
+      if (ib) ib.style.width = `${Math.min(100, Number(intPct))}%`;
+
+      // Branch × Diploma Matrix
+      const mat = new Map();
+      t.forEach((o) => {
+        const bc = String(o.codeBranch || (o.codeSpec || '').replace(/\d.*$/, '') || 'OTHER').trim().toUpperCase();
+        if (!mat.has(bc)) mat.set(bc, { bc, name: o.branch || bc, specs: new Set(), total: 0, cqp: 0, cap: 0, cmp: 0, bt: 0, other: 0 });
+        const row = mat.get(bc);
+        if (o.codeSpec || o.spec) row.specs.add(String(o.codeSpec || o.spec).toUpperCase());
+        row.total++;
+        const dp = (o.diploma || '').toUpperCase();
+        if (dp.includes('CQP') || dp.includes('تأهيل')) row.cqp++;
+        else if (dp.includes('CAP') || dp.includes('ك.م')) row.cap++;
+        else if (dp.includes('CMP') || dp.includes('ت.م')) row.cmp++;
+        else if (dp.includes('BTS') || dp.includes('BT')) row.bt++;
+        else row.other++;
+      });
+      const rowsMat = [...mat.values()].sort((a, b) => (b.specs.size - a.specs.size) || (b.total - a.total));
+      const tb = document.getElementById('anMatrixTbody');
+      if (tb) {
+        tb.innerHTML = rowsMat.map((r, i) => `<tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><code>${esc(r.bc)}</code> — ${esc(r.name)}</td>
+          <td><strong>${r.specs.size}</strong></td>
+          <td><strong>${r.total}</strong></td>
+          <td>${r.cqp}</td><td>${r.cap}</td><td>${r.cmp}</td><td>${r.bt}</td><td>${r.other}</td>
+        </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);">لا توجد بيانات.</td></tr>';
+      }
+      window.__AN_MATRIX__ = rowsMat;
+
+      // Snapshot Diff vs Previous Upload
+      const diffEl = document.getElementById('anDiffBox');
+      if (diffEl) {
+        try {
+          const prev = JSON.parse(localStorage.getItem('gamma_v81_prev_summary') || 'null');
+          if (prev && prev.sourceFile && prev.sourceFile !== STATE.sourceFile) {
+            const curCodes = new Set(t.map((o) => String(o.code || '')).filter(Boolean));
+            const prevCodes = new Set(prev.codes || []);
+            const added = [...curCodes].filter((c) => !prevCodes.has(c));
+            const removed = [...prevCodes].filter((c) => !curCodes.has(c));
+            const dNat = (STATE.national.total || 0) - (prev.natTotal || 0);
+            const dTia = t.length - (prev.tiaretTotal || 0);
+            const dChom = chomCount - (prev.chomage || 0);
+            diffEl.innerHTML = `المقارنة بين <strong>${esc(prev.sourceFile)}</strong> و<strong>${esc(STATE.sourceFile)}</strong>:<br>
+              • الوطني: <strong>${dNat >= 0 ? '+' : ''}${dNat}</strong> · تيارت: <strong>${dTia >= 0 ? '+' : ''}${dTia}</strong> · منحة البطالة: <strong>${dChom >= 0 ? '+' : ''}${dChom}</strong><br>
+              • عروض مضافة بالرمز: <strong style="color:#6ee7b7;">+${added.length}</strong> ${added.length ? '(' + esc(added.slice(0, 8).join('، ')) + ')' : ''} · عروض مسحوبة: <strong style="color:#fda4af;">-${removed.length}</strong>`;
+          }
+        } catch (e) {}
+      }
     }
 
     // ---------------- RNFC & Gap Finder ----------------
@@ -1594,14 +1846,23 @@
     async function boot() {
       initSecurityGate();
 
-      // Live Update Verification Badge inside Gamma V7.3
+      // Note #32: Show user's staged RNFC totals (جدول_التخصصات_المستخرجة_من_الفيديوهين-1.xlsx)
+      (function showStagedRnfcTotals() {
+        const el = document.getElementById('rnfcStagedSummary');
+        const st = window.RNFC_USER_STAGED;
+        if (!el || !st) return;
+        const ot = st.officialTotals || {};
+        el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
+      })();
+
+      // Live Update Verification Badge inside Gamma V8.1
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '7.3.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '8.1.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V7.3 بنجاح';
+            db.textContent = '✅ تم التحديث V8.1 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -1614,10 +1875,10 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=7.3').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=8.1').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
-        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v7.3') caches.delete(k); })).catch(() => {});
+        caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.1') caches.delete(k); })).catch(() => {});
       }
 
       // Tabs
@@ -1649,6 +1910,13 @@
       });
 
       document.getElementById('btnExportTiaret').onclick = exportTiaretCsv;
+      const btnAnCsv = document.getElementById('btnExportAnalyticsCsv');
+      if (btnAnCsv) btnAnCsv.onclick = () => {
+        const list = window.__AN_MATRIX__ || [];
+        const lines = ['الترتيب,رمز الشعبة,الشعبة,التخصصات الفريدة,إجمالي العروض,CQP,CAP,CMP,BT/BTS,أخرى', ...list.map((r, i) => `${i+1},${r.bc},"${String(r.name).replace(/"/g,'""')}",${r.specs.size},${r.total},${r.cqp},${r.cap},${r.cmp},${r.bt},${r.other}`)];
+        downloadBlob('﻿' + lines.join('\r\n'), 'gamma_tiaret_analytics_matrix.csv', 'text/csv;charset=utf-8;');
+        toast('تم تصدير مصفوفة التحليل CSV');
+      };
       document.getElementById('btnExportTiaretHome').onclick = exportTiaretCsv;
       document.getElementById('btnResetBuiltIn').onclick = async () => {
         await idbClear();
@@ -1697,6 +1965,30 @@
       };
       document.getElementById('btnCorrPrint').onclick = () => window.print();
       document.getElementById('btnCorrDoc').onclick = exportCorrDoc;
+      
+      const CORR_TPLS = {
+        'مراسلة إدارية': { subject: 'طلب معلومات', body: 'يشرفني أن أتقدم إلى سيادتكم بهذا الطلب المتعلق بـ[حدد الموضوع].\n\nأرجو منكم التفضل بإفادتي بالمعلومات والتوضيحات اللازمة قصد استكمال المتابعة في أحسن الظروف.' },
+        'طلب رسمي': { subject: 'طلب [حدد الغرض]', body: 'لي الشرف أن أتقدم إلى سيادتكم بطلب [حدد الطلب بدقة].\n\nويأتي هذا الطلب في إطار [السبب أو السياق]، راجياً منكم دراسة الموضوع وإفادتي بما ترونه مناسباً.' },
+        'تقرير إداري': { subject: 'تقرير حول [الموضوع]', body: '1. موضوع التقرير:\n[تعريف موجز]\n\n2. المعاينات والوقائع:\n[وقائع موثقة وتواريخ]\n\n3. التحليل والملاحظات:\n[ملاحظات موضوعية]\n\n4. الاقتراحات:\n[توصيات قابلة للتنفيذ]' },
+        'محضر اجتماع': { subject: 'محضر اجتماع حول [الموضوع]', body: 'بتاريخ اليوم عُقد اجتماع بمقر [المكان] بحضور:[الأسماء والصفات]\n\nجدول الأعمال:\n1. [البند الأول]\n\nملخص المناقشات والقرارات:\n[التوصيات والمسؤوليات والآجال]' },
+        'استدعاء': { subject: 'استدعاء لحضور اجتماع', body: 'يشرفني دعوتكم للحضور يوم [التاريخ] على الساعة [الوقت] بمقر [المكان] وذلك من أجل [الغرض]. يرجى تأكيد الحضور.' },
+        'إشعار': { subject: 'إشعار بخصوص [الموضوع]', body: 'نعلمكم أنه [الواقعة أو المعلومة] ابتداءً من [التاريخ] وفق المعطيات المتوفرة. يرجى أخذ العلم واتخاذ ما يلزم.' },
+        'تذكير': { subject: 'تذكير بخصوص [الطلب السابق]', body: 'تبعاً لمراسلتنا المؤرخة في [التاريخ] تحت رقم [الرقم]، يشرفني تذكيركم بطلبنا السابق وموافاتنا بالمستجدات.' },
+        'طلب توضيحات': { subject: 'طلب توضيحات بشأن [الموضوع]', body: 'في إطار متابعة [الموضوع]، نرجو تقديم توضيحات بخصوص النقاط التالية:\n1. [النقطة الأولى]\n2. [النقطة الثانية]' },
+        'بطاقة متابعة': { subject: 'بطاقة متابعة [المؤسسة/الملف]', body: 'المؤسسة: [الاسم]\nالمجال: [مالي / تقني / بيداغوجي]\nالمؤشرات والملاحظات: [...]\nالإجراء المقترح والأجل: [...]' },
+        'مراسلة إرسال وثائق': { subject: 'إرسال وثائق تخص [الموضوع]', body: 'يشرفني أن أوافيكم رفقة هذه المراسلة بالوثائق التالية:\n1. [الوثيقة الأولى]\n2. [الوثيقة الثانية]' }
+      };
+      const tplSel = document.getElementById('cTemplate');
+      if (tplSel) {
+        tplSel.onchange = () => {
+          const t = CORR_TPLS[tplSel.value];
+          if (!t) return;
+          document.getElementById('cType').value = tplSel.value;
+          document.getElementById('cSubject').value = t.subject;
+          document.getElementById('cBody').value = t.body;
+          renderCorrPreview();
+        };
+      }
       renderCorrPreview();
       renderCorrList();
 
