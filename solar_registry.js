@@ -1,5 +1,5 @@
-/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V9.2 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '9.2.0';
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V9.6 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '9.6.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: '',
   shortDomain: '24.khaled.dz',
@@ -26,7 +26,7 @@ window.SOLAR_BODIES = [
   },
   {
     id: 'gamma',
-    nameAr: 'كوكب غاما الماسي V9.2 Γ',
+    nameAr: 'كوكب غاما الماسي V9.6 Γ',
     file: 'planet_gamma.html',
     ownerOnly: false,
     delegable: true,

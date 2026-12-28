@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V9.2</title>
+  <title>كوكب غاما الكمي الماسي Γ — V9.6</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=9.2" />
+  <link rel="manifest" href="manifest.json?v=9.6" />
   <style>
     :root {
       --bg: #050914;
@@ -415,7 +415,7 @@
       .card { padding: 13px; }
     }
   
-    /* V9.2 Tiaret Reports Print Styles */
+    /* V9.6 Tiaret Reports Print Styles */
     .rep-a4-paper {
       background: #ffffff;
       color: #0f172a;
@@ -542,7 +542,7 @@
     }
 
   
-    /* V9.2 Timetable & Pedagogy Styles */
+    /* V9.6 Timetable & Pedagogy Styles */
     .tt-wrap { overflow-x: auto; }
     .tt-grid { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 11.5px; }
     .tt-grid th, .tt-grid td { border: 1px solid rgba(148,163,184,0.28); padding: 6px; vertical-align: top; text-align: right; }
@@ -565,7 +565,7 @@
     }
 
   
-    /* V9.2 Day Mode, Command Palette & Institution Compare */
+    /* V9.6 Day Mode, Command Palette & Institution Compare */
     body.light-mode {
       --bg: #f1f5f9;
       --surface: #ffffff;
@@ -635,7 +635,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V9.2</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V9.6</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -663,7 +663,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V9.2</h1>
+          <h1>كوكب غاما الكمي الماسي V9.6</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -678,13 +678,13 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V9.2) -->
+    <!-- Global Omni-Search Bar (V9.6) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
       <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
       <button id="btnCmdK" class="btn-sm" type="button" title="لوحة الأوامر السريعة (Ctrl+K)">⌘ أوامر</button>
-      <a class="btn-sm" href="gamma_moon_ai.html?v=9.2" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <a class="btn-sm" href="gamma_moon_ai.html?v=9.6" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
       <button id="btnThemeToggle" class="btn-sm" type="button" title="تبديل الوضع الليلي / النهاري">☀️</button>
     </div>
 
@@ -696,6 +696,8 @@
       <button class="tab-btn" data-tab="timetable">🗓 استعمالات الزمن</button>
       <button class="tab-btn" data-tab="pedagogy">🎓 البيداغوجي والتسييري</button>
       <button class="tab-btn" data-tab="compare">⚔️ مقارنة المؤسسات</button>
+      <button class="tab-btn" data-tab="oversight">🗄 الرقابة والسجلات (RLS)</button>
+      <button class="tab-btn" data-tab="knowledge">⚖️ الكفاءات والقوانين</button>
       <button class="tab-btn" data-tab="tiaret">📍 عروض ولاية تيارت (<span id="tabTiaretCount">0</span>)</button>
       <button class="tab-btn" data-tab="national">🇩🇿 الإحصائيات الوطنية (<span id="tabWilayaCount">58</span>)</button>
       <button class="tab-btn" data-tab="rnfc">📚 المُدوّنة RNFC والفجوات</button>
@@ -763,7 +765,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V9.2 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V9.6 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -838,7 +840,7 @@
     </section>
 
 
-    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V9.2) -->
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V9.6) -->
     <section id="tab-reports" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -911,7 +913,7 @@
 
     <!-- TAB 2: TIARET OFFERS -->
     
-    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V9.2) -->
+    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V9.6) -->
     <section id="tab-timetable" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -990,7 +992,7 @@
       </div>
     </section>
 
-    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V9.2) -->
+    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V9.6) -->
     <section id="tab-pedagogy" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1071,7 +1073,7 @@
     </section>
 
 
-    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V9.2) -->
+    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V9.6) -->
     <section id="tab-compare" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1113,6 +1115,128 @@
         <div id="cmdkList"></div>
       </div>
     </div>
+
+
+    <!-- TAB: MULTI-DOMAIN OVERSIGHT RECORDS (Adapted from Supabase RLS schema.sql — V9.6) -->
+    <section id="tab-oversight" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>🗄 سجل الرقابة متعدد المجالات (مالي / تقني / بيداغوجي)</h2>
+            <p class="subtext" style="margin:0;">مستوحى من معمارية <code>schema.sql</code> بصلاحيات <strong>RLS</strong> — <strong>بدون زر حذف</strong> لحفظ أثر الرقابة والتدقيق (التحديث فقط: <code>جديد ← قيد المعالجة ← مغلق</code>).</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnOvCsv" class="btn-sm">⬇ تصدير CSV</button>
+            <button id="btnOvPrint" class="btn-gold">🖨 طباعة السجل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="ovKpis"></div>
+
+      <div class="card no-print">
+        <h3>➕ إضافة تقرير رقابة جديد (محلي آمن — محفوظ بالمتصفح)</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
+          <select id="ovCenter" class="input"></select>
+          <select id="ovDomain" class="input">
+            <option value="finance">مالي</option>
+            <option value="technical">تقني</option>
+            <option value="pedagogy">بيداغوجي</option>
+          </select>
+          <input id="ovTitle" class="input" maxlength="180" placeholder="عنوان التقرير / الملاحظة">
+          <input id="ovAmount" class="input" type="number" min="0" step="0.01" placeholder="المبلغ بالدينار (اختياري للمالي)">
+          <input id="ovDate" class="input" type="date">
+          <select id="ovStatus" class="input">
+            <option value="جديد">جديد</option>
+            <option value="قيد المعالجة">قيد المعالجة</option>
+            <option value="مغلق">مغلق</option>
+          </select>
+        </div>
+        <textarea id="ovDetails" class="input" rows="2" style="width:100%;margin-top:8px;" placeholder="تفاصيل وملاحظات إضافية…"></textarea>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button id="btnOvAdd" class="btn-primary">💾 حفظ التقرير</button>
+          <span class="subtext" style="margin:0;">لا يتم حذف السجلات نهائياً للحفاظ على تاريخ الرقابة (مثل سياسة <code>records</code> في <code>tiaret_oversight_rls.sql</code>).</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin:0;">📋 سجل التقارير الرقابية</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="ovFilterDomain" class="input">
+              <option value="all">جميع المجالات</option>
+              <option value="finance">مالي</option>
+              <option value="technical">تقني</option>
+              <option value="pedagogy">بيداغوجي</option>
+            </select>
+            <select id="ovFilterStatus" class="input">
+              <option value="all">جميع الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد المعالجة">قيد المعالجة</option>
+              <option value="مغلق">مغلق</option>
+            </select>
+          </div>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="ovTable"></table></div>
+      </div>
+    </section>
+
+
+    <!-- TAB: COMPETENCIES & LEGAL LIBRARY (Learned from TAKWIN PRO — V9.6) -->
+    <section id="tab-knowledge" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>⚖️ الكفاءات المهنية والمكتبة القانونية</h2>
+            <p class="subtext" style="margin:0;">مستفاد من بنية <strong>TAKWIN PRO</strong> — فارغة وجاهزة لإدراج النصوص القانونية والكفاءات الموثّقة فقط مع روابط مصادرها وتاريخ التحقق.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnKnBackup" class="btn-sm">💾 تصدير JSON</button>
+            <button id="btnKnPrint" class="btn-gold">🖨 طباعة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-subtabs no-print">
+        <button class="pg-subbtn active" data-kn="comp">🎯 الكفاءات المهنية (<span id="knCompCount">0</span>)</button>
+        <button class="pg-subbtn" data-kn="laws">📜 المكتبة القانونية (<span id="knLawsCount">0</span>)</button>
+      </div>
+
+      <div class="card kn-panel" id="kn-comp">
+        <h3>🎯 مرجع الكفاءات المهنية حسب التخصص</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px;">
+          <input id="kcSpec" class="input" placeholder="رمز التخصص (مثال: INT01Q)">
+          <input id="kcCode" class="input" placeholder="رمز الكفاءة">
+          <input id="kcTitle" class="input" placeholder="عنوان الكفاءة">
+          <input id="kcDesc" class="input" placeholder="وصف مختصر">
+          <input id="kcUrl" class="input" type="url" placeholder="رابط المصدر (اختياري)">
+          <button id="btnKcAdd" class="btn-primary">＋ إضافة كفاءة</button>
+          <button id="btnKcCsv" class="btn-sm">⬇ CSV</button>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="kcTable"></table></div>
+      </div>
+
+      <div class="card kn-panel hidden" id="kn-laws">
+        <h3>📜 المكتبة القانونية (قوانين، مراسيم، قرارات، تعليمات، مناشير)</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px;">
+          <select id="klKind" class="input">
+            <option value="قانون">قانون</option>
+            <option value="مرسوم تنفيذي">مرسوم تنفيذي</option>
+            <option value="قرار">قرار</option>
+            <option value="تعليمة">تعليمة</option>
+            <option value="منشور">منشور</option>
+          </select>
+          <input id="klNum" class="input" placeholder="رقم النص">
+          <input id="klDate" class="input" type="date" title="تاريخ النص">
+          <input id="klTitle" class="input" placeholder="عنوان النص القانوني">
+          <input id="klUrl" class="input" type="url" placeholder="رابط المصدر الرسمي">
+          <input id="klVerify" class="input" type="date" title="تاريخ التحقق">
+          <button id="btnKlAdd" class="btn-primary">＋ إضافة نص</button>
+          <button id="btnKlCsv" class="btn-sm">⬇ CSV</button>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="klTable"></table></div>
+      </div>
+    </section>
 
 <section id="tab-tiaret" class="tab-panel hidden">
       <div class="card">
@@ -1283,11 +1407,18 @@
               <button id="btnCorrSave" class="btn-primary">💾 حفظ في الأرشيف</button>
               <button id="btnCorrPrint" class="btn-gold">🖨 طباعة A4</button>
               <button id="btnCorrDoc">⬇ تصدير Word (.doc)</button>
+              <button id="btnCorrTxt" class="btn-sm">📄 تصدير TXT</button>
+              <button id="btnCorrSaveDraft" class="btn-primary">💾 حفظ المسودة</button>
             </div>
           </div>
         </div>
         <div class="card">
           <h3 class="no-print">معاينة الصفحة الرسمية A4</h3>
+          <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+            <select id="corrDraftSel" class="input" style="min-width:200px;"><option value="">— المسودات المحفوظة (0) —</option></select>
+            <button id="btnCorrLoadDraft" class="btn-sm">📂 فتح</button>
+            <button id="btnCorrDelDraft" class="btn-sm">🗑 حذف</button>
+          </div>
           <div class="a4-preview" id="corrPreview"></div>
         </div>
       </div>
@@ -1369,10 +1500,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=9.2"></script>
-  <script src="solar_security_core.js?v=9.2"></script>
-  <script src="gamma_real_offers.js?v=9.2"></script>
-  <script src="rnfc_user_staged.js?v=9.2"></script>
+  <script src="solar_registry.js?v=9.6"></script>
+  <script src="solar_security_core.js?v=9.6"></script>
+  <script src="gamma_real_offers.js?v=9.6"></script>
+  <script src="rnfc_user_staged.js?v=9.6"></script>
   <script>
   (function () {
     'use strict';
@@ -1976,7 +2107,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V9.2) ----------------
+    // ---------------- Analytics & Visualization Hub (V9.6) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -2374,14 +2505,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V9.2
+      // Live Update Verification Badge inside Gamma V9.6
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '9.2.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '9.6.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V9.2 بنجاح';
+            db.textContent = '✅ تم التحديث V9.6 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -2394,7 +2525,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=9.2').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=9.6').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2582,7 +2713,7 @@
         rec.start();
       };
 
-      // V9.2 Omni-Search
+      // V9.6 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2594,7 +2725,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V9.2 Live Data Quality Scanner
+      // V9.6 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2618,7 +2749,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V9.2 Executive Report Export (printable HTML)
+      // V9.6 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2635,7 +2766,7 @@
       };
 
 
-      // ================= V9.2 TIARET PRINTABLE REPORTS CENTER =================
+      // ================= V9.6 TIARET PRINTABLE REPORTS CENTER =================
       const REP_DEFAULT_TITLES = {
         exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
         inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
@@ -2931,7 +3062,7 @@
       // =========================================================================
 
 
-      // ================= V9.2 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
+      // ================= V9.6 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
       const TT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
       const TT_SLOTS = ['08:00 - 09:30', '09:45 - 11:15', '11:30 - 13:00', '13:30 - 15:00', '15:15 - 16:45'];
       const TT_KEY = 'gamma_v85_timetable';
@@ -3162,7 +3293,7 @@
       // ================================================================================
 
 
-      // ================= V9.2 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
+      // ================= V9.6 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
       const THEME_KEY = 'gamma_theme_mode';
       const themeBtn = document.getElementById('btnThemeToggle');
       function applyTheme(mode) {
@@ -3178,7 +3309,10 @@
           app: 'star-system-gamma-v8.6',
           exportedAt: new Date().toISOString(),
           timetable: ttState,
-          pedagogy: pgState
+          pedagogy: pgState,
+          oversight: ovRecords,
+          knowledge: knState,
+          letterDrafts: corrDrafts
         };
         downloadBlob(JSON.stringify(bundle, null, 2), `gamma_master_backup_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
         toast('تم تصدير النسخة الاحتياطية الشاملة');
@@ -3190,6 +3324,9 @@
           const d = JSON.parse(txt);
           if (d.timetable && Array.isArray(d.timetable.teachers)) { ttState = d.timetable; saveTT(); renderTT(); }
           if (d.pedagogy && Array.isArray(d.pedagogy.att)) { pgState = Object.assign({ att: [], prog: [], tasks: [], docs: [] }, d.pedagogy); savePG(); renderPG(); }
+          if (Array.isArray(d.oversight)) { ovRecords = d.oversight; saveOV(); renderOV(); }
+          if (d.knowledge && Array.isArray(d.knowledge.comp) && Array.isArray(d.knowledge.laws)) { knState = d.knowledge; saveKN(); renderKN(); }
+          if (Array.isArray(d.letterDrafts)) { corrDrafts = d.letterDrafts; saveDrafts(); renderDrafts(); }
           toast('تمت استعادة النسخة الشاملة بنجاح');
         });
       });
@@ -3313,6 +3450,222 @@
         else if (e.key === 'Escape' && cmdkBg && !cmdkBg.classList.contains('hidden')) closeCmdk();
       });
       // ========================================================================================
+
+
+      // ================= V9.6 MULTI-DOMAIN OVERSIGHT RECORDS (RLS-INSPIRED, NO DELETE) =================
+      const OV_KEY = 'gamma_v93_oversight_records';
+      const OV_DOM_AR = { finance: 'مالي', technical: 'تقني', pedagogy: 'بيداغوجي' };
+      let ovRecords = [];
+      try { const r = JSON.parse(localStorage.getItem(OV_KEY) || '[]'); if (Array.isArray(r)) ovRecords = r; } catch (e) {}
+      const saveOV = () => { try { localStorage.setItem(OV_KEY, JSON.stringify(ovRecords)); } catch (e) {} };
+
+      function ovPopulateCenters() {
+        const sel = document.getElementById('ovCenter');
+        if (!sel) return;
+        const cur = sel.value;
+        const list = Array.from(new Set((STATE.tiaret || []).map((o) => o.inst || '').filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
+        sel.innerHTML = list.map((x) => `<option value="${esc(repShortInst(x))}">${esc(repShortInst(x))}</option>`).join('') || '<option value="تيارت — عام">تيارت — عام</option>';
+        if (cur && Array.from(sel.options).some((o) => o.value === cur)) sel.value = cur;
+      }
+
+      function renderOV() {
+        const kpisEl = document.getElementById('ovKpis');
+        const tblEl = document.getElementById('ovTable');
+        if (!tblEl) return;
+        const fd = document.getElementById('ovFilterDomain')?.value || 'all';
+        const fs = document.getElementById('ovFilterStatus')?.value || 'all';
+        const filtered = ovRecords.filter((x) => (fd === 'all' || x.domain === fd) && (fs === 'all' || x.status === fs));
+        const openCount = filtered.filter((x) => x.status !== 'مغلق').length;
+        const finTotal = filtered.filter((x) => x.domain === 'finance').reduce((s, x) => s + Number(x.amount || 0), 0);
+
+        if (kpisEl) {
+          kpisEl.innerHTML = [
+            ['إجمالي التقارير', filtered.length],
+            ['التقارير المفتوحة', openCount],
+            ['المغلقة', filtered.length - openCount],
+            ['المبالغ المسجّلة', finTotal.toLocaleString('fr-DZ') + ' دج']
+          ].map(([l, v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+        }
+
+        tblEl.innerHTML = '<thead><tr><th>المؤسسة</th><th>المجال</th><th>العنوان</th><th>المبلغ (دج)</th><th>الحالة</th><th>التاريخ</th><th>ملاحظات</th><th class="no-print">تحديث الحالة</th></tr></thead><tbody>'
+          + (filtered.length ? filtered.map((x) => {
+            const nextSt = x.status === 'جديد' ? 'قيد المعالجة' : (x.status === 'قيد المعالجة' ? 'مغلق' : 'مغلق');
+            const btn = x.status === 'مغلق' ? '<span style="color:#4ade80;">✓ مؤرشف</span>' : `<button class="btn-sm" data-ov-adv="${esc(x.id)}">← ${nextSt}</button>`;
+            return `<tr><td>${esc(x.center)}</td><td>${OV_DOM_AR[x.domain] || x.domain}</td><td><strong>${esc(x.title)}</strong></td><td>${x.amount !== null && x.amount !== '' ? Number(x.amount).toLocaleString('fr-DZ') : '—'}</td><td><strong>${esc(x.status)}</strong></td><td>${esc(x.date)}</td><td>${esc(x.details)}</td><td class="no-print">${btn}</td></tr>`;
+          }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);">لا توجد تقارير رقابية مسجّلة بعد — أضف أول تقرير بالأعلى.</td></tr>')
+          + '</tbody>';
+
+        tblEl.querySelectorAll('[data-ov-adv]').forEach((b) => {
+          b.onclick = () => {
+            const rec = ovRecords.find((r) => String(r.id) === b.dataset.ovAdv);
+            if (!rec) return;
+            rec.status = rec.status === 'جديد' ? 'قيد المعالجة' : 'مغلق';
+            rec.updatedAt = new Date().toISOString();
+            saveOV(); renderOV(); toast('تم تحديث حالة التقرير (دون حذف الأثر الرقابي)');
+          };
+        });
+      }
+
+      const ovDateEl = document.getElementById('ovDate');
+      if (ovDateEl && !ovDateEl.value) ovDateEl.value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById('btnOvAdd')?.addEventListener('click', () => {
+        const title = (document.getElementById('ovTitle').value || '').trim();
+        if (!title) return toast('أدخل عنوان التقرير أولاً');
+        const amtRaw = document.getElementById('ovAmount').value;
+        const amount = amtRaw === '' ? null : Math.max(0, Number(amtRaw) || 0);
+        ovRecords.unshift({
+          id: 'OV-' + Date.now(),
+          center: document.getElementById('ovCenter').value || 'تيارت — عام',
+          domain: document.getElementById('ovDomain').value,
+          title,
+          amount,
+          status: document.getElementById('ovStatus').value,
+          date: document.getElementById('ovDate').value || new Date().toISOString().slice(0, 10),
+          details: (document.getElementById('ovDetails').value || '').trim(),
+          createdAt: new Date().toISOString()
+        });
+        document.getElementById('ovTitle').value = '';
+        document.getElementById('ovAmount').value = '';
+        document.getElementById('ovDetails').value = '';
+        saveOV(); renderOV(); toast('تم حفظ التقرير الرقابي بنجاح');
+      });
+      document.getElementById('ovFilterDomain')?.addEventListener('change', renderOV);
+      document.getElementById('ovFilterStatus')?.addEventListener('change', renderOV);
+      document.getElementById('btnOvPrint')?.addEventListener('click', () => window.print());
+      document.getElementById('btnOvCsv')?.addEventListener('click', () => {
+        const rows = [['المؤسسة', 'المجال', 'العنوان', 'المبلغ', 'الحالة', 'التاريخ', 'الملاحظات']].concat(
+          ovRecords.map((x) => [x.center, OV_DOM_AR[x.domain] || x.domain, x.title, x.amount ?? '', x.status, x.date, x.details])
+        );
+        downloadBlob('\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'tiaret_oversight_records.csv', 'text/csv;charset=utf-8');
+      });
+
+      const origApplyDsV93 = applyDataset;
+      applyDataset = function(ds) {
+        origApplyDsV93(ds);
+        ovPopulateCenters();
+        renderOV();
+      };
+      // =================================================================================================
+
+
+      // ================= V9.6 COMPETENCIES & LEGAL LIBRARY (FROM TAKWIN PRO) =================
+      const KN_KEY = 'gamma_v94_knowledge';
+      let knState = { comp: [], laws: [] };
+      try { const r = JSON.parse(localStorage.getItem(KN_KEY) || 'null'); if (r && Array.isArray(r.comp) && Array.isArray(r.laws)) knState = r; } catch (e) {}
+      const saveKN = () => { try { localStorage.setItem(KN_KEY, JSON.stringify(knState)); } catch (e) {} };
+
+      document.querySelectorAll('[data-kn]').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-kn]').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.kn-panel').forEach((p) => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById('kn-' + btn.dataset.kn)?.classList.remove('hidden');
+        };
+      });
+
+      function safeHref(u) {
+        const s = String(u || '').trim();
+        return /^https?:\/\//i.test(s) ? esc(s) : '';
+      }
+
+      function renderKN() {
+        const cEl = document.getElementById('knCompCount');
+        const lEl = document.getElementById('knLawsCount');
+        if (cEl) cEl.textContent = String(knState.comp.length);
+        if (lEl) lEl.textContent = String(knState.laws.length);
+
+        const kcT = document.getElementById('kcTable');
+        if (kcT) {
+          kcT.innerHTML = '<thead><tr><th>رمز التخصص</th><th>رمز الكفاءة</th><th>عنوان الكفاءة</th><th>الوصف</th><th>المصدر</th><th class="no-print">حذف</th></tr></thead><tbody>'
+            + (knState.comp.length ? knState.comp.map((x, i) => {
+              const hr = safeHref(x.url);
+              return `<tr><td>${esc(x.spec)}</td><td>${esc(x.code)}</td><td><strong>${esc(x.title)}</strong></td><td>${esc(x.desc)}</td><td>${hr ? `<a href="${hr}" target="_blank" rel="noopener" style="color:#5eead4;">رابط</a>` : '—'}</td><td class="no-print"><button class="btn-sm" data-del-kc="${i}">×</button></td></tr>`;
+            }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">فارغ — أضف أول كفاءة مهنية موثّقة.</td></tr>')
+            + '</tbody>';
+          kcT.querySelectorAll('[data-del-kc]').forEach((b) => b.onclick = () => { knState.comp.splice(Number(b.dataset.delKc), 1); saveKN(); renderKN(); });
+        }
+
+        const klT = document.getElementById('klTable');
+        if (klT) {
+          klT.innerHTML = '<thead><tr><th>النوع</th><th>الرقم</th><th>تاريخ النص</th><th>العنوان</th><th>المصدر</th><th>تاريخ التحقق</th><th class="no-print">حذف</th></tr></thead><tbody>'
+            + (knState.laws.length ? knState.laws.map((x, i) => {
+              const hr = safeHref(x.url);
+              return `<tr><td>${esc(x.kind)}</td><td>${esc(x.num)}</td><td>${esc(x.date)}</td><td><strong>${esc(x.title)}</strong></td><td>${hr ? `<a href="${hr}" target="_blank" rel="noopener" style="color:#5eead4;">المصدر</a>` : '—'}</td><td>${esc(x.verify)}</td><td class="no-print"><button class="btn-sm" data-del-kl="${i}">×</button></td></tr>`;
+            }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">فارغ — أضف النصوص القانونية بعد التحقق من مصادرها الرسمية.</td></tr>')
+            + '</tbody>';
+          klT.querySelectorAll('[data-del-kl]').forEach((b) => b.onclick = () => { knState.laws.splice(Number(b.dataset.delKl), 1); saveKN(); renderKN(); });
+        }
+      }
+
+      document.getElementById('btnKcAdd')?.addEventListener('click', () => {
+        const title = (document.getElementById('kcTitle').value || '').trim();
+        if (!title) return toast('أدخل عنوان الكفاءة أولاً');
+        knState.comp.unshift({ spec: document.getElementById('kcSpec').value.trim(), code: document.getElementById('kcCode').value.trim(), title, desc: document.getElementById('kcDesc').value.trim(), url: document.getElementById('kcUrl').value.trim() });
+        document.getElementById('kcTitle').value = ''; saveKN(); renderKN(); toast('تمت إضافة الكفاءة');
+      });
+      document.getElementById('btnKcCsv')?.addEventListener('click', () => {
+        const rows = [['رمز التخصص', 'رمز الكفاءة', 'العنوان', 'الوصف', 'المصدر']].concat(knState.comp.map((x) => [x.spec, x.code, x.title, x.desc, x.url]));
+        downloadBlob('\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'tiaret_competencies.csv', 'text/csv;charset=utf-8');
+      });
+      document.getElementById('btnKlAdd')?.addEventListener('click', () => {
+        const title = (document.getElementById('klTitle').value || '').trim();
+        if (!title) return toast('أدخل عنوان النص القانوني أولاً');
+        knState.laws.unshift({ kind: document.getElementById('klKind').value, num: document.getElementById('klNum').value.trim(), date: document.getElementById('klDate').value, title, url: document.getElementById('klUrl').value.trim(), verify: document.getElementById('klVerify').value });
+        document.getElementById('klTitle').value = ''; saveKN(); renderKN(); toast('تمت إضافة النص القانوني');
+      });
+      document.getElementById('btnKlCsv')?.addEventListener('click', () => {
+        const rows = [['النوع', 'الرقم', 'تاريخ النص', 'العنوان', 'المصدر', 'تاريخ التحقق']].concat(knState.laws.map((x) => [x.kind, x.num, x.date, x.title, x.url, x.verify]));
+        downloadBlob('\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'tiaret_legal_library.csv', 'text/csv;charset=utf-8');
+      });
+      document.getElementById('btnKnBackup')?.addEventListener('click', () => downloadBlob(JSON.stringify(knState, null, 2), 'gamma_knowledge_backup.json', 'application/json'));
+      document.getElementById('btnKnPrint')?.addEventListener('click', () => window.print());
+      renderKN();
+      // ======================================================================================
+
+
+      // ================= V9.6 SAVED CORRESPONDENCE DRAFTS & TXT EXPORT =================
+      const DRAFT_KEY = 'gamma_v96_letter_drafts';
+      let corrDrafts = [];
+      try { const r = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); if (Array.isArray(r)) corrDrafts = r; } catch (e) {}
+      const saveDrafts = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(corrDrafts)); } catch (e) {} };
+      function renderDrafts() {
+        const sel = document.getElementById('corrDraftSel');
+        if (!sel) return;
+        sel.innerHTML = `<option value="">— المسودات المحفوظة (${corrDrafts.length}) —</option>`
+          + corrDrafts.map((d) => `<option value="${esc(d.id)}">${esc(d.label)}</option>`).join('');
+      }
+      document.getElementById('btnCorrSaveDraft')?.addEventListener('click', () => {
+        const preview = document.getElementById('corrPreview');
+        if (!preview) return;
+        const text = (preview.innerText || '').trim();
+        if (!text) return toast('لا يوجد نص لحفظه');
+        const label = (text.split('\n').find((l) => l.trim().length > 3) || 'مسودة مراسلة').slice(0, 60) + ' (' + new Date().toISOString().slice(0, 10) + ')';
+        corrDrafts.unshift({ id: 'D-' + Date.now(), label, html: preview.innerHTML, text });
+        saveDrafts(); renderDrafts(); toast('تم حفظ المسودة بنجاح');
+      });
+      document.getElementById('btnCorrLoadDraft')?.addEventListener('click', () => {
+        const id = document.getElementById('corrDraftSel')?.value;
+        const d = corrDrafts.find((x) => x.id === id);
+        if (!d) return toast('اختر مسودة أولاً');
+        const preview = document.getElementById('corrPreview');
+        if (preview) preview.innerHTML = d.html;
+        toast('تم فتح المسودة المحفوظة');
+      });
+      document.getElementById('btnCorrDelDraft')?.addEventListener('click', () => {
+        const id = document.getElementById('corrDraftSel')?.value;
+        if (!id) return toast('اختر مسودة أولاً');
+        corrDrafts = corrDrafts.filter((x) => x.id !== id);
+        saveDrafts(); renderDrafts(); toast('تم حذف المسودة');
+      });
+      document.getElementById('btnCorrTxt')?.addEventListener('click', () => {
+        const text = (document.getElementById('corrPreview')?.innerText || '').trim();
+        if (!text) return toast('لا يوجد نص للتصدير');
+        downloadBlob('\uFEFF' + text, `tiaret_letter_${new Date().toISOString().slice(0, 10)}.txt`, 'text/plain;charset=utf-8');
+        toast('تم تصدير المراسلة بصيغة TXT');
+      });
+      renderDrafts();
+      // =================================================================================
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data
       const savedDs = await idbLoad();

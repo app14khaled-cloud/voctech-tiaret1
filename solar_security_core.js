@@ -45,7 +45,7 @@
     return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  // ---- V9.2 Device Cookie (Browser-Scoped Black Hole, NOT IP-wide) ----
+  // ---- V9.6 Device Cookie (Browser-Scoped Black Hole, NOT IP-wide) ----
   const DEV_COOKIE_NAME = 'solar_dev_id';
   const BH_COOKIE_NAME = 'solar_bh_lock';
   const BH_LS_KEY = 'solar_bh_lock_v89';
