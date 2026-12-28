@@ -1,5 +1,5 @@
-/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V8.4 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '8.4.0';
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V8.5 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '8.5.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: 'app14khale***',
   shortDomain: '24.khaled.dz',
@@ -26,7 +26,7 @@ window.SOLAR_BODIES = [
   },
   {
     id: 'gamma',
-    nameAr: 'كوكب غاما الماسي V8.4 Γ',
+    nameAr: 'كوكب غاما الماسي V8.5 Γ',
     file: 'planet_gamma.html',
     ownerOnly: false,
     delegable: true,

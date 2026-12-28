@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V8.4</title>
+  <title>كوكب غاما الكمي الماسي Γ — V8.5</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=8.4" />
+  <link rel="manifest" href="manifest.json?v=8.5" />
   <style>
     :root {
       --bg: #050914;
@@ -415,7 +415,7 @@
       .card { padding: 13px; }
     }
   
-    /* V8.4 Tiaret Reports Print Styles */
+    /* V8.5 Tiaret Reports Print Styles */
     .rep-a4-paper {
       background: #ffffff;
       color: #0f172a;
@@ -541,6 +541,29 @@
       .rep-a4-paper tr { page-break-inside: avoid; }
     }
 
+  
+    /* V8.5 Timetable & Pedagogy Styles */
+    .tt-wrap { overflow-x: auto; }
+    .tt-grid { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 11.5px; }
+    .tt-grid th, .tt-grid td { border: 1px solid rgba(148,163,184,0.28); padding: 6px; vertical-align: top; text-align: right; }
+    .tt-grid th { background: rgba(15, 23, 42, 0.9); color: #5eead4; text-align: center; font-weight: 700; }
+    .tt-slot { background: rgba(13,148,136,0.16); border: 1px solid rgba(45,212,191,0.35); border-radius: 7px; padding: 5px 6px; margin-bottom: 4px; position: relative; }
+    .tt-slot.clash { background: rgba(220,38,38,0.22); border-color: #f87171; }
+    .tt-slot .del-x { position: absolute; left: 4px; top: 3px; background: transparent; border: none; color: #fca5a5; cursor: pointer; font-size: 12px; padding: 0; }
+    .tt-slot strong { color: #f8fafc; display: block; padding-left: 14px; }
+    .tt-slot small { color: #cbd5e1; display: block; font-size: 10.5px; }
+    .pg-subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pg-subbtn { background: rgba(15,23,42,0.75); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); border-radius: 9px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+    .pg-subbtn.active { background: #0f766e; color: #fff; border-color: #2dd4bf; font-weight: 700; }
+    .prog-bar { height: 8px; background: rgba(148,163,184,0.2); border-radius: 99px; overflow: hidden; min-width: 90px; }
+    .prog-bar span { display: block; height: 100%; background: linear-gradient(90deg,#14b8a6,#38bdf8); }
+    @media print {
+      .tt-grid th, .tt-grid td { border-color: #475569 !important; color: #000 !important; background: #fff !important; }
+      .tt-slot { background: #f8fafc !important; border-color: #64748b !important; color: #000 !important; }
+      .tt-slot strong, .tt-slot small { color: #000 !important; }
+      .tt-slot .del-x { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -549,7 +572,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V8.4</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V8.5</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -577,7 +600,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V8.4</h1>
+          <h1>كوكب غاما الكمي الماسي V8.5</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -592,7 +615,7 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V8.4) -->
+    <!-- Global Omni-Search Bar (V8.5) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
@@ -604,6 +627,8 @@
       <button class="tab-btn active" data-tab="home">🏠 الرئيسية وتحديث CSV</button>
       <button class="tab-btn" data-tab="analytics">📈 التحليل البياني والمقارن</button>
       <button class="tab-btn" data-tab="reports">🖨 تقارير تيارت للطباعة</button>
+      <button class="tab-btn" data-tab="timetable">🗓 استعمالات الزمن</button>
+      <button class="tab-btn" data-tab="pedagogy">🎓 البيداغوجي والتسييري</button>
       <button class="tab-btn" data-tab="tiaret">📍 عروض ولاية تيارت (<span id="tabTiaretCount">0</span>)</button>
       <button class="tab-btn" data-tab="national">🇩🇿 الإحصائيات الوطنية (<span id="tabWilayaCount">58</span>)</button>
       <button class="tab-btn" data-tab="rnfc">📚 المُدوّنة RNFC والفجوات</button>
@@ -671,7 +696,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.4 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.5 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -746,7 +771,7 @@
     </section>
 
 
-    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V8.4) -->
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V8.5) -->
     <section id="tab-reports" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -818,7 +843,167 @@
     </section>
 
     <!-- TAB 2: TIARET OFFERS -->
-    <section id="tab-tiaret" class="tab-panel hidden">
+    
+    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V8.5) -->
+    <section id="tab-timetable" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>🗓 استعمالات الزمن الأسبوعية (الأحد ← الخميس)</h2>
+            <p class="subtext" style="margin:0;">قائمة الأساتذة <strong>فارغة تماماً افتراضياً</strong> لإدخال بياناتكم الحقيقية لاحقاً — مع كاشف تعارضات تلقائي (أستاذ / قاعة / فوج) وحفظ محلي وطباعة A4.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge teal" id="ttStatsBadge">الأساتذة: 0 · الحصص: 0 · التعارضات: 0</span>
+            <button id="btnTtPrint" class="btn-gold">🖨 طباعة الجدول</button>
+            <button id="btnTtCsv" class="btn-sm">⬇ تصدير CSV</button>
+            <button id="btnTtExportJson" class="btn-sm">💾 نسخة احتياطية</button>
+            <label class="btn-sm" style="cursor:pointer;">📥 استعادة<input id="ttImportJson" type="file" accept=".json" hidden></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 no-print">
+        <div class="card">
+          <h3>👨‍🏫 إدارة الأساتذة (<span id="ttTeacherCount">0</span>) — فارغ افتراضياً</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="ttTName" class="input" placeholder="الاسم واللقب (اتركه فارغاً أو أدخل اسماً حقيقياً)">
+            <input id="ttTSpec" class="input" placeholder="التخصص / الشعبة (اختياري)">
+            <input id="ttTMax" class="input" type="number" min="1" max="40" value="18" placeholder="الحجم الساعي الأسبوعي">
+            <input id="ttTRoom" class="input" placeholder="القاعة/الورشة الافتراضية">
+          </div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnTtAddTeacher" class="btn-primary">＋ إضافة أستاذ</button>
+            <button id="btnTtClearTeachers" class="btn-sm">مسح الأساتذة</button>
+          </div>
+          <div id="ttTeacherList" style="margin-top:10px;font-size:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>➕ برمجة حصة جديدة في استعمال الزمن</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="ttDay" class="input">
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+            <select id="ttSlot" class="input">
+              <option value="08:00 - 09:30">08:00 - 09:30</option>
+              <option value="09:45 - 11:15">09:45 - 11:15</option>
+              <option value="11:30 - 13:00">11:30 - 13:00</option>
+              <option value="13:30 - 15:00">13:30 - 15:00</option>
+              <option value="15:15 - 16:45">15:15 - 16:45</option>
+            </select>
+            <input id="ttGroup" class="input" placeholder="الفوج / الفرع (مثال: إعلام آلي ف1)">
+            <input id="ttModule" class="input" placeholder="الوحدة / المادة">
+            <select id="ttTeacherSel" class="input"><option value="">— بدون أستاذ (فارغ) —</option></select>
+            <input id="ttRoom" class="input" placeholder="القاعة أو الورشة">
+            <select id="ttType" class="input">
+              <option value="نظري">نظري</option>
+              <option value="تطبيقي">تطبيقي</option>
+              <option value="ورشة">ورشة</option>
+            </select>
+            <button id="btnTtAddSession" class="btn-primary">＋ إضافة الحصة للجدول</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin:0;">📅 شبكة استعمال الزمن الأسبوعي</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input id="ttFilter" class="input" style="min-width:190px;" placeholder="تصفية حسب الفوج أو القاعة أو الأستاذ…">
+            <button id="btnTtClearSessions" class="btn-sm">مسح كل الحصص</button>
+          </div>
+        </div>
+        <div class="tt-wrap">
+          <table class="tt-grid" id="ttGridTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V8.5) -->
+    <section id="tab-pedagogy" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>🎓 الفضاء البيداغوجي والتسييري المتكامل</h2>
+            <p class="subtext" style="margin:0;">أدوات يومية يحتاجها الطاقم البيداغوجي والإداري — فارغة ونظيفة جاهزة لبياناتكم الحقيقية ومحفوظة محلياً داخل المتصفح.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnPgBackup" class="btn-sm">💾 نسخ احتياطي JSON</button>
+            <label class="btn-sm" style="cursor:pointer;">📥 استعادة JSON<input id="pgRestore" type="file" accept=".json" hidden></label>
+            <button id="btnPgPrint" class="btn-gold">🖨 طباعة القسم</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-subtabs no-print">
+        <button class="pg-subbtn active" data-pg="att">✅ الحضور والغياب</button>
+        <button class="pg-subbtn" data-pg="prog">📊 إنجاز الوحدات البيداغوجية</button>
+        <button class="pg-subbtn" data-pg="tasks">📋 المهام والمجالس</button>
+        <button class="pg-subbtn" data-pg="docs">📑 الوثائق والطلبات الإدارية</button>
+      </div>
+
+      <!-- 1. Attendance -->
+      <div class="card pg-panel" id="pg-att">
+        <h3>✅ سجل الحضور والغياب اليومي (المتربصون والأساتذة)</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+          <input id="attDate" type="date" class="input">
+          <select id="attRole" class="input"><option value="متربص">متربص</option><option value="أستاذ">أستاذ</option><option value="إداري">إداري</option></select>
+          <input id="attName" class="input" placeholder="الاسم واللقب">
+          <input id="attGroup" class="input" placeholder="الفوج / المصلحة">
+          <select id="attStatus" class="input"><option value="حاضر">حاضر</option><option value="غائب">غائب</option><option value="متأخر">متأخر</option><option value="مبرر">مبرر</option></select>
+          <input id="attNote" class="input" placeholder="السبب / ملاحظة">
+          <button id="btnAttAdd" class="btn-primary">＋ تسجيل</button>
+          <button id="btnAttCsv" class="btn-sm">⬇ تصدير CSV</button>
+        </div>
+        <div id="attSummary" style="font-size:12px;margin-bottom:8px;color:var(--muted);"></div>
+        <div class="tt-wrap"><table class="tt-grid" id="attTable"></table></div>
+      </div>
+
+      <!-- 2. Module progress -->
+      <div class="card pg-panel hidden" id="pg-prog">
+        <h3>📊 متابعة التوزيع البيداغوجي وإنجاز الوحدات (الساعات)</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+          <input id="prGroup" class="input" placeholder="الفوج / التخصص">
+          <input id="prMod" class="input" placeholder="اسم الوحدة / المادة">
+          <input id="prPlan" type="number" min="1" class="input" placeholder="الساعات المبرمجة">
+          <input id="prDone" type="number" min="0" class="input" placeholder="الساعات المنجزة">
+          <button id="btnPrAdd" class="btn-primary">＋ إضافة وحدة</button>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="prTable"></table></div>
+      </div>
+
+      <!-- 3. Tasks & pedagogical councils -->
+      <div class="card pg-panel hidden" id="pg-tasks">
+        <h3>📋 المهام والاجتماعات والمجالس البيداغوجية</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+          <input id="tkTitle" class="input" placeholder="عنوان المهمة أو الاجتماع">
+          <select id="tkKind" class="input"><option value="مهمة تسييرية">مهمة تسييرية</option><option value="مجلس بيداغوجي">مجلس بيداغوجي</option><option value="اجتماع تنسيقي">اجتماع تنسيقي</option><option value="تفتيش ومراقبة">تفتيش ومراقبة</option></select>
+          <input id="tkDate" type="date" class="input">
+          <select id="tkPrio" class="input"><option value="عادية">عادية</option><option value="عاجلة">عاجلة</option><option value="مهمة">مهمة</option></select>
+          <button id="btnTkAdd" class="btn-primary">＋ إضافة</button>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="tkTable"></table></div>
+      </div>
+
+      <!-- 4. Admin documents & requests -->
+      <div class="card pg-panel hidden" id="pg-docs">
+        <h3>📑 سجل الوثائق والطلبات الإدارية</h3>
+        <div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+          <input id="dcName" class="input" placeholder="صاحب الطلب">
+          <select id="dcType" class="input"><option value="شهادة مدرسية">شهادة مدرسية</option><option value="كشف نقاط">كشف نقاط</option><option value="اتفاقية تربص تطبيقي">اتفاقية تربص تطبيقي</option><option value="طلب تحويل">طلب تحويل</option><option value="شهادة عمل">شهادة عمل</option><option value="إعذار / استفسار">إعذار / استفسار</option></select>
+          <input id="dcDate" type="date" class="input">
+          <select id="dcStatus" class="input"><option value="قيد المعالجة">قيد المعالجة</option><option value="جاهز">جاهز</option><option value="مسلّم">مسلّم</option></select>
+          <button id="btnDcAdd" class="btn-primary">＋ تسجيل طلب</button>
+        </div>
+        <div class="tt-wrap"><table class="tt-grid" id="dcTable"></table></div>
+      </div>
+    </section>
+
+<section id="tab-tiaret" class="tab-panel hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
@@ -1073,10 +1258,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=8.4"></script>
-  <script src="solar_security_core.js?v=8.4"></script>
-  <script src="gamma_real_offers.js?v=8.4"></script>
-  <script src="rnfc_user_staged.js?v=8.4"></script>
+  <script src="solar_registry.js?v=8.5"></script>
+  <script src="solar_security_core.js?v=8.5"></script>
+  <script src="gamma_real_offers.js?v=8.5"></script>
+  <script src="rnfc_user_staged.js?v=8.5"></script>
   <script>
   (function () {
     'use strict';
@@ -1680,7 +1865,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V8.4) ----------------
+    // ---------------- Analytics & Visualization Hub (V8.5) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -2078,14 +2263,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V8.4
+      // Live Update Verification Badge inside Gamma V8.5
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '8.4.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '8.5.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V8.4 بنجاح';
+            db.textContent = '✅ تم التحديث V8.5 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -2098,7 +2283,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=8.4').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=8.5').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2286,7 +2471,7 @@
         rec.start();
       };
 
-      // V8.4 Omni-Search
+      // V8.5 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2298,7 +2483,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V8.4 Live Data Quality Scanner
+      // V8.5 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2322,7 +2507,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V8.4 Executive Report Export (printable HTML)
+      // V8.5 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2339,7 +2524,7 @@
       };
 
 
-      // ================= V8.4 TIARET PRINTABLE REPORTS CENTER =================
+      // ================= V8.5 TIARET PRINTABLE REPORTS CENTER =================
       const REP_DEFAULT_TITLES = {
         exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
         inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
@@ -2633,6 +2818,237 @@
         toast('تم فتح مركز طباعة تقارير تيارت');
       };
       // =========================================================================
+
+
+      // ================= V8.5 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
+      const TT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      const TT_SLOTS = ['08:00 - 09:30', '09:45 - 11:15', '11:30 - 13:00', '13:30 - 15:00', '15:15 - 16:45'];
+      const TT_KEY = 'gamma_v85_timetable';
+      const PG_KEY = 'gamma_v85_pedagogy';
+
+      let ttState = { teachers: [], sessions: [] };
+      try { const s = JSON.parse(localStorage.getItem(TT_KEY) || 'null'); if (s && Array.isArray(s.teachers) && Array.isArray(s.sessions)) ttState = s; } catch (e) {}
+      const saveTT = () => { try { localStorage.setItem(TT_KEY, JSON.stringify(ttState)); } catch (e) {} };
+
+      let pgState = { att: [], prog: [], tasks: [], docs: [] };
+      try { const s = JSON.parse(localStorage.getItem(PG_KEY) || 'null'); if (s) pgState = Object.assign(pgState, s); } catch (e) {}
+      const savePG = () => { try { localStorage.setItem(PG_KEY, JSON.stringify(pgState)); } catch (e) {} };
+
+      function ttComputeClashes() {
+        const clashIds = new Set();
+        for (let i = 0; i < ttState.sessions.length; i++) {
+          for (let j = i + 1; j < ttState.sessions.length; j++) {
+            const a = ttState.sessions[i], b = ttState.sessions[j];
+            if (a.day !== b.day || a.slot !== b.slot) continue;
+            const tClash = a.teacher && b.teacher && a.teacher === b.teacher;
+            const rClash = a.room && b.room && a.room.trim() && a.room.trim() === b.room.trim();
+            const gClash = a.group && b.group && a.group.trim() && a.group.trim() === b.group.trim();
+            if (tClash || rClash || gClash) { clashIds.add(a.id); clashIds.add(b.id); }
+          }
+        }
+        return clashIds;
+      }
+
+      function renderTT() {
+        const tcEl = document.getElementById('ttTeacherCount');
+        const listEl = document.getElementById('ttTeacherList');
+        const selEl = document.getElementById('ttTeacherSel');
+        const tblEl = document.getElementById('ttGridTable');
+        const badgeEl = document.getElementById('ttStatsBadge');
+        if (!tblEl) return;
+
+        if (tcEl) tcEl.textContent = String(ttState.teachers.length);
+
+        const hourMap = {};
+        ttState.sessions.forEach((s) => { if (s.teacher) hourMap[s.teacher] = (hourMap[s.teacher] || 0) + 1.5; });
+
+        if (listEl) {
+          if (!ttState.teachers.length) {
+            listEl.innerHTML = '<div style="color:var(--muted);padding:6px;">قائمة الأساتذة فارغة حالياً — أضف الأساتذة الحقيقيين عند توفرهم.</div>';
+          } else {
+            listEl.innerHTML = ttState.teachers.map((t, idx) =>
+              `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border:1px solid rgba(148,163,184,0.2);border-radius:7px;margin-bottom:4px;">`
+              + `<span><strong>${esc(t.name)}</strong> ${t.spec ? '· ' + esc(t.spec) : ''} · ${hourMap[t.name] || 0}/${t.max || 18} سا</span>`
+              + `<button class="btn-sm" data-del-t="${idx}">حذف</button></div>`
+            ).join('');
+            listEl.querySelectorAll('[data-del-t]').forEach((btn) => {
+              btn.onclick = () => { ttState.teachers.splice(Number(btn.dataset.delT), 1); saveTT(); renderTT(); };
+            });
+          }
+        }
+
+        if (selEl) {
+          const prev = selEl.value;
+          selEl.innerHTML = '<option value="">— بدون أستاذ (فارغ) —</option>'
+            + ttState.teachers.map((t) => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
+          if (prev) selEl.value = prev;
+        }
+
+        const q = (document.getElementById('ttFilter')?.value || '').trim().toLowerCase();
+        const clashes = ttComputeClashes();
+        if (badgeEl) badgeEl.textContent = `الأساتذة: ${ttState.teachers.length} · الحصص: ${ttState.sessions.length} · التعارضات: ${clashes.size}`;
+
+        let html = '<thead><tr><th style="width:105px;">الفترة</th>' + TT_DAYS.map((d) => `<th>${d}</th>`).join('') + '</tr></thead><tbody>';
+        TT_SLOTS.forEach((slot) => {
+          html += `<tr><th style="font-size:11px;">${slot}</th>`;
+          TT_DAYS.forEach((day) => {
+            const cells = ttState.sessions.filter((s) => s.day === day && s.slot === slot && (!q || `${s.group} ${s.module} ${s.teacher} ${s.room}`.toLowerCase().includes(q)));
+            html += '<td>' + cells.map((s) => {
+              const isC = clashes.has(s.id);
+              return `<div class="tt-slot ${isC ? 'clash' : ''}">`
+                + `<button class="del-x" data-del-s="${s.id}" title="حذف الحصة">×</button>`
+                + `<strong>${esc(s.group || 'فوج غير محدد')} — ${esc(s.module || 'وحدة')}</strong>`
+                + `<small>${s.teacher ? 'الأستاذ: ' + esc(s.teacher) : 'الأستاذ: (فارغ)'} ${s.room ? '· القاعة: ' + esc(s.room) : ''} · ${esc(s.type)}</small>`
+                + (isC ? '<small style="color:#fecaca;">⚠ تعارض في التوقيت</small>' : '')
+                + `</div>`;
+            }).join('') + '</td>';
+          });
+          html += '</tr>';
+        });
+        html += '</tbody>';
+        tblEl.innerHTML = html;
+        tblEl.querySelectorAll('[data-del-s]').forEach((btn) => {
+          btn.onclick = () => { ttState.sessions = ttState.sessions.filter((s) => String(s.id) !== btn.dataset.delS); saveTT(); renderTT(); };
+        });
+      }
+
+      const btnAddT = document.getElementById('btnTtAddTeacher');
+      if (btnAddT) btnAddT.onclick = () => {
+        const name = (document.getElementById('ttTName').value || '').trim();
+        if (!name) return toast('أدخل اسم الأستاذ أولاً');
+        ttState.teachers.push({ name, spec: document.getElementById('ttTSpec').value.trim(), max: Number(document.getElementById('ttTMax').value) || 18, room: document.getElementById('ttTRoom').value.trim() });
+        document.getElementById('ttTName').value = '';
+        saveTT(); renderTT(); toast('تمت إضافة الأستاذ');
+      };
+      const btnClearT = document.getElementById('btnTtClearTeachers');
+      if (btnClearT) btnClearT.onclick = () => { ttState.teachers = []; saveTT(); renderTT(); toast('تم مسح قائمة الأساتذة'); };
+      const btnAddS = document.getElementById('btnTtAddSession');
+      if (btnAddS) btnAddS.onclick = () => {
+        const day = document.getElementById('ttDay').value;
+        const slot = document.getElementById('ttSlot').value;
+        const group = (document.getElementById('ttGroup').value || '').trim();
+        const module = (document.getElementById('ttModule').value || '').trim();
+        const teacher = document.getElementById('ttTeacherSel').value || '';
+        const room = (document.getElementById('ttRoom').value || '').trim();
+        const type = document.getElementById('ttType').value;
+        if (!group && !module) return toast('أدخل اسم الفوج أو الوحدة على الأقل');
+        ttState.sessions.push({ id: Date.now() + Math.random(), day, slot, group, module, teacher, room, type });
+        saveTT(); renderTT(); toast('تمت إضافة الحصة');
+      };
+      const btnClearS = document.getElementById('btnTtClearSessions');
+      if (btnClearS) btnClearS.onclick = () => { ttState.sessions = []; saveTT(); renderTT(); toast('تم مسح جميع الحصص'); };
+      const ttFilterEl = document.getElementById('ttFilter');
+      if (ttFilterEl) ttFilterEl.addEventListener('input', renderTT);
+      const btnTtPrint = document.getElementById('btnTtPrint');
+      if (btnTtPrint) btnTtPrint.onclick = () => window.print();
+      const btnTtCsv = document.getElementById('btnTtCsv');
+      if (btnTtCsv) btnTtCsv.onclick = () => {
+        const rows = [['اليوم', 'الفترة', 'الفوج', 'الوحدة', 'الأستاذ', 'القاعة', 'النوع']].concat(ttState.sessions.map((s) => [s.day, s.slot, s.group, s.module, s.teacher, s.room, s.type]));
+        const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+        downloadBlob(csv, 'tiaret_timetable.csv', 'text/csv;charset=utf-8');
+      };
+      const btnTtExp = document.getElementById('btnTtExportJson');
+      if (btnTtExp) btnTtExp.onclick = () => downloadBlob(JSON.stringify(ttState, null, 2), 'tiaret_timetable_backup.json', 'application/json');
+      const ttImp = document.getElementById('ttImportJson');
+      if (ttImp) ttImp.onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        f.text().then((txt) => { const d = JSON.parse(txt); if (Array.isArray(d.teachers) && Array.isArray(d.sessions)) { ttState = d; saveTT(); renderTT(); toast('تمت استعادة استعمال الزمن'); } });
+      };
+
+      // Pedagogy Suite
+      document.querySelectorAll('.pg-subbtn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.pg-subbtn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.pg-panel').forEach((p) => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById('pg-' + btn.dataset.pg)?.classList.remove('hidden');
+        };
+      });
+      const todayIso = new Date().toISOString().slice(0, 10);
+      ['attDate', 'tkDate', 'dcDate'].forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = todayIso; });
+
+      function renderPG() {
+        // Attendance
+        const attT = document.getElementById('attTable');
+        const attS = document.getElementById('attSummary');
+        if (attT) {
+          const pCount = pgState.att.filter((x) => x.status === 'حاضر').length;
+          const aCount = pgState.att.filter((x) => x.status === 'غائب').length;
+          const lCount = pgState.att.filter((x) => x.status === 'متأخر').length;
+          if (attS) attS.textContent = `إجمالي السجلات: ${pgState.att.length} · حاضر: ${pCount} · غائب: ${aCount} · متأخر: ${lCount}`;
+          attT.innerHTML = '<thead><tr><th>التاريخ</th><th>الصفة</th><th>الاسم واللقب</th><th>الفوج/المصلحة</th><th>الحالة</th><th>الملاحظة</th><th class="no-print">حذف</th></tr></thead><tbody>'
+            + (pgState.att.length ? pgState.att.map((x, i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.role)}</td><td>${esc(x.name)}</td><td>${esc(x.group)}</td><td><strong>${esc(x.status)}</strong></td><td>${esc(x.note)}</td><td class="no-print"><button class="btn-sm" data-del-att="${i}">×</button></td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">السجل فارغ حالياً</td></tr>')
+            + '</tbody>';
+          attT.querySelectorAll('[data-del-att]').forEach((b) => b.onclick = () => { pgState.att.splice(Number(b.dataset.delAtt), 1); savePG(); renderPG(); });
+        }
+        // Progress
+        const prT = document.getElementById('prTable');
+        if (prT) {
+          prT.innerHTML = '<thead><tr><th>الفوج</th><th>الوحدة</th><th>المبرمج</th><th>المنجز</th><th>النسبة</th><th class="no-print">حذف</th></tr></thead><tbody>'
+            + (pgState.prog.length ? pgState.prog.map((x, i) => {
+              const pct = x.plan > 0 ? Math.min(100, Math.round((x.done / x.plan) * 100)) : 0;
+              return `<tr><td>${esc(x.group)}</td><td>${esc(x.mod)}</td><td>${x.plan} سا</td><td>${x.done} سا</td><td><div class="prog-bar"><span style="width:${pct}%"></span></div><small>${pct}%</small></td><td class="no-print"><button class="btn-sm" data-del-pr="${i}">×</button></td></tr>`;
+            }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد وحدات مسجّلة بعد</td></tr>')
+            + '</tbody>';
+          prT.querySelectorAll('[data-del-pr]').forEach((b) => b.onclick = () => { pgState.prog.splice(Number(b.dataset.delPr), 1); savePG(); renderPG(); });
+        }
+        // Tasks
+        const tkT = document.getElementById('tkTable');
+        if (tkT) {
+          tkT.innerHTML = '<thead><tr><th>العنوان</th><th>النوع</th><th>التاريخ</th><th>الأولوية</th><th>الحالة</th><th class="no-print">إجراء</th></tr></thead><tbody>'
+            + (pgState.tasks.length ? pgState.tasks.map((x, i) => `<tr><td>${esc(x.title)}</td><td>${esc(x.kind)}</td><td>${esc(x.date)}</td><td>${esc(x.prio)}</td><td><strong>${x.done ? 'منجزة ✅' : 'قيد التنفيذ'}</strong></td><td class="no-print"><button class="btn-sm" data-tog-tk="${i}">${x.done ? 'إرجاع' : 'إنجاز'}</button> <button class="btn-sm" data-del-tk="${i}">×</button></td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد مهام مسجّلة بعد</td></tr>')
+            + '</tbody>';
+          tkT.querySelectorAll('[data-tog-tk]').forEach((b) => b.onclick = () => { const it = pgState.tasks[Number(b.dataset.togTk)]; if (it) it.done = !it.done; savePG(); renderPG(); });
+          tkT.querySelectorAll('[data-del-tk]').forEach((b) => b.onclick = () => { pgState.tasks.splice(Number(b.dataset.delTk), 1); savePG(); renderPG(); });
+        }
+        // Docs
+        const dcT = document.getElementById('dcTable');
+        if (dcT) {
+          dcT.innerHTML = '<thead><tr><th>صاحب الطلب</th><th>نوع الوثيقة</th><th>التاريخ</th><th>الحالة</th><th class="no-print">حذف</th></tr></thead><tbody>'
+            + (pgState.docs.length ? pgState.docs.map((x, i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${esc(x.date)}</td><td><strong>${esc(x.status)}</strong></td><td class="no-print"><button class="btn-sm" data-del-dc="${i}">×</button></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">لا توجد طلبات مسجّلة بعد</td></tr>')
+            + '</tbody>';
+          dcT.querySelectorAll('[data-del-dc]').forEach((b) => b.onclick = () => { pgState.docs.splice(Number(b.dataset.delDc), 1); savePG(); renderPG(); });
+        }
+      }
+
+      document.getElementById('btnAttAdd')?.addEventListener('click', () => {
+        const name = (document.getElementById('attName').value || '').trim();
+        if (!name) return toast('أدخل الاسم أولاً');
+        pgState.att.unshift({ date: document.getElementById('attDate').value, role: document.getElementById('attRole').value, name, group: document.getElementById('attGroup').value.trim(), status: document.getElementById('attStatus').value, note: document.getElementById('attNote').value.trim() });
+        document.getElementById('attName').value = ''; savePG(); renderPG();
+      });
+      document.getElementById('btnAttCsv')?.addEventListener('click', () => {
+        const rows = [['التاريخ', 'الصفة', 'الاسم', 'الفوج', 'الحالة', 'الملاحظة']].concat(pgState.att.map((x) => [x.date, x.role, x.name, x.group, x.status, x.note]));
+        downloadBlob('\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'attendance_tiaret.csv', 'text/csv;charset=utf-8');
+      });
+      document.getElementById('btnPrAdd')?.addEventListener('click', () => {
+        const mod = (document.getElementById('prMod').value || '').trim();
+        if (!mod) return toast('أدخل اسم الوحدة');
+        pgState.prog.push({ group: document.getElementById('prGroup').value.trim(), mod, plan: Number(document.getElementById('prPlan').value) || 0, done: Number(document.getElementById('prDone').value) || 0 });
+        document.getElementById('prMod').value = ''; savePG(); renderPG();
+      });
+      document.getElementById('btnTkAdd')?.addEventListener('click', () => {
+        const title = (document.getElementById('tkTitle').value || '').trim();
+        if (!title) return toast('أدخل عنوان المهمة');
+        pgState.tasks.unshift({ title, kind: document.getElementById('tkKind').value, date: document.getElementById('tkDate').value, prio: document.getElementById('tkPrio').value, done: false });
+        document.getElementById('tkTitle').value = ''; savePG(); renderPG();
+      });
+      document.getElementById('btnDcAdd')?.addEventListener('click', () => {
+        const name = (document.getElementById('dcName').value || '').trim();
+        if (!name) return toast('أدخل اسم صاحب الطلب');
+        pgState.docs.unshift({ name, type: document.getElementById('dcType').value, date: document.getElementById('dcDate').value, status: document.getElementById('dcStatus').value });
+        document.getElementById('dcName').value = ''; savePG(); renderPG();
+      });
+      document.getElementById('btnPgPrint')?.addEventListener('click', () => window.print());
+      document.getElementById('btnPgBackup')?.addEventListener('click', () => downloadBlob(JSON.stringify(pgState, null, 2), 'gamma_pedagogy_backup.json', 'application/json'));
+      document.getElementById('pgRestore')?.addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        f.text().then((txt) => { const d = JSON.parse(txt); if (d && Array.isArray(d.att)) { pgState = d; savePG(); renderPG(); toast('تمت استعادة البيانات البيداغوجية'); } });
+      });
+
+      renderTT();
+      renderPG();
+      // ================================================================================
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data
       const savedDs = await idbLoad();
