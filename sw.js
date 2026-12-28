@@ -1,4 +1,4 @@
-const CACHE_NAME = 'star-system-v8.9';
+const CACHE_NAME = 'star-system-v9.2';
 const ASSETS = [
   'index.html',
   'sun_core.html',

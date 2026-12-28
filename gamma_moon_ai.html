@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
-  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V8.9</title>
+  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V9.2</title>
   <style>
     :root {
       --bg: #030712;
@@ -96,12 +96,12 @@
       <div class="moon-orb">Γ-1</div>
       <div>
         <b>قمر غاما Γ-1 — برنامج الذكاء الاصطناعي</b>
-        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V8.9</small>
+        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V9.2</small>
       </div>
     </div>
     <div class="nav-btns">
       <a class="btn" href="index.html">🌌 منظومة النجوم</a>
-      <a class="btn primary" href="planet_gamma.html?v=8.9">🪐 كوكب غاما</a>
+      <a class="btn primary" href="planet_gamma.html?v=9.2">🪐 كوكب غاما</a>
     </div>
   </header>
 
@@ -153,9 +153,38 @@
         <textarea id="briefOut" rows="5" style="margin-top:8px;" readonly placeholder="اضغط «توليد الملخص»..."></textarea>
       </div>
     </section>
+  
+    <section class="card" id="statLabSection">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:15px;">🔬 مختبر الإحصاء المتقدم Γ-1 (محاكاة أدوات R · Python · SPSS · Minitab · Stata)</h3>
+        <span class="badge">محلي 100% — مع تصدير كود Python &amp; R الحقيقي</span>
+      </div>
+      <p class="muted" style="margin:0 0 10px;">أدخل أرقاماً مفصولة بفاصلة أو مسافة (أو اضغط «تحميل عروض مؤسسات تيارت الفعلية»)، ثم اختر المحرّك الإحصائي. (ملاحظة صادقة: حزم SAS/Stata/SPSS/Minitab التجارية لا تعمل داخل المتصفح، لذا نوفّر هنا حساباتها الرياضية الأساسية + تصدير سكربتات Python وR الحقيقية للتشغيل المباشر.)</p>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="chip" id="btnLoadTiaretInstNums">📥 تحميل عدد عروض كل مؤسسة في تيارت</button>
+        <button class="chip" id="btnLoadTiaretBranchNums">📊 تحميل عدد عروض كل شعبة في تيارت</button>
+        <button class="chip" id="btnLoadDemoSeries">🧪 مثال سلسلة زمنية (6 دورات)</button>
+      </div>
+
+      <textarea id="statInput" rows="2" placeholder="مثال: 27, 18, 14, 14, 13, 13, 13, 13, 11, 9, 8, 7"></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+        <button id="btnRunSPSS" class="btn primary">📊 إحصاء وصفي (SPSS)</button>
+        <button id="btnRunMinitab" class="btn">🏭 ضبط الجودة 3σ (Minitab)</button>
+        <button id="btnRunStata" class="btn">📈 اتجاه وتنبؤ (Stata/R)</button>
+        <button id="btnGenPyCode" class="btn">🐍 توليد كود Python</button>
+        <button id="btnGenRCode" class="btn">📐 توليد كود R (ggplot2)</button>
+        <button id="btnDlPyFile" class="btn">⬇ تحميل .py</button>
+      </div>
+
+      <div class="kpi-row" id="statKpis" style="margin-top:10px;"></div>
+      <div id="statSvgBox" style="margin-top:10px;background:rgba(2,6,23,0.55);border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:10px;overflow-x:auto;"></div>
+      <textarea id="statCodeOut" rows="6" style="margin-top:10px;display:none;direction:ltr;text-align:left;font-family:monospace;font-size:12px;" readonly></textarea>
+    </section>
+
   </main>
 
-  <script src="gamma_real_offers.js?v=8.9"></script>
+  <script src="gamma_real_offers.js?v=9.2"></script>
   <script>
     (function () {
       let DS = { sourceFile: '—', tiaret: [], national: { total: 0, wilayaCount: 0, tiaretRank: 18, topWilayas: [] } };
@@ -376,6 +405,154 @@
           } catch (e) { resolve(null); }
         });
       }
+
+
+      // ================= V9.2 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
+      function parseNums() {
+        const raw = (document.getElementById('statInput')?.value || '').trim();
+        return raw.split(/[\s,;،]+/).map(Number).filter((x) => Number.isFinite(x));
+      }
+      function calcStats(arr) {
+        const n = arr.length;
+        if (!n) return null;
+        const sorted = [...arr].sort((a, b) => a - b);
+        const sum = arr.reduce((a, b) => a + b, 0);
+        const mean = sum / n;
+        const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+        const variance = n > 1 ? arr.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : 0;
+        const sd = Math.sqrt(variance);
+        const q1 = sorted[Math.floor((n - 1) * 0.25)];
+        const q3 = sorted[Math.floor((n - 1) * 0.75)];
+        const skew = (n > 2 && sd > 0) ? arr.reduce((a, b) => a + ((b - mean) / sd) ** 3, 0) * (n / ((n - 1) * (n - 2))) : 0;
+        return { n, sum, mean, med, variance, sd, min: sorted[0], max: sorted[n - 1], range: sorted[n - 1] - sorted[0], q1, q3, iqr: q3 - q1, skew };
+      }
+      function showStatKpis(items) {
+        const box = document.getElementById('statKpis');
+        if (box) box.innerHTML = items.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+      }
+      function drawControlSvg(arr, mean, ucl, lcl, label) {
+        const w = 640, h = 210, pad = 34;
+        const minV = Math.min(...arr, lcl) - 1;
+        const maxV = Math.max(...arr, ucl) + 1;
+        const sy = (v) => h - pad - ((v - minV) / Math.max(0.001, maxV - minV)) * (h - pad * 2);
+        const sx = (i) => pad + (arr.length > 1 ? (i / (arr.length - 1)) * (w - pad * 2) : (w - pad * 2) / 2);
+        const pts = arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+        return `<div style="font-size:12px;color:#5eead4;margin-bottom:4px;">${label}</div>`
+          + `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;">`
+          + `<line x1="${pad}" y1="${sy(ucl)}" x2="${w-pad}" y2="${sy(ucl)}" stroke="#f87171" stroke-dasharray="5,4"/>`
+          + `<text x="${w-pad+4}" y="${sy(ucl)+4}" fill="#fca5a5" font-size="10">UCL ${ucl.toFixed(1)}</text>`
+          + `<line x1="${pad}" y1="${sy(mean)}" x2="${w-pad}" y2="${sy(mean)}" stroke="#2dd4bf" stroke-dasharray="3,3"/>`
+          + `<text x="${w-pad+4}" y="${sy(mean)+4}" fill="#5eead4" font-size="10">CL ${mean.toFixed(1)}</text>`
+          + `<line x1="${pad}" y1="${sy(lcl)}" x2="${w-pad}" y2="${sy(lcl)}" stroke="#fbbf24" stroke-dasharray="5,4"/>`
+          + `<text x="${w-pad+4}" y="${sy(lcl)+4}" fill="#fde68a" font-size="10">LCL ${lcl.toFixed(1)}</text>`
+          + `<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${pts}"/>`
+          + arr.map((v, i) => `<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3.8" fill="${(v > ucl || v < lcl) ? '#ef4444' : '#e0f2fe'}"/>`).join('')
+          + `</svg>`;
+      }
+
+      document.getElementById('btnLoadTiaretInstNums')?.addEventListener('click', () => {
+        const m = new Map();
+        (DS.tiaret || []).forEach((o) => inc(m, shortInst(o.inst)));
+        const vals = Array.from(m.values()).sort((a, b) => b - a);
+        document.getElementById('statInput').value = vals.join(', ');
+        document.getElementById('btnRunSPSS')?.click();
+      });
+      document.getElementById('btnLoadTiaretBranchNums')?.addEventListener('click', () => {
+        const m = new Map();
+        (DS.tiaret || []).forEach((o) => inc(m, o.codeBranch || '؟'));
+        const vals = Array.from(m.values()).sort((a, b) => b - a);
+        document.getElementById('statInput').value = vals.join(', ');
+        document.getElementById('btnRunSPSS')?.click();
+      });
+      document.getElementById('btnLoadDemoSeries')?.addEventListener('click', () => {
+        document.getElementById('statInput').value = '183, 210, 245, 291, 294, 297';
+        document.getElementById('btnRunStata')?.click();
+      });
+
+      document.getElementById('btnRunSPSS')?.addEventListener('click', () => {
+        const arr = parseNums();
+        const s = calcStats(arr);
+        if (!s) return;
+        showStatKpis([
+          [s.n, 'N (العدد)'],
+          [s.mean.toFixed(2), 'المتوسط'],
+          [s.med.toFixed(2), 'الوسيط'],
+          [s.sd.toFixed(2), 'الانحراف المعياري'],
+          [s.variance.toFixed(2), 'التباين'],
+          [s.iqr.toFixed(2), 'المدى الربيعي IQR'],
+          [s.skew.toFixed(2), 'الالتواء Skew'],
+          [`${s.min} → ${s.max}`, 'الأدنى ← الأعلى']
+        ]);
+        const maxV = Math.max(...arr, 1);
+        document.getElementById('statSvgBox').innerHTML = `<div style="font-size:12px;color:#5eead4;margin-bottom:6px;">مخطط الأعمدة التوزيعي (${s.n} قيمة):</div>`
+          + `<div style="display:flex;align-items:flex-end;gap:4px;height:130px;">`
+          + arr.slice(0, 40).map((v) => `<div title="${v}" style="flex:1;min-width:6px;height:${Math.max(4, Math.round((v / maxV) * 115))}px;background:linear-gradient(180deg,#2dd4bf,#0284c7);border-radius:4px 4px 0 0;"></div>`).join('')
+          + `</div>`;
+      });
+
+      document.getElementById('btnRunMinitab')?.addEventListener('click', () => {
+        const arr = parseNums();
+        const s = calcStats(arr);
+        if (!s) return;
+        const ucl = s.mean + 3 * s.sd;
+        const lcl = Math.max(0, s.mean - 3 * s.sd);
+        const ooc = arr.filter((v) => v > ucl || v < lcl).length;
+        showStatKpis([
+          [s.mean.toFixed(2), 'خط المنتصف CL'],
+          [ucl.toFixed(2), 'الحد الأعلى UCL (+3σ)'],
+          [lcl.toFixed(2), 'الحد الأدنى LCL (-3σ)'],
+          [ooc, 'قيم خارج الضبط'],
+          [s.sd.toFixed(2), 'سيغما σ']
+        ]);
+        document.getElementById('statSvgBox').innerHTML = drawControlSvg(arr, s.mean, ucl, lcl, 'مخطط ضبط الجودة الفردي (Minitab I-Chart 3σ)');
+      });
+
+      document.getElementById('btnRunStata')?.addEventListener('click', () => {
+        const y = parseNums();
+        if (y.length < 2) return;
+        const n = y.length;
+        const x = y.map((_, i) => i + 1);
+        const mx = (n + 1) / 2;
+        const my = y.reduce((a, b) => a + b, 0) / n;
+        const num = y.reduce((a, v, i) => a + (x[i] - mx) * (v - my), 0);
+        const dx = x.reduce((a, v) => a + (v - mx) ** 2, 0);
+        const dy = y.reduce((a, v) => a + (v - my) ** 2, 0);
+        const slope = num / dx;
+        const intercept = my - slope * mx;
+        const r = dy > 0 ? num / Math.sqrt(dx * dy) : 0;
+        const r2 = r * r;
+        const f1 = slope * (n + 1) + intercept;
+        const f2 = slope * (n + 2) + intercept;
+        showStatKpis([
+          [slope.toFixed(2), 'الميل (الاتجاه)'],
+          [r.toFixed(3), 'معامل الارتباط r'],
+          [(r2 * 100).toFixed(1) + '%', 'تفسير النموذج R²'],
+          [f1.toFixed(1), 'تنبؤ +1'],
+          [f2.toFixed(1), 'تنبؤ +2']
+        ]);
+        const s = calcStats(y);
+        document.getElementById('statSvgBox').innerHTML = drawControlSvg(y, my, Math.max(...y), Math.min(...y), 'منحنى السلسلة الزمنية والاتجاه الخطي (Stata/R Trend)');
+      });
+
+      document.getElementById('btnGenPyCode')?.addEventListener('click', () => {
+        const arr = parseNums();
+        const code = `import numpy as np\nimport pandas as pd\n\ndata = [${arr.join(', ')}]\ns = pd.Series(data)\nprint(s.describe())\nprint("Variance:", s.var(), "Skew:", s.skew())\n`;
+        const out = document.getElementById('statCodeOut');
+        out.style.display = 'block'; out.value = code;
+      });
+      document.getElementById('btnGenRCode')?.addEventListener('click', () => {
+        const arr = parseNums();
+        const code = `library(ggplot2)\ndata <- c(${arr.join(', ')})\nprint(summary(data))\ncat("SD:", sd(data), "IQR:", IQR(data), "\\n")\ndf <- data.frame(idx = seq_along(data), val = data)\nggplot(df, aes(idx, val)) + geom_line(color="#0d9488") + geom_point(size=2.5) + theme_minimal()\n`;
+        const out = document.getElementById('statCodeOut');
+        out.style.display = 'block'; out.value = code;
+      });
+      document.getElementById('btnDlPyFile')?.addEventListener('click', () => {
+        const arr = parseNums();
+        const code = `import statistics\ndata = [${arr.join(', ')}]\nprint("N:", len(data), "Mean:", statistics.fmean(data), "Median:", statistics.median(data), "SD:", statistics.stdev(data) if len(data)>1 else 0)\n`;
+        const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tiaret_gamma_analysis.py'; a.click();
+      });
+      // =================================================================================================
 
       loadIDB().then((saved) => {
         if (saved && Array.isArray(saved.tiaret) && saved.tiaret.length) DS = saved;
