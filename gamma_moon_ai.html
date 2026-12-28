@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V8.8</title>
+  <style>
+    :root {
+      --bg: #030712;
+      --panel: rgba(15, 23, 42, 0.86);
+      --border: rgba(94, 234, 212, 0.28);
+      --teal: #2dd4bf;
+      --sky: #38bdf8;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Cairo', 'Tajawal', system-ui, Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(45,212,191,0.16), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(56,189,248,0.16), transparent 45%),
+        var(--bg);
+      color: var(--text); min-height: 100vh; padding-bottom: 28px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .moon-orb {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #f0fdfa, #99f6e4 35%, #0f766e 80%, #042f2e);
+      box-shadow: 0 0 18px rgba(45,212,191,0.55);
+      display: grid; place-items: center; font-weight: 900; color: #042f2e; font-size: 13px;
+    }
+    .brand b { display: block; font-size: 15px; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      background: rgba(15, 23, 42, 0.9); color: var(--text);
+      border: 1px solid rgba(148,163,184,0.3); border-radius: 10px;
+      padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--teal); color: var(--teal); }
+    .btn.primary { background: linear-gradient(135deg, #0d9488, #0284c7); border-color: transparent; color: #fff; }
+    .wrap { max-width: 980px; margin: 14px auto; padding: 0 12px; display: grid; gap: 12px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; backdrop-filter: blur(10px);
+    }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 99px;
+      background: rgba(45,212,191,0.14); border: 1px solid rgba(45,212,191,0.35); color: #5eead4;
+    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+    .chip {
+      background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
+      border: 1px solid rgba(148,163,184,0.28); border-radius: 99px;
+      padding: 5px 10px; font-size: 11.5px; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--teal); color: #5eead4; }
+    #chatLog {
+      max-height: 360px; overflow-y: auto; display: grid; gap: 8px;
+      padding: 6px 2px; margin-bottom: 10px;
+    }
+    .msg {
+      padding: 10px 12px; border-radius: 13px; font-size: 13px; line-height: 1.65;
+      white-space: pre-wrap; max-width: 92%;
+    }
+    .msg.ai { background: rgba(13, 148, 136, 0.14); border: 1px solid rgba(45,212,191,0.32); justify-self: start; }
+    .msg.user { background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(96,165,250,0.38); justify-self: end; }
+    .chat-row { display: flex; gap: 6px; align-items: center; }
+    input[type=text], textarea {
+      width: 100%; background: rgba(2, 6, 23, 0.65); color: var(--text);
+      border: 1px solid rgba(148,163,184,0.35); border-radius: 11px;
+      padding: 10px 12px; font-size: 13px; font-family: inherit; outline: none;
+    }
+    input[type=text]:focus, textarea:focus { border-color: var(--teal); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
+    .kpi { background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(148,163,184,0.22); border-radius: 11px; padding: 8px 10px; text-align: center; }
+    .kpi .v { font-size: 18px; font-weight: 800; color: var(--teal); }
+    .kpi .l { font-size: 10.5px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="moon-orb">Γ-1</div>
+      <div>
+        <b>قمر غاما Γ-1 — برنامج الذكاء الاصطناعي</b>
+        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V8.8</small>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <a class="btn" href="index.html">🌌 منظومة النجوم</a>
+      <a class="btn primary" href="planet_gamma.html?v=8.8">🪐 كوكب غاما</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:17px;">🤖 المساعد التحليلي الذكي لولاية تيارت</h2>
+        <span class="badge" id="dsBadge">جاري تحميل بيانات تيارت…</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">محرّك ذكاء تحليلي <strong>محلي 100% بدون إنترنت</strong> يقرأ مباشرةً من أحدث بيانات تيارت المدمجة أو المحفوظة في <code>IndexedDB</code>، ولا يرسل أي بيانات خارج هاتفك.</p>
+      <div class="kpi-row" id="moonKpis"></div>
+    </section>
+
+    <section class="card">
+      <div id="chatLog"></div>
+      <div class="chat-row">
+        <input id="qInput" type="text" placeholder="اسأل القمر Γ-1 مثلاً: كم عدد عروض منحة البطالة؟ أو أعلى مؤسسة؟ أو ابحث عن إعلام آلي...">
+        <button id="btnVoice" class="btn" title="إدخال صوتي">🎤</button>
+        <button id="btnSend" class="btn primary">إرسال</button>
+      </div>
+      <div class="chips" id="quickChips">
+        <button class="chip" data-q="كم عدد عروض تيارت ومنحة البطالة؟">📊 ملخص تيارت</button>
+        <button class="chip" data-q="ما هي أعلى المؤسسات في تيارت؟">🏢 أعلى المؤسسات</button>
+        <button class="chip" data-q="ما هو ترتيب الشعب في تيارت؟">📈 ترتيب الشُعب</button>
+        <button class="chip" data-q="ما هو ترتيب تيارت وطنياً؟">🇩🇿 الترتيب الوطني</button>
+        <button class="chip" data-q="دقق جودة بيانات تيارت">🩺 تدقيق الجودة</button>
+        <button class="chip" data-q="اعطني توصية بيداغوجية لتيارت">💡 توصية ذكية</button>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:14px;">🧠 محلّل النصوص والإنتروبيا (Shannon Entropy)</h3>
+        <textarea id="txtIn" rows="4" placeholder="ألصق أي نص أو إعلان أو مراسلة لتحليل الكلمات المفتاحية والإنتروبيا والوضوح..."></textarea>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button id="btnAnalyzeTxt" class="btn primary">تحليل النص</button>
+          <button id="btnClearTxt" class="btn">مسح</button>
+        </div>
+        <div id="txtOut" class="muted" style="margin-top:8px;line-height:1.7;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:14px;">📝 مولّد التلخيص التنفيذي الفوري</h3>
+        <p class="muted" style="margin:0 0 8px;">يولّد تقريراً نصياً جاهزاً للنسخ أو الإرسال الرسمي انطلاقاً من الأرقام الفعلية لولاية تيارت.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnGenBrief" class="btn primary">⚡ توليد الملخص</button>
+          <button id="btnCopyBrief" class="btn">📋 نسخ</button>
+        </div>
+        <textarea id="briefOut" rows="5" style="margin-top:8px;" readonly placeholder="اضغط «توليد الملخص»..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script src="gamma_real_offers.js?v=8.8"></script>
+  <script>
+    (function () {
+      let DS = { sourceFile: '—', tiaret: [], national: { total: 0, wilayaCount: 0, tiaretRank: 18, topWilayas: [] } };
+
+      function addMsg(text, who) {
+        const log = document.getElementById('chatLog');
+        const div = document.createElement('div');
+        div.className = 'msg ' + who;
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function shortInst(s) {
+        const p = String(s || '').split('|').map((x) => x.trim()).filter(Boolean);
+        return p.length >= 2 ? (p[0] + ' — ' + p[1]) : String(s || 'غير محدد');
+      }
+
+      function inc(map, k) { map.set(k, (map.get(k) || 0) + 1); }
+      function top(map, n) { return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, n); }
+
+      function renderKpis() {
+        const t = DS.tiaret || [];
+        const chom = t.filter((o) => String(o.mode || '').includes('البطالة')).length;
+        const specs = new Set(t.map((o) => o.codeSpec || o.spec || '').filter(Boolean)).size;
+        const insts = new Set(t.map((o) => o.inst || '').filter(Boolean)).size;
+        document.getElementById('dsBadge').textContent = `المصدر: ${DS.sourceFile || 'مدمج'}`;
+        document.getElementById('moonKpis').innerHTML = [
+          [t.length, 'عروض تيارت'],
+          [chom, 'منحة البطالة'],
+          [specs, 'تخصص مختلف'],
+          [insts, 'مؤسسة تكوينية'],
+          [(DS.national?.total || 0).toLocaleString('fr-FR'), 'الإجمالي الوطني'],
+          ['#' + (DS.national?.tiaretRank || 18), 'ترتيب تيارت']
+        ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+      }
+
+      function answerQuery(raw) {
+        const q = String(raw || '').trim();
+        const ql = q.toLowerCase();
+        const t = DS.tiaret || [];
+        const chom = t.filter((o) => String(o.mode || '').includes('البطالة'));
+
+        if (!t.length) return 'لم تُحمَّل بيانات ولاية تيارت بعد. افتح كوكب غاما أولاً أو ارفع ملف CSV الرسمي.';
+
+        if (/ملخص|كم عدد|بطالة|إحصاء|اجمالي|إجمالي/.test(q) && !/مؤسس|شعب|وطن/.test(q)) {
+          const specs = new Set(t.map((o) => o.codeSpec || o.spec)).size;
+          const insts = new Set(t.map((o) => o.inst)).size;
+          const intern = t.filter((o) => String(o.internat || '').trim() === 'نعم').length;
+          return `📊 ملخص ولاية تيارت (المصدر: ${DS.sourceFile}):\n`
+            + `• إجمالي العروض: ${t.length}\n`
+            + `• عروض منحة البطالة: ${chom.length}\n`
+            + `• التخصصات الفريدة: ${specs}\n`
+            + `• المؤسسات النشطة: ${insts}\n`
+            + `• عروض مع داخلية: ${intern}\n`
+            + `• الترتيب الوطني: #${DS.national?.tiaretRank || 18} من أصل ${DS.national?.wilayaCount || 58} ولاية.`;
+        }
+
+        if (/مؤسس|معهد|مركز/.test(q)) {
+          const m = new Map();
+          t.forEach((o) => inc(m, shortInst(o.inst)));
+          return '🏢 أعلى المؤسسات التكوينية في تيارت حسب عدد العروض:\n'
+            + top(m, 8).map(([k, v], i) => `${i + 1}. ${k}: ${v} عرض`).join('\n');
+        }
+
+        if (/شعب|فرع/.test(q)) {
+          const m = new Map();
+          t.forEach((o) => inc(m, (o.codeBranch || '؟') + ' — ' + (o.branch || 'غير محدد')));
+          return '📈 ترتيب الشُعب المهنية في ولاية تيارت:\n'
+            + top(m, 10).map(([k, v], i) => `${i + 1}. ${k}: ${v} عرض`).join('\n');
+        }
+
+        if (/وطن|جزائر|ولاي/.test(q)) {
+          const tw = (DS.national?.topWilayas || []).slice(0, 8);
+          return `🇩🇿 الإحصائيات الوطنية (${DS.national?.wilayaCount || 58} ولاية):\n`
+            + `• الإجمالي الوطني: ${(DS.national?.total || 0).toLocaleString('fr-FR')} عرض\n`
+            + `• ترتيب تيارت: #${DS.national?.tiaretRank || 18}\n`
+            + (tw.length ? '\nأعلى الولايات:\n' + tw.map(([w, c], i) => `${i + 1}. ${w}: ${c}`).join('\n') : '');
+        }
+
+        if (/جود|دقق|خطأ|اخطاء|أخطاء|ناقص|مكرر/.test(q)) {
+          const seen = new Set();
+          let dup = 0, missD = 0, missB = 0, missDip = 0;
+          t.forEach((o) => {
+            const c = String(o.code || '').trim();
+            if (c && seen.has(c)) dup++;
+            if (c) seen.add(c);
+            if (!o.start || !o.end) missD++;
+            if (!o.branch) missB++;
+            if (!o.diploma) missDip++;
+          });
+          const score = Math.max(0, 100 - Math.round(((dup + missD + missB + missDip) / t.length) * 100));
+          return `🩺 تقرير تدقيق جودة بيانات تيارت (${t.length} عرض):\n`
+            + `• مؤشر الجودة: ${score}%\n`
+            + `• رموز عروض مكررة: ${dup}\n`
+            + `• تواريخ بداية/نهاية ناقصة: ${missD}\n`
+            + `• شعبة فارغة: ${missB}\n`
+            + `• شهادة فارغة: ${missDip}`;
+        }
+
+        if (/توصي|اقتراح|نصيح|فجو/.test(q)) {
+          const m = new Map();
+          t.forEach((o) => inc(m, (o.codeBranch || '؟') + ' — ' + (o.branch || '')));
+          const sorted = Array.from(m.entries()).sort((a, b) => a[1] - b[1]);
+          const low = sorted.slice(0, 4).map(([k, v]) => `${k} (${v})`).join('، ');
+          const pctChom = Math.round((chom.length / t.length) * 100);
+          return `💡 توصيات ذكية مبنية على بيانات تيارت الحالية:\n`
+            + `• نسبة عروض منحة البطالة تبلغ ${pctChom}% (${chom.length} من ${t.length}) — يُنصح بتوجيه التوسّع القادم نحو التخصصات المطلوبة محلياً.\n`
+            + `• أقل الشُعب تمثيلاً حالياً وتحتاج تعزيزاً: ${low}.\n`
+            + `• راجع تبويب «مقارنة المؤسسات» داخل كوكب غاما لاكتشاف التخصصات التي تنفرد بها كل مؤسسة لتوزيع أنسب للمقاعد.`;
+        }
+
+        // Smart keyword search inside Tiaret offers
+        const tokens = ql.replace(/[؟?!.,]/g, '').split(/\s+/).filter((w) => w.length >= 2 && !['ابحث', 'عن', 'في', 'تيارت', 'عروض', 'تخصص', 'ما', 'هي', 'هو', 'من'].includes(w));
+        if (tokens.length) {
+          const hits = t.filter((o) => {
+            const hay = `${o.code} ${o.codeSpec} ${o.spec} ${o.branch} ${o.codeBranch} ${o.inst} ${o.mode} ${o.diploma}`.toLowerCase();
+            return tokens.every((tk) => hay.includes(tk));
+          });
+          if (hits.length) {
+            return `🔎 وجدت ${hits.length} عرضاً مطابقاً في تيارت لـ «${tokens.join(' ')}»:\n`
+              + hits.slice(0, 8).map((o, i) => `${i + 1}. [${o.code}] ${o.spec} — ${shortInst(o.inst)} (${o.diploma})`).join('\n')
+              + (hits.length > 8 ? `\n… و${hits.length - 8} عروض أخرى داخل كوكب غاما.` : '');
+          }
+        }
+
+        return `لم أجد مطابقة مباشرة لسؤالك «${q}». جرّب:\n• ملخص تيارت\n• أعلى المؤسسات\n• ترتيب الشعب\n• تدقيق الجودة\n• أو اكتب اسم تخصص مثل: إعلام آلي، كهرباء، بناء، فندقة.`;
+      }
+
+      function send() {
+        const inp = document.getElementById('qInput');
+        const q = (inp.value || '').trim();
+        if (!q) return;
+        addMsg(q, 'user');
+        inp.value = '';
+        const ans = answerQuery(q);
+        setTimeout(() => addMsg(ans, 'ai'), 120);
+      }
+
+      document.getElementById('btnSend').onclick = send;
+      document.getElementById('qInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+      document.querySelectorAll('.chip').forEach((c) => c.onclick = () => {
+        document.getElementById('qInput').value = c.dataset.q;
+        send();
+      });
+
+      // Voice input
+      document.getElementById('btnVoice').onclick = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return alert('المتصفح لا يدعم الإدخال الصوتي حالياً.');
+        const rec = new SR();
+        rec.lang = 'ar-DZ';
+        rec.onresult = (e) => {
+          document.getElementById('qInput').value = e.results[0][0].transcript;
+          send();
+        };
+        rec.start();
+      };
+
+      // Shannon entropy & text analyzer
+      document.getElementById('btnAnalyzeTxt').onclick = () => {
+        const s = (document.getElementById('txtIn').value || '').trim();
+        if (!s) return;
+        const words = s.split(/\s+/).filter(Boolean);
+        const freq = {};
+        for (const ch of s) freq[ch] = (freq[ch] || 0) + 1;
+        let H = 0;
+        Object.values(freq).forEach((c) => { const p = c / s.length; H -= p * Math.log2(p); });
+        const wf = new Map();
+        words.forEach((w) => { const cw = w.replace(/[،.؟!:"()]/g, ''); if (cw.length >= 3) inc(wf, cw); });
+        const kws = top(wf, 6).map(([k, v]) => `${k} (${v})`).join('، ') || '—';
+        document.getElementById('txtOut').innerHTML =
+          `• الأحرف: <strong>${s.length}</strong> · الكلمات: <strong>${words.length}</strong> · إنتروبيا شانون: <strong>${H.toFixed(2)} بت/حرف</strong><br>`
+          + `• أبرز الكلمات المفتاحية: ${kws}`;
+      };
+      document.getElementById('btnClearTxt').onclick = () => {
+        document.getElementById('txtIn').value = '';
+        document.getElementById('txtOut').textContent = '';
+      };
+
+      // Executive brief generator
+      document.getElementById('btnGenBrief').onclick = () => {
+        const t = DS.tiaret || [];
+        const chom = t.filter((o) => String(o.mode || '').includes('البطالة')).length;
+        const specs = new Set(t.map((o) => o.codeSpec || o.spec)).size;
+        const insts = new Set(t.map((o) => o.inst)).size;
+        const im = new Map(); t.forEach((o) => inc(im, shortInst(o.inst)));
+        const topI = top(im, 1)[0];
+        const bm = new Map(); t.forEach((o) => inc(bm, (o.codeBranch || '') + ' — ' + (o.branch || '')));
+        const topB = top(bm, 1)[0];
+        document.getElementById('briefOut').value =
+          `ملخص تنفيذي — مديرية التكوين والتعليم المهنيين لولاية تيارت\n`
+          + `التاريخ: ${new Date().toISOString().slice(0, 10)} | المصدر: ${DS.sourceFile}\n`
+          + `بلغ إجمالي عروض التكوين المسجّلة بولاية تيارت ${t.length} عرضاً موزّعة على ${insts} مؤسسة تكوينية و${specs} تخصصاً مختلفاً، منها ${chom} عرضاً موجهاً للمستفيدين من منحة البطالة.\n`
+          + `وطنياً، تحتل تيارت المرتبة #${DS.national?.tiaretRank || 18} من أصل ${DS.national?.wilayaCount || 58} ولاية ضمن إجمالي وطني يبلغ ${(DS.national?.total || 0).toLocaleString('fr-FR')} عرضاً.\n`
+          + (topI ? `أعلى مؤسسة من حيث عدد العروض: ${topI[0]} (${topI[1]} عرضاً).\n` : '')
+          + (topB ? `أبرز شعبة مهنية: ${topB[0]} (${topB[1]} عرضاً).` : '');
+      };
+      document.getElementById('btnCopyBrief').onclick = () => {
+        const txt = document.getElementById('briefOut').value;
+        if (txt && navigator.clipboard) navigator.clipboard.writeText(txt);
+      };
+
+      // Load live IndexedDB dataset from Gamma if present, else embedded real offers
+      function loadIDB() {
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open('gamma_diamond_v7_db', 1);
+            req.onerror = () => resolve(null);
+            req.onsuccess = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains('datasets')) return resolve(null);
+              const tx = db.transaction('datasets', 'readonly');
+              const g = tx.objectStore('datasets').get('active');
+              g.onsuccess = () => resolve(g.result || null);
+              g.onerror = () => resolve(null);
+            };
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      loadIDB().then((saved) => {
+        if (saved && Array.isArray(saved.tiaret) && saved.tiaret.length) DS = saved;
+        else if (window.GAMMA_REAL_OFFERS) DS = window.GAMMA_REAL_OFFERS;
+        renderKpis();
+        addMsg('مرحباً يا خالد! أنا المساعد التحليلي داخل القمر Γ-1 الذي يدور حول كوكب غاما.\nاضغط أي زر سريع بالأسفل أو اكتب سؤالك عن ولاية تيارت.', 'ai');
+      });
+    })();
+  </script>
+</body>
+</html>

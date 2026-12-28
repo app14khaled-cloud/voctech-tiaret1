@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V8.5</title>
+  <title>كوكب غاما الكمي الماسي Γ — V8.8</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=8.5" />
+  <link rel="manifest" href="manifest.json?v=8.8" />
   <style>
     :root {
       --bg: #050914;
@@ -415,7 +415,7 @@
       .card { padding: 13px; }
     }
   
-    /* V8.5 Tiaret Reports Print Styles */
+    /* V8.8 Tiaret Reports Print Styles */
     .rep-a4-paper {
       background: #ffffff;
       color: #0f172a;
@@ -542,7 +542,7 @@
     }
 
   
-    /* V8.5 Timetable & Pedagogy Styles */
+    /* V8.8 Timetable & Pedagogy Styles */
     .tt-wrap { overflow-x: auto; }
     .tt-grid { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 11.5px; }
     .tt-grid th, .tt-grid td { border: 1px solid rgba(148,163,184,0.28); padding: 6px; vertical-align: top; text-align: right; }
@@ -564,6 +564,69 @@
       .tt-slot .del-x { display: none !important; }
     }
 
+  
+    /* V8.8 Day Mode, Command Palette & Institution Compare */
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0) !important;
+      color: #0f172a !important;
+    }
+    body.light-mode .card,
+    body.light-mode .kpi,
+    body.light-mode .omni-bar {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    body.light-mode .tab-btn { background: #e2e8f0; color: #1e293b; border-color: #cbd5e1; }
+    body.light-mode .tab-btn.active { background: #0f766e; color: #fff; }
+    body.light-mode input, body.light-mode select, body.light-mode textarea {
+      background: #f8fafc !important; color: #0f172a !important; border-color: #94a3b8 !important;
+    }
+    body.light-mode .tt-grid th { background: #e2e8f0 !important; color: #0f172a !important; }
+    body.light-mode .tt-slot strong { color: #0f172a !important; }
+    body.light-mode .tt-slot small { color: #334155 !important; }
+
+    #cmdkBackdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(6px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 12vh 14px 20px;
+    }
+    #cmdkBackdrop.hidden { display: none !important; }
+    #cmdkBox {
+      width: 100%; max-width: 560px;
+      background: #0f172a; color: #f8fafc;
+      border: 1px solid rgba(45,212,191,0.45); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6); overflow: hidden;
+    }
+    #cmdkInput {
+      width: 100%; border: none; border-bottom: 1px solid rgba(148,163,184,0.22);
+      background: transparent; color: #f8fafc; padding: 14px 16px;
+      font-size: 14px; outline: none;
+    }
+    #cmdkList { max-height: 320px; overflow-y: auto; padding: 8px; }
+    .cmdk-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 13px;
+    }
+    .cmdk-item:hover { background: rgba(45,212,191,0.18); color: #5eead4; }
+    .cmdk-item small { color: #94a3b8; font-size: 11px; }
+
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .cmp-grid { grid-template-columns: 1fr; } }
+    .cmp-col {
+      background: rgba(15,23,42,0.45); border: 1px solid rgba(148,163,184,0.24);
+      border-radius: 12px; padding: 12px;
+    }
+    body.light-mode .cmp-col { background: #f8fafc; border-color: #cbd5e1; }
+    .cmp-list { max-height: 220px; overflow-y: auto; font-size: 11.5px; line-height: 1.65; }
+
   </style>
 </head>
 <body>
@@ -572,7 +635,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V8.5</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V8.8</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -600,7 +663,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V8.5</h1>
+          <h1>كوكب غاما الكمي الماسي V8.8</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -615,11 +678,14 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V8.5) -->
+    <!-- Global Omni-Search Bar (V8.8) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
       <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
+      <button id="btnCmdK" class="btn-sm" type="button" title="لوحة الأوامر السريعة (Ctrl+K)">⌘ أوامر</button>
+      <a class="btn-sm" href="gamma_moon_ai.html?v=8.8" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <button id="btnThemeToggle" class="btn-sm" type="button" title="تبديل الوضع الليلي / النهاري">☀️</button>
     </div>
 
     <!-- Tabs -->
@@ -629,6 +695,7 @@
       <button class="tab-btn" data-tab="reports">🖨 تقارير تيارت للطباعة</button>
       <button class="tab-btn" data-tab="timetable">🗓 استعمالات الزمن</button>
       <button class="tab-btn" data-tab="pedagogy">🎓 البيداغوجي والتسييري</button>
+      <button class="tab-btn" data-tab="compare">⚔️ مقارنة المؤسسات</button>
       <button class="tab-btn" data-tab="tiaret">📍 عروض ولاية تيارت (<span id="tabTiaretCount">0</span>)</button>
       <button class="tab-btn" data-tab="national">🇩🇿 الإحصائيات الوطنية (<span id="tabWilayaCount">58</span>)</button>
       <button class="tab-btn" data-tab="rnfc">📚 المُدوّنة RNFC والفجوات</button>
@@ -696,7 +763,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.5 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.8 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -771,7 +838,7 @@
     </section>
 
 
-    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V8.5) -->
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V8.8) -->
     <section id="tab-reports" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -844,7 +911,7 @@
 
     <!-- TAB 2: TIARET OFFERS -->
     
-    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V8.5) -->
+    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V8.8) -->
     <section id="tab-timetable" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -923,7 +990,7 @@
       </div>
     </section>
 
-    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V8.5) -->
+    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V8.8) -->
     <section id="tab-pedagogy" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1002,6 +1069,50 @@
         <div class="tt-wrap"><table class="tt-grid" id="dcTable"></table></div>
       </div>
     </section>
+
+
+    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V8.8) -->
+    <section id="tab-compare" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>⚔️ مقارنة المؤسسات التكوينية 360° (وجهاً لوجه)</h2>
+            <p class="subtext" style="margin:0;">اختر أي مؤسستين في ولاية تيارت لمقارنة العروض والتخصصات ومنحة البطالة والتغطية الداخلية مع كشف التخصصات المشتركة والمنفردة.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnCmpPrint" class="btn-gold">🖨 طباعة المقارنة</button>
+            <button id="btnMasterBackup" class="btn-sm">💾 نسخ شامل للبيانات</button>
+            <label class="btn-sm" style="cursor:pointer;">📥 استعادة شاملة<input id="masterRestore" type="file" accept=".json" hidden></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="cmp-grid">
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--teal);font-weight:700;">المؤسسة الأولى (أ)</label>
+            <select id="cmpInstA" class="input" style="width:100%;"></select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:#60a5fa;font-weight:700;">المؤسسة الثانية (ب)</label>
+            <select id="cmpInstB" class="input" style="width:100%;"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="cmpResultCard">
+        <div id="cmpChartBox"></div>
+        <div class="cmp-grid" id="cmpListsBox" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+    <div id="cmdkBackdrop" class="hidden no-print" role="dialog" aria-modal="true" aria-label="لوحة الأوامر السريعة">
+      <div id="cmdkBox">
+        <input id="cmdkInput" type="search" placeholder="اكتب أمراً أو قسماً (مثل: طباعة، مقارنة، استعمال، غياب، وضع النهار، نسخ)…">
+        <div id="cmdkList"></div>
+      </div>
+    </div>
 
 <section id="tab-tiaret" class="tab-panel hidden">
       <div class="card">
@@ -1258,10 +1369,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=8.5"></script>
-  <script src="solar_security_core.js?v=8.5"></script>
-  <script src="gamma_real_offers.js?v=8.5"></script>
-  <script src="rnfc_user_staged.js?v=8.5"></script>
+  <script src="solar_registry.js?v=8.8"></script>
+  <script src="solar_security_core.js?v=8.8"></script>
+  <script src="gamma_real_offers.js?v=8.8"></script>
+  <script src="rnfc_user_staged.js?v=8.8"></script>
   <script>
   (function () {
     'use strict';
@@ -1865,7 +1976,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V8.5) ----------------
+    // ---------------- Analytics & Visualization Hub (V8.8) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -2263,14 +2374,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V8.5
+      // Live Update Verification Badge inside Gamma V8.8
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '8.5.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '8.8.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V8.5 بنجاح';
+            db.textContent = '✅ تم التحديث V8.8 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -2283,7 +2394,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=8.5').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=8.8').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2471,7 +2582,7 @@
         rec.start();
       };
 
-      // V8.5 Omni-Search
+      // V8.8 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2483,7 +2594,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V8.5 Live Data Quality Scanner
+      // V8.8 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2507,7 +2618,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V8.5 Executive Report Export (printable HTML)
+      // V8.8 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2524,7 +2635,7 @@
       };
 
 
-      // ================= V8.5 TIARET PRINTABLE REPORTS CENTER =================
+      // ================= V8.8 TIARET PRINTABLE REPORTS CENTER =================
       const REP_DEFAULT_TITLES = {
         exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
         inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
@@ -2820,7 +2931,7 @@
       // =========================================================================
 
 
-      // ================= V8.5 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
+      // ================= V8.8 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
       const TT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
       const TT_SLOTS = ['08:00 - 09:30', '09:45 - 11:15', '11:30 - 13:00', '13:30 - 15:00', '15:15 - 16:45'];
       const TT_KEY = 'gamma_v85_timetable';
@@ -3049,6 +3160,159 @@
       renderTT();
       renderPG();
       // ================================================================================
+
+
+      // ================= V8.8 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
+      const THEME_KEY = 'gamma_theme_mode';
+      const themeBtn = document.getElementById('btnThemeToggle');
+      function applyTheme(mode) {
+        document.body.classList.toggle('light-mode', mode === 'light');
+        if (themeBtn) themeBtn.textContent = mode === 'light' ? '🌙' : '☀️';
+        try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      }
+      applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; } })());
+      if (themeBtn) themeBtn.onclick = () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+
+      function doMasterBackup() {
+        const bundle = {
+          app: 'star-system-gamma-v8.6',
+          exportedAt: new Date().toISOString(),
+          timetable: ttState,
+          pedagogy: pgState
+        };
+        downloadBlob(JSON.stringify(bundle, null, 2), `gamma_master_backup_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+        toast('تم تصدير النسخة الاحتياطية الشاملة');
+      }
+      document.getElementById('btnMasterBackup')?.addEventListener('click', doMasterBackup);
+      document.getElementById('masterRestore')?.addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        f.text().then((txt) => {
+          const d = JSON.parse(txt);
+          if (d.timetable && Array.isArray(d.timetable.teachers)) { ttState = d.timetable; saveTT(); renderTT(); }
+          if (d.pedagogy && Array.isArray(d.pedagogy.att)) { pgState = Object.assign({ att: [], prog: [], tasks: [], docs: [] }, d.pedagogy); savePG(); renderPG(); }
+          toast('تمت استعادة النسخة الشاملة بنجاح');
+        });
+      });
+
+      // Institution Compare 360°
+      function cmpPopulate() {
+        const sA = document.getElementById('cmpInstA');
+        const sB = document.getElementById('cmpInstB');
+        if (!sA || !sB) return;
+        const list = Array.from(new Set((STATE.tiaret || []).map((o) => o.inst || '').filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
+        const prevA = sA.value, prevB = sB.value;
+        const opts = list.map((x) => `<option value="${esc(x)}">${esc(repShortInst(x))}</option>`).join('');
+        sA.innerHTML = opts; sB.innerHTML = opts;
+        if (prevA && list.includes(prevA)) sA.value = prevA; else if (list[0]) sA.value = list[0];
+        if (prevB && list.includes(prevB)) sB.value = prevB; else if (list[1]) sB.value = list[1];
+      }
+      function cmpStats(inst) {
+        const rows = (STATE.tiaret || []).filter((o) => o.inst === inst);
+        const specs = new Map();
+        const branches = new Set();
+        let chom = 0, intern = 0;
+        rows.forEach((o) => {
+          const k = (o.codeSpec || '') + ' — ' + (o.spec || '');
+          specs.set(o.codeSpec || o.spec || k, o.spec || o.codeSpec || k);
+          if (o.codeBranch) branches.add(o.codeBranch);
+          if (String(o.mode || '').includes('البطالة')) chom++;
+          if (String(o.internat || '').trim() === 'نعم') intern++;
+        });
+        return { name: repShortInst(inst), total: rows.length, specCount: specs.size, branchCount: branches.size, chom, intern, specs };
+      }
+      function renderCompare() {
+        const sA = document.getElementById('cmpInstA');
+        const sB = document.getElementById('cmpInstB');
+        const cBox = document.getElementById('cmpChartBox');
+        const lBox = document.getElementById('cmpListsBox');
+        if (!sA || !sB || !cBox || !lBox) return;
+        const a = cmpStats(sA.value);
+        const b = cmpStats(sB.value);
+        const metrics = [
+          ['إجمالي العروض', a.total, b.total],
+          ['التخصصات الفريدة', a.specCount, b.specCount],
+          ['منحة البطالة', a.chom, b.chom],
+          ['الشُعب المهنية', a.branchCount, b.branchCount],
+          ['مع داخلية', a.intern, b.intern]
+        ];
+        cBox.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:12.5px;">`
+          + `<span style="color:#2dd4bf;font-weight:700;">■ (أ) ${esc(a.name)}</span>`
+          + `<span style="color:#60a5fa;font-weight:700;">■ (ب) ${esc(b.name)}</span></div>`
+          + metrics.map(([lbl, va, vb]) => {
+            const mx = Math.max(1, va, vb);
+            const wa = Math.round((va / mx) * 100);
+            const wb = Math.round((vb / mx) * 100);
+            return `<div style="margin-bottom:9px;">`
+              + `<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px;"><span>${lbl}</span><span><strong style="color:#2dd4bf;">${va}</strong> مقابل <strong style="color:#60a5fa;">${vb}</strong></span></div>`
+              + `<div style="display:grid;gap:3px;">`
+              + `<div style="height:8px;background:rgba(148,163,184,0.16);border-radius:99px;overflow:hidden;"><div style="width:${wa}%;height:100%;background:#14b8a6;"></div></div>`
+              + `<div style="height:8px;background:rgba(148,163,184,0.16);border-radius:99px;overflow:hidden;"><div style="width:${wb}%;height:100%;background:#3b82f6;"></div></div>`
+              + `</div></div>`;
+          }).join('');
+
+        const shared = [];
+        const onlyA = [];
+        const onlyB = [];
+        a.specs.forEach((label, key) => { if (b.specs.has(key)) shared.push(label); else onlyA.push(label); });
+        b.specs.forEach((label, key) => { if (!a.specs.has(key)) onlyB.push(label); });
+
+        lBox.innerHTML = `<div class="cmp-col"><h4 style="margin:0 0 6px;color:#2dd4bf;">تنفرد بها المؤسسة (أ) — ${onlyA.length}</h4><div class="cmp-list">${onlyA.length ? onlyA.map((x) => '• ' + esc(x)).join('<br>') : 'لا يوجد'}</div></div>`
+          + `<div class="cmp-col"><h4 style="margin:0 0 6px;color:#60a5fa;">تنفرد بها المؤسسة (ب) — ${onlyB.length}</h4><div class="cmp-list">${onlyB.length ? onlyB.map((x) => '• ' + esc(x)).join('<br>') : 'لا يوجد'}</div></div>`
+          + `<div class="cmp-col" style="grid-column:1 / -1;"><h4 style="margin:0 0 6px;">التخصصات المشتركة بين المؤسستين — ${shared.length}</h4><div class="cmp-list">${shared.length ? shared.map((x) => '✓ ' + esc(x)).join('<br>') : 'لا توجد تخصصات مشتركة'}</div></div>`;
+      }
+      document.getElementById('cmpInstA')?.addEventListener('change', renderCompare);
+      document.getElementById('cmpInstB')?.addEventListener('change', renderCompare);
+      document.getElementById('btnCmpPrint')?.addEventListener('click', () => window.print());
+
+      const origApplyDsV86 = applyDataset;
+      applyDataset = function(ds) {
+        origApplyDsV86(ds);
+        cmpPopulate();
+        renderCompare();
+      };
+
+      // Command Palette (Ctrl+K)
+      const CMDK_ITEMS = [
+        { t: '🏠 الرئيسية وتحديث CSV', h: 'تبويب', run: () => switchTab('home') },
+        { t: '📈 التحليل البياني والمقارن', h: 'تبويب', run: () => switchTab('analytics') },
+        { t: '🖨 مركز طباعة تقارير ولاية تيارت (A4 / PDF / Word)', h: 'طباعة', run: () => { switchTab('reports'); repPopulateInsts(); repRender(); } },
+        { t: '🗓 استعمالات الزمن (الأحد ← الخميس)', h: 'أساتذة فارغين', run: () => { switchTab('timetable'); renderTT(); } },
+        { t: '🎓 الفضاء البيداغوجي والتسييري', h: 'حضور / مهام / وثائق', run: () => { switchTab('pedagogy'); renderPG(); } },
+        { t: '⚔️ مقارنة المؤسسات 360°', h: 'وجهاً لوجه', run: () => { switchTab('compare'); cmpPopulate(); renderCompare(); } },
+        { t: '📍 عروض ولاية تيارت', h: 'جدول', run: () => switchTab('tiaret') },
+        { t: '🇩🇿 الإحصائيات الوطنية (58 ولاية)', h: 'وطني', run: () => switchTab('national') },
+        { t: '📚 المُدوّنة RNFC والفجوات', h: 'RNFC', run: () => switchTab('rnfc') },
+        { t: '📄 المراسلات الإدارية الرسمية', h: 'A4', run: () => switchTab('corr') },
+        { t: '☀️ / 🌙 تبديل الوضع النهاري / الليلي', h: 'مظهر', run: () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light') },
+        { t: '💾 تصدير نسخة احتياطية شاملة (JSON)', h: 'حفظ', run: doMasterBackup },
+        { t: '🩺 تدقيق جودة بيانات تيارت', h: 'فحص', run: () => { switchTab('analytics'); document.getElementById('btnDataQuality')?.click(); } }
+      ];
+      const cmdkBg = document.getElementById('cmdkBackdrop');
+      const cmdkIn = document.getElementById('cmdkInput');
+      const cmdkLs = document.getElementById('cmdkList');
+      function openCmdk() {
+        if (!cmdkBg) return;
+        cmdkBg.classList.remove('hidden');
+        if (cmdkIn) { cmdkIn.value = ''; renderCmdk(''); cmdkIn.focus(); }
+      }
+      function closeCmdk() { cmdkBg?.classList.add('hidden'); }
+      function renderCmdk(q) {
+        if (!cmdkLs) return;
+        const f = q.trim().toLowerCase();
+        const hits = CMDK_ITEMS.filter((it) => !f || (it.t + ' ' + it.h).toLowerCase().includes(f));
+        cmdkLs.innerHTML = hits.map((it, i) => `<div class="cmdk-item" data-cmdi="${i}"><span>${esc(it.t)}</span><small>${esc(it.h)}</small></div>`).join('') || '<div style="padding:12px;text-align:center;color:#94a3b8;">لا توجد أوامر مطابقة</div>';
+        cmdkLs.querySelectorAll('[data-cmdi]').forEach((el) => {
+          el.onclick = () => { const it = hits[Number(el.dataset.cmdi)]; closeCmdk(); if (it) it.run(); };
+        });
+      }
+      document.getElementById('btnCmdK')?.addEventListener('click', openCmdk);
+      cmdkBg?.addEventListener('click', (e) => { if (e.target === cmdkBg) closeCmdk(); });
+      cmdkIn?.addEventListener('input', () => renderCmdk(cmdkIn.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdkBg?.classList.contains('hidden') ? openCmdk() : closeCmdk(); }
+        else if (e.key === 'Escape' && cmdkBg && !cmdkBg.classList.contains('hidden')) closeCmdk();
+      });
+      // ========================================================================================
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data
       const savedDs = await idbLoad();
