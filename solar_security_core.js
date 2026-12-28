@@ -45,13 +45,109 @@
     return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
+  // ---- V8.9 Device Cookie (Browser-Scoped Black Hole, NOT IP-wide) ----
+  const DEV_COOKIE_NAME = 'solar_dev_id';
+  const BH_COOKIE_NAME = 'solar_bh_lock';
+  const BH_LS_KEY = 'solar_bh_lock_v89';
+  const DEV_IDB_NAME = 'solar_device_cookie_db';
+
+  function readCookie(name) {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()\[\]\\\/+^])/g, '\\$1') + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch { return ''; }
+  }
+  function writeCookie(name, value, maxAgeSec) {
+    try {
+      const secFlag = (location.protocol === 'https:') ? '; Secure' : '';
+      document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; max-age=' + maxAgeSec + '; SameSite=Lax' + secFlag;
+    } catch {}
+  }
+  function deleteCookie(name) {
+    try { document.cookie = name + '=; path=/; max-age=0; SameSite=Lax'; } catch {}
+  }
+  function idbDevOp(mode, key, val) {
+    return new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(DEV_IDB_NAME, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+        req.onerror = () => resolve(null);
+        req.onsuccess = () => {
+          try {
+            const db = req.result;
+            const tx = db.transaction('kv', mode);
+            const st = tx.objectStore('kv');
+            const op = mode === 'readwrite' ? (val === null ? st.delete(key) : st.put(val, key)) : st.get(key);
+            op.onsuccess = () => resolve(op.result ?? null);
+            op.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        };
+      } catch { resolve(null); }
+    });
+  }
+
   function getDeviceId() {
-    let id = localStorage.getItem('solar_device_id_v5');
+    let id = localStorage.getItem('solar_device_id_v5') || readCookie(DEV_COOKIE_NAME);
     if (!id) {
       id = 'DEV-' + randomHex(6).toUpperCase();
-      localStorage.setItem('solar_device_id_v5', id);
     }
+    try { localStorage.setItem('solar_device_id_v5', id); } catch {}
+    writeCookie(DEV_COOKIE_NAME, id, 31536000); // 1 year
+    idbDevOp('readwrite', 'device_id', id);
     return id;
+  }
+
+  // Bind Black Hole lock strictly to this browser's Device Cookie (Cookie + localStorage + IndexedDB mirror)
+  async function setDeviceBlackHoleLock(durationSec = 120) {
+    const id = getDeviceId();
+    const until = Date.now() + durationSec * 1000;
+    const uaTag = (navigator.userAgent || '').slice(0, 64);
+    const sig = (await sha256Hex(id + '|' + until + '|' + uaTag)).slice(0, 24);
+    const payload = JSON.stringify({ id, until, sig });
+    try { localStorage.setItem(BH_LS_KEY, payload); } catch {}
+    writeCookie(BH_COOKIE_NAME, payload, durationSec);
+    await idbDevOp('readwrite', 'bh_lock', payload);
+    return { id, until, sig };
+  }
+
+  async function getDeviceBlackHoleRemainingSec() {
+    const id = getDeviceId();
+    const uaTag = (navigator.userAgent || '').slice(0, 64);
+    const candidates = [
+      readCookie(BH_COOKIE_NAME),
+      (() => { try { return localStorage.getItem(BH_LS_KEY) || ''; } catch { return ''; } })(),
+      await idbDevOp('readonly', 'bh_lock')
+    ].filter(Boolean);
+
+    let maxRem = 0;
+    for (const raw of candidates) {
+      try {
+        const obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (!obj || obj.id !== id || !obj.until || !obj.sig) continue;
+        const expected = (await sha256Hex(obj.id + '|' + obj.until + '|' + uaTag)).slice(0, 24);
+        if (expected !== obj.sig) continue;
+        const rem = Math.ceil((obj.until - Date.now()) / 1000);
+        if (rem > maxRem) {
+          maxRem = rem;
+          // Re-sync missing mirror stores silently
+          const s = JSON.stringify(obj);
+          writeCookie(BH_COOKIE_NAME, s, rem);
+          try { localStorage.setItem(BH_LS_KEY, s); } catch {}
+        }
+      } catch {}
+    }
+    if (maxRem <= 0) {
+      deleteCookie(BH_COOKIE_NAME);
+      try { localStorage.removeItem(BH_LS_KEY); } catch {}
+      await idbDevOp('readwrite', 'bh_lock', null);
+    }
+    return maxRem;
+  }
+
+  async function clearDeviceBlackHoleLock() {
+    deleteCookie(BH_COOKIE_NAME);
+    try { localStorage.removeItem(BH_LS_KEY); } catch {}
+    await idbDevOp('readwrite', 'bh_lock', null);
   }
 
   // ---- Device Ban ----
@@ -641,7 +737,7 @@
   }
 
   window.SolarSec = {
-    escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId,
+    escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId, setDeviceBlackHoleLock, getDeviceBlackHoleRemainingSec, clearDeviceBlackHoleLock,
     getBannedDevices, isCurrentDeviceBanned, banCurrentDevice, unbanDevice,
     logAudit, getAuditLogs, verifyAuditChain,
     saveVaultSnapshot, listVaultSnapshots,
