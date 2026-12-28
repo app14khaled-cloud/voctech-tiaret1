@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V10.0</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --bd:rgba(251,191,36,0.28); --gold:#fbbf24; --teal:#2dd4bf; --ok:#22c55e; --bad:#ef4444; --tx:#f8fafc; --mut:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Cairo','Tajawal',system-ui,Tahoma,sans-serif; background:radial-gradient(circle at 20% 0%,rgba(251,191,36,0.10),transparent 45%),var(--bg); color:var(--tx); padding-bottom:30px; }
+    header { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 16px; background:rgba(7,11,20,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--bd); }
+    .brand b { font-size:15px; color:var(--gold); display:block; }
+    .brand small { font-size:11px; color:var(--mut); }
+    .wrap { max-width:960px; margin:14px auto; padding:0 12px; display:grid; gap:12px; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:14px; }
+    .card h3 { margin:0 0 8px; font-size:14px; color:var(--gold); }
+    .btn { background:linear-gradient(135deg,#f59e0b,#d97706); color:#0a0e1a; border:none; border-radius:9px; padding:8px 13px; font-weight:800; font-size:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .btn.alt { background:rgba(15,23,42,0.9); color:var(--tx); border:1px solid rgba(148,163,184,0.35); }
+    .btn.danger { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input, textarea { width:100%; background:#020617; color:var(--tx); border:1px solid rgba(148,163,184,0.35); border-radius:9px; padding:9px 11px; font-family:inherit; font-size:12.5px; }
+    .mono { font-family:monospace; font-size:10.5px; word-break:break-all; color:var(--teal); }
+    .blk { background:#020617; border:1px solid rgba(34,197,94,0.4); border-radius:10px; padding:10px; margin-bottom:8px; }
+    .blk.broken { border-color:var(--bad); background:rgba(127,29,29,0.22); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+    .kpi { background:#020617; border:1px solid rgba(148,163,184,0.22); border-radius:10px; padding:9px; text-align:center; }
+    .kpi b { font-size:18px; color:var(--gold); display:block; }
+    .kpi small { font-size:10.5px; color:var(--mut); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <b>⛓ سجل التحقق وسلسلة الهاش (SHA-256 · ECDSA P-256)</b>
+      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V10.0</small>
+    </div>
+    <div class="row">
+      <a class="btn alt" href="index.html">🌌 منظومة النجوم</a>
+      <a class="btn alt" href="planet_gamma.html?v=10.0">🪐 كوكب غاما</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis">
+      <div class="kpi"><b id="kBlocks">1</b><small>عدد الكتل</small></div>
+      <div class="kpi"><b id="kValid">سليمة ✓</b><small>حالة السلسلة</small></div>
+      <div class="kpi"><b id="kDiff">3</b><small>صعوبة PoW</small></div>
+      <div class="kpi"><b id="kKey">جاهز</b><small>مفتاح ECDSA</small></div>
+    </section>
+
+    <section class="card">
+      <h3>✍️ 1) توقيع وتوثيق نص أو بصمة تقرير (مثال: تقرير تيارت اليومي)</h3>
+      <textarea id="msgIn" rows="2" placeholder="اكتب عنوان التقرير أو النص المراد توثيقه رقمياً (مثال: offers_public_2026-12-28 | 311 عرضاً | 9475 مقعداً)..."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" id="btnSignBlock">⛏️ توقيع وإضافة كتلة</button>
+        <button class="btn alt" id="btnNewKey">🔑 توليد زوج مفاتيح جديد</button>
+        <button class="btn alt" id="btnVerifyAll">🔍 فحص سلامة السلسلة</button>
+        <button class="btn danger" id="btnTamper">🎭 محاكاة تزوير (اختبار)</button>
+      </div>
+      <div id="statusMsg" style="margin-top:8px;font-size:12px;color:var(--teal);"></div>
+      <div class="mono" id="pubKeyBox" style="margin-top:6px;"></div>
+    </section>
+
+    <section class="card">
+      <h3>⛓ 2) سلسلة الكتل الموثّقة (كل كتلة تحمل بصمة السابقة)</h3>
+      <div id="chainBox"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const te = new TextEncoder();
+      const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+      const unhex = (h) => Uint8Array.from(h.match(/.{2}/g) || [], (x) => parseInt(x, 16));
+      async function sha256(s) { return hex(await crypto.subtle.digest('SHA-256', te.encode(s))); }
+
+      const DIFF = 3;
+      let keyPair = null;
+      let pubHex = '';
+      let chain = [];
+
+      async function generateKeys() {
+        keyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+        pubHex = hex(await crypto.subtle.exportKey('spki', keyPair.publicKey));
+        document.getElementById('pubKeyBox').textContent = 'المفتاح العام (ECDSA P-256): ' + pubHex.slice(0, 88) + '…';
+        document.getElementById('kKey').textContent = 'نشط ✓';
+      }
+
+      async function calcBlockHash(b) {
+        return sha256(`${b.index}|${b.prevHash}|${b.ts}|${b.payload}|${b.sig}|${b.nonce}|${DIFF}`);
+      }
+
+      async function mineBlock(b) {
+        const prefix = '0'.repeat(DIFF);
+        b.nonce = 0;
+        while (true) {
+          b.hash = await calcBlockHash(b);
+          if (b.hash.startsWith(prefix)) return b;
+          b.nonce++;
+        }
+      }
+
+      async function initGenesis() {
+        const g = { index: 0, prevHash: '0'.repeat(64), ts: '2026-12-28T00:00:00Z', payload: 'GENESIS — منظومة النجوم ثلاثية الأبعاد V10.0', sig: 'GENESIS', pub: '', nonce: 0, hash: '' };
+        await mineBlock(g);
+        chain = [g];
+        render();
+      }
+
+      async function verifyChain() {
+        const prefix = '0'.repeat(DIFF);
+        let ok = true;
+        const badIdx = [];
+        for (let i = 0; i < chain.length; i++) {
+          const b = chain[i];
+          const expHash = await calcBlockHash(b);
+          let sigOk = true;
+          if (i > 0 && b.pub && b.sig) {
+            try {
+              const pk = await crypto.subtle.importKey('spki', unhex(b.pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+              sigOk = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pk, unhex(b.sig), te.encode(b.payload + '|' + b.ts));
+            } catch (e) { sigOk = false; }
+          }
+          const prevOk = i === 0 || b.prevHash === chain[i - 1].hash;
+          if (expHash !== b.hash || !b.hash.startsWith(prefix) || !prevOk || !sigOk) {
+            ok = false;
+            badIdx.push(i);
+          }
+        }
+        document.getElementById('kValid').textContent = ok ? 'سليمة ✓' : 'مُخترَقة ✗';
+        document.getElementById('kValid').style.color = ok ? '#22c55e' : '#ef4444';
+        render(badIdx);
+        return { ok, badIdx };
+      }
+
+      function render(badIdx = []) {
+        document.getElementById('kBlocks').textContent = String(chain.length);
+        const box = document.getElementById('chainBox');
+        box.innerHTML = [...chain].reverse().map((b) => {
+          const bad = badIdx.includes(b.index);
+          return `<div class="blk ${bad ? 'broken' : ''}">`
+            + `<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">`
+            + `<strong style="color:${bad ? '#fca5a5' : '#fbbf24'};">كتلة #${b.index} ${bad ? '— ⚠ تزوير مكتشف!' : '— ✓ موثّقة'}</strong>`
+            + `<span style="color:#94a3b8;">Nonce: ${b.nonce}</span></div>`
+            + `<div style="font-size:12px;margin-bottom:4px;">${b.payload.replace(/</g, '&lt;')}</div>`
+            + `<div class="mono">H: ${b.hash}</div>`
+            + `<div class="mono" style="color:#64748b;">P: ${b.prevHash}</div>`
+            + `</div>`;
+        }).join('');
+      }
+
+      document.getElementById('btnSignBlock').onclick = async () => {
+        const txt = (document.getElementById('msgIn').value || '').trim();
+        if (!txt) return (document.getElementById('statusMsg').textContent = 'اكتب نصاً أو اسم تقرير أولاً.');
+        if (!keyPair) await generateKeys();
+        const ts = new Date().toISOString();
+        const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, keyPair.privateKey, te.encode(txt + '|' + ts));
+        const prev = chain[chain.length - 1];
+        const b = { index: chain.length, prevHash: prev.hash, ts, payload: txt, sig: hex(sigBuf), pub: pubHex, nonce: 0, hash: '' };
+        const t0 = performance.now();
+        await mineBlock(b);
+        const ms = Math.round(performance.now() - t0);
+        chain.push(b);
+        document.getElementById('msgIn').value = '';
+        document.getElementById('statusMsg').textContent = `✓ تم توقيع وإضافة الكتلة #${b.index} في ${ms} مللي ثانية.`;
+        await verifyChain();
+      };
+
+      document.getElementById('btnNewKey').onclick = async () => {
+        await generateKeys();
+        document.getElementById('statusMsg').textContent = '✓ تم توليد زوج مفاتيح ECDSA P-256 جديد.';
+      };
+
+      document.getElementById('btnVerifyAll').onclick = async () => {
+        const r = await verifyChain();
+        document.getElementById('statusMsg').textContent = r.ok ? '✓ السلسلة بالكامل سليمة ولم يُعبث بأي كتلة.' : `🚨 تم كشف تزوير في الكتل: #${r.badIdx.join(', #')}`;
+      };
+
+      document.getElementById('btnTamper').onclick = async () => {
+        if (chain.length < 2) {
+          document.getElementById('statusMsg').textContent = 'أضف كتلة واحدة على الأقل أولاً لاختبار التزوير.';
+          return;
+        }
+        const orig = chain[1].payload;
+        chain[1].payload = orig + ' [تعديل مزوّر]';
+        const r = await verifyChain();
+        document.getElementById('statusMsg').textContent = r.ok ? 'تحذير: لم يُكشف التزوير!' : `✓ نجح الاختبار! تم كشف التعديل فوراً في الكتلة #${r.badIdx.join(', #')} (سلسلة الهاش انكسرت).`;
+        // Restore original payload after demo
+        setTimeout(async () => { chain[1].payload = orig; await verifyChain(); }, 4500);
+      };
+
+      (async () => { await generateKeys(); await initGenesis(); })();
+    })();
+  </script>
+</body>
+</html>

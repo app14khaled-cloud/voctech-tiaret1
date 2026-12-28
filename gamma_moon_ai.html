@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
-  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V9.7</title>
+  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V10.0</title>
   <style>
     :root {
       --bg: #030712;
@@ -96,12 +96,13 @@
       <div class="moon-orb">Γ-1</div>
       <div>
         <b>قمر غاما Γ-1 — برنامج الذكاء الاصطناعي</b>
-        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V9.7</small>
+        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V10.0</small>
       </div>
     </div>
     <div class="nav-btns">
       <a class="btn" href="index.html">🌌 منظومة النجوم</a>
-      <a class="btn primary" href="planet_gamma.html?v=9.7">🪐 كوكب غاما</a>
+      <button class="btn" id="btnThemeMoon" title="تبديل المظهر">☀️</button>
+      <a class="btn primary" href="planet_gamma.html?v=10.0">🪐 كوكب غاما</a>
     </div>
   </header>
 
@@ -184,7 +185,7 @@
 
   </main>
 
-  <script src="gamma_real_offers.js?v=9.7"></script>
+  <script src="gamma_real_offers.js?v=10.0"></script>
   <script>
     (function () {
       let DS = { sourceFile: '—', tiaret: [], national: { total: 0, wilayaCount: 0, tiaretRank: 18, topWilayas: [] } };
@@ -230,6 +231,7 @@
 
         if (!t.length) return 'لم تُحمَّل بيانات ولاية تيارت بعد. افتح كوكب غاما أولاً أو ارفع ملف CSV الرسمي.';
 
+        if (/مساعد|help|اوامر|أوامر/.test(q)) return 'الأوامر: ملخص تيارت · منحة البطالة · أعلى المؤسسات · ترتيب الشعب · الترتيب الوطني · تدقيق الجودة · توصية ذكية · أو ابحث باسم أي تخصص.';
         if (/ملخص|كم عدد|بطالة|إحصاء|اجمالي|إجمالي/.test(q) && !/مؤسس|شعب|وطن/.test(q)) {
           const specs = new Set(t.map((o) => o.codeSpec || o.spec)).size;
           const insts = new Set(t.map((o) => o.inst)).size;
@@ -407,7 +409,7 @@
       }
 
 
-      // ================= V9.7 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
+      // ================= V10.0 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
       function parseNums() {
         const raw = (document.getElementById('statInput')?.value || '').trim();
         return raw.split(/[\s,;،]+/).map(Number).filter((x) => Number.isFinite(x));
@@ -554,6 +556,7 @@
       });
       // =================================================================================================
 
+      document.getElementById('btnThemeMoon')?.addEventListener('click', () => { document.body.style.filter = document.body.style.filter ? '' : 'invert(0.92) hue-rotate(180deg)'; });
       loadIDB().then((saved) => {
         if (saved && Array.isArray(saved.tiaret) && saved.tiaret.length) DS = saved;
         else if (window.GAMMA_REAL_OFFERS) DS = window.GAMMA_REAL_OFFERS;

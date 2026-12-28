@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V9.7</title>
+  <title>كوكب غاما الكمي الماسي Γ — V10.0</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=9.7" />
+  <link rel="manifest" href="manifest.json?v=10.0" />
   <style>
     :root {
       --bg: #050914;
@@ -415,7 +415,7 @@
       .card { padding: 13px; }
     }
   
-    /* V9.7 Tiaret Reports Print Styles */
+    /* V10.0 Tiaret Reports Print Styles */
     .rep-a4-paper {
       background: #ffffff;
       color: #0f172a;
@@ -542,7 +542,7 @@
     }
 
   
-    /* V9.7 Timetable & Pedagogy Styles */
+    /* V10.0 Timetable & Pedagogy Styles */
     .tt-wrap { overflow-x: auto; }
     .tt-grid { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 11.5px; }
     .tt-grid th, .tt-grid td { border: 1px solid rgba(148,163,184,0.28); padding: 6px; vertical-align: top; text-align: right; }
@@ -565,7 +565,7 @@
     }
 
   
-    /* V9.7 Day Mode, Command Palette & Institution Compare */
+    /* V10.0 Day Mode, Command Palette & Institution Compare */
     body.light-mode {
       --bg: #f1f5f9;
       --surface: #ffffff;
@@ -628,7 +628,7 @@
     .cmp-list { max-height: 220px; overflow-y: auto; font-size: 11.5px; line-height: 1.65; }
 
   
-    /* V9.7 Smooth OS-Grade Motion & Visual Polish */
+    /* V10.0 Smooth OS-Grade Motion & Visual Polish */
     @keyframes tabFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -643,6 +643,31 @@
       .tab-panel:not(.hidden), .kpi { animation: none; transition: none; }
     }
 
+  
+    /* V10.0 Floating Quick AI Drawer (Ctrl+I) */
+    #gmAiFab {
+      position: fixed; bottom: 16px; left: 16px; z-index: 95;
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(94,234,212,0.6);
+      background: linear-gradient(135deg, #0d9488, #0284c7); color: #fff;
+      font-size: 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: grid; place-items: center;
+    }
+    #gmAiDrawer {
+      position: fixed; bottom: 72px; left: 16px; z-index: 96;
+      width: min(350px, calc(100vw - 28px)); max-height: 68vh;
+      background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+      border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.6); display: flex; flex-direction: column; overflow: hidden;
+    }
+    #gmAiDrawer.hidden { display: none !important; }
+    #gmAiHead { padding: 10px 12px; background: linear-gradient(135deg,#0d9488,#0284c7); display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:13px; }
+    #gmAiLog { flex:1; overflow-y:auto; padding:10px; display:grid; gap:6px; min-height:110px; max-height:300px; font-size:12px; line-height:1.6; }
+    .gm-msg { padding:7px 10px; border-radius:10px; white-space:pre-wrap; }
+    .gm-msg.bot { background:rgba(13,148,136,0.16); border:1px solid rgba(45,212,191,0.3); }
+    .gm-msg.usr { background:rgba(37,99,235,0.28); text-align:left; }
+    #gmAiFoot { display:flex; gap:6px; padding:8px; border-top:1px solid rgba(148,163,184,0.22); }
+    @media print { #gmAiFab, #gmAiDrawer { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -651,7 +676,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V9.7</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V10.0</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -679,7 +704,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V9.7</h1>
+          <h1>كوكب غاما الكمي الماسي V10.0</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -694,13 +719,13 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V9.7) -->
+    <!-- Global Omni-Search Bar (V10.0) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
       <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
       <button id="btnCmdK" class="btn-sm" type="button" title="لوحة الأوامر السريعة (Ctrl+K)">⌘ أوامر</button>
-      <a class="btn-sm" href="gamma_moon_ai.html?v=9.7" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <a class="btn-sm" href="gamma_moon_ai.html?v=10.0" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
       <button id="btnThemeToggle" class="btn-sm" type="button" title="تبديل الوضع الليلي / النهاري">☀️</button>
     </div>
 
@@ -781,7 +806,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V9.7 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V10.0 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -856,7 +881,7 @@
     </section>
 
 
-    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V9.7) -->
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V10.0) -->
     <section id="tab-reports" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -929,7 +954,7 @@
 
     <!-- TAB 2: TIARET OFFERS -->
     
-    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V9.7) -->
+    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V10.0) -->
     <section id="tab-timetable" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1008,7 +1033,7 @@
       </div>
     </section>
 
-    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V9.7) -->
+    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V10.0) -->
     <section id="tab-pedagogy" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1089,7 +1114,7 @@
     </section>
 
 
-    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V9.7) -->
+    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V10.0) -->
     <section id="tab-compare" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1100,6 +1125,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button id="btnCmpPrint" class="btn-gold">🖨 طباعة المقارنة</button>
             <button id="btnMasterBackup" class="btn-sm">💾 نسخ شامل للبيانات</button>
+            <button id="btnMasterEncBackup" class="btn-sm" title="نسخة احتياطية مشفرة AES-256">🔐 نسخ مشفّر (AES-256)</button>
             <label class="btn-sm" style="cursor:pointer;">📥 استعادة شاملة<input id="masterRestore" type="file" accept=".json" hidden></label>
           </div>
         </div>
@@ -1133,7 +1159,7 @@
     </div>
 
 
-    <!-- TAB: MULTI-DOMAIN OVERSIGHT RECORDS (Adapted from Supabase RLS schema.sql — V9.7) -->
+    <!-- TAB: MULTI-DOMAIN OVERSIGHT RECORDS (Adapted from Supabase RLS schema.sql — V10.0) -->
     <section id="tab-oversight" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1198,7 +1224,7 @@
     </section>
 
 
-    <!-- TAB: COMPETENCIES & LEGAL LIBRARY (Learned from TAKWIN PRO — V9.7) -->
+    <!-- TAB: COMPETENCIES & LEGAL LIBRARY (Learned from TAKWIN PRO — V10.0) -->
     <section id="tab-knowledge" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1425,6 +1451,7 @@
               <button id="btnCorrDoc">⬇ تصدير Word (.doc)</button>
               <button id="btnCorrTxt" class="btn-sm">📄 تصدير TXT</button>
               <button id="btnCorrSaveDraft" class="btn-primary">💾 حفظ المسودة</button>
+              <button id="btnCorrAiEnhance" class="btn-sm" title="تحسين الصياغة الإدارية">🤖 تحسين الصياغة</button>
             </div>
           </div>
         </div>
@@ -1516,10 +1543,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=9.7"></script>
-  <script src="solar_security_core.js?v=9.7"></script>
-  <script src="gamma_real_offers.js?v=9.7"></script>
-  <script src="rnfc_user_staged.js?v=9.7"></script>
+  <script src="solar_registry.js?v=10.0"></script>
+  <script src="solar_security_core.js?v=10.0"></script>
+  <script src="gamma_real_offers.js?v=10.0"></script>
+  <script src="rnfc_user_staged.js?v=10.0"></script>
   <script>
   (function () {
     'use strict';
@@ -2123,7 +2150,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V9.7) ----------------
+    // ---------------- Analytics & Visualization Hub (V10.0) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -2521,14 +2548,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V9.7
+      // Live Update Verification Badge inside Gamma V10.0
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '9.7.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '10.0.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V9.7 بنجاح';
+            db.textContent = '✅ تم التحديث V10.0 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -2541,7 +2568,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=9.7').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=10.0').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2729,7 +2756,7 @@
         rec.start();
       };
 
-      // V9.7 Omni-Search
+      // V10.0 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2741,7 +2768,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V9.7 Live Data Quality Scanner
+      // V10.0 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2765,7 +2792,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V9.7 Executive Report Export (printable HTML)
+      // V10.0 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2776,13 +2803,29 @@
         const docHtml = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير تنفيذي — ولاية تيارت</title><style>body{font-family:Cairo,Tahoma,sans-serif;padding:24px;color:#0f172a;line-height:1.6}h1{margin:0 0 6px;color:#0f766e}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:right}th{background:#f1f5f9}</style></head><body>'
           + `<h1>التقرير التنفيذي لعروض التكوين — ولاية تيارت</h1><p>المصدر: <strong>${esc(STATE.sourceFile)}</strong> | تاريخ التقرير: ${new Date().toISOString().slice(0,10)} | إجمالي تيارت: <strong>${t.length}</strong> | الإجمالي الوطني: <strong>${(STATE.national.total||0).toLocaleString('fr-FR')}</strong> (${STATE.national.wilayaCount||0} ولاية)</p>`
           + `<h3>توزيع أنماط التكوين</h3><table><thead><tr><th>النمط</th><th>العدد</th></tr></thead><tbody>${modeRows}</tbody></table>`
-          + `<h3>ترتيب الشُعب × الشهادات</h3><table><thead><tr><th>#</th><th>الشعبة</th><th>التخصصات</th><th>العروض</th><th>CQP</th><th>CAP</th><th>CMP</th><th>BT/BTS</th></tr></thead><tbody>${matRows}</tbody></table></body></html>`;
+          + `<h3>ترتيب الشُعب × الشهادات</h3><table><thead><tr><th>#</th><th>الشعبة</th><th>التخصصات</th><th>العروض</th><th>CQP</th><th>CAP</th><th>CMP</th><th>BT/BTS</th></tr></thead><tbody>${matRows}</tbody></table>
+  <button id="gmAiFab" class="no-print" title="مساعد غاما السريع (Ctrl+I)">🤖</button>
+  <div id="gmAiDrawer" class="hidden no-print" role="dialog" aria-label="مساعد غاما السريع">
+    <div id="gmAiHead">
+      <span>🤖 مساعد غاما Γ-1 (Ctrl+I)</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <a href="gamma_moon_ai.html?v=10.0" style="color:#f0fdfa;font-size:11px;text-decoration:none;border:1px solid rgba(255,255,255,0.4);border-radius:6px;padding:2px 6px;">فتح القمر</a>
+        <button id="gmAiClose" style="background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;">×</button>
+      </div>
+    </div>
+    <div id="gmAiLog"></div>
+    <div id="gmAiFoot">
+      <input id="gmAiInput" class="input" placeholder="اسأل: ملخص، بطالة، مؤسسة، ليلي، مساعدة..." style="flex:1;padding:7px 9px;">
+      <button id="gmAiSend" class="btn-primary btn-sm">إرسال</button>
+    </div>
+  </div>
+</body></html>`;
         downloadBlob(docHtml, `tiaret_executive_report_${new Date().toISOString().slice(0,10)}.html`, 'text/html;charset=utf-8');
         toast('تم تصدير التقرير التنفيذي القابل للطباعة');
       };
 
 
-      // ================= V9.7 TIARET PRINTABLE REPORTS CENTER =================
+      // ================= V10.0 TIARET PRINTABLE REPORTS CENTER =================
       const REP_DEFAULT_TITLES = {
         exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
         inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
@@ -3078,7 +3121,7 @@
       // =========================================================================
 
 
-      // ================= V9.7 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
+      // ================= V10.0 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
       const TT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
       const TT_SLOTS = ['08:00 - 09:30', '09:45 - 11:15', '11:30 - 13:00', '13:30 - 15:00', '15:15 - 16:45'];
       const TT_KEY = 'gamma_v85_timetable';
@@ -3309,7 +3352,7 @@
       // ================================================================================
 
 
-      // ================= V9.7 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
+      // ================= V10.0 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
       const THEME_KEY = 'gamma_theme_mode';
       const themeBtn = document.getElementById('btnThemeToggle');
       function applyTheme(mode) {
@@ -3468,7 +3511,7 @@
       // ========================================================================================
 
 
-      // ================= V9.7 MULTI-DOMAIN OVERSIGHT RECORDS (RLS-INSPIRED, NO DELETE) =================
+      // ================= V10.0 MULTI-DOMAIN OVERSIGHT RECORDS (RLS-INSPIRED, NO DELETE) =================
       const OV_KEY = 'gamma_v93_oversight_records';
       const OV_DOM_AR = { finance: 'مالي', technical: 'تقني', pedagogy: 'بيداغوجي' };
       let ovRecords = [];
@@ -3565,7 +3608,7 @@
       // =================================================================================================
 
 
-      // ================= V9.7 COMPETENCIES & LEGAL LIBRARY (FROM TAKWIN PRO) =================
+      // ================= V10.0 COMPETENCIES & LEGAL LIBRARY (FROM TAKWIN PRO) =================
       const KN_KEY = 'gamma_v94_knowledge';
       let knState = { comp: [], laws: [] };
       try { const r = JSON.parse(localStorage.getItem(KN_KEY) || 'null'); if (r && Array.isArray(r.comp) && Array.isArray(r.laws)) knState = r; } catch (e) {}
@@ -3640,7 +3683,7 @@
       // ======================================================================================
 
 
-      // ================= V9.7 SAVED CORRESPONDENCE DRAFTS & TXT EXPORT =================
+      // ================= V10.0 SAVED CORRESPONDENCE DRAFTS & TXT EXPORT =================
       const DRAFT_KEY = 'gamma_v96_letter_drafts';
       let corrDrafts = [];
       try { const r = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); if (Array.isArray(r)) corrDrafts = r; } catch (e) {}
@@ -3682,6 +3725,121 @@
       });
       renderDrafts();
       // =================================================================================
+
+
+      // ================= V10.0 AES-256 ENCRYPTED BACKUP, AI LETTER ENHANCER & QUICK AI DRAWER =================
+      async function doEncryptedBackup() {
+        const pass = prompt('أدخل كلمة مرور لتشفير النسخة الاحتياطية (AES-GCM-256):');
+        if (!pass || pass.length < 4) return toast('تم الإلغاء (كلمة المرور قصيرة)');
+        try {
+          const bundle = { app: 'star-system-gamma-v9.8', exportedAt: new Date().toISOString(), timetable: ttState, pedagogy: pgState, oversight: ovRecords, knowledge: knState, letterDrafts: corrDrafts };
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const enc = new TextEncoder();
+          const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+          const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(bundle)));
+          const payload = {
+            format: 'GAMMA-AES256-V1',
+            salt: btoa(String.fromCharCode(...salt)),
+            iv: btoa(String.fromCharCode(...iv)),
+            data: btoa(String.fromCharCode(...new Uint8Array(ct)))
+          };
+          downloadBlob(JSON.stringify(payload, null, 2), `gamma_backup_${new Date().toISOString().slice(0,10)}.enc.json`, 'application/json');
+          toast('🔐 تم تصدير النسخة المشفّرة AES-256');
+        } catch (err) { toast('تعذر التشفير: ' + err.message); }
+      }
+      document.getElementById('btnMasterEncBackup')?.addEventListener('click', doEncryptedBackup);
+
+      // Allow restoring encrypted .enc.json via existing masterRestore input too
+      const mRest = document.getElementById('masterRestore');
+      if (mRest) {
+        mRest.addEventListener('change', async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          try {
+            const raw = JSON.parse(await f.text());
+            if (raw && raw.format === 'GAMMA-AES256-V1') {
+              const pass = prompt('هذه نسخة مشفّرة — أدخل كلمة المرور لفك التشفير:');
+              if (!pass) return;
+              const decB64 = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+              const enc = new TextEncoder();
+              const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+              const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: decB64(raw.salt), iterations: 100000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+              const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: decB64(raw.iv) }, key, decB64(raw.data));
+              const d = JSON.parse(new TextDecoder().decode(pt));
+              if (d.timetable && Array.isArray(d.timetable.teachers)) { ttState = d.timetable; saveTT(); renderTT(); }
+              if (d.pedagogy && Array.isArray(d.pedagogy.att)) { pgState = Object.assign({ att: [], prog: [], tasks: [], docs: [] }, d.pedagogy); savePG(); renderPG(); }
+              if (Array.isArray(d.oversight)) { ovRecords = d.oversight; saveOV(); renderOV(); }
+              if (d.knowledge && Array.isArray(d.knowledge.comp)) { knState = d.knowledge; saveKN(); renderKN(); }
+              if (Array.isArray(d.letterDrafts)) { corrDrafts = d.letterDrafts; saveDrafts(); renderDrafts(); }
+              toast('🔓 تم فك التشفير واستعادة جميع البيانات');
+            }
+          } catch (err) { toast('كلمة مرور خاطئة أو ملف تالف'); }
+        });
+      }
+
+      // AI Formal Letter Enhancer
+      document.getElementById('btnCorrAiEnhance')?.addEventListener('click', () => {
+        const bodyEl = document.getElementById('corrBody') || document.querySelector('#tab-corr textarea');
+        if (!bodyEl) return toast('افتح قالب مراسلة أولاً');
+        let txt = (bodyEl.value || '').trim();
+        if (!txt) return toast('اكتب متن المراسلة أولاً');
+        if (!txt.includes('يشرفني')) txt = 'يشرفني أن ' + txt;
+        if (!txt.includes('الاحترام')) txt += '\n\nوتفضلوا بقبول فائق عبارات الاحترام والتقدير.';
+        bodyEl.value = txt;
+        bodyEl.dispatchEvent(new Event('input'));
+        toast('🤖 تم تحسين الصياغة الإدارية');
+      });
+
+      // Floating Quick AI Drawer (Ctrl+I)
+      const aiDr = document.getElementById('gmAiDrawer');
+      const aiLog = document.getElementById('gmAiLog');
+      const aiIn = document.getElementById('gmAiInput');
+      function gmPush(cls, txt) {
+        if (!aiLog) return;
+        const d = document.createElement('div');
+        d.className = 'gm-msg ' + cls;
+        d.textContent = txt;
+        aiLog.appendChild(d);
+        aiLog.scrollTop = aiLog.scrollHeight;
+      }
+      function gmToggle(forceOpen) {
+        if (!aiDr) return;
+        const open = forceOpen !== undefined ? forceOpen : aiDr.classList.contains('hidden');
+        aiDr.classList.toggle('hidden', !open);
+        if (open) {
+          if (!aiLog.children.length) gmPush('bot', 'مرحباً! جرّب: «ملخص» · «بطالة» · «ترتيب» · «ليلي» · «تقرير» · «مشفّر» · «مساعدة».');
+          aiIn?.focus();
+        }
+      }
+      function gmReply(q) {
+        const l = q.toLowerCase();
+        const t = STATE.tiaret || [];
+        const ch = t.filter((o) => String(o.mode || '').includes('البطالة')).length;
+        if (/ليلي|نهاري|dark|light/.test(l)) { applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light'); return '✓ تم تبديل المظهر.'; }
+        if (/تقرير|طباع/.test(l)) { switchTab('reports'); repPopulateInsts(); repRender(); return '✓ فتحت لك مركز طباعة تقارير تيارت.'; }
+        if (/مشفر|مشفّر|نسخ/.test(l)) { doEncryptedBackup(); return '✓ تم فتح التصدير المشفّر AES-256.'; }
+        if (/بطالة|ملخص|عدد|إحصا/.test(l)) return `📊 تيارت: ${t.length} عرضاً · منحة البطالة: ${ch} · الوطني: ${(STATE.national?.total||0).toLocaleString('fr-FR')} (#${STATE.national?.tiaretRank||16} من 58 ولاية).`;
+        if (/ترتيب|مؤسس|اعلى|أعلى/.test(l)) {
+          const m = new Map(); t.forEach((o) => incMap(m, repShortInst(o.inst)));
+          return '🏢 أعلى المؤسسات:\n' + topEntries(m, 5).map(([k, v], i) => `${i+1}. ${k}: ${v}`).join('\n');
+        }
+        if (/مساعد|help/.test(l)) return 'الأوامر السريعة: ملخص · بطالة · ترتيب · تقرير · ليلي/نهاري · مشفّر · أو اضغط «فتح القمر» للمختبر الإحصائي الكامل.';
+        return 'يمكنني الإجابة عن ملخص تيارت، منحة البطالة، أعلى المؤسسات، فتح التقارير، تبديل المظهر، أو النسخ المشفّر. جرب «مساعدة».';
+      }
+      function gmSend() {
+        const q = (aiIn?.value || '').trim(); if (!q) return;
+        aiIn.value = ''; gmPush('usr', q);
+        setTimeout(() => gmPush('bot', gmReply(q)), 100);
+      }
+      document.getElementById('gmAiFab')?.addEventListener('click', () => gmToggle());
+      document.getElementById('gmAiClose')?.addEventListener('click', () => gmToggle(false));
+      document.getElementById('gmAiSend')?.addEventListener('click', gmSend);
+      aiIn?.addEventListener('keydown', (e) => { if (e.key === 'Enter') gmSend(); });
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'i') { e.preventDefault(); gmToggle(); }
+      });
+      // ======================================================================================================
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data
       const savedDs = await idbLoad();
