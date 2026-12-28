@@ -210,7 +210,7 @@
       const cred = await navigator.credentials.create({
         publicKey: {
           challenge,
-          rp: { name: 'المنظومة الشمسية — خالد' },
+          rp: { name: 'منظومة النجوم — خالد' },
           user: { id: userId, name: label || 'owner-khaled', displayName: 'خالد (المالك)' },
           pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
           authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },

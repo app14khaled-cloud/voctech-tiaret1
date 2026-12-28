@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V8.2</title>
+  <title>كوكب غاما الكمي الماسي Γ — V8.4</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=8.2" />
+  <link rel="manifest" href="manifest.json?v=8.4" />
   <style>
     :root {
       --bg: #050914;
@@ -414,6 +414,133 @@
       .container { padding: 10px 10px 84px; }
       .card { padding: 13px; }
     }
+  
+    /* V8.4 Tiaret Reports Print Styles */
+    .rep-a4-paper {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      font-family: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      line-height: 1.55;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .rep-a4-paper .rep-gov {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .rep-a4-paper .rep-dir {
+      text-align: center;
+      font-size: 12px;
+      color: #334155;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .rep-a4-paper .rep-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f766e;
+      margin: 10px 0 4px;
+    }
+    .rep-a4-paper .rep-meta {
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .rep-a4-paper .rep-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .rep-a4-paper .rep-kpi {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .rep-a4-paper .rep-kpi .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f766e;
+    }
+    .rep-a4-paper .rep-kpi .l {
+      font-size: 10.5px;
+      color: #475569;
+    }
+    .rep-a4-paper h4 {
+      margin: 14px 0 6px;
+      font-size: 13px;
+      color: #0f172a;
+      border-right: 4px solid #0f766e;
+      padding-right: 8px;
+    }
+    .rep-a4-paper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px;
+      font-size: 11px;
+    }
+    .rep-a4-paper th, .rep-a4-paper td {
+      border: 1px solid #94a3b8;
+      padding: 5px 7px;
+      text-align: right;
+      vertical-align: top;
+    }
+    .rep-a4-paper th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .rep-a4-paper tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rep-a4-paper .rep-sign {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px dashed #94a3b8;
+      font-size: 12px;
+      color: #0f172a;
+    }
+    .rep-a4-paper .rep-sign div {
+      text-align: center;
+      min-width: 170px;
+    }
+    .rep-a4-paper .rep-note {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .rep-a4-paper {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+      .rep-a4-paper table { font-size: 10px !important; }
+      .rep-a4-paper th, .rep-a4-paper td { border-color: #475569 !important; padding: 4px 5px !important; }
+      .rep-a4-paper tr { page-break-inside: avoid; }
+    }
+
   </style>
 </head>
 <body>
@@ -422,7 +549,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V8.2</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V8.4</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -450,7 +577,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V8.2</h1>
+          <h1>كوكب غاما الكمي الماسي V8.4</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -465,7 +592,7 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V8.2) -->
+    <!-- Global Omni-Search Bar (V8.4) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
@@ -476,6 +603,7 @@
     <nav class="tabs-wrap" id="tabsNav" aria-label="أقسام كوكب غاما">
       <button class="tab-btn active" data-tab="home">🏠 الرئيسية وتحديث CSV</button>
       <button class="tab-btn" data-tab="analytics">📈 التحليل البياني والمقارن</button>
+      <button class="tab-btn" data-tab="reports">🖨 تقارير تيارت للطباعة</button>
       <button class="tab-btn" data-tab="tiaret">📍 عروض ولاية تيارت (<span id="tabTiaretCount">0</span>)</button>
       <button class="tab-btn" data-tab="national">🇩🇿 الإحصائيات الوطنية (<span id="tabWilayaCount">58</span>)</button>
       <button class="tab-btn" data-tab="rnfc">📚 المُدوّنة RNFC والفجوات</button>
@@ -543,7 +671,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.2 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V8.4 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -554,7 +682,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span class="badge teal" id="syncStatusBadge">⏱ المزامنة: يدوية فورية CSV + قالب GitHub Actions</span>
             <button id="btnDataQuality" class="btn-sm">🩺 تدقيق جودة البيانات</button>
-            <button id="btnExecReport" class="btn-sm btn-primary">🖨 تقرير تنفيذي</button>
+            <button id="btnExecReport" class="btn-sm btn-primary">🖨 مركز طباعة تقارير تيارت</button>
             <button id="btnExportAnalyticsCsv" class="btn-sm btn-gold">⬇ تصدير جدول التحليل CSV</button>
           </div>
         </div>
@@ -614,6 +742,78 @@
       <div class="card">
         <h3>ℹ️ ملاحظة تقنية شفافة حول المزامنة الحية مع <code>takwin.dz</code> و<code>rnfc.dz</code></h3>
         <p class="subtext" style="margin:0;">لا يوفر موقعا <code>takwin.dz</code> و<code>rnfc.dz</code> واجهة برمجية لحظية عامة (<code>WebSocket / API</code>)، كما يمنع المتصفح عبر سياسة <code>CORS</code> سحب بياناتهما كل ثانية مباشرةً. لذلك جُهّزت الحزمة بقالب <strong><code>sync_takwin_rnfc_template.yml</code></strong> لجدولة الفحص الآمن عبر <strong>GitHub Actions</strong> (كل عدة ساعات/يومياً)، بالإضافة إلى الاستيراد الفوري لملفات <code>CSV</code> وحفظها الدائم في <code>IndexedDB</code>.</p>
+      </div>
+    </section>
+
+
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V8.4) -->
+    <section id="tab-reports" class="tab-panel hidden">
+      <div class="card highlight no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2>🖨 مركز طباعة تقارير ولاية تيارت (A4 / PDF / Word / CSV)</h2>
+            <p class="subtext" style="margin:0;">جهّز واطبع تقارير رسمية منسّقة لولاية تيارت مباشرةً من البيانات النشطة (مع تصفية حسب المؤسسة وترويسة جزائرية رسمية وخانة توقيع).</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnRepPrint" class="btn-gold">🖨 طباعة فورية / حفظ PDF</button>
+            <button id="btnRepHtml" class="btn-primary">⬇ تحميل HTML للطباعة</button>
+            <button id="btnRepDoc" class="btn-sm">📄 تصدير Word (.doc)</button>
+            <button id="btnRepCsv" class="btn-sm">📊 تصدير CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">نوع التقرير</label>
+            <select id="repType" class="input" style="width:100%;">
+              <option value="exec">1) التقرير التنفيذي الشامل لولاية تيارت</option>
+              <option value="inst">2) تقرير المؤسسات التكوينية في تيارت</option>
+              <option value="branch">3) تقرير الشُعب والتخصصات المرتبة</option>
+              <option value="chomage">4) تقرير عروض منحة البطالة فقط</option>
+              <option value="offers">5) تقرير قائمة عروض ولاية تيارت الكاملة</option>
+              <option value="modes">6) تقرير أنماط التكوين والشهادات</option>
+              <option value="quality">7) تقرير تدقيق جودة بيانات تيارت</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">تصفية حسب المؤسسة</label>
+            <select id="repInst" class="input" style="width:100%;">
+              <option value="">جميع مؤسسات ولاية تيارت</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">تاريخ التقرير</label>
+            <input id="repDate" type="date" class="input" style="width:100%;">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">المديرية / الجهة</label>
+            <input id="repDir" type="text" class="input" style="width:100%;" value="مديرية التكوين والتعليم المهنيين لولاية تيارت">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">عنوان التقرير (قابل للتعديل)</label>
+            <input id="repTitle" type="text" class="input" style="width:100%;" value="التقرير التنفيذي لعروض التكوين — ولاية تيارت">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">رقم المرجع (اختياري)</label>
+            <input id="repRef" type="text" class="input" style="width:100%;" placeholder="مثال: 2026/م.ت.ت.م/تيارت/01">
+          </div>
+        </div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;flex-wrap:wrap;">
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;color:var(--muted);">ملاحظة ختامية / اسم المُعِدّ (اختياري)</label>
+            <input id="repNote" type="text" class="input" style="width:100%;" placeholder="مثال: أُعدّ التقرير انطلاقاً من منصة تكوين الرسمية">
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding-bottom:8px;">
+            <input id="repShowSign" type="checkbox" checked> إظهار خانة التوقيع والختم
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="background:transparent;border:none;padding:0;box-shadow:none;">
+        <h3 class="no-print" style="margin:0 0 10px;">👁 معاينة الطباعة (A4 — RTL)</h3>
+        <div class="rep-a4-paper" id="repPreview"></div>
       </div>
     </section>
 
@@ -873,10 +1073,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=8.2"></script>
-  <script src="solar_security_core.js?v=8.2"></script>
-  <script src="gamma_real_offers.js?v=8.2"></script>
-  <script src="rnfc_user_staged.js?v=8.2"></script>
+  <script src="solar_registry.js?v=8.4"></script>
+  <script src="solar_security_core.js?v=8.4"></script>
+  <script src="gamma_real_offers.js?v=8.4"></script>
+  <script src="rnfc_user_staged.js?v=8.4"></script>
   <script>
   (function () {
     'use strict';
@@ -1480,7 +1680,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V8.2) ----------------
+    // ---------------- Analytics & Visualization Hub (V8.4) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -1878,14 +2078,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V8.2
+      // Live Update Verification Badge inside Gamma V8.4
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '8.2.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '8.4.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V8.2 بنجاح';
+            db.textContent = '✅ تم التحديث V8.4 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -1898,7 +2098,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=8.2').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=8.4').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2086,7 +2286,7 @@
         rec.start();
       };
 
-      // V8.2 Omni-Search
+      // V8.4 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2098,7 +2298,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V8.2 Live Data Quality Scanner
+      // V8.4 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2122,7 +2322,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V8.2 Executive Report Export (printable HTML)
+      // V8.4 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2137,6 +2337,302 @@
         downloadBlob(docHtml, `tiaret_executive_report_${new Date().toISOString().slice(0,10)}.html`, 'text/html;charset=utf-8');
         toast('تم تصدير التقرير التنفيذي القابل للطباعة');
       };
+
+
+      // ================= V8.4 TIARET PRINTABLE REPORTS CENTER =================
+      const REP_DEFAULT_TITLES = {
+        exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
+        inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
+        branch: 'تقرير ترتيب الشُعب والتخصصات — ولاية تيارت',
+        chomage: 'تقرير عروض المستفيدين من منحة البطالة — ولاية تيارت',
+        offers: 'تقرير قائمة عروض التكوين — ولاية تيارت',
+        modes: 'تقرير توزيع أنماط التكوين والشهادات — ولاية تيارت',
+        quality: 'تقرير تدقيق جودة وسلامة بيانات ولاية تيارت'
+      };
+      let __REP_LAST_CSV__ = [];
+
+      function repShortInst(s) {
+        const parts = String(s || '').split('|').map((x) => x.trim()).filter(Boolean);
+        return parts.length >= 2 ? (parts[0] + ' — ' + parts.slice(1).join(' | ')) : String(s || 'غير محدد');
+      }
+      function repPopulateInsts() {
+        const sel = document.getElementById('repInst');
+        if (!sel) return;
+        const cur = sel.value;
+        const set = new Set((STATE.tiaret || []).map((o) => o.inst || '').filter(Boolean));
+        const list = Array.from(set).sort((a, b) => a.localeCompare(b, 'ar'));
+        sel.innerHTML = '<option value="">جميع مؤسسات ولاية تيارت (' + list.length + ')</option>'
+          + list.map((x) => `<option value="${esc(x)}">${esc(repShortInst(x))}</option>`).join('');
+        if (cur && set.has(cur)) sel.value = cur;
+      }
+      function repBuildData() {
+        const type = (document.getElementById('repType')?.value) || 'exec';
+        const instFilter = (document.getElementById('repInst')?.value) || '';
+        const dir = (document.getElementById('repDir')?.value || 'مديرية التكوين والتعليم المهنيين لولاية تيارت').trim();
+        const title = (document.getElementById('repTitle')?.value || REP_DEFAULT_TITLES[type]).trim();
+        const ref = (document.getElementById('repRef')?.value || '').trim();
+        const date = (document.getElementById('repDate')?.value || new Date().toISOString().slice(0, 10));
+        const note = (document.getElementById('repNote')?.value || '').trim();
+        const showSign = !!document.getElementById('repShowSign')?.checked;
+
+        const allTiaret = STATE.tiaret || [];
+        const rows = instFilter ? allTiaret.filter((o) => o.inst === instFilter) : allTiaret;
+        const chomageRows = rows.filter((o) => String(o.mode || '').includes('البطالة') || String(o.mode || '').toLowerCase().includes('chom'));
+        const instSet = new Set(rows.map((o) => o.inst || '').filter(Boolean));
+        const specSet = new Set(rows.map((o) => o.codeSpec || o.spec || '').filter(Boolean));
+        const internYes = rows.filter((o) => String(o.internat || '').trim() === 'نعم').length;
+        const scopeLabel = instFilter ? repShortInst(instFilter) : `ولاية تيارت كاملة (${instSet.size} مؤسسة)`;
+
+        const headerHtml = `
+          <div class="rep-gov">الجمهورية الجزائرية الديمقراطية الشعبية</div>
+          <div class="rep-gov">وزارة التكوين والتعليم المهنيين</div>
+          <div class="rep-dir">${esc(dir)}</div>
+          <div class="rep-title">${esc(title)}</div>
+          <div class="rep-meta">
+            النطاق: <strong>${esc(scopeLabel)}</strong> | التاريخ: <strong>${esc(date)}</strong>
+            ${ref ? ' | المرجع: <strong>' + esc(ref) + '</strong>' : ''}
+            | المصدر: <strong>${esc(STATE.sourceFile || 'مدمج')}</strong>
+          </div>
+          <div class="rep-kpis">
+            <div class="rep-kpi"><div class="v">${rows.length}</div><div class="l">إجمالي العروض</div></div>
+            <div class="rep-kpi"><div class="v">${chomageRows.length}</div><div class="l">منحة البطالة</div></div>
+            <div class="rep-kpi"><div class="v">${specSet.size}</div><div class="l">تخصص مختلف</div></div>
+            <div class="rep-kpi"><div class="v">${instSet.size}</div><div class="l">مؤسسة تكوينية</div></div>
+            <div class="rep-kpi"><div class="v">${internYes}</div><div class="l">مع داخلية</div></div>
+            <div class="rep-kpi"><div class="v">#${STATE.national?.tiaretRank || 18}</div><div class="l">ترتيب تيارت وطنياً</div></div>
+          </div>
+        `;
+
+        let bodyHtml = '';
+        let csvRows = [];
+
+        if (type === 'exec') {
+          const mMap = new Map();
+          rows.forEach((o) => incMap(mMap, shortMode(o.mode)));
+          const modeEntries = topEntries(mMap, 12);
+          bodyHtml += `<h4>1) توزيع أنماط التكوين</h4><table><thead><tr><th>النمط</th><th>العدد</th><th>النسبة</th></tr></thead><tbody>`
+            + modeEntries.map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${v}</strong></td><td>${rows.length ? Math.round((v/rows.length)*100) : 0}%</td></tr>`).join('')
+            + `</tbody></table>`;
+
+          const iMap = new Map();
+          rows.forEach((o) => {
+            const k = repShortInst(o.inst);
+            if (!iMap.has(k)) iMap.set(k, { total: 0, chom: 0, specs: new Set() });
+            const it = iMap.get(k);
+            it.total++;
+            if (String(o.mode || '').includes('البطالة')) it.chom++;
+            it.specs.add(o.codeSpec || o.spec || '');
+          });
+          const topInsts = Array.from(iMap.entries()).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+          bodyHtml += `<h4>2) أعلى المؤسسات التكوينية حسب عدد العروض</h4><table><thead><tr><th>#</th><th>المؤسسة</th><th>التخصصات</th><th>منحة البطالة</th><th>الإجمالي</th></tr></thead><tbody>`
+            + topInsts.map(([k, v], i) => `<tr><td>${i+1}</td><td>${esc(k)}</td><td>${v.specs.size}</td><td>${v.chom}</td><td><strong>${v.total}</strong></td></tr>`).join('')
+            + `</tbody></table>`;
+
+          const bMap = new Map();
+          rows.forEach((o) => {
+            const bc = o.codeBranch || 'غير محدد';
+            if (!bMap.has(bc)) bMap.set(bc, { name: o.branch || bc, total: 0, specs: new Set() });
+            const b = bMap.get(bc);
+            b.total++;
+            b.specs.add(o.codeSpec || o.spec || '');
+          });
+          const bList = Array.from(bMap.entries()).sort((a, b) => b[1].total - a[1].total);
+          bodyHtml += `<h4>3) ترتيب الشُعب المهنية (${bList.length} شعبة)</h4><table><thead><tr><th>#</th><th>الرمز</th><th>الشعبة</th><th>التخصصات</th><th>العروض</th></tr></thead><tbody>`
+            + bList.map(([bc, v], i) => `<tr><td>${i+1}</td><td>${esc(bc)}</td><td>${esc(v.name)}</td><td>${v.specs.size}</td><td><strong>${v.total}</strong></td></tr>`).join('')
+            + `</tbody></table>`;
+
+          csvRows = [['القسم', 'البيان', 'العدد']].concat(
+            modeEntries.map(([k, v]) => ['نمط تكوين', k, v]),
+            bList.map(([bc, v]) => ['شعبة', `${bc} - ${v.name}`, v.total])
+          );
+        } else if (type === 'inst') {
+          const iMap = new Map();
+          rows.forEach((o) => {
+            const k = repShortInst(o.inst);
+            if (!iMap.has(k)) iMap.set(k, { total: 0, chom: 0, intern: 0, specs: new Set() });
+            const it = iMap.get(k);
+            it.total++;
+            if (String(o.mode || '').includes('البطالة')) it.chom++;
+            if (String(o.internat || '').trim() === 'نعم') it.intern++;
+            it.specs.add(o.codeSpec || o.spec || '');
+          });
+          const list = Array.from(iMap.entries()).sort((a, b) => b[1].total - a[1].total);
+          bodyHtml = `<h4>قائمة المؤسسات التكوينية المرتبة (${list.length} مؤسسة)</h4><table><thead><tr><th>#</th><th>المؤسسة التكوينية</th><th>التخصصات</th><th>منحة البطالة</th><th>داخلية</th><th>إجمالي العروض</th></tr></thead><tbody>`
+            + list.map(([k, v], i) => `<tr><td>${i+1}</td><td>${esc(k)}</td><td>${v.specs.size}</td><td>${v.chom}</td><td>${v.intern}</td><td><strong>${v.total}</strong></td></tr>`).join('')
+            + `</tbody></table>`;
+          csvRows = [['الترتيب', 'المؤسسة', 'التخصصات', 'منحة البطالة', 'داخلية', 'إجمالي العروض']].concat(
+            list.map(([k, v], i) => [i+1, k, v.specs.size, v.chom, v.intern, v.total])
+          );
+        } else if (type === 'branch') {
+          const bMap = new Map();
+          rows.forEach((o) => {
+            const bc = o.codeBranch || 'غير محدد';
+            if (!bMap.has(bc)) bMap.set(bc, { bc, name: o.branch || bc, specs: new Set(), total: 0, cqp: 0, cap: 0, cmp: 0, bt: 0, other: 0 });
+            const r = bMap.get(bc);
+            r.specs.add(o.codeSpec || o.spec || '');
+            r.total++;
+            const d = String(o.diploma || '').toUpperCase();
+            if (d.includes('CQP') || d.includes('تأهيلي')) r.cqp++;
+            else if (d.includes('CAP') || d.includes('CFPS')) r.cap++;
+            else if (d.includes('CMP')) r.cmp++;
+            else if (d.includes('BTS') || d.includes('BT') || d.includes('ش.ت')) r.bt++;
+            else r.other++;
+          });
+          const list = Array.from(bMap.values()).sort((a, b) => b.total - a.total);
+          bodyHtml = `<h4>ترتيب الشُعب × الشهادات (${list.length} شعبة)</h4><table><thead><tr><th>#</th><th>الرمز</th><th>الشعبة</th><th>التخصصات</th><th>العروض</th><th>CQP</th><th>CAP/CFPS</th><th>CMP</th><th>BT/BTS</th></tr></thead><tbody>`
+            + list.map((r, i) => `<tr><td>${i+1}</td><td>${esc(r.bc)}</td><td>${esc(r.name)}</td><td>${r.specs.size}</td><td><strong>${r.total}</strong></td><td>${r.cqp}</td><td>${r.cap}</td><td>${r.cmp}</td><td>${r.bt}</td></tr>`).join('')
+            + `</tbody></table>`;
+          csvRows = [['الترتيب', 'الرمز', 'الشعبة', 'التخصصات', 'العروض', 'CQP', 'CAP/CFPS', 'CMP', 'BT/BTS']].concat(
+            list.map((r, i) => [i+1, r.bc, r.name, r.specs.size, r.total, r.cqp, r.cap, r.cmp, r.bt])
+          );
+        } else if (type === 'chomage' || type === 'offers') {
+          const target = type === 'chomage' ? chomageRows : rows;
+          const label = type === 'chomage' ? `عروض المستفيدين من منحة البطالة (${target.length} عرض)` : `قائمة جميع عروض ولاية تيارت (${target.length} عرض)`;
+          bodyHtml = `<h4>${label}</h4><table><thead><tr><th>#</th><th>الرمز</th><th>المؤسسة</th><th>التخصص</th><th>الشهادة</th><th>النمط</th><th>البداية</th><th>النهاية</th></tr></thead><tbody>`
+            + target.map((o, i) => `<tr><td>${i+1}</td><td>${esc(o.code || '')}</td><td>${esc(repShortInst(o.inst))}</td><td>${esc(o.spec || '')}</td><td>${esc(o.diploma || '')}</td><td>${esc(shortMode(o.mode))}</td><td>${esc(o.start || '')}</td><td>${esc(o.end || '')}</td></tr>`).join('')
+            + `</tbody></table>`;
+          csvRows = [['#', 'رمز العرض', 'المؤسسة', 'التخصص', 'الشهادة', 'النمط', 'تاريخ البداية', 'تاريخ النهاية', 'الداخلية']].concat(
+            target.map((o, i) => [i+1, o.code || '', o.inst || '', o.spec || '', o.diploma || '', o.mode || '', o.start || '', o.end || '', o.internat || ''])
+          );
+        } else if (type === 'modes') {
+          const mMap = new Map();
+          const dMap = new Map();
+          rows.forEach((o) => {
+            incMap(mMap, shortMode(o.mode));
+            incMap(dMap, String(o.diploma || 'غير محدد').trim());
+          });
+          const mList = topEntries(mMap, 20);
+          const dList = topEntries(dMap, 20);
+          bodyHtml = `<h4>1) توزيع أنماط التكوين</h4><table><thead><tr><th>النمط</th><th>العدد</th><th>النسبة</th></tr></thead><tbody>`
+            + mList.map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${v}</strong></td><td>${rows.length ? Math.round((v/rows.length)*100) : 0}%</td></tr>`).join('')
+            + `</tbody></table><h4>2) توزيع الشهادات</h4><table><thead><tr><th>الشهادة</th><th>العدد</th><th>النسبة</th></tr></thead><tbody>`
+            + dList.map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${v}</strong></td><td>${rows.length ? Math.round((v/rows.length)*100) : 0}%</td></tr>`).join('')
+            + `</tbody></table>`;
+          csvRows = [['النوع', 'الفئة', 'العدد', 'النسبة %']].concat(
+            mList.map(([k, v]) => ['نمط', k, v, rows.length ? Math.round((v/rows.length)*100) : 0]),
+            dList.map(([k, v]) => ['شهادة', k, v, rows.length ? Math.round((v/rows.length)*100) : 0])
+          );
+        } else if (type === 'quality') {
+          const seen = new Set();
+          const anomalies = [];
+          let dupCodes = 0, missDates = 0, missBranch = 0, missDip = 0;
+          rows.forEach((o) => {
+            const errs = [];
+            const c = String(o.code || '').trim();
+            if (c && seen.has(c)) { dupCodes++; errs.push('رمز عرض مكرر'); }
+            if (c) seen.add(c);
+            if (!o.start || !o.end) { missDates++; errs.push('تاريخ بداية/نهاية ناقص'); }
+            if (!o.branch) { missBranch++; errs.push('شعبة فارغة'); }
+            if (!o.diploma) { missDip++; errs.push('شهادة فارغة'); }
+            if (errs.length) anomalies.push({ code: c, inst: repShortInst(o.inst), spec: o.spec || '', errs: errs.join(' + ') });
+          });
+          const issues = dupCodes + missDates + missBranch + missDip;
+          const score = rows.length ? Math.max(0, 100 - Math.round((issues / rows.length) * 100)) : 100;
+          bodyHtml = `<h4>ملخص سلامة البيانات (نسبة الجودة: ${score}%)</h4><table><thead><tr><th>البند</th><th>العدد</th></tr></thead><tbody>`
+            + `<tr><td>رموز عروض مكرّرة</td><td><strong>${dupCodes}</strong></td></tr>`
+            + `<tr><td>تواريخ بداية/نهاية ناقصة</td><td><strong>${missDates}</strong></td></tr>`
+            + `<tr><td>شعبة فارغة</td><td><strong>${missBranch}</strong></td></tr>`
+            + `<tr><td>شهادة فارغة</td><td><strong>${missDip}</strong></td></tr></tbody></table>`;
+          if (anomalies.length) {
+            bodyHtml += `<h4>تفاصيل السجلات التي تحتاج مراجعة (${anomalies.length})</h4><table><thead><tr><th>رمز العرض</th><th>المؤسسة</th><th>التخصص</th><th>الملاحظة</th></tr></thead><tbody>`
+              + anomalies.map((a) => `<tr><td>${esc(a.code)}</td><td>${esc(a.inst)}</td><td>${esc(a.spec)}</td><td>${esc(a.errs)}</td></tr>`).join('')
+              + `</tbody></table>`;
+          } else {
+            bodyHtml += `<div class="rep-note">✅ لا توجد أخطاء أو خانات ناقصة في النطاق المحدد.</div>`;
+          }
+          csvRows = [['رمز العرض', 'المؤسسة', 'التخصص', 'الملاحظة']].concat(
+            anomalies.map((a) => [a.code, a.inst, a.spec, a.errs])
+          );
+        }
+
+        const noteHtml = note ? `<div class="rep-note"><strong>ملاحظة:</strong> ${esc(note)}</div>` : '';
+        const signHtml = showSign ? `
+          <div class="rep-sign">
+            <div><strong>المُعِدّ / مصلحة التوجيه والإحصاء</strong><br><br>........................</div>
+            <div><strong>تيارت في: ${esc(date)}</strong><br>مدير التكوين والتعليم المهنيين<br><br>........................</div>
+          </div>
+        ` : '';
+
+        __REP_LAST_CSV__ = csvRows;
+        return { title, date, html: headerHtml + bodyHtml + noteHtml + signHtml, csvRows };
+      }
+      function repRender() {
+        const box = document.getElementById('repPreview');
+        if (!box) return;
+        const r = repBuildData();
+        box.innerHTML = r.html;
+      }
+      function repBuildStandaloneDoc(contentHtml, title) {
+        return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>'
+          + 'body{font-family:Cairo,Tahoma,Arial,sans-serif;direction:rtl;margin:18px;color:#0f172a;background:#fff;line-height:1.55}'
+          + '.rep-gov{text-align:center;font-size:13px;font-weight:700}'
+          + '.rep-dir{text-align:center;font-size:12px;color:#334155;border-bottom:2px solid #0f766e;padding-bottom:8px;margin-bottom:12px}'
+          + '.rep-title{text-align:center;font-size:18px;font-weight:800;color:#0f766e;margin:8px 0 4px}'
+          + '.rep-meta{text-align:center;font-size:11px;color:#475569;margin-bottom:12px}'
+          + '.rep-kpis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}'
+          + '.rep-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:7px 12px;text-align:center;background:#f8fafc;min-width:95px}'
+          + '.rep-kpi .v{font-size:17px;font-weight:800;color:#0f766e}.rep-kpi .l{font-size:10px;color:#475569}'
+          + 'h4{margin:12px 0 6px;font-size:13px;border-right:4px solid #0f766e;padding-right:8px}'
+          + 'table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:10.5px}'
+          + 'th,td{border:1px solid #64748b;padding:5px 6px;text-align:right;vertical-align:top}'
+          + 'th{background:#e2e8f0;font-weight:700}tr:nth-child(even) td{background:#f8fafc}'
+          + '.rep-note{margin-top:10px;padding:8px;border:1px solid #cbd5e1;background:#f8fafc;font-size:11px}'
+          + '.rep-sign{display:flex;justify-content:space-between;margin-top:26px;padding-top:10px;border-top:1px dashed #94a3b8;font-size:12px}'
+          + '.rep-sign div{text-align:center;min-width:170px}'
+          + '@page{size:A4;margin:12mm}@media print{body{margin:0}tr{page-break-inside:avoid}}'
+          + '</style></head><body>' + contentHtml + '</body></html>';
+      }
+
+      const repDateEl = document.getElementById('repDate');
+      if (repDateEl && !repDateEl.value) repDateEl.value = new Date().toISOString().slice(0, 10);
+
+      const repTypeEl = document.getElementById('repType');
+      if (repTypeEl) repTypeEl.addEventListener('change', () => {
+        const tEl = document.getElementById('repTitle');
+        if (tEl) tEl.value = REP_DEFAULT_TITLES[repTypeEl.value] || REP_DEFAULT_TITLES.exec;
+        repRender();
+      });
+      ['repInst', 'repDate', 'repDir', 'repTitle', 'repRef', 'repNote', 'repShowSign'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'date' ? 'change' : 'input', repRender);
+      });
+      const btnRepPrint = document.getElementById('btnRepPrint');
+      if (btnRepPrint) btnRepPrint.onclick = () => { repRender(); window.print(); };
+      const btnRepHtml = document.getElementById('btnRepHtml');
+      if (btnRepHtml) btnRepHtml.onclick = () => {
+        const r = repBuildData();
+        downloadBlob(repBuildStandaloneDoc(r.html, r.title), `tiaret_report_${repTypeEl.value}_${r.date}.html`, 'text/html;charset=utf-8');
+        toast('تم تحميل التقرير HTML الجاهز للطباعة');
+      };
+      const btnRepDoc = document.getElementById('btnRepDoc');
+      if (btnRepDoc) btnRepDoc.onclick = () => {
+        const r = repBuildData();
+        downloadBlob(repBuildStandaloneDoc(r.html, r.title), `tiaret_report_${repTypeEl.value}_${r.date}.doc`, 'application/msword;charset=utf-8');
+        toast('تم تصدير التقرير بصيغة Word (.doc)');
+      };
+      const btnRepCsv = document.getElementById('btnRepCsv');
+      if (btnRepCsv) btnRepCsv.onclick = () => {
+        const r = repBuildData();
+        const csv = '\uFEFF' + r.csvRows.map((row) => row.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+        downloadBlob(csv, `tiaret_report_${repTypeEl.value}_${r.date}.csv`, 'text/csv;charset=utf-8');
+        toast('تم تصدير جدول التقرير CSV');
+      };
+      // Hook into dataset load so institution list & preview refresh automatically
+      const origApplyDataset = applyDataset;
+      applyDataset = function(ds) {
+        origApplyDataset(ds);
+        repPopulateInsts();
+        repRender();
+      };
+      // Override old quick executive button to open the full Reports Center
+      const btnExecNow = document.getElementById('btnExecReport');
+      if (btnExecNow) btnExecNow.onclick = () => {
+        switchTab('reports');
+        repPopulateInsts();
+        repRender();
+        toast('تم فتح مركز طباعة تقارير تيارت');
+      };
+      // =========================================================================
 
       // Load dataset: prefer user's saved IndexedDB update, else real built-in CSV data
       const savedDs = await idbLoad();
