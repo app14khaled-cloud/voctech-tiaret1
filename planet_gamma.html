@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V9.6</title>
+  <title>كوكب غاما الكمي الماسي Γ — V9.7</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=9.6" />
+  <link rel="manifest" href="manifest.json?v=9.7" />
   <style>
     :root {
       --bg: #050914;
@@ -415,7 +415,7 @@
       .card { padding: 13px; }
     }
   
-    /* V9.6 Tiaret Reports Print Styles */
+    /* V9.7 Tiaret Reports Print Styles */
     .rep-a4-paper {
       background: #ffffff;
       color: #0f172a;
@@ -542,7 +542,7 @@
     }
 
   
-    /* V9.6 Timetable & Pedagogy Styles */
+    /* V9.7 Timetable & Pedagogy Styles */
     .tt-wrap { overflow-x: auto; }
     .tt-grid { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 11.5px; }
     .tt-grid th, .tt-grid td { border: 1px solid rgba(148,163,184,0.28); padding: 6px; vertical-align: top; text-align: right; }
@@ -565,7 +565,7 @@
     }
 
   
-    /* V9.6 Day Mode, Command Palette & Institution Compare */
+    /* V9.7 Day Mode, Command Palette & Institution Compare */
     body.light-mode {
       --bg: #f1f5f9;
       --surface: #ffffff;
@@ -627,6 +627,22 @@
     body.light-mode .cmp-col { background: #f8fafc; border-color: #cbd5e1; }
     .cmp-list { max-height: 220px; overflow-y: auto; font-size: 11.5px; line-height: 1.65; }
 
+  
+    /* V9.7 Smooth OS-Grade Motion & Visual Polish */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel:not(.hidden) { animation: tabFadeIn 0.22s ease-out; }
+    .kpi { transition: transform 0.16s ease, border-color 0.16s ease; }
+    .kpi:hover { transform: translateY(-2px); border-color: rgba(45, 212, 191, 0.52); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #2dd4bf; outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel:not(.hidden), .kpi { animation: none; transition: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -635,7 +651,7 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V9.6</h2>
+      <h2>قفل كوكب غاما الكمي الماسي V9.7</h2>
       <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
       <div class="gate-stack" id="gateControls">
         <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
@@ -663,7 +679,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V9.6</h1>
+          <h1>كوكب غاما الكمي الماسي V9.7</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -678,13 +694,13 @@
   </header>
 
   <main class="container">
-    <!-- Global Omni-Search Bar (V9.6) -->
+    <!-- Global Omni-Search Bar (V9.7) -->
     <div class="omni-bar no-print">
       <span style="color:var(--teal);font-size:15px;">⚡</span>
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
       <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
       <button id="btnCmdK" class="btn-sm" type="button" title="لوحة الأوامر السريعة (Ctrl+K)">⌘ أوامر</button>
-      <a class="btn-sm" href="gamma_moon_ai.html?v=9.6" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <a class="btn-sm" href="gamma_moon_ai.html?v=9.7" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
       <button id="btnThemeToggle" class="btn-sm" type="button" title="تبديل الوضع الليلي / النهاري">☀️</button>
     </div>
 
@@ -765,7 +781,7 @@
     </section>
 
     
-    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V9.6 — 100% Offline SVG/Canvas, Strict CSP) -->
+    <!-- TAB: ANALYTICS & VISUALIZATION HUB (V9.7 — 100% Offline SVG/Canvas, Strict CSP) -->
     <section id="tab-analytics" class="tab-panel hidden">
       <div class="card highlight">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -840,7 +856,7 @@
     </section>
 
 
-    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V9.6) -->
+    <!-- TAB: TIARET PRINTABLE REPORTS CENTER (V9.7) -->
     <section id="tab-reports" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -913,7 +929,7 @@
 
     <!-- TAB 2: TIARET OFFERS -->
     
-    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V9.6) -->
+    <!-- TAB: TIMETABLES (EMPTY TEACHERS BY DEFAULT — V9.7) -->
     <section id="tab-timetable" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -992,7 +1008,7 @@
       </div>
     </section>
 
-    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V9.6) -->
+    <!-- TAB: PEDAGOGICAL & ADMINISTRATIVE SUITE (V9.7) -->
     <section id="tab-pedagogy" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1073,7 +1089,7 @@
     </section>
 
 
-    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V9.6) -->
+    <!-- TAB: INSTITUTION 360° HEAD-TO-HEAD COMPARE (V9.7) -->
     <section id="tab-compare" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1117,7 +1133,7 @@
     </div>
 
 
-    <!-- TAB: MULTI-DOMAIN OVERSIGHT RECORDS (Adapted from Supabase RLS schema.sql — V9.6) -->
+    <!-- TAB: MULTI-DOMAIN OVERSIGHT RECORDS (Adapted from Supabase RLS schema.sql — V9.7) -->
     <section id="tab-oversight" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1182,7 +1198,7 @@
     </section>
 
 
-    <!-- TAB: COMPETENCIES & LEGAL LIBRARY (Learned from TAKWIN PRO — V9.6) -->
+    <!-- TAB: COMPETENCIES & LEGAL LIBRARY (Learned from TAKWIN PRO — V9.7) -->
     <section id="tab-knowledge" class="tab-panel hidden">
       <div class="card highlight no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1500,10 +1516,10 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=9.6"></script>
-  <script src="solar_security_core.js?v=9.6"></script>
-  <script src="gamma_real_offers.js?v=9.6"></script>
-  <script src="rnfc_user_staged.js?v=9.6"></script>
+  <script src="solar_registry.js?v=9.7"></script>
+  <script src="solar_security_core.js?v=9.7"></script>
+  <script src="gamma_real_offers.js?v=9.7"></script>
+  <script src="rnfc_user_staged.js?v=9.7"></script>
   <script>
   (function () {
     'use strict';
@@ -2107,7 +2123,7 @@
     }
 
 
-    // ---------------- Analytics & Visualization Hub (V9.6) ----------------
+    // ---------------- Analytics & Visualization Hub (V9.7) ----------------
     const DONUT_COLORS = ['#2dd4bf', '#38bdf8', '#f59e0b', '#a78bfa', '#10b981', '#fb7185', '#94a3b8'];
 
     function renderAnalytics() {
@@ -2505,14 +2521,14 @@
         el.textContent = `المرجع المعتمد المحدّث (${st.source}): ${ot.initial_certified || 456} أولي بشهادة · ${ot.qualifying || 346} تأهيلي · ${ot.continuous_certified || 53} متواصل بشهادة = ${ot.grand_total || 855} سجلاً (مُستخرج حالياً: ${(st.qualifying_items||[]).length} تأهيلي + ${(st.continuous_items||[]).length} متواصل).`;
       })();
 
-      // Live Update Verification Badge inside Gamma V9.6
+      // Live Update Verification Badge inside Gamma V9.7
       (function verifyGammaUpdate() {
         const db = document.getElementById('dbBadge');
-        const okReg = window.SOLAR_REGISTRY_VERSION === '9.6.0';
+        const okReg = window.SOLAR_REGISTRY_VERSION === '9.7.0';
         const okReal = !!(window.GAMMA_REAL_OFFERS && Array.isArray(window.GAMMA_REAL_OFFERS.tiaret) && window.GAMMA_REAL_OFFERS.tiaret.length > 0);
         if (db) {
           if (okReg && okReal) {
-            db.textContent = '✅ تم التحديث V9.6 بنجاح';
+            db.textContent = '✅ تم التحديث V9.7 بنجاح';
             db.className = 'badge ok';
           } else {
             const miss = [];
@@ -2525,7 +2541,7 @@
       })();
       // Register fresh SW v7.1 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=9.6').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=9.7').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v8.2') caches.delete(k); })).catch(() => {});
@@ -2713,7 +2729,7 @@
         rec.start();
       };
 
-      // V9.6 Omni-Search
+      // V9.7 Omni-Search
       const runOmni = () => {
         const q = (document.getElementById('omniSearch').value || '').trim();
         if (!q) return;
@@ -2725,7 +2741,7 @@
       document.getElementById('btnOmniGo').onclick = runOmni;
       document.getElementById('omniSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') runOmni(); });
 
-      // V9.6 Live Data Quality Scanner
+      // V9.7 Live Data Quality Scanner
       const btnDQ = document.getElementById('btnDataQuality');
       if (btnDQ) btnDQ.onclick = () => {
         const t = STATE.tiaret;
@@ -2749,7 +2765,7 @@
         toast(`جودة بيانات تيارت: ${score}%`);
       };
 
-      // V9.6 Executive Report Export (printable HTML)
+      // V9.7 Executive Report Export (printable HTML)
       const btnExec = document.getElementById('btnExecReport');
       if (btnExec) btnExec.onclick = () => {
         const t = STATE.tiaret;
@@ -2766,7 +2782,7 @@
       };
 
 
-      // ================= V9.6 TIARET PRINTABLE REPORTS CENTER =================
+      // ================= V9.7 TIARET PRINTABLE REPORTS CENTER =================
       const REP_DEFAULT_TITLES = {
         exec: 'التقرير التنفيذي الشامل لعروض التكوين — ولاية تيارت',
         inst: 'تقرير المؤسسات التكوينية وعروضها — ولاية تيارت',
@@ -3062,7 +3078,7 @@
       // =========================================================================
 
 
-      // ================= V9.6 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
+      // ================= V9.7 TIMETABLES (EMPTY TEACHERS) & PEDAGOGY SUITE =================
       const TT_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
       const TT_SLOTS = ['08:00 - 09:30', '09:45 - 11:15', '11:30 - 13:00', '13:30 - 15:00', '15:15 - 16:45'];
       const TT_KEY = 'gamma_v85_timetable';
@@ -3293,7 +3309,7 @@
       // ================================================================================
 
 
-      // ================= V9.6 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
+      // ================= V9.7 THEME, COMMAND PALETTE, MASTER BACKUP & COMPARE =================
       const THEME_KEY = 'gamma_theme_mode';
       const themeBtn = document.getElementById('btnThemeToggle');
       function applyTheme(mode) {
@@ -3452,7 +3468,7 @@
       // ========================================================================================
 
 
-      // ================= V9.6 MULTI-DOMAIN OVERSIGHT RECORDS (RLS-INSPIRED, NO DELETE) =================
+      // ================= V9.7 MULTI-DOMAIN OVERSIGHT RECORDS (RLS-INSPIRED, NO DELETE) =================
       const OV_KEY = 'gamma_v93_oversight_records';
       const OV_DOM_AR = { finance: 'مالي', technical: 'تقني', pedagogy: 'بيداغوجي' };
       let ovRecords = [];
@@ -3549,7 +3565,7 @@
       // =================================================================================================
 
 
-      // ================= V9.6 COMPETENCIES & LEGAL LIBRARY (FROM TAKWIN PRO) =================
+      // ================= V9.7 COMPETENCIES & LEGAL LIBRARY (FROM TAKWIN PRO) =================
       const KN_KEY = 'gamma_v94_knowledge';
       let knState = { comp: [], laws: [] };
       try { const r = JSON.parse(localStorage.getItem(KN_KEY) || 'null'); if (r && Array.isArray(r.comp) && Array.isArray(r.laws)) knState = r; } catch (e) {}
@@ -3624,7 +3640,7 @@
       // ======================================================================================
 
 
-      // ================= V9.6 SAVED CORRESPONDENCE DRAFTS & TXT EXPORT =================
+      // ================= V9.7 SAVED CORRESPONDENCE DRAFTS & TXT EXPORT =================
       const DRAFT_KEY = 'gamma_v96_letter_drafts';
       let corrDrafts = [];
       try { const r = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); if (Array.isArray(r)) corrDrafts = r; } catch (e) {}
