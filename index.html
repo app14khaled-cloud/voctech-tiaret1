@@ -147,6 +147,13 @@
     .bhRingOuter, .bhRingInner, .bhStars { animation: none; }
   }
 
+  @media (max-width: 680px) {
+    #silentVoiceHud { bottom: 132px !important; left: 10px !important; right: 10px !important; justify-content: flex-start !important; }
+    #silentVoiceHud #svMicBtn { padding: 8px 11px !important; font-size: 12px !important; }
+    #silentVoiceHud #svTextCmd { width: 130px !important; flex: 1 1 auto !important; max-width: 55vw !important; }
+    .hud3d { bottom: 68px !important; left: 10px !important; right: 10px !important; max-width: none !important; justify-content: center !important; }
+    .dock { bottom: 10px !important; right: 10px !important; left: 10px !important; max-width: none !important; justify-content: center !important; }
+  }
 </style>
 </head>
 <body>
@@ -179,6 +186,7 @@
   <a class="pill sun" href="sun_core.html">☀ الشمس (المالك فقط)</a>
   <a class="pill gamma" href="planet_gamma.html?v=10.0">🪐 كوكب غاما Γ</a>
   <a class="pill" style="border-color:rgba(153,246,228,0.6);color:#ccfbf1;" href="gamma_moon_ai.html?v=10.0">🌙 قمر Γ-1 (AI)</a>
+    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=10.5">🔮 كوكب بيطا β</a>
   <a class="pill shield" href="planet_shield.html">🛡 كوكب الدرع (المالك فقط)</a>
   <a class="pill" style="border-color:rgba(251,191,36,0.55);color:#fde68a;" href="star_ledger.html?v=10.0">⛓ سجل الهاش (ECDSA)</a>
 </div>
@@ -770,7 +778,7 @@ window.SOLAR_BODIES = [
 
     const wrap = document.createElement('div');
     wrap.id = 'silentVoiceHud';
-    wrap.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9960;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;max-width:calc(100vw - 24px);direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;';
+    wrap.style.cssText = 'position:fixed;bottom:86px;left:14px;z-index:9960;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;max-width:calc(100vw - 28px);direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;';
     wrap.innerHTML =
       '<button id="svMicBtn" type="button" title="أوامر صوتية صامتة بالعربية (اضغط للتحدث)" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45);">🎤 أمر صوتي صامت</button>' +
       '<input id="svTextCmd" type="text" placeholder="قل/اكتب: النظام الشمسي / غاما / الشمس / الدرع" style="background:rgba(15,23,42,.92);color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:8px 12px;font-size:12px;width:140px;max-width:36vw;outline:none;">' +
@@ -950,7 +958,7 @@ window.SOLAR_BODIES = [
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  // ---- Upgraded Cinematic 3D Star System Canvas (V10.0 — 100% Offline, 60fps) ----
+  // ---- Upgraded Cinematic 3D Star System Canvas (V10.5 — 100% Offline, 60fps) ----
   const cv = document.getElementById('space');
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
@@ -1619,7 +1627,7 @@ window.SOLAR_BODIES = [
 </script>
 
 <!-- V10.0 Live Update Verification Pill -->
-<div id="v72StatusPill" style="position:fixed;bottom:14px;right:14px;z-index:9990;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V10.0...</div>
+<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V10.5...</div>
 <script>
 (function () {
   function runV72Check() {
@@ -1645,7 +1653,7 @@ window.SOLAR_BODIES = [
           pill.style.background = 'rgba(6,78,59,0.94)';
           pill.style.borderColor = '#34d399';
           pill.style.color = '#d1fae5';
-          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V10.0';
+          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V10.5'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
         } else {
           pill.style.background = 'rgba(136,19,55,0.94)';
           pill.style.borderColor = '#fb7185';
@@ -1671,6 +1679,7 @@ window.SOLAR_BODIES = [
 })();
 </script>
 
+<script>
   // V10.0 Auto-restore active Device Cookie Black Hole lock on reload (browser-scoped, silent)
   (async () => {
     if (window.SolarSecurityCore && typeof window.SolarSecurityCore.getDeviceBlackHoleRemainingSec === 'function') {
@@ -1683,5 +1692,6 @@ window.SOLAR_BODIES = [
       }
     }
   })();
+</script>
 </body>
 </html>

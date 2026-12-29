@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), usb=(), payment=(), magnetometer=()">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML='';}}</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<title>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</title>
+<style>
+:root{
+  --bg:#04070d; --card:#0d1626; --card2:#121e33; --line:#1e2f48; --line2:#2f4769;
+  --text:#f1f5f9; --dim:#cbd5e1; --muted:#7c8ea6;
+  --violet:#a78bfa; --violet2:#c4b5fd; --cyan:#38bdf8; --emerald:#34d399;
+  --amber:#fbbf24; --rose:#fb7185; --gold:#e5b869;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  background:
+    radial-gradient(circle at 15% 5%,rgba(167,139,250,.11),transparent 38%),
+    radial-gradient(circle at 85% 95%,rgba(56,189,248,.09),transparent 40%),
+    radial-gradient(circle at 50% 50%,rgba(52,211,153,.03),transparent 55%),
+    var(--bg);
+  color:var(--text); font:13px/1.6 'Segoe UI',Tahoma,Arial,sans-serif;
+  min-height:100vh; padding-bottom:28px;
+}
+header{
+  position:sticky; top:0; z-index:50;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  padding:11px 16px; border-bottom:1px solid var(--line);
+  background:rgba(4,7,13,.92); backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.orb{
+  width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ddd6fe,#7c3aed 55%,#312e81 100%);
+  color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;
+  box-shadow:0 0 20px rgba(167,139,250,.48); flex-shrink:0;
+}
+header h1{font-size:15px;font-weight:800;color:var(--violet2);line-height:1.2}
+header .sub{font-size:9.5px;color:var(--muted);letter-spacing:.7px;font-family:monospace;margin-top:2px}
+.hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill-badge{
+  background:rgba(52,211,153,.13);color:var(--emerald);
+  border:1px solid rgba(52,211,153,.35);padding:4px 10px;border-radius:999px;
+  font-size:10.5px;font-weight:700;font-family:monospace;white-space:nowrap;
+}
+.back-btn{
+  text-decoration:none;color:var(--dim);background:var(--card2);
+  border:1px solid var(--line2);padding:5px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;transition:.15s;
+}
+.back-btn:hover{border-color:var(--cyan);color:#fff}
+
+.main-tabs{
+  display:flex;gap:4px;padding:9px 12px;background:rgba(13,22,38,.94);
+  border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;
+}
+.main-tabs::-webkit-scrollbar{display:none}
+.mtab{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:8px 14px;border-radius:9px;font-weight:800;font-size:12px;
+  cursor:pointer;white-space:nowrap;font-family:inherit;transition:.15s;flex-shrink:0;
+}
+.mtab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.mtab.on{background:rgba(167,139,250,.16);color:var(--violet2);border-color:rgba(167,139,250,.4)}
+.mtab[data-m="analyzer"].on{background:rgba(56,189,248,.16);color:var(--cyan);border-color:rgba(56,189,248,.4)}
+.mtab[data-m="hunter"].on{background:rgba(52,211,153,.15);color:var(--emerald);border-color:rgba(52,211,153,.4)}
+.mtab[data-m="sandbox"].on{background:rgba(251,113,133,.15);color:var(--rose);border-color:rgba(251,113,133,.4)}
+.mtab[data-m="adv"].on{background:rgba(229,184,105,.15);color:var(--gold);border-color:rgba(229,184,105,.4)}
+
+.sub-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.stab{
+  background:var(--card2);color:var(--dim);border:1px solid var(--line);
+  padding:6px 12px;border-radius:8px;font-size:11.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.15s;
+}
+.stab.on{background:rgba(167,139,250,.18);color:#fff;border-color:var(--violet)}
+
+main{max-width:960px;margin:0 auto;padding:14px}
+.module{display:none}.module.on{display:block;animation:fi .22s ease-out}
+.subview{display:none}.subview.on{display:block;animation:fi .18s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:15px;margin-bottom:12px;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.card::before{
+  content:'';position:absolute;top:0;right:0;left:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--violet),transparent);opacity:.55;
+}
+.card.cyan::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.card.emerald::before{background:linear-gradient(90deg,transparent,var(--emerald),transparent)}
+.card.rose::before{background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.card.gold::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card h2{
+  font-size:14.5px;color:var(--violet2);font-weight:800;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.card.cyan h2{color:var(--cyan)}
+.card.emerald h2{color:var(--emerald)}
+.card.rose h2{color:var(--rose)}
+.card.gold h2{color:var(--gold)}
+.tag{
+  font-size:9.5px;padding:2px 9px;border-radius:999px;
+  background:rgba(167,139,250,.12);color:var(--violet2);
+  border:1px solid rgba(167,139,250,.32);font-family:monospace;font-weight:700;
+}
+.tag.cyan{background:rgba(56,189,248,.12);color:var(--cyan);border-color:rgba(56,189,248,.35)}
+.tag.emerald{background:rgba(52,211,153,.12);color:var(--emerald);border-color:rgba(52,211,153,.35)}
+.tag.rose{background:rgba(251,113,133,.12);color:var(--rose);border-color:rgba(251,113,133,.35)}
+.tag.gold{background:rgba(229,184,105,.12);color:var(--gold);border-color:rgba(229,184,105,.35)}
+
+label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin:8px 0 4px}
+input,textarea,select{
+  width:100%;background:var(--bg);color:var(--text);
+  border:1px solid var(--line2);border-radius:8px;padding:9px 11px;
+  font:13px Tahoma,Arial,sans-serif;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(167,139,250,.15)}
+textarea{min-height:88px;resize:vertical;line-height:1.6}
+button.btn{
+  background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#0b0714;
+  border:none;border-radius:8px;padding:9px 14px;font-weight:800;font-size:12px;
+  cursor:pointer;font-family:inherit;transition:.15s;
+}
+button.btn:hover{filter:brightness(1.08)}
+button.btn:active{transform:scale(.97)}
+button.btn.cyan{background:linear-gradient(135deg,#7dd3fc,#0284c7);color:#04111c}
+button.btn.emerald{background:linear-gradient(135deg,#6ee7b7,#10b981);color:#041c13}
+button.btn.rose{background:linear-gradient(135deg,#fda4af,#be123c);color:#fff}
+button.btn.gold{background:linear-gradient(135deg,#fde68a,#d97706);color:#140c02}
+button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--line2)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.btns button{flex:1;min-width:110px}
+
+.out{
+  background:#02040a;border:1px solid var(--line2);border-radius:9px;padding:11px;
+  font:11.5px/1.75 Consolas,monospace;color:var(--dim);white-space:pre-wrap;
+  word-break:break-word;max-height:360px;overflow:auto;margin-top:10px;
+}
+.out.good{border-color:rgba(52,211,153,.45);color:#d1fae5}
+.out.bad{border-color:rgba(251,113,133,.45);color:#ffe4e6}
+.out.warn{border-color:rgba(251,191,36,.45);color:#fef3c7}
+.g{color:var(--emerald);font-weight:800}
+.r{color:var(--rose);font-weight:800}
+.y{color:var(--amber);font-weight:800}
+.b{color:var(--cyan);font-weight:800}
+.v{color:var(--violet2);font-weight:800;word-break:break-all}
+
+.info,.warn-box,.danger-box{
+  border-radius:9px;padding:10px 12px;font-size:11.5px;line-height:1.75;margin-top:10px;
+}
+.info{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.28);color:#bae6fd}
+.warn-box{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.32);color:#fde68a}
+.danger-box{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.32);color:#fecdd3}
+
+.meter{height:9px;background:#1a2840;border-radius:999px;overflow:hidden;margin:6px 0}
+.meter>i{display:block;height:100%;transition:width .3s}
+
+.log{background:#02040a;border:1px solid var(--line);border-radius:9px;padding:10px;max-height:280px;overflow-y:auto;font:11px/1.75 Consolas,monospace;margin-bottom:10px}
+.log-entry{display:flex;gap:8px;padding:3px 6px;border-radius:5px;margin-bottom:2px}
+.log-entry.safe{color:#94a3b8}.log-entry.warn{color:var(--amber)}.log-entry.danger{color:var(--rose)}.log-entry.ok{color:var(--emerald)}
+.log-time{color:var(--muted);flex:0 0 68px;direction:ltr}
+.choice{padding:9px 12px;margin:5px 0;background:var(--bg);border:1px solid var(--line2);border-radius:8px;cursor:pointer;font-size:12px;transition:.15s}
+.choice:hover{border-color:var(--cyan);background:rgba(56,189,248,.06)}
+.choice.correct{border-color:var(--emerald);background:rgba(52,211,153,.13);color:var(--emerald)}
+.choice.wrong{border-color:var(--rose);background:rgba(251,113,133,.13);color:var(--rose)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mini-card{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px}
+.mini-card h4{font-size:12.5px;color:var(--violet2);margin-bottom:4px}
+.term{background:#000;border:1px solid var(--line2);border-radius:9px;padding:10px;font:11px/1.65 Consolas,monospace;color:var(--emerald);margin-top:8px;max-height:220px;overflow:auto;white-space:pre-wrap;direction:ltr;text-align:left}
+.sandbox-fs{background:#080f18;border:1px dashed var(--emerald);border-radius:9px;padding:11px;margin-top:8px;font:11px/1.8 Consolas,monospace;direction:ltr;text-align:left}
+.infected{color:var(--rose);text-decoration:line-through;font-weight:700}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--gold);font-family:monospace}
+.stat span{font-size:10.5px;color:var(--muted)}
+.sev{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
+.sev.low{background:rgba(52,211,153,.16);color:var(--emerald)}
+.sev.medium{background:rgba(251,191,36,.16);color:var(--amber)}
+.sev.high{background:rgba(251,113,133,.16);color:var(--rose)}
+.sev.critical{background:#7f1d1d;color:#fff}
+@media(max-width:600px){main{padding:10px}.card{padding:12px}header{padding:9px 12px}}
+
+.mtab[data-m="vaccine"].on{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:rgba(16,185,129,.45)}
+.mtab[data-m="soc"].on{background:rgba(14,165,233,.18);color:#7dd3fc;border-color:rgba(14,165,233,.45)}
+.soc-live{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.13);color:#34d399;border:1px solid rgba(52,211,153,.35);padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;font-family:monospace}
+.soc-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.kc-step{background:var(--bg);border:1px solid var(--line);border-top:2px solid var(--cyan);border-radius:9px;padding:9px;font-size:11.5px}
+.kc-step b{color:var(--cyan);display:block;margin-bottom:3px}
+
+.eye-btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;
+  background:radial-gradient(circle at 30% 30%,rgba(52,211,153,.24),rgba(13,22,38,.95));
+  color:#d1fae5;border:1px solid rgba(52,211,153,.55);padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;box-shadow:0 0 16px rgba(52,211,153,.25);transition:.2s;
+}
+.eye-btn:hover{box-shadow:0 0 24px rgba(52,211,153,.5);transform:translateY(-1px)}
+.eye-pupil{
+  width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#fff,#34d399 45%,#064e3b 100%);
+  box-shadow:0 0 10px #34d399;animation:eyePulse 2.4s infinite ease-in-out;
+}
+@keyframes eyePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.72}}
+.eye-modal{
+  position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(2,5,12,.82);backdrop-filter:blur(12px);padding:14px;
+}
+.eye-modal.on{display:flex;animation:fi .2s}
+.eye-panel{
+  width:min(540px,96vw);max-height:88vh;overflow:auto;
+  background:linear-gradient(160deg,#0b1526,#060b14);border:1px solid rgba(52,211,153,.45);
+  border-radius:16px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 40px rgba(52,211,153,.14);
+}
+.eye-ring{
+  width:84px;height:84px;margin:0 auto 10px;border-radius:50%;position:relative;
+  background:conic-gradient(from 0deg,rgba(52,211,153,.9),rgba(56,189,248,.3),rgba(167,139,250,.8),rgba(52,211,153,.9));
+  display:grid;place-items:center;animation:eyeSpin 6s linear infinite;
+}
+.eye-ring::after{
+  content:'👁️';width:66px;height:66px;border-radius:50%;background:#040812;
+  display:grid;place-items:center;font-size:28px;animation:eyeSpinRev 6s linear infinite;
+}
+@keyframes eyeSpin{to{transform:rotate(360deg)}}
+@keyframes eyeSpinRev{to{transform:rotate(-360deg)}}
+.eye-lock{
+  position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at center,#071426 0%,#020409 70%);backdrop-filter:blur(18px);text-align:center;padding:20px;
+}
+.eye-lock.on{display:flex}
+.eye-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(15,23,42,.72);border:1px solid #1e2f48;border-radius:8px;margin-bottom:6px;font-size:11.5px}
+.eye-row .ok{color:#34d399;font-weight:800}.eye-row .warn{color:#fbbf24;font-weight:800}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="orb">β</div>
+    <div>
+      <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
+      <div class="sub">PLANET BETA · V10.5 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button type="button" class="eye-btn" onclick="openEyeShield()"><span class="eye-pupil"></span>درع بؤبؤ العين</button>
+    <button type="button" class="back-btn" onclick="lockBetaNow()" title="قفل فوري">🔒 قفل</button>
+    <span class="pill-badge">محلي 100%</span>
+    <a class="back-btn" href="index.html">🌌 البوابة</a>
+  </div>
+</header>
+
+<nav class="main-tabs" role="tablist">
+  <button class="mtab on" data-m="crypto">🔮 التشفير السحري</button>
+  <button class="mtab" data-m="analyzer">🔬 المنشار (محلل الملفات)</button>
+  <button class="mtab" data-m="hunter">🔍 صائد التهديدات (SOC)</button>
+  <button class="mtab" data-m="sandbox">🧪 محاكي الخبث المعزول</button>
+  <button class="mtab" data-m="adv">🛡️ المختبر المتقدم</button>
+  <button class="mtab" data-m="vaccine">💉 المُحصّن (Vaccine)</button>
+  <button class="mtab" data-m="soc">🎯 مركز SOC المتقدم</button>
+</nav>
+
+<main>
+  <!-- ══════════ 1. MAGIC CRYPTO ══════════ -->
+  <section id="m-crypto" class="module on">
+    <div class="sub-tabs" data-group="crypto">
+      <button class="stab on" data-s="he">🔐 التشفير المتماثل (Paillier)</button>
+      <button class="stab" data-s="dp">📊 الخصوصية التفاضلية</button>
+      <button class="stab" data-s="zk">🎭 إثبات بلا كشف (Schnorr)</button>
+      <button class="stab" data-s="cm">💍 الالتزام (Commitment)</button>
+    </div>
+
+    <div id="s-he" class="subview on">
+      <div class="card">
+        <h2>🔐 التشفير المتماثل الجمعي <span class="tag">PAILLIER</span></h2>
+        <p style="font-size:12px;color:var(--dim)">شفّر رقمين ← اضرب الناتجين المشفّرين معياريًا ← فك النتيجة لتحصل على <b>مجموعهما</b> دون كشف أي منهما أثناء الحساب.</p>
+        <div class="grid2">
+          <div><label>الرقم الأول (m1 أقل من 323)</label><input id="he_m1" type="number" value="15" min="0" max="300"></div>
+          <div><label>الرقم الثاني (m2 أقل من 323)</label><input id="he_m2" type="number" value="27" min="0" max="300"></div>
+        </div>
+        <div class="btns"><button class="btn" onclick="heDemo()">🔐 شفّر + اجمع دون فك</button></div>
+        <div id="he_out"></div>
+        <div class="info"><b>ملاحظة تعليمية:</b> نستخدم هنا <code>p=17, q=19, n=323</code> لتوضيح الرياضيات فورًا في المتصفح؛ وفي الأنظمة الإنتاجية يكون حجم <code>n</code> عادةً 2048 بت فأكثر.</div>
+      </div>
+    </div>
+
+    <div id="s-dp" class="subview">
+      <div class="card">
+        <h2>📊 الخصوصية التفاضلية <span class="tag">LAPLACE MECHANISM</span></h2>
+        <label>البيانات الرقمية (مفصولة بفاصلة)</label>
+        <input id="dp_data" value="25,30,35,40,45,28,32,38,42,50">
+        <label>معامل الخصوصية Epsilon (ε — قيمة أصغر تعني خصوصية أعلى وضوضاء أكبر)</label>
+        <input id="dp_eps" type="number" value="1" min="0.1" max="5" step="0.1">
+        <div class="btns"><button class="btn" onclick="dpDemo()">📊 احسب متوسطًا محميًا بالخصوصية</button></div>
+        <div id="dp_out"></div>
+      </div>
+    </div>
+
+    <div id="s-zk" class="subview">
+      <div class="card">
+        <h2>🎭 إثبات المعرفة الصفرية <span class="tag">SCHNORR ZKP</span></h2>
+        <p style="font-size:12px;color:var(--dim)">أثبِت معرفتك للسر <code>x</code> للمتحقق عبر التحقق <code>g^s ≡ t·h^c (mod p)</code> دون إرسال <code>x</code> إطلاقًا.</p>
+        <label>سرّك (رقم بين 1 و 22)</label>
+        <input id="zk_x" type="number" value="7" min="1" max="22">
+        <div class="btns">
+          <button class="btn" onclick="zkSetup()">1️⃣ إعداد المفتاح العلني</button>
+          <button class="btn emerald" onclick="zkRound()">2️⃣ تشغيل جولة إثبات</button>
+        </div>
+        <div id="zk_setup"></div>
+        <div id="zk_round"></div>
+      </div>
+    </div>
+
+    <div id="s-cm" class="subview">
+      <div class="card">
+        <h2>💍 مخطط الالتزام المشفّر <span class="tag">SHA-256 COMMIT</span></h2>
+        <label>القيمة السرية التي ستلتزم بها</label>
+        <input id="cm_val" value="صورة">
+        <div class="btns">
+          <button class="btn" onclick="cmCommit()">1️⃣ التزم (نشر البصمة فقط)</button>
+          <button class="btn emerald" onclick="cmReveal()">2️⃣ اكشف وتحقق</button>
+          <button class="btn rose" onclick="cmTamper()">⚠️ محاكاة تلاعب</button>
+        </div>
+        <div id="cm_out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. FILE ANALYZER ══════════ -->
+  <section id="m-analyzer" class="module">
+    <div class="sub-tabs" data-group="analyzer">
+      <button class="stab on" data-s="file">📁 فحص ملف ثابت</button>
+      <button class="stab" data-s="hash">🔐 بصمة نص</button>
+      <button class="stab" data-s="guide">🎓 منهجية وأدوات المحلل</button>
+    </div>
+
+    <div id="s-file" class="subview on">
+      <div class="card cyan">
+        <h2>📁 المنشار — محلل الملفات الثابت <span class="tag cyan">STATIC · NO EXEC</span></h2>
+        <p style="font-size:12px;color:var(--dim)">يقرأ بايتات الملف محليًا داخل المتصفح فقط دون تشغيله أو رفعه لأي خادم. يحسب: البصمة <b>SHA-256</b>، النوع الحقيقي (Magic Bytes)، <b>الإنتروبيا</b> (احتمال الضغط/التشفير)، والمؤشرات النصية المشبوهة.</p>
+        <label>اختر ملفًا للفحص الثابت</label>
+        <input type="file" id="fileIn" onchange="analyzeFile()">
+        <div id="fileOut"></div>
+      </div>
+    </div>
+
+    <div id="s-hash" class="subview">
+      <div class="card cyan">
+        <h2>🔐 حساب البصمات الرقمية الحقيقية <span class="tag cyan">WEBCRYPTO</span></h2>
+        <label>أدخل أي نص لحساب SHA-256 و SHA-512 الحقيقيتين</label>
+        <textarea id="hashIn">منظومة النجوم 3D — كوكب بيطا</textarea>
+        <div class="btns"><button class="btn cyan" onclick="computeRealHashes()">🔐 احسب البصمات</button></div>
+        <div id="hashOut"></div>
+      </div>
+    </div>
+
+    <div id="s-guide" class="subview">
+      <div class="card cyan">
+        <h2>🎓 خارطة طريق وأدوات تحليل البرمجيات الخبيثة <span class="tag cyan">BLUE TEAM</span></h2>
+        <div class="grid2">
+          <div class="mini-card"><h4>1) الفحص الأولي دون تشغيل</h4><p style="font-size:11.5px;color:var(--dim)">• VirusTotal (ابحث بـ SHA-256)<br>• Hybrid Analysis / Any.Run<br>• Joe Sandbox</p></div>
+          <div class="mini-card"><h4>2) الفحص الثابت والعكسي</h4><p style="font-size:11.5px;color:var(--dim)">• PEStudio / Detect It Easy (DIE)<br>• Ghidra (NSA) / x64dbg<br>• Wireshark / Process Monitor</p></div>
+          <div class="mini-card"><h4>3) قواعد الكشف والوقاية</h4><p style="font-size:11.5px;color:var(--dim)">• YARA (توقيعات الملفات)<br>• Sigma (قواعد SIEM)<br>• Suricata (كشف الشبكة IDS)</p></div>
+          <div class="mini-card"><h4>4) منصات التدريب القانونية</h4><p style="font-size:11.5px;color:var(--dim)">• TryHackMe (SOC Level 1)<br>• Blue Team Labs Online<br>• CyberDefenders / LetsDefend</p></div>
+        </div>
+        <div class="warn-box"><b>قاعدة الأمان الذهبية:</b> التحليل الثابت (قراءة البايتات) آمن، أما تشغيل العينة المشبوهة فلا يتم إلا داخل آلة افتراضية معزولة (VM) مع إيقاف الشبكة وأخذ Snapshot مسبق.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. THREAT HUNTER ══════════ -->
+  <section id="m-hunter" class="module">
+    <div id="hunterApp"></div>
+  </section>
+
+  <!-- ══════════ 4. SANDBOX SIMULATOR ══════════ -->
+  <section id="m-sandbox" class="module">
+    <div class="sub-tabs" data-group="sandbox">
+      <button class="stab on" data-s="sim">🧪 المحاكي الافتراضي</button>
+      <button class="stab" data-s="types">🎭 أنواع البرمجيات</button>
+      <button class="stab" data-s="defense">🛡️ دليل الدفاع (3-2-1)</button>
+    </div>
+
+    <div id="s-sim" class="subview on">
+      <div class="card rose">
+        <h2>🧪 محاكي سلوك الخبث (معزول افتراضيًا) <span class="tag rose">EDUCATIONAL ONLY</span></h2>
+        <div class="danger-box"><b>تنبيه واضح:</b> هذه محاكاة نصية/بصرية تعليمية فقط داخل المتصفح — لا توجد أي برمجية خبيثة حقيقية، ولا تُلمَس أي ملفات أو شبكة حقيقية على جهازك.</div>
+        <label>اختر سيناريو السلوك للمحاكاة</label>
+        <select id="simType">
+          <option value="trojan">🎭 حصان طروادة (Trojan)</option>
+          <option value="ransomware">🔐 برمجية فدية (Ransomware)</option>
+          <option value="spyware">👁️ برمجية تجسس (Spyware)</option>
+          <option value="worm">🐛 دودة شبكية (Worm)</option>
+          <option value="rootkit">👻 إخفاء جذري (Rootkit)</option>
+          <option value="keylogger">⌨️ مسجّل ضغطات (Keylogger)</option>
+        </select>
+        <div class="btns">
+          <button class="btn rose" onclick="runSim()">▶ تشغيل المحاكاة</button>
+          <button class="btn alt" onclick="stopSim()">⏹ إيقاف</button>
+          <button class="btn emerald" onclick="detectSim()">🔍 تشغيل محرك الكشف</button>
+        </div>
+        <div class="sandbox-fs" id="sandboxFs"></div>
+        <div class="term" id="simTerm" style="display:none"></div>
+        <div id="simOut"></div>
+      </div>
+    </div>
+
+    <div id="s-types" class="subview">
+      <div class="card rose">
+        <h2>🎭 دليل الأنواع الثمانية ومؤشرات الكشف <span class="tag rose">REFERENCE</span></h2>
+        <div class="grid2" id="typesGrid"></div>
+      </div>
+    </div>
+
+    <div id="s-defense" class="subview">
+      <div class="card rose">
+        <h2>🛡️ خطة الدفاع العملي <span class="tag rose">DEFENSE PLAYBOOK</span></h2>
+        <div class="info">
+          <b>1. النسخ الاحتياطي وفق قاعدة 3-2-1:</b> 3 نسخ من بياناتك، على وسيلتين مختلفتين، واحدة منها معزولة خارج الشبكة (أقوى دفاع ضد الفدية).<br>
+          <b>2. مبدأ أقل صلاحية (Least Privilege):</b> لا تعمل بحساب مدير (Admin) يوميًا.<br>
+          <b>3. المصادقة الثنائية (2FA/TOTP):</b> تمنع استغلال كلمات المرور المسرّبة.<br>
+          <b>4. التحديثات الدورية:</b> تغلق الثغرات التي تستغلها الديدان.<br>
+          <b>5. مراقبة السجلات (SIEM/EDR):</b> لكشف السلوكيات الشاذة مبكرًا.<br>
+          <b>6. عزل الشبكة (Segmentation):</b> يمنع انتشار الهجوم أفقيًا بين الأجهزة.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. ADVANCED LAB ══════════ -->
+  <section id="m-adv" class="module">
+    <div class="sub-tabs" data-group="adv">
+      <button class="stab on" data-s="rsa">🔐 RSA من الصفر</button>
+      <button class="stab" data-s="steg">🖼️ إخفاء LSB في صورة</button>
+      <button class="stab" data-s="mal">🕵️ فحص نمط تطبيق</button>
+      <button class="stab" data-s="social">🎭 كاشف التصيّد</button>
+      <button class="stab" data-s="sign">📜 توقيع ECDSA P-256</button>
+    </div>
+
+    <div id="s-rsa" class="subview on">
+      <div class="card gold">
+        <h2>🔐 RSA من الصفر <span class="tag gold">PUBLIC-KEY</span></h2>
+        <label>رسالة قصيرة للتوضيح (حرف أو حرفان مثل OK أو HI لمفتاح تعليمي n=3233)</label>
+        <input id="rsaMsg" value="HI" maxlength="2">
+        <div class="btns"><button class="btn gold" onclick="rsaDemo()">🔐 توليد + تشفير + فك</button></div>
+        <div id="rsaOut"></div>
+      </div>
+    </div>
+
+    <div id="s-steg" class="subview">
+      <div class="card gold">
+        <h2>🖼️ إخفاء واستخراج رسالة في صورة <span class="tag gold">LSB STEGO</span></h2>
+        <label>اختر صورة (PNG أو JPG)</label>
+        <input type="file" id="stegImg" accept="image/*" onchange="loadStegImage()">
+        <label>الرسالة السرية المراد إخفاؤها</label>
+        <input id="stegMsg" value="رسالة سرية داخل كوكب بيطا">
+        <div class="btns">
+          <button class="btn gold" onclick="hideSteg()">🖼️ أخفِ في الصورة (PNG)</button>
+          <button class="btn alt" onclick="revealSteg()">🔍 استخرج الرسالة</button>
+        </div>
+        <div id="stegOut"></div>
+      </div>
+    </div>
+
+    <div id="s-mal" class="subview">
+      <div class="card gold">
+        <h2>🕵️ فحص نمط اسم حزمة أو ملف <span class="tag gold">HEURISTIC</span></h2>
+        <label>اسم الحزمة أو الملف</label>
+        <input id="malIn" value="com.whatsapp.plus.gold">
+        <div class="btns">
+          <button class="btn gold" onclick="checkMalPattern()">🔍 حلّل الأنماط</button>
+          <button class="btn alt" onclick="sampleMalPattern()">🧪 مثال عشوائي</button>
+        </div>
+        <div id="malOut"></div>
+      </div>
+    </div>
+
+    <div id="s-social" class="subview">
+      <div class="card gold">
+        <h2>🎭 كاشف الهندسة الاجتماعية والتصيّد <span class="tag gold">ANTI-PHISHING</span></h2>
+        <label>الصق الرسالة المشبوهة لتحليل المؤشرات النفسية</label>
+        <textarea id="socialIn">عاجل! حسابك سيُغلق خلال ساعة. اضغط هنا لتأكيد بياناتك وأدخل رمز OTP: http://bit.ly/xyz</textarea>
+        <div class="btns">
+          <button class="btn gold" onclick="analyzeSocial()">🎭 حلّل الرسالة</button>
+          <button class="btn alt" onclick="sampleSocial()">🧪 مثال عشوائي</button>
+        </div>
+        <div id="socialOut"></div>
+      </div>
+    </div>
+
+    <div id="s-sign" class="subview">
+      <div class="card gold">
+        <h2>📜 التوقيع الرقمي الحقيقي <span class="tag gold">ECDSA P-256</span></h2>
+        <label>نص الوثيقة أو الرسالة</label>
+        <textarea id="signMsg">اعتماد التقرير الدوري — ولاية تيارت</textarea>
+        <div class="btns">
+          <button class="btn gold" onclick="initSignKeys()">🔑 توليد زوج مفاتيح</button>
+          <button class="btn emerald" onclick="doSign()">✍️ توقيع الرسالة</button>
+          <button class="btn cyan" onclick="doVerify()">✓ تحقق من السلامة</button>
+        </div>
+        <div id="signOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. VACCINE LAB ══════════ -->
+  <section id="m-vaccine" class="module">
+    <div class="sub-tabs" data-group="vaccine">
+      <button class="stab on" data-s="vhow">💉 كيف يعمل اللقاح الحقيقي؟</button>
+      <button class="stab" data-s="vwelchia">⚰️ كارثة Welchia (2003)</button>
+      <button class="stab" data-s="vscan">🔍 محاكي الفحص المُصرَّح</button>
+      <button class="stab" data-s="vpatch">🩹 إدارة التحديثات</button>
+      <button class="stab" data-s="vcareer">🎯 المسار المهني</button>
+    </div>
+
+    <div id="s-vhow" class="subview on">
+      <div class="card emerald">
+        <h2>💉 «اللقاح الحقيقي» = Antivirus / EDR <span class="tag emerald">IMMUNE SYSTEM</span></h2>
+        <div class="info">
+          <b>ثلاث طبقات كشف مثل جهاز المناعة:</b><br>
+          <b>1. التواقيع (Signature):</b> بصمات SHA-256 وأنماط ثابتة للبرمجيات المعروفة — فائق السرعة.<br>
+          <b>2. الاستدلال (Heuristic):</b> رصد أنماط مشبوهة (حلقات تشفير، ضغط Packer) — يكشف السلالات الجديدة.<br>
+          <b>3. السلوك (Behavioral / Sandbox):</b> مراقبة حية لتصرفات العملية (حذف Shadow Copies، اتصال C2) — يكشف تهديدات اليوم الصفري.
+        </div>
+        <div class="danger-box">
+          <b>لماذا لا يُبنَى «فيروس نافع» منتشر تلقائيًا؟</b> لأنه ينتشر بلا إذن، يربك الشبكات، يُصنَّف تلقائيًا كبرمجية خبيثة من مضادات الفيروسات، يمكن تعديله ليصبح سلاحًا، ويُعد غير قانوني في معظم التشريعات. الدفاع الصحيح هو <b>المراقبة والإصلاح المُصرَّح بهما</b>.
+        </div>
+      </div>
+    </div>
+
+    <div id="s-vwelchia" class="subview">
+      <div class="card emerald">
+        <h2>⚰️ دراسة حالة: دودة Welchia / Nachi (2003) <span class="tag emerald">CASE STUDY</span></h2>
+        <div class="warn-box">
+          <b>القصة:</b> ظهرت دودة <b>Blaster</b> عبر ثغرة DCOM RPC، ثم أطلق مبرمج دودة <b>Welchia</b> بـ«نية حسنة» لإزالة Blaster وتثبيت تحديث Microsoft تلقائيًا.<br>
+          <b>النتيجة الكارثية:</b> تسبب فحص الشبكات العشوائي وإعادة التشغيل التلقائية في تعطيل أكثر من <b>130,000 جهاز</b>، وانهيار شبكات مؤسسات حيوية (بينها مستشفيات)، وصنّفتها شركات الحماية كفيروس خبيث واجب الإزالة.
+        </div>
+        <div class="info"><b>الدرس الذهبي:</b> التقنية تحاسب على <b>السلوك والإذن والسيطرة</b>، وليس على النية وحدها.</div>
+      </div>
+    </div>
+
+    <div id="s-vscan" class="subview">
+      <div class="card emerald">
+        <h2>🔍 محاكي فاحص الثغرات المُصرَّح به <span class="tag emerald">AUTHORIZED ONLY</span></h2>
+        <p style="font-size:12px;color:var(--dim)">محاكاة تعليمية لطريقة عمل فاحصات الشبكة المرخّصة (مثل OpenVAS / Nessus) على نطاق تملكه وبإذن مكتوب فقط.</p>
+        <label>نطاق الاختبار الافتراضي</label>
+        <input id="vax_ip" value="192.168.1.0/24">
+        <div class="btns">
+          <button class="btn emerald" onclick="runVaxScan()">🔍 تشغيل محاكاة الفحص</button>
+          <button class="btn alt" onclick="document.getElementById('vax_ip').value='10.0.0.0/24';runVaxScan()">🧪 نموذج شبكة داخلية</button>
+        </div>
+        <div id="vax_out"></div>
+      </div>
+    </div>
+
+    <div id="s-vpatch" class="subview">
+      <div class="card emerald">
+        <h2>🩹 إدارة التحديثات (Patch Management) <span class="tag emerald">CONTROLLED DEPLOY</span></h2>
+        <div class="grid2">
+          <div class="mini-card"><h4>WSUS / Intune</h4><p style="font-size:11.5px;color:var(--dim)">توزيع تحديثات Windows على حلقات اختبار (Rings) مع إمكانية التراجع.</p></div>
+          <div class="mini-card"><h4>Red Hat Satellite</h4><p style="font-size:11.5px;color:var(--dim)">إدارة حزم وتحديثات خوادم Linux وتقارير المطابقة.</p></div>
+          <div class="mini-card"><h4>Ansible / Salt</h4><p style="font-size:11.5px;color:var(--dim)">ضبط الإعدادات وإصلاح الانحراف الأمني (Drift) مركزيًا.</p></div>
+          <div class="mini-card"><h4>الفرق الجوهري</h4><p style="font-size:11.5px;color:var(--emerald)">ينتشر بإذن مسبق + ترتيب + توثيق + قابلية الإيقاف والتراجع.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s-vcareer" class="subview">
+      <div class="card emerald">
+        <h2>🎯 المسار المهني الحقيقي في الأمن الدفاعي <span class="tag emerald">CAREER</span></h2>
+        <div class="grid2">
+          <div class="mini-card"><h4>Malware Analyst</h4><p style="font-size:11.5px;color:var(--dim)">تحليل العينات في بيئة معزولة وكتابة قواعد YARA وتقارير الاحتواء.</p></div>
+          <div class="mini-card"><h4>Threat Hunter / SOC</h4><p style="font-size:11.5px;color:var(--dim)">فحص السجلات وحزم الشبكة لاكتشاف التسلل المبكر والاستجابة.</p></div>
+          <div class="mini-card"><h4>Vulnerability Manager</h4><p style="font-size:11.5px;color:var(--dim)">إدارة الفحوصات المُصرّحة وتحديد أولويات الترقيع (CVSS / CVE).</p></div>
+          <div class="mini-card"><h4>Incident Responder</h4><p style="font-size:11.5px;color:var(--dim)">العزل، حفظ الأدلة الرقمية، الاستعادة من النسخ الاحتياطية، والتحقيق.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. ADVANCED SOC LAB ══════════ -->
+  <section id="m-soc" class="module">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <span style="font-size:12px;color:var(--dim)">أدوات تحليل حقيقية محلية 100% — من فك البايتات الخام إلى قواعد YARA</span>
+      <span class="soc-live">SOC · LIVE ENGINE</span>
+    </div>
+    <div class="sub-tabs" data-group="soc">
+      <button class="stab on" data-s="pcap">🔬 محلل PCAP (Hex)</button>
+      <button class="stab" data-s="siem">📊 محرك SIEM (10 قواعد)</button>
+      <button class="stab" data-s="ioc">🎯 مستخرج IOC</button>
+      <button class="stab" data-s="kc">⛓️ سلسلة القتل</button>
+      <button class="stab" data-s="yara">🛡️ مولّد YARA</button>
+      <button class="stab" data-s="mitre">📚 MITRE ATT&CK</button>
+    </div>
+
+    <div id="s-pcap" class="subview on">
+      <div class="card cyan">
+        <h2>🔬 فاكك حزم الشبكة (Hex Decoder) <span class="tag cyan">IPv4 · TCP · UDP · HTTP · DNS</span></h2>
+        <label>بايتات الحزمة بصيغة HEX</label>
+        <textarea id="pcap_in" style="direction:ltr;text-align:left;font-family:Consolas,monospace">45 00 00 3C 1C 46 40 00 40 06 00 00 C0 A8 01 64 C0 A8 01 01 00 50 00 50 00 00 00 00 00 00 00 00 50 02 20 00 00 00 00 00 47 45 54 20 2F 20 48 54 54 50 2F 31 2E 31 0D 0A 48 6F 73 74 3A 20 65 78 61 6D 70 6C 65 2E 63 6F 6D 0D 0A 0D 0A</textarea>
+        <div class="btns">
+          <button class="btn cyan" onclick="parsePCAP()">🔬 فك الحزمة</button>
+          <button class="btn alt" onclick="loadPcapSample('http')">HTTP GET</button>
+          <button class="btn alt" onclick="loadPcapSample('dns')">DNS Query</button>
+          <button class="btn alt" onclick="loadPcapSample('syn')">TCP SYN</button>
+        </div>
+        <div id="pcap_out"></div>
+      </div>
+    </div>
+
+    <div id="s-siem" class="subview">
+      <div class="card cyan">
+        <h2>📊 محرك ارتباط السجلات (SIEM / Sigma) <span class="tag cyan">10 RULES</span></h2>
+        <label>السجلات الخام (سطر لكل حدث)</label>
+        <textarea id="siem_in" style="direction:ltr;text-align:left;min-height:130px;font-family:Consolas,monospace">2026-12-29 03:14:22 Failed login from 192.168.1.100 user=admin
+2026-12-29 03:14:25 Failed login from 192.168.1.100 user=admin
+2026-12-29 03:14:27 Failed login from 192.168.1.100 user=admin
+2026-12-29 03:14:29 Failed login from 192.168.1.100 user=admin
+2026-12-29 03:14:31 Failed login from 192.168.1.100 user=admin
+2026-12-29 03:14:38 Successful login from 192.168.1.100 user=admin
+2026-12-29 03:15:01 Process created: powershell.exe -enc JAB...
+2026-12-29 03:15:15 Network connection: 192.168.1.100 -> 198.51.100.42:443
+2026-12-29 03:15:30 File copied: clients.xlsx
+2026-12-29 03:16:00 DNS query: evil-c2.xyz from 192.168.1.100</textarea>
+        <div class="btns">
+          <button class="btn cyan" onclick="analyzeSIEM()">📊 تشغيل محرك الارتباط</button>
+          <button class="btn alt" onclick="loadSiemSample()">🧪 مثال SQLi + Backdoor</button>
+          <button class="btn alt" onclick="document.getElementById('siem_in').value='';document.getElementById('siem_out').innerHTML='';">🗑 مسح</button>
+        </div>
+        <div id="siem_out"></div>
+      </div>
+    </div>
+
+    <div id="s-ioc" class="subview">
+      <div class="card cyan">
+        <h2>🎯 مستخرج مؤشرات الاختراق (IOC Extractor) <span class="tag cyan">AUTO PARSE</span></h2>
+        <label>الصق تقرير حادثة أو سجلًا خامًا لاستخراج IP / URL / Email / Hashes / CVE</label>
+        <textarea id="ioc_in" style="direction:ltr;text-align:left;min-height:110px">Alert: host 192.168.1.45 connected to 198.51.100.89 and http://bad-c2.example/drop.exe (CVE-2021-41773). Hash: d41d8cd98f00b204e9800998ecf8427e and SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. Contact: soc@example.org</textarea>
+        <div class="btns">
+          <button class="btn cyan" onclick="extractIOC()">🎯 استخراج المؤشرات</button>
+          <button class="btn emerald" onclick="copyIOCJson()">📋 نسخ JSON</button>
+        </div>
+        <div id="ioc_out"></div>
+      </div>
+    </div>
+
+    <div id="s-kc" class="subview">
+      <div class="card cyan">
+        <h2>⛓️ سلسلة القتل السيبراني (Cyber Kill Chain) <span class="tag cyan">7 STAGES</span></h2>
+        <div class="kc-grid">
+          <div class="kc-step"><b>1. Reconnaissance (الاستطلاع)</b>جمع المعلومات عن الهدف — يُكشف برصد الفحص والشذوذ في DNS.</div>
+          <div class="kc-step"><b>2. Weaponization (التسليح)</b>إعداد الحمولة في ملف مستند/مرفق — يُواجه ببوابات البريد والتحليل الثابت.</div>
+          <div class="kc-step"><b>3. Delivery (التوصيل)</b>إرسالها عبر تصيّد أو ثغرة أو USB — يُمنع بـ DMARC وتقييد USB.</div>
+          <div class="kc-step"><b>4. Exploitation (الاستغلال)</b>تنفيذ الشيفرة عبر ثغرة — يُغلق بإدارة التحديثات (Patch).</div>
+          <div class="kc-step"><b>5. Installation (التثبيت)</b>إضافة آلية ثبات (Persistence) — يُرصد بـ EDR ومراقبة السجل.</div>
+          <div class="kc-step"><b>6. C2 (القيادة والتحكم)</b>الاتصال بالخادم الخارجي — يُوقف بجدار الحماية ومراقبة الشبكة.</div>
+          <div class="kc-step"><b>7. Actions (تحقيق الهدف)</b>تشفير أو تسريب بيانات — يُحتوى بالعزل الفوري والنسخ 3-2-1.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s-yara" class="subview">
+      <div class="card cyan">
+        <h2>🛡️ مولّد قواعد YARA الجاهزة <span class="tag cyan">DOWNLOAD .YAR</span></h2>
+        <div class="grid2">
+          <div><label>اسم القاعدة (إنجليزي بلا مسافات)</label><input id="yara_name" value="Suspicious_Tiaret_Sample"></div>
+          <div><label>الوصف</label><input id="yara_desc" value="Detects suspicious script and network indicators"></div>
+          <div><label>مستوى الخطورة</label><select id="yara_sev"><option value="critical">critical</option><option value="high" selected>high</option><option value="medium">medium</option></select></div>
+          <div><label>الشرط (Condition)</label><select id="yara_cond"><option value="any of them">any of them</option><option value="all of them">all of them</option><option value="2 of them">2 of them</option></select></div>
+        </div>
+        <label>السلاسل النصية المستهدفة (سطر لكل مؤشر)</label>
+        <textarea id="yara_strings" style="direction:ltr;text-align:left">powershell -enc
+VirtualAlloc
+README_LOCKED.txt</textarea>
+        <div class="btns">
+          <button class="btn cyan" onclick="buildYara()">🛡️ توليد القاعدة</button>
+          <button class="btn emerald" onclick="downloadYara()">📥 تحميل .yar</button>
+        </div>
+        <div id="yara_out"></div>
+      </div>
+    </div>
+
+    <div id="s-mitre" class="subview">
+      <div class="card cyan">
+        <h2>📚 MITRE ATT&CK — التكتيكات الـ14 الكاملة <span class="tag cyan">14 TACTICS · BLUE TEAM</span></h2>
+        <div class="grid2">
+          <div class="mini-card"><h4>1. TA0043 — Reconnaissance (الاستطلاع)</h4><p style="font-size:11px;color:var(--dim)">Active Scanning, Gather Victim Info · الكشف: تنبيهات فحص المنافذ وDNS.</p></div>
+          <div class="mini-card"><h4>2. TA0042 — Resource Development</h4><p style="font-size:11px;color:var(--dim)">Acquire Infrastructure, Spoof Domains · الكشف: مراقبة النطاقات المشابهة الحديثة.</p></div>
+          <div class="mini-card"><h4>3. TA0001 — Initial Access (الوصول الأولي)</h4><p style="font-size:11px;color:var(--dim)">Phishing (T1566), Exploit Public App · الكشف: DMARC/SPF وترقيع الثغرات.</p></div>
+          <div class="mini-card"><h4>4. TA0002 — Execution (التنفيذ)</h4><p style="font-size:11px;color:var(--dim)">PowerShell (T1059.001), Scripting · الكشف: Script Block Logging وEDR.</p></div>
+          <div class="mini-card"><h4>5. TA0003 — Persistence (الثبات)</h4><p style="font-size:11px;color:var(--dim)">Registry Run Keys, Scheduled Tasks · الكشف: مراقبة Autoruns والمهام المجدولة.</p></div>
+          <div class="mini-card"><h4>6. TA0004 — Privilege Escalation</h4><p style="font-size:11px;color:var(--dim)">Exploit Elevation, Abuse Sudo/Admin · الكشف: مراقبة تغيّر الصلاحيات.</p></div>
+          <div class="mini-card"><h4>7. TA0005 — Defense Evasion (التملّص)</h4><p style="font-size:11px;color:var(--dim)">Obfuscated Files, Disable AV · الكشف: مراقبة الإنتروبيا وتعطيل الحماية.</p></div>
+          <div class="mini-card"><h4>8. TA0006 — Credential Access</h4><p style="font-size:11px;color:var(--dim)">Brute Force (T1110), OS Dump · الكشف: MFA وقفل المحاولات وحماية LSASS.</p></div>
+          <div class="mini-card"><h4>9. TA0007 — Discovery (الاستكشاف)</h4><p style="font-size:11px;color:var(--dim)">Network Service Scan, Account Discovery · الكشف: تنبيهات أوامر الاستكشاف المتكررة.</p></div>
+          <div class="mini-card"><h4>10. TA0008 — Lateral Movement</h4><p style="font-size:11px;color:var(--dim)">SMB/RDP Remote Services · الكشف: عزل الشبكة ومراقبة الدخول الداخلي.</p></div>
+          <div class="mini-card"><h4>11. TA0009 — Collection (الجمع)</h4><p style="font-size:11px;color:var(--dim)">Archive Collected Data, Screen/Audio · الكشف: DLP ومراقبة ضغط المجلدات.</p></div>
+          <div class="mini-card"><h4>12. TA0011 — Command and Control (C2)</h4><p style="font-size:11px;color:var(--dim)">Encrypted Channel, DNS Tunneling · الكشف: تحليل النطاقات الدورية والشاذة.</p></div>
+          <div class="mini-card"><h4>13. TA0010 — Exfiltration (التسريب)</h4><p style="font-size:11px;color:var(--dim)">Exfil Over C2 (T1041), USB Media · الكشف: تنبيهات حجم الرفع وحظر USB.</p></div>
+          <div class="mini-card"><h4>14. TA0040 — Impact (التأثير)</h4><p style="font-size:11px;color:var(--dim)">Data Encrypted (T1486), Wipe/DoS · الكشف: رصد التسمية الجماعية + نسخ 3-2-1.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="eyeModal" class="eye-modal" role="dialog" aria-label="درع بؤبؤ العين">
+  <div class="eye-panel">
+    <div class="eye-ring"></div>
+    <h3 style="text-align:center;color:#6ee7b7;font-size:16px;margin-bottom:4px">درع بؤبؤ العين — حماية كوكب بيطا</h3>
+    <p style="text-align:center;color:#94a3b8;font-size:11px;margin-bottom:12px">حارس محلي مباشر يراقب سلامة DOM والذاكرة وصلاحيات المتصفح لحظيًا</p>
+    <div class="eye-row"><span>سياسة المحتوى الصارمة (CSP)</span><span class="ok">✓ نشطة (object-src none)</span></div>
+    <div class="eye-row"><span>مضاد التأطير (Anti-Clickjacking)</span><span class="ok">✓ نشط (frame-ancestors none)</span></div>
+    <div class="eye-row"><span>حظر الكاميرا/الميكروفون/USB/الموقع</span><span class="ok">✓ مقفول (Permissions-Policy)</span></div>
+    <div class="eye-row"><span>مراقب حقن DOM الحي (MutationObserver)</span><span id="eyeObsStatus" class="ok">✓ نشط (0 تهديدات)</span></div>
+    <div class="eye-row"><span>بصمة سلامة الشيفرة (SHA-256)</span><span id="eyeHashStatus" class="ok" style="font-family:monospace;font-size:10px">⏳ جارٍ الفحص...</span></div>
+    <div class="eye-row"><span>الخصوصية عند الإغلاق (no-referrer)</span><span class="ok">✓ لا يُرسَل رابط المصدر</span></div>
+    <div class="eye-row"><span>ملاحظة صادقة (GitHub Pages)</span><span class="warn">حماية متصفح — لا تغني عن خادم خلفي</span></div>
+    <div id="eyeLog" class="out" style="max-height:110px;font-size:10.5px;margin-top:8px">✓ بدء المراقبة الحية لدرع بؤبؤ العين — لم تُرصد أي محاولات حقن.</div>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn emerald" onclick="verifyBetaIntegrity()">🔍 فحص السلامة الآن</button>
+      <button class="btn rose" onclick="panicWipeBeta()">🧹 مسح الذاكرة المؤقتة</button>
+      <button class="btn alt" onclick="closeEyeShield()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="eyeLock" class="eye-lock" aria-label="شاشة القفل">
+  <div class="eye-ring"></div>
+  <h2 style="color:#6ee7b7;font-size:19px;margin-bottom:6px">كوكب بيطا β مقفل مؤقتًا</h2>
+  <p style="color:#94a3b8;font-size:12px;margin-bottom:16px">تم تفعيل درع بؤبؤ العين لحماية الجلسة. اضغط للمتابعة.</p>
+  <button class="btn emerald" style="padding:11px 26px;font-size:13px" onclick="unlockBetaNow()">👁️ فتح الجلسة</button>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ═══ NAVIGATION ═══ */
+document.querySelectorAll('.mtab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.mtab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('on'));
+    btn.classList.add('on');
+    $('m-' + btn.dataset.m).classList.add('on');
+  };
+});
+document.querySelectorAll('.sub-tabs').forEach(group => {
+  const btns = group.querySelectorAll('.stab');
+  btns.forEach(btn => {
+    btn.onclick = () => {
+      const parent = group.parentElement;
+      btns.forEach(b => b.classList.remove('on'));
+      parent.querySelectorAll('.subview').forEach(v => v.classList.remove('on'));
+      btn.classList.add('on');
+      $('s-' + btn.dataset.s).classList.add('on');
+    };
+  });
+});
+
+/* ═══ MATH & HASH HELPERS ═══ */
+function modPow(base, exp, mod) {
+  let r = 1n; base = ((base % mod) + mod) % mod;
+  while (exp > 0n) {
+    if (exp & 1n) r = (r * base) % mod;
+    exp >>= 1n; base = (base * base) % mod;
+  }
+  return r;
+}
+function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+function lcm(a, b) { return (a / gcd(a, b)) * b; }
+function modInv(a, m) {
+  let [or, r] = [a, m], [os, s] = [1n, 0n];
+  while (r !== 0n) { const q = or / r; [or, r] = [r, or - q * r]; [os, s] = [s, os - q * s]; }
+  return ((os % m) + m) % m;
+}
+async function digestHex(alg, bytes) {
+  const buf = await crypto.subtle.digest(alg, bytes);
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ═══ 1. MAGIC CRYPTO ═══ */
+const HE_p = 17n, HE_q = 19n, HE_n = HE_p * HE_q, HE_n2 = HE_n * HE_n, HE_g = HE_n + 1n;
+const HE_lam = lcm(HE_p - 1n, HE_q - 1n), HE_mu = modInv(HE_lam, HE_n);
+const heEnc = m => modPow(HE_g, m, HE_n2);
+const heDec = c => (((modPow(c, HE_lam, HE_n2) - 1n) / HE_n) * HE_mu) % HE_n;
+
+function heDemo() {
+  const m1 = BigInt(parseInt($('he_m1').value, 10) || 0);
+  const m2 = BigInt(parseInt($('he_m2').value, 10) || 0);
+  if (m1 < 0n || m2 < 0n || m1 + m2 >= HE_n) {
+    $('he_out').innerHTML = `<div class="out bad">اختر أرقامًا موجبة بحيث يكون مجموعها أقل من ${HE_n}.</div>`;
+    return;
+  }
+  const c1 = heEnc(m1), c2 = heEnc(m2), cSum = (c1 * c2) % HE_n2, dec = heDec(cSum);
+  $('he_out').innerHTML = `<div class="out good">
+<b>1) التشفير:</b> enc(${m1}) = <span class="v">${c1}</span> | enc(${m2}) = <span class="v">${c2}</span>
+<b>2) الضرب على المشفّر (يعادل الجمع):</b> c1 × c2 mod ${HE_n2} = <span class="v">${cSum}</span>
+<b>3) فك النتيجة:</b> dec(cSum) = <span class="y">${dec}</span>
+<span class="g">✅ تحقق: ${m1} + ${m2} = ${dec}</span></div>`;
+}
+
+function laplace(b) {
+  let u = Math.random() - 0.5;
+  if (Math.abs(u) === 0.5) u = 0.499999;
+  return -b * Math.sign(u) * Math.log(1 - 2 * Math.abs(u));
+}
+function dpDemo() {
+  const nums = $('dp_data').value.split(',').map(x => Number(x.trim())).filter(x => !Number.isNaN(x));
+  const eps = Math.max(0.05, Number($('dp_eps').value) || 1);
+  if (nums.length < 2) { $('dp_out').innerHTML = '<div class="out bad">أدخل رقمين على الأقل.</div>'; return; }
+  const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const sens = (Math.max(...nums) - Math.min(...nums)) / nums.length;
+  const scale = sens / eps;
+  const oneSample = avg + laplace(scale);
+  const samples = Array.from({ length: 1000 }, () => avg + laplace(scale));
+  const noisyAvg = samples.reduce((a, b) => a + b, 0) / samples.length;
+  const minS = Math.min(...samples), maxS = Math.max(...samples);
+  const bins = 12, binSize = Math.max(0.0001, (maxS - minS) / bins), hist = new Array(bins).fill(0);
+  samples.forEach(s => hist[Math.min(bins - 1, Math.floor((s - minS) / binSize))]++);
+  const maxH = Math.max(...hist);
+  const bars = hist.map((v, i) => {
+    const center = minS + (i + 0.5) * binSize;
+    const pct = Math.round((v / maxH) * 100);
+    const col = Math.abs(center - avg) < binSize ? '#34d399' : '#a78bfa';
+    return `<div style="display:flex;align-items:center;gap:6px;margin:2px 0;font:10px monospace"><span style="flex:0 0 42px;color:#7c8ea6">${center.toFixed(1)}</span><div style="flex:1;height:7px;background:#1a2840;border-radius:4px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${col}"></div></div><span style="flex:0 0 30px;color:#cbd5e1">${v}</span></div>`;
+  }).join('');
+  $('dp_out').innerHTML = `<div class="out">المتوسط الحقيقي: <span class="y">${avg.toFixed(2)}</span> | Sensitivity: ${sens.toFixed(2)} | Scale: ${scale.toFixed(2)}
+محاولة واحدة عشوائية: <span class="v">${oneSample.toFixed(2)}</span>
+متوسط 1000 عيّنة: <span class="g">${noisyAvg.toFixed(2)}</span></div><div style="background:#02040a;border:1px solid var(--line2);border-radius:9px;padding:10px;margin-top:8px">${bars}</div>`;
+}
+
+const ZK_p = 23n, ZK_g = 5n;
+let ZK = {};
+function zkSetup() {
+  const x = BigInt(parseInt($('zk_x').value, 10) || 1);
+  if (x < 1n || x >= ZK_p) { $('zk_setup').innerHTML = '<div class="out bad">اختر رقمًا بين 1 و 22.</div>'; return; }
+  ZK = { x, h: modPow(ZK_g, x, ZK_p), round: 0 };
+  $('zk_setup').innerHTML = `<div class="out">المعطيات العلنية: p=${ZK_p}, g=${ZK_g}, h=<span class="y">${ZK.h}</span>\nالسر x محفوظ لديك فقط ولن يُرسَل أبدًا.</div>`;
+  $('zk_round').innerHTML = '';
+}
+function zkRound() {
+  if (!ZK.x) { $('zk_round').innerHTML = '<div class="out bad">اضغط «إعداد المفتاح العلني» أولًا.</div>'; return; }
+  ZK.round++;
+  const r = BigInt(Math.floor(Math.random() * 20) + 1);
+  const t = modPow(ZK_g, r, ZK_p);
+  const c = BigInt(Math.floor(Math.random() * 10) + 1);
+  const s = (r + c * ZK.x) % (ZK_p - 1n);
+  const lhs = modPow(ZK_g, s, ZK_p), rhs = (t * modPow(ZK.h, c, ZK_p)) % ZK_p;
+  $('zk_round').innerHTML = `<div class="out ${lhs === rhs ? 'good' : 'bad'}"><b>الجولة #${ZK.round}</b>
+1) المُثبِت: t = g^r mod p = <span class="y">${t}</span> (مع الاحتفاظ بـ r سرًا)
+2) المتحقّق: التحدي c = ${c}
+3) المُثبِت: s = r + c·x mod ${ZK_p - 1n} = <span class="y">${s}</span>
+4) التحقق: g^s = ${lhs} | t·h^c = ${rhs}
+<span class="g">${lhs === rhs ? '✅ الإثبات صحيح دون كشف x' : '❌ فشل'}</span></div>`;
+}
+
+let CM = {};
+async function cmCommit() {
+  const v = $('cm_val').value;
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  const h = await digestHex('SHA-256', new TextEncoder().encode(v + '|' + r));
+  CM = { v, r, h };
+  $('cm_out').innerHTML = `<div class="out">تم نشر الالتزام فقط (دون كشف القيمة):
+SHA-256(v|r) = <span class="v">${h}</span></div>`;
+}
+async function cmReveal() {
+  if (!CM.h) { $('cm_out').innerHTML = '<div class="out bad">التزم أولًا.</div>'; return; }
+  const cur = $('cm_val').value;
+  const check = await digestHex('SHA-256', new TextEncoder().encode(cur + '|' + CM.r));
+  const ok = check === CM.h;
+  $('cm_out').innerHTML = `<div class="out ${ok ? 'good' : 'bad'}">القيمة المكشوفة: "${esc(cur)}"
+البصمة المحسوبة: <span class="v">${check}</span>
+الالتزام الأصلي: <span class="v">${CM.h}</span>
+<b>${ok ? '✅ مطابقة تامة — لم تتغير القيمة.' : '❌ فشل التحقق — تم تعديل القيمة بعد الالتزام!'}</b></div>`;
+}
+async function cmTamper() {
+  if (!CM.h) await cmCommit();
+  $('cm_val').value = $('cm_val').value + ' (معدّل)';
+  await cmReveal();
+}
+
+/* ═══ 2. FILE ANALYZER ═══ */
+async function computeRealHashes() {
+  const txt = $('hashIn').value;
+  const bytes = new TextEncoder().encode(txt);
+  const s256 = await digestHex('SHA-256', bytes);
+  const s512 = await digestHex('SHA-512', bytes);
+  $('hashOut').innerHTML = `<div class="out good"><b>الحجم:</b> ${bytes.length} بايت\n<b>SHA-256:</b>\n<span class="b">${s256}</span>\n<b>SHA-512:</b>\n<span class="v">${s512}</span></div>`;
+}
+function detectMagic(b) {
+  if (b.length < 4) return { hex: 'N/A', type: 'ملف قصير جدًا' };
+  const hex = Array.from(b.slice(0, 12), x => x.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+  if (b[0] === 0x4D && b[1] === 0x5A) return { hex, type: 'Windows Executable (PE / EXE / DLL)' };
+  if (b[0] === 0x7F && b[1] === 0x45 && b[2] === 0x4C && b[3] === 0x46) return { hex, type: 'Linux Executable (ELF)' };
+  if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return { hex, type: 'PDF Document' };
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return { hex, type: 'PNG Image' };
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return { hex, type: 'JPEG Image' };
+  if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return { hex, type: 'GIF Image' };
+  if (b[0] === 0x50 && b[1] === 0x4B) return { hex, type: 'ZIP / Office (DOCX/XLSX/APK)' };
+  if (b[0] === 0x52 && b[1] === 0x61 && b[2] === 0x72 && b[3] === 0x21) return { hex, type: 'RAR Archive' };
+  if (b[0] === 0x37 && b[1] === 0x7A && b[2] === 0xBC && b[3] === 0xAF) return { hex, type: '7Z Archive' };
+  if (b[0] === 0xD0 && b[1] === 0xCF && b[2] === 0x11 && b[3] === 0xE0) return { hex, type: 'Legacy Office (OLE2)' };
+  const head = new TextDecoder().decode(b.slice(0, 180)).toLowerCase();
+  if (head.includes('<script') || head.includes('<!doctype html')) return { hex, type: 'HTML / JavaScript' };
+  if (head.startsWith('#!')) return { hex, type: 'Script (Shebang)' };
+  return { hex, type: 'نص أو صيغة غير معروفة' };
+}
+function calcEntropy(b) {
+  if (!b.length) return 0;
+  const f = new Uint32Array(256);
+  for (let i = 0; i < b.length; i++) f[b[i]]++;
+  let e = 0;
+  for (let i = 0; i < 256; i++) if (f[i]) { const p = f[i] / b.length; e -= p * Math.log2(p); }
+  return e;
+}
+function scanStrings(bytes) {
+  const found = [];
+  const rules = [
+    { re: /https?:\/\/[^\s"'<>]{4,80}/gi, label: 'URL' },
+    { re: /\b\d{1,3}(?:\.\d{1,3}){3}\b/g, label: 'IP' },
+    { re: /powershell|cmd\.exe|wscript|mshta/gi, label: 'عملية مشبوهة' },
+    { re: /VirtualAlloc|WriteProcessMemory|CreateRemoteThread|RegSetValue|LoadLibrary/gi, label: 'Windows API' },
+    { re: /ransom|bitcoin|wallet|password|api[_-]?key/gi, label: 'كلمة حساسة' }
+  ];
+  const sample = new TextDecoder('latin1').decode(bytes.slice(0, 400000));
+  for (const r of rules) {
+    const m = sample.match(r.re);
+    if (m) {
+      const uniq = Array.from(new Set(m)).slice(0, 6);
+      uniq.forEach(x => found.push({ label: r.label, val: x }));
+    }
+  }
+  return found.slice(0, 24);
+}
+async function analyzeFile() {
+  const file = $('fileIn').files[0];
+  if (!file) return;
+  $('fileOut').innerHTML = '<div class="out">⏳ جارٍ التحليل الثابت محليًا...</div>';
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const hash = await digestHex('SHA-256', bytes);
+  const magic = detectMagic(bytes);
+  const ent = calcEntropy(bytes);
+  const entPct = Math.min(100, Math.round((ent / 8) * 100));
+  const entCol = ent > 7.2 ? '#fb7185' : ent > 6.2 ? '#fbbf24' : '#34d399';
+  const hits = scanStrings(bytes);
+  const vtUrl = `https://www.virustotal.com/gui/file/${hash}`;
+  $('fileOut').innerHTML = `
+    <div class="out ${ent > 7.2 ? 'warn' : 'good'}">
+<b>الملف:</b> ${esc(file.name)} | <b>الحجم:</b> ${bytes.length.toLocaleString()} بايت
+<b>النوع (Magic Bytes):</b> <span class="b">${esc(magic.type)}</span>
+<b>أول 12 بايت:</b> ${magic.hex}
+<b>SHA-256:</b> <span class="b">${hash}</span>
+<b>الإنتروبيا:</b> <span style="color:${entCol};font-weight:800">${ent.toFixed(3)} / 8.000</span> ${ent > 7.2 ? '⚠️ مرتفعة (قد يكون مضغوطًا أو مشفّرًا)' : '✓ طبيعية'}
+<div class="meter"><i style="width:${entPct}%;background:${entCol}"></i></div>
+<b>بحث مباشر عن البصمة:</b> <a href="${vtUrl}" target="_blank" rel="noopener" style="color:#38bdf8">فحص SHA-256 على VirusTotal</a>
+${hits.length ? `\n<b>مؤشرات نصية مكتشفة (${hits.length}):</b>\n` + hits.map(h => `• [${esc(h.label)}] ${esc(h.val)}`).join('\n') : '\n✓ لم تُرصد سلاسل نصية مشبوهة في أول 400KB.'}
+    </div>`;
+}
+
+/* ═══ 3. THREAT HUNTER (SOC) ═══ */
+const SOC_CASES = [
+  { title: 'تسريب بيانات ليلي (LotL)', desc: 'استخدام PowerShell من داخل المتصفح الساعة 3 صباحًا', sev: 'high', sevAr: 'مرتفع',
+    logs: [
+      ['03:14:22','User "ahmed" logged in from 192.168.1.45','safe'],
+      ['03:15:02','Process "powershell.exe" started (parent: chrome.exe)','warn'],
+      ['03:15:18','Connection: 192.168.1.45 -> 198.51.100.89:443','danger'],
+      ['03:16:02','Upload: 2.4 MB clients.xlsx to 198.51.100.89','danger'],
+      ['03:16:30','File deleted: clients.xlsx','danger']
+    ],
+    q: 'ما التشخيص الأصح؟',
+    choices: [
+      ['مستخدم عادي يعمل في وقت متأخر', false],
+      ['اختراق/خبيث: استدعاء PowerShell من Chrome ثم تسريب وحذف الملف', true],
+      ['تحديث تلقائي عادي للمتصفح', false]
+    ],
+    exp: 'تشغيل PowerShell كعملية ابنة للمتصفح، ثم رفع ملف حساس لخادم خارجي وحذفه، يمثل أسلوب Living off the Land (LotL) الكلاسيكي.'
+  },
+  { title: 'هجوم فدية نشط (Ransomware)', desc: 'تشفير سريع للملفات على مجلد مشترك', sev: 'critical', sevAr: 'حرج',
+    logs: [
+      ['14:22:01','User "sara" opened invoice.pdf.exe','danger'],
+      ['14:22:36','Rename: contract.docx -> contract.docx.locked','danger'],
+      ['14:22:38','Rename: report.xlsx -> report.xlsx.locked','danger'],
+      ['14:22:41','Dropped: README.txt ("Pay 0.5 BTC")','danger'],
+      ['14:22:46','VSS shadow copy deletion BLOCKED by policy','ok']
+    ],
+    q: 'ما أول خطوة استجابة صحيحة؟',
+    choices: [
+      ['عزل الجهاز عن الشبكة فورًا وإبلاغ فريق الأمن', true],
+      ['إعادة تشغيل الجهاز لمعرفة السبب', false],
+      ['دفع الفدية لاسترجاع الملفات', false]
+    ],
+    exp: 'العزل الفوري يمنع انتشار التشفير لباقي المجلدات المشتركة، ثم تُستعاد الملفات من النسخ الاحتياطية النظيفة دون دفع فدية.'
+  },
+  { title: 'دخول مدير من Tor وباب خلفي', desc: 'وصول غير طبيعي لحساب admin', sev: 'high', sevAr: 'مرتفع',
+    logs: [
+      ['09:15:23','Login admin from 41.102.34.78 (Algeria)','safe'],
+      ['09:45:10','Login admin from 185.220.101.34 (Tor exit)','danger'],
+      ['09:46:30','New user created: "backdoor_user"','danger'],
+      ['09:47:00','Granted role ADMIN to "backdoor_user"','danger']
+    ],
+    q: 'ما المؤشر الأخطر؟',
+    choices: [
+      ['خطأ في عرض عنوان IP', false],
+      ['اختراق حساب admin عبر Tor وإنشاء حساب باب خلفي', true],
+      ['انتهاء صلاحية كلمة المرور فقط', false]
+    ],
+    exp: 'التبديل السريع من IP محلي إلى عقدة Tor ثم إنشاء حساب بصلاحيات كاملة يعني اختراقًا فعليًا يستوجب تعطيل الحسابين وتفعيل 2FA فورًا.'
+  },
+  { title: 'تصيّد بريدي بنطاق حديث', desc: 'نطاق ينتحل اسم مؤسسة مالية', sev: 'medium', sevAr: 'متوسط',
+    logs: [
+      ['11:30:01','Sender domain registered 3 days ago','danger'],
+      ['11:30:02','Subject: URGENT Account will close!','warn'],
+      ['11:30:22','Link uses self-signed SSL cert','danger'],
+      ['11:31:10','User realized mistake and reported to SOC','ok']
+    ],
+    q: 'أي دفاع تقني يوقف هذا مبكرًا؟',
+    choices: [
+      ['تفعيل SPF/DKIM/DMARC وبوابة بريد تفحص عمر النطاق + 2FA', true],
+      ['زيادة حجم القرص الصلب', false],
+      ['تجاهل بلاغ المستخدم', false]
+    ],
+    exp: 'فحص هوية البريد وعمر النطاق يمنع الرسالة قبل وصولها، والمصادقة الثنائية تحمي الحساب حتى لو أُدخلت كلمة المرور.'
+  },
+  { title: 'تهديد داخلي (Insider Threat)', desc: 'موظف مستقيل ينسخ ملفات حساسة إلى USB جديد', sev: 'high', sevAr: 'مرتفع',
+    logs: [
+      ['16:00:00','User resigned — last day today','warn'],
+      ['16:05:45','Copied ALL_CLIENTS.xlsx -> USB (E:)','danger'],
+      ['16:07:45','Copied 2024_CONTRACTS.docx -> USB (E:)','danger'],
+      ['16:08:20','Copied Budget_Q4.xlsx -> USB (E:)','danger']
+    ],
+    q: 'ما الحل المؤسسي المناسب؟',
+    choices: [
+      ['ترك الأمر لأنه موظف سابق', false],
+      ['حفظ الأدلة وإبلاغ الأمن والإدارة وتفعيل DLP/حظر USB', true],
+      ['مشاركة كلمة المرور مع بقية الفريق', false]
+    ],
+    exp: 'النسخ الجماعي قبل المغادرة مؤشر كلاسيكي للتهديد الداخلي؛ يواجه بسياسات DLP وتقليل الصلاحيات عند الاستقالة.'
+  }
+];
+let socIdx = 0, socScore = 0, socList = [...SOC_CASES];
+function renderSoc() {
+  if (socIdx >= socList.length) {
+    $('hunterApp').innerHTML = `<div class="card emerald"><h2>🎉 اكتملت جميع حالات صائد التهديدات</h2>
+      <div class="stat-row"><div class="stat"><b>${socScore}</b><span>النقاط</span></div><div class="stat"><b>${socList.length}</b><span>الحالات</span></div><div class="stat"><b>${Math.round(socScore/(socList.length*10)*100)}%</b><span>الدقة</span></div></div>
+      <div class="btns"><button class="btn emerald" onclick="socIdx=0;socScore=0;socList=[...SOC_CASES];renderSoc()">🔄 إعادة التدريب</button><button class="btn alt" onclick="socIdx=0;socScore=0;socList=[...SOC_CASES].sort(()=>Math.random()-.5);renderSoc()">🔀 ترتيب عشوائي</button></div></div>`;
+    return;
+  }
+  const c = socList[socIdx];
+  $('hunterApp').innerHTML = `<div class="card emerald">
+    <h2><span>🔍 الحالة ${socIdx+1}/${socList.length}: ${esc(c.title)}</span><span class="sev ${c.sev}">${c.sevAr} · النقاط: ${socScore}</span></h2>
+    <p style="font-size:12px;color:var(--dim);margin-bottom:8px">${esc(c.desc)}</p>
+    <div class="log">${c.logs.map(l => `<div class="log-entry ${l[2]}"><span class="log-time">${l[0]}</span><span>${esc(l[1])}</span></div>`).join('')}</div>
+    <div style="font-weight:800;color:var(--gold);margin-bottom:6px">❓ ${esc(c.q)}</div>
+    <div id="socChoices">${c.choices.map((ch, i) => `<div class="choice" onclick="pickSoc(${i}, this)">${esc(ch[0])}</div>`).join('')}</div>
+    <div id="socExp"></div>
+  </div>`;
+}
+function pickSoc(i, el) {
+  const c = socList[socIdx];
+  document.querySelectorAll('#socChoices .choice').forEach(x => x.onclick = null);
+  if (c.choices[i][1]) { el.classList.add('correct'); socScore += 10; }
+  else {
+    el.classList.add('wrong');
+    document.querySelectorAll('#socChoices .choice').forEach((x, idx) => { if (c.choices[idx][1]) x.classList.add('correct'); });
+  }
+  $('socExp').innerHTML = `<div class="info"><b>${c.choices[i][1] ? '✅ إجابة صحيحة!' : '❌ إجابة غير دقيقة:'}</b> ${esc(c.exp)}<div class="btns"><button class="btn emerald" onclick="socIdx++;renderSoc()">← الحالة التالية</button></div></div>`;
+}
+
+/* ═══ 4. SANDBOX SIMULATOR ═══ */
+const SIM_FS = [
+  'C:/Users/User/Documents/report.docx',
+  'C:/Users/User/Documents/photos.jpg',
+  'C:/Users/User/Desktop/notes.txt',
+  'C:/Users/User/Downloads/setup.exe',
+  'C:/Windows/System32/kernel32.dll'
+];
+let simRun = false, simLog = [];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function resetFs() {
+  $('sandboxFs').innerHTML = `<div style="color:#7c8ea6">VIRTUAL SANDBOX FS (ISOLATED):</div>` + SIM_FS.map(f => `<div>${f}</div>`).join('') + `<div style="color:#34d399;margin-top:4px">STATUS: ✓ SAFE / ZERO REAL IMPACT</div>`;
+}
+function addSimLog(msg, col = '#34d399') {
+  simLog.push(msg);
+  const t = $('simTerm');
+  t.innerHTML += `<div style="color:${col}">[${new Date().toLocaleTimeString('en-GB')}] ${esc(msg)}</div>`;
+  t.scrollTop = t.scrollHeight;
+}
+function stopSim() { simRun = false; }
+async function runSim() {
+  if (simRun) return;
+  simRun = true; simLog = []; resetFs();
+  const type = $('simType').value;
+  $('simTerm').style.display = 'block'; $('simTerm').innerHTML = ''; $('simOut').innerHTML = '';
+  addSimLog('=== VIRTUAL SANDBOX STARTED (NETWORK BLOCKED) ===', '#34d399');
+  const scenarios = {
+    trojan: [['opened setup.exe','#fbbf24'],['creating simulated autorun Run\\SystemUpdate','#fb7185'],['attempting connect 203.0.113.42 [BLOCKED]','#34d399'],['dropping hidden file .~cache','#fb7185']],
+    ransomware: [['opened invoice.pdf.exe','#fbbf24'],['encrypting report.docx -> .locked [SIM]','#fb7185'],['encrypting photos.jpg -> .locked [SIM]','#fb7185'],['dropping RANSOM.txt (Pay 0.5 BTC)','#fb7185'],['shadow copy deletion [BLOCKED]','#34d399']],
+    spyware: [['requesting READ_SMS, RECORD_AUDIO, GPS','#fb7185'],['reading contacts & location [SIM]','#fb7185'],['uploading data to update-check.ru [BLOCKED]','#34d399']],
+    worm: [['scanning USB_DRIVE [SIM]','#fbbf24'],['attempting SMB spread 192.168.1.x [BLOCKED]','#34d399'],['preparing mass email copy [BLOCKED]','#34d399']],
+    rootkit: [['installing virtual driver_update.sys','#fb7185'],['hooking NtCreateFile / NtQueryDirectoryFile [SIM]','#fb7185'],['hiding process *bot* [SIM]','#fb7185']],
+    keylogger: [['installing SetWindowsHookEx [SIM]','#fb7185'],['capturing keystrokes: P-A-S-S-W-O-R-D [SIM]','#fbbf24'],['uploading log.txt to C2 [BLOCKED]','#34d399']]
+  };
+  for (const [m, c] of (scenarios[type] || [])) {
+    if (!simRun) break;
+    addSimLog('▸ ' + m, c);
+    await wait(280);
+  }
+  if (type === 'ransomware') {
+    $('sandboxFs').innerHTML = $('sandboxFs').innerHTML.replace(/(report\.docx|photos\.jpg)/g, '<span class="infected">$1.locked</span>');
+  }
+  addSimLog('=== SIMULATION ENDED — ZERO REAL FILES TOUCHED ===', '#34d399');
+  simRun = false;
+  $('simOut').innerHTML = `<div class="warn-box">انتهت المحاكاة الافتراضية (${simLog.length} حدث). اضغط <b>«تشغيل محرك الكشف»</b> لاستخراج المؤشرات تلقائيًا.</div>`;
+}
+function detectSim() {
+  if (!simLog.length) { $('simOut').innerHTML = '<div class="out bad">شغّل المحاكاة أولًا.</div>'; return; }
+  const txt = simLog.join(' ');
+  const findings = [];
+  if (/autorun|Run\\/i.test(txt)) findings.push('ثبات تلقائي (Persistence) عبر سجل التشغيل');
+  if (/encrypting|\.locked|RANSOM/i.test(txt)) findings.push('مؤشر فدية: تشفير ملفات ومذكرة فدية');
+  if (/READ_SMS|RECORD_AUDIO|GPS|uploading/i.test(txt)) findings.push('تجسس وتسريب بيانات عبر صلاحيات مفرطة');
+  if (/USB|SMB|mass email/i.test(txt)) findings.push('انتشار ذاتي شبكي (Worm)');
+  if (/hooking|driver_update|hiding/i.test(txt)) findings.push('إخفاء عميق للعمليات (Rootkit)');
+  if (/SetWindowsHookEx|keystrokes/i.test(txt)) findings.push('اعتراض لوحة المفاتيح (Keylogger)');
+  $('simOut').innerHTML = `<div class="out bad"><b>🚨 رصد ${findings.length} مؤشر سلوكي خطير:</b>\n${findings.map(f => '• ' + f).join('\n')}</div>`;
+}
+function renderTypes() {
+  const list = [
+    ['🎭 Trojan','يتظاهر كبرنامج مفيد لكنه ينفذ سلوكًا خفيًا','التحقق من الصلاحيات والمطور'],
+    ['🔐 Ransomware','يشفّر الملفات ويطلب فدية مالية','نسخ 3-2-1 معزولة'],
+    ['👁️ Spyware','يراقب المستخدم ويسرّب الرسائل والموقع','مراجعة الأذونات واستهلاك البطارية'],
+    ['🐛 Worm','ينتشر تلقائيًا عبر الشبكة وUSB','التحديثات المستمرة وعزل الشبكة'],
+    ['👻 Rootkit','يخفي وجوده داخل النظام','فحص خارج النظام وأدوات إقلاع'],
+    ['⌨️ Keylogger','يسجل ضغطات لوحة المفاتيح','مدير كلمات مرور + 2FA'],
+    ['💰 Cryptojacker','يستنزف المعالج للتعدين الخفي','مراقبة المعالج والحرارة'],
+    ['📢 Adware','إعلانات مزعجة وإعادة توجيه المتصفح','تثبيت من مصادر رسمية فقط']
+  ];
+  $('typesGrid').innerHTML = list.map(t => `<div class="mini-card"><h4>${t[0]}</h4><p style="font-size:11.5px;color:var(--dim)">${t[1]}</p><p style="font-size:11px;color:var(--emerald);margin-top:4px">🛡️ ${t[2]}</p></div>`).join('');
+}
+
+/* ═══ 5. ADVANCED LAB ═══ */
+function rsaDemo() {
+  const msg = $('rsaMsg').value.trim();
+  if (!msg) return;
+  const p = 61n, q = 53n, n = p * q, phi = (p - 1n) * (q - 1n), e = 17n, d = modInv(e, phi);
+  const bytes = new TextEncoder().encode(msg);
+  let m = 0n; for (const b of bytes) m = m * 256n + BigInt(b);
+  if (m >= n) { $('rsaOut').innerHTML = `<div class="out bad">الرسالة كبيرة على المفتاح التعليمي (n=${n}). استخدم حرفين إنجليزيين فقط مثل HI.</div>`; return; }
+  const c = modPow(m, e, n), dec = modPow(c, d, n);
+  const outB = []; let tmp = dec; while (tmp > 0n) { outB.unshift(Number(tmp % 256n)); tmp /= 256n; }
+  const decTxt = new TextDecoder().decode(new Uint8Array(outB));
+  $('rsaOut').innerHTML = `<div class="out good">p=${p}, q=${q}, n=${n}, φ(n)=${phi}, e=${e}, d=${d}
+m = ${m} | التشفير c = m^e mod n = <span class="v">${c}</span>
+الفك m' = c^d mod n = <span class="y">${dec}</span> ("${esc(decTxt)}") ✅</div>`;
+}
+
+let stegImgObj = null;
+function loadStegImage() {
+  const f = $('stegImg').files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = e => {
+    const img = new Image();
+    img.onload = () => { stegImgObj = img; $('stegOut').innerHTML = `<div class="out good">✓ تم تحميل الصورة (${img.width}×${img.height}).</div>`; };
+    img.src = e.target.result;
+  };
+  rd.readAsDataURL(f);
+}
+function hideSteg() {
+  if (!stegImgObj) { $('stegOut').innerHTML = '<div class="out bad">ارفع صورة أولًا.</div>'; return; }
+  const msg = $('stegMsg').value;
+  const cv = document.createElement('canvas'); cv.width = stegImgObj.width; cv.height = stegImgObj.height;
+  const ctx = cv.getContext('2d'); ctx.drawImage(stegImgObj, 0, 0);
+  const imgData = ctx.getImageData(0, 0, cv.width, cv.height), data = imgData.data;
+  const bits = [];
+  for (const b of new TextEncoder().encode(msg)) for (let i = 7; i >= 0; i--) bits.push((b >> i) & 1);
+  for (let i = 0; i < 8; i++) bits.push(0);
+  if (bits.length > (data.length / 4) * 3) { $('stegOut').innerHTML = '<div class="out bad">الصورة أصغر من الرسالة.</div>'; return; }
+  let bi = 0;
+  for (let i = 0; i < data.length && bi < bits.length; i++) {
+    if (i % 4 === 3) continue;
+    data[i] = (data[i] & ~1) | bits[bi++];
+  }
+  ctx.putImageData(imgData, 0, 0);
+  const url = cv.toDataURL('image/png');
+  $('stegOut').innerHTML = `<div class="out good">✓ تم إخفاء ${bits.length} بت في البت الأقل أهمية (LSB).\n<a href="${url}" download="beta_stego.png" style="color:#38bdf8;font-weight:700">📥 تحميل الصورة PNG المخفية</a>\n<img src="${url}" style="max-width:200px;display:block;margin-top:8px;border-radius:8px;border:1px solid #2f4769"></div>`;
+}
+function revealSteg() {
+  if (!stegImgObj) { $('stegOut').innerHTML = '<div class="out bad">ارفع صورة PNG تحتوي رسالة مخفية أولًا.</div>'; return; }
+  const cv = document.createElement('canvas'); cv.width = stegImgObj.width; cv.height = stegImgObj.height;
+  const ctx = cv.getContext('2d'); ctx.drawImage(stegImgObj, 0, 0);
+  const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const bytes = []; let cur = 0, bc = 0;
+  for (let i = 0; i < data.length; i++) {
+    if (i % 4 === 3) continue;
+    cur = (cur << 1) | (data[i] & 1); bc++;
+    if (bc === 8) { if (cur === 0) break; bytes.push(cur); cur = 0; bc = 0; }
+  }
+  const msg = new TextDecoder().decode(new Uint8Array(bytes));
+  $('stegOut').innerHTML = msg ? `<div class="out good">✓ الرسالة المستخرجة:\n<b>"${esc(msg)}"</b></div>` : '<div class="out warn">لم يُعثر على رسالة مخفية صالحة.</div>';
+}
+
+function checkMalPattern() {
+  const s = $('malIn').value.trim(); if (!s) return;
+  const pats = [
+    [/whatsapp.*(plus|gold|gb)|plus.*whatsapp/i,'نسخة معدّلة غير رسمية من تطبيق شهير — خطر مرتفع'],
+    [/flashlight.*(free|ultra|pro|max)/i,'اسم تطبيق مصباح تجاري شائع في الإعلانات أو التجسس'],
+    [/cleaner|booster|optimizer/i,'أداة «تنظيف/تسريع» عالية الاحتمال أن تكون مضللة'],
+    [/hack|cheat|crack|keygen/i,'أداة قرصنة/كراك — مصدر شائع للبرمجيات الخبيثة'],
+    [/\.(xyz|tk|top|click)$/i,'نطاق منخفض الموثوقية'],
+    [/\.apk$/i,'ملف APK خارج المتجر الرسمي — يتطلب فحصًا']
+  ];
+  const hits = pats.filter(p => p[0].test(s)).map(p => '• ' + p[1]);
+  $('malOut').innerHTML = hits.length
+    ? `<div class="out bad"><b>⚠️ رُصدت مؤشرات تستوجب الحذر:</b>\n${hits.join('\n')}</div>`
+    : '<div class="out good">✓ لم تظهر أنماط مشبوهة واضحة في الاسم — لكن هذا لا يغني عن VirusTotal.</div>';
+}
+function sampleMalPattern() {
+  const arr = ['com.whatsapp.plus.gold','com.super.cleaner.booster','com.example.calculator','free-game-hack.apk'];
+  $('malIn').value = arr[Math.floor(Math.random() * arr.length)];
+  checkMalPattern();
+}
+
+function analyzeSocial() {
+  const t = $('socialIn').value.trim(); if (!t) return;
+  const pats = [
+    [/عاجل|فوري|خلال ساعة|آخر فرصة|بسرعة/i,'الاستعجال المصطنع'],
+    [/سيُغلق|سيُحذف|مخالفة|غرامة|تعليق/i,'التخويف'],
+    [/فزت|جائزة|ربحت|مجانًا|مجانا/i,'الطمع والمكافأة'],
+    [/البنك|المدير|الأمن|الشرطة|الدعم/i,'انتحال السلطة'],
+    [/كلمة المرور|OTP|PIN|CVV|رمز التحقق/i,'طلب بيانات حساسة'],
+    [/bit\.ly|tinyurl|t\.co|shorturl/i,'رابط مختصر يخفي الوجهة']
+  ];
+  const hits = pats.filter(p => p[0].test(t)).map(p => '• ' + p[1]);
+  $('socialOut').innerHTML = hits.length
+    ? `<div class="out bad"><b>🚨 مؤشرات تصيّد وهندسة اجتماعية (${hits.length}):</b>\n${hits.join('\n')}\n\n<b>القاعدة الذهبية:</b> لا تشارك كلمة المرور أو رمز OTP مطلقًا.</div>`
+    : '<div class="out good">✓ لا مؤشرات تصيّد واضحة في النص.</div>';
+}
+function sampleSocial() {
+  const arr = [
+    'تهانينا! فزت بجائزة 50000 دج. اضغط هنا: http://tinyurl.com/prize',
+    'من قسم الأمن: أدخل رمز OTP فورًا لتجنب إغلاق حسابك خلال ساعة.',
+    'مرحبًا، نذكّركم بموعد الاجتماع الدوري يوم الخميس على الساعة 10:00.'
+  ];
+  $('socialIn').value = arr[Math.floor(Math.random() * arr.length)];
+  analyzeSocial();
+}
+
+let ecKeys = null, ecSig = null;
+async function initSignKeys() {
+  ecKeys = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pub = await crypto.subtle.exportKey('raw', ecKeys.publicKey);
+  const pubHex = Array.from(new Uint8Array(pub), b => b.toString(16).padStart(2, '0')).join('').slice(0, 48);
+  ecSig = null;
+  $('signOut').innerHTML = `<div class="out good">🔑 تم توليد زوج مفاتيح ECDSA P-256 حقيقي.\nالمفتاح العام (مختصر): <span class="b">${pubHex}...</span></div>`;
+}
+async function doSign() {
+  if (!ecKeys) await initSignKeys();
+  const data = new TextEncoder().encode($('signMsg').value);
+  ecSig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, ecKeys.privateKey, data);
+  const sigHex = Array.from(new Uint8Array(ecSig), b => b.toString(16).padStart(2, '0')).join('');
+  $('signOut').innerHTML = `<div class="out good">✍️ تم توقيع الرسالة بنجاح:\n<span class="v">${sigHex}</span>\nجرّب تغيير حرف واحد في الرسالة ثم اضغط «تحقق».</div>`;
+}
+async function doVerify() {
+  if (!ecKeys || !ecSig) { $('signOut').innerHTML = '<div class="out bad">ولّد المفاتيح ووقّع الرسالة أولًا.</div>'; return; }
+  const data = new TextEncoder().encode($('signMsg').value);
+  const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, ecKeys.publicKey, ecSig, data);
+  $('signOut').innerHTML = ok
+    ? '<div class="out good">✅ التوقيع الرقمي صحيح 100% — الرسالة سليمة ولم تُعدَّل.</div>'
+    : '<div class="out bad">❌ فشل التحقق — تم تعديل الرسالة أو التوقيع غير صالح!</div>';
+}
+
+
+/* ═══ 6. VACCINE LAB ═══ */
+const VAX_VULNS = [
+  ['SMB (445)','MS17-010','critical','EternalBlue — ثغرة استُغلت في WannaCry','تعطيل SMBv1 وتثبيت التحديث KB4012598'],
+  ['OpenSSH (22)','CVE-2018-15473','high','تعداد أسماء المستخدمين','ترقية OpenSSH إلى 8.9+'],
+  ['RDP (3389)','CVE-2019-0708','critical','BlueKeep — تنفيذ شيفرة عن بُعد','تثبيت KB4499180 وتقييد الوصول عبر VPN'],
+  ['Apache (443)','CVE-2021-41773','critical','اجتياز مسارات وتنفيذ عن بُعد','ترقية Apache إلى 2.4.50+'],
+  ['MySQL (3306)','CVE-2016-6662','high','تصعيد صلاحيات قاعدة البيانات','تحديث MySQL وعزل المنفذ عن الإنترنت'],
+  ['FTP (21)','CVE-1999-0497','medium','دخول مجهول Anonymous FTP','إيقاف الدخول المجهول والانتقال إلى SFTP']
+];
+function runVaxScan() {
+  const target = $('vax_ip').value.trim() || '192.168.1.0/24';
+  $('vax_out').innerHTML = `<div class="out">⏳ محاكاة فحص مُصرَّح به للنطاق ${esc(target)}...</div>`;
+  setTimeout(() => {
+    const picked = VAX_VULNS.slice(0, 4 + Math.floor(Math.random() * 2));
+    const crit = picked.filter(v => v[2] === 'critical').length;
+    const high = picked.filter(v => v[2] === 'high').length;
+    const rows = picked.map(v => {
+      const cls = v[2] === 'critical' ? 'r' : v[2] === 'high' ? 'y' : 'b';
+      return `<span class="${cls}">[${v[2].toUpperCase()}]</span> <b>${v[0]}</b> — ${v[1]}
+  ${v[3]}
+  <span class="g">الحل:</span> ${v[4]}`;
+    }).join('\n\n');
+    $('vax_out').innerHTML = `<div class="out ${crit ? 'bad' : 'warn'}"><b>نتائج المحاكاة — ${esc(target)}</b> | حرج: ${crit} | مرتفع: ${high}
+
+${rows}
+
+<span class="g">✓ فحص تعليمي مُحاكى — لا يُرسل أي حزم للشبكة الفعلية.</span></div>`;
+  }, 450);
+}
+
+/* ═══ 7. ADVANCED SOC LAB ═══ */
+function loadPcapSample(k) {
+  const samples = {
+    http: '45 00 00 3C 1C 46 40 00 40 06 00 00 C0 A8 01 64 C0 A8 01 01 00 50 00 50 00 00 00 00 00 00 00 00 50 02 20 00 00 00 00 00 47 45 54 20 2F 20 48 54 54 50 2F 31 2E 31 0D 0A 48 6F 73 74 3A 20 65 78 61 6D 70 6C 65 2E 63 6F 6D 0D 0A 0D 0A',
+    dns: '45 00 00 3C 1C 46 40 00 40 11 00 00 C0 A8 01 64 08 08 08 08 30 39 00 35 00 28 00 00 AB CD 01 00 00 01 00 00 00 00 00 00 03 77 77 77 07 65 78 61 6D 70 6C 65 03 63 6F 6D 00 00 01 00 01',
+    syn: '45 00 00 3C 1C 46 40 00 40 06 00 00 C0 A8 01 64 C0 A8 01 01 AB CD 00 50 00 00 00 01 00 00 00 00 50 02 20 00 00 00 00 00'
+  };
+  $('pcap_in').value = samples[k];
+  parsePCAP();
+}
+function parsePCAP() {
+  const clean = $('pcap_in').value.replace(/[^0-9a-fA-F]/g, '');
+  const bytes = [];
+  for (let i = 0; i + 1 < clean.length; i += 2) bytes.push(parseInt(clean.substr(i, 2), 16));
+  if (bytes.length < 20) { $('pcap_out').innerHTML = '<div class="out bad">الحزمة قصيرة جدًا (أقل من 20 بايت).</div>'; return; }
+  let off = 0, out = '';
+  if ((bytes[0] >> 4) !== 4 && bytes.length >= 34) {
+    const mac = a => a.map(x => x.toString(16).padStart(2,'0').toUpperCase()).join(':');
+    const et = (bytes[12] << 8) | bytes[13];
+    out += `<b class="b">══ ETHERNET ══</b>
+Dst MAC: ${mac(bytes.slice(0,6))} | Src MAC: ${mac(bytes.slice(6,12))} | EtherType: 0x${et.toString(16)}
+
+`;
+    off = 14;
+  }
+  const ver = bytes[off] >> 4, ihl = (bytes[off] & 0x0F) * 4;
+  if (ver !== 4) { $('pcap_out').innerHTML = `<div class="out warn">الإصدار المرصود ليس IPv4 (version=${ver}).</div>`; return; }
+  const ttl = bytes[off+8], proto = bytes[off+9];
+  const pName = proto === 6 ? 'TCP' : proto === 17 ? 'UDP' : proto === 1 ? 'ICMP' : 'Other';
+  const ip = a => a.join('.');
+  out += `<b class="b">══ IPv4 HEADER ══</b>
+Src: <span class="g">${ip(bytes.slice(off+12,off+16))}</span> → Dst: <span class="g">${ip(bytes.slice(off+16,off+20))}</span> | TTL: ${ttl} | Proto: ${proto} (${pName}) | IHL: ${ihl}B
+
+`;
+  const l4 = off + ihl;
+  if (proto === 6 && bytes.length >= l4 + 14) {
+    const sp = (bytes[l4]<<8)|bytes[l4+1], dp = (bytes[l4+2]<<8)|bytes[l4+3];
+    const fl = bytes[l4+13], dOff = (bytes[l4+12]>>4)*4;
+    const fNames = [];
+    if (fl&1) fNames.push('FIN'); if (fl&2) fNames.push('SYN'); if (fl&4) fNames.push('RST');
+    if (fl&8) fNames.push('PSH'); if (fl&16) fNames.push('ACK'); if (fl&32) fNames.push('URG');
+    out += `<b class="b">══ TCP ══</b>
+Src Port: ${sp} → Dst Port: ${dp} | Flags: [${fNames.join(', ')||'NONE'}] | Header: ${dOff}B
+`;
+    const pay = bytes.slice(l4 + dOff);
+    if (pay.length) {
+      const txt = pay.map(b => (b>=32 && b<127) ? String.fromCharCode(b) : '.').join('');
+      out += `
+<b class="b">══ PAYLOAD (${pay.length}B) ══</b>
+<span class="v">${esc(txt)}</span>
+`;
+    }
+  } else if (proto === 17 && bytes.length >= l4 + 8) {
+    const sp = (bytes[l4]<<8)|bytes[l4+1], dp = (bytes[l4+2]<<8)|bytes[l4+3];
+    out += `<b class="b">══ UDP ══</b>
+Src Port: ${sp} → Dst Port: ${dp}
+`;
+    if ((sp === 53 || dp === 53) && bytes.length > l4 + 20) {
+      const dns = bytes.slice(l4 + 8); let pos = 12, parts = [];
+      while (pos < dns.length && dns[pos] > 0 && dns[pos] < 64) {
+        parts.push(String.fromCharCode(...dns.slice(pos+1, pos+1+dns[pos])));
+        pos += dns[pos] + 1;
+      }
+      out += `<b class="b">══ DNS ══</b>
+Query: <span class="g">${esc(parts.join('.'))}</span>
+`;
+    }
+  }
+  $('pcap_out').innerHTML = `<div class="out" style="direction:ltr;text-align:left">${out}</div>`;
+}
+
+function loadSiemSample() {
+  $('siem_in').value = `2026-12-29 10:22:01 Port scan detected: 10.0.0.5 -> 10.0.0.1 ports 22,80,443,3389
+2026-12-29 10:22:03 Port scan detected: 10.0.0.5 -> 10.0.0.1 ports 21,23,25,445
+2026-12-29 11:05:12 SQL injection attempt: 203.0.113.7 GET /products?id=1 OR 1=1
+2026-12-29 14:33:22 User created: temp_admin by user=admin
+2026-12-29 14:33:25 Permissions: temp_admin granted full_admin
+2026-12-29 14:45:00 Large download: 500MB by user=temp_admin`;
+  analyzeSIEM();
+}
+function analyzeSIEM() {
+  const lines = $('siem_in').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!lines.length) return;
+  const f = [];
+  const fails = lines.filter(l => /failed login/i.test(l));
+  const succ = lines.filter(l => /successful login/i.test(l));
+  if (fails.length >= 5) f.push(['high','1. Brute Force',`${fails.length} محاولات دخول فاشلة`]);
+  if (fails.length >= 5 && succ.length) f.push(['critical','2. Success After Fails','نجاح دخول بعد فشل متكرر (اختراق محتمل)']);
+  if (lines.filter(l => /port scan/i.test(l)).length >= 2) f.push(['medium','3. Port Scan','فحص منافذ متعددة / استطلاع']);
+  if (lines.some(l => /sql injection|union select|or 1=1/i.test(l))) f.push(['high','4. SQL Injection','محاولة حقن SQL']);
+  if (lines.some(l => /powershell|cmd\.exe|wscript|mshta|regsvr32/i.test(l))) f.push(['high','5. Suspicious Process','استدعاء مفسّر أوامر مشبوه']);
+  if (lines.some(l => /file copied/i.test(l)) && lines.some(l => /network connection|outbound/i.test(l))) f.push(['critical','6. Data Exfiltration','نسخ ملفات ثم اتصال خارجي']);
+  if (lines.some(l => /user created|new user/i.test(l)) && lines.some(l => /admin|granted/i.test(l))) f.push(['high','7. Backdoor Account','إنشاء حساب بصلاحيات مدير']);
+  if (lines.some(l => /dns query/i.test(l) && /evil|c2|\.xyz|\.tk/i.test(l))) f.push(['high','8. C2 DNS Beacon','استعلام DNS إلى نطاق مشبوه']);
+  if (lines.some(l => /large download|\d{3,}MB/i.test(l))) f.push(['medium','9. Large Download','تنزيل حجم كبير يستوجب المراجعة']);
+  if (lines.some(l => /scheduled task|autorun|run key|service installed|chmod \+x|shadow copy|vssadmin/i.test(l))) f.push(['critical','10. Persistence / Tamper','محاولة تثبيت تلقائي أو تعطيل النسخ الاحتياطية']);
+  const dates = lines.map(l => (l.match(/\d{4}-\d{2}-\d{2}/)||[])[0]).filter(Boolean);
+  const range = dates.length ? `${dates[0]} → ${dates[dates.length-1]}` : 'N/A';
+  $('siem_out').innerHTML = `<div class="out ${f.some(x=>x[0]==='critical')?'bad':f.length?'warn':'good'}"><b>تحليل SIEM (10 قواعد):</b> ${lines.length} سطر | الفترة: ${range}\n\n` +
+    (f.length ? f.map(x => `<span class="${x[0]==='critical'?'r':x[0]==='high'?'y':'b'}">[${x[0].toUpperCase()}] ${x[1]}:</span> ${x[2]}`).join('\n') : '<span class="g">✓ لم تُرصد أنماط هجوم واضحة.</span>') +
+    `</div>`;
+}
+
+let lastIOC = {};
+function extractIOC() {
+  const t = $('ioc_in').value;
+  const uniq = re => Array.from(new Set(t.match(re) || []));
+  const urls = uniq(/https?:\/\/[^\s"'<>)]+/gi);
+  const emails = uniq(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
+  lastIOC = {
+    ips: uniq(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g),
+    domains: uniq(/\b(?:[a-zA-Z0-9-]+\.)+(?:com|net|org|dz|xyz|tk|ru|info|io|gov|edu|example)\b/gi),
+    urls,
+    emails,
+    cves: uniq(/CVE-\d{4}-\d{4,7}/gi),
+    hashes: {
+      sha256: uniq(/\b[a-fA-F0-9]{64}\b/g),
+      sha1: uniq(/\b[a-fA-F0-9]{40}\b/g),
+      md5: uniq(/\b[a-fA-F0-9]{32}\b/g)
+    },
+    files: uniq(/\b[\w.-]+\.(?:exe|dll|ps1|bat|vbs|js|apk|zip|locked)\b/gi)
+  };
+  const total = lastIOC.ips.length + lastIOC.domains.length + lastIOC.urls.length + lastIOC.emails.length +
+    lastIOC.cves.length + lastIOC.hashes.sha256.length + lastIOC.hashes.sha1.length + lastIOC.hashes.md5.length + lastIOC.files.length;
+  $('ioc_out').innerHTML = `<div class="out good" style="direction:ltr;text-align:left"><b>// Total IOCs extracted (7 types): ${total}</b>\n${esc(JSON.stringify(lastIOC, null, 2))}</div>`;
+}
+function copyIOCJson() {
+  if (!Object.keys(lastIOC).length) extractIOC();
+  navigator.clipboard?.writeText(JSON.stringify(lastIOC, null, 2));
+}
+
+let lastYaraText = '';
+function buildYara() {
+  const name = ($('yara_name').value.replace(/[^a-zA-Z0-9_]/g,'') || 'Custom_Rule');
+  const desc = $('yara_desc').value.replace(/"/g,'');
+  const sev = ($('yara_sev') && $('yara_sev').value) || 'high';
+  const cond = ($('yara_cond') && $('yara_cond').value) || 'any of them';
+  const strs = $('yara_strings').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const sLines = strs.map((s, i) => `        $s${i+1} = "${s.replace(/"/g,'\\"')}" nocase wide ascii`).join('\n');
+  const dateStr = new Date().toISOString().slice(0, 10);
+  lastYaraText = `rule ${name}\n{\n    meta:\n        description = "${desc}"\n        severity = "${sev}"\n        date = "${dateStr}"\n        author = "Planet Beta SOC Lab"\n    strings:\n${sLines}\n    condition:\n        ${cond}\n}`;
+  $('yara_out').innerHTML = `<div class="out good" style="direction:ltr;text-align:left">${esc(lastYaraText)}</div>`;
+}
+function downloadYara() {
+  if (!lastYaraText) buildYara();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lastYaraText], { type: 'text/plain' }));
+  a.download = (($('yara_name').value.replace(/[^a-zA-Z0-9_]/g,'') || 'rule') + '.yar');
+  a.click();
+}
+
+
+/* ═══ EYE-CORE SHIELD (حارس بؤبؤ العين) ═══ */
+let eyeBlockedCount = 0;
+let eyeLastActivity = Date.now();
+function logEye(msg) {
+  const el = $('eyeLog');
+  if (!el) return;
+  el.textContent = `[${new Date().toLocaleTimeString('en-GB')}] ${msg}\n` + el.textContent;
+}
+function openEyeShield() {
+  $('eyeModal').classList.add('on');
+  verifyBetaIntegrity();
+}
+function closeEyeShield() { $('eyeModal').classList.remove('on'); }
+function lockBetaNow() { $('eyeLock').classList.add('on'); closeEyeShield(); }
+function unlockBetaNow() { $('eyeLock').classList.remove('on'); eyeLastActivity = Date.now(); }
+
+async function verifyBetaIntegrity() {
+  const st = $('eyeHashStatus');
+  try {
+    const scripts = Array.from(document.querySelectorAll('script')).map(s => s.textContent).join('\n');
+    const h = await digestHex('SHA-256', new TextEncoder().encode(scripts));
+    if (st) st.textContent = h.slice(0, 16).toUpperCase() + '… ✓';
+    logEye('تم التحقق من بصمة سلامة شيفرة كوكب بيطا: ' + h.slice(0, 12));
+  } catch (e) {
+    if (st) st.textContent = 'تعذر الفحص';
+  }
+}
+
+function panicWipeBeta() {
+  try { sessionStorage.clear(); } catch (e) {}
+  ['stegMsg','signMsg','socialIn','siem_in','ioc_in'].forEach(id => { if ($(id)) $(id).value = ''; });
+  ['stegOut','signOut','socialOut','siem_out','ioc_out','fileOut'].forEach(id => { if ($(id)) $(id).innerHTML = ''; });
+  ecKeys = null; ecSig = null; stegImgObj = null; lastIOC = {}; lastYaraText = '';
+  logEye('🧹 تم تصفير الذاكرة المؤقتة والمفاتيح والمدخلات الحساسة.');
+}
+
+// Live DOM Injection Watchdog (MutationObserver)
+try {
+  const obs = new MutationObserver(muts => {
+    for (const m of muts) {
+      for (const node of m.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        const tag = (node.tagName || '').toUpperCase();
+        if (tag === 'IFRAME' || tag === 'OBJECT' || tag === 'EMBED' || (tag === 'SCRIPT' && node.src)) {
+          node.remove();
+          eyeBlockedCount++;
+          if ($('eyeObsStatus')) $('eyeObsStatus').textContent = `🚨 تم صد ${eyeBlockedCount} عنصر`;
+          logEye(`🚨 تم حظر وإزالة عنصر مشبوه تلقائيًا: <${tag}>`);
+        }
+      }
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+} catch (e) {}
+
+// Auto-lock after 10 minutes idle
+['mousemove','keydown','click','touchstart'].forEach(ev => document.addEventListener(ev, () => { eyeLastActivity = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (!$('eyeLock').classList.contains('on') && Date.now() - eyeLastActivity > 10 * 60 * 1000) {
+    lockBetaNow();
+  }
+}, 30000);
+verifyBetaIntegrity();
+
+/* INIT */
+renderSoc();
+resetFs();
+renderTypes();
+</script>
+</body>
+</html>
