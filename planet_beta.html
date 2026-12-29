@@ -240,17 +240,79 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
 .eye-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(15,23,42,.72);border:1px solid #1e2f48;border-radius:8px;margin-bottom:6px;font-size:11.5px}
 .eye-row .ok{color:#34d399;font-weight:800}.eye-row .warn{color:#fbbf24;font-weight:800}
 
+
+#betaGate{
+  position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 25%,rgba(124,58,237,.24),#03060d 65%);
+  backdrop-filter:blur(18px);padding:16px;
+}
+#betaGate.hidden{display:none!important}
+.beta-gate-card{
+  width:min(440px,95vw);background:linear-gradient(160deg,#0c1528,#060b14);
+  border:1px solid rgba(167,139,250,.55);border-radius:18px;padding:22px;text-align:center;
+  box-shadow:0 26px 80px rgba(0,0,0,.85),0 0 42px rgba(167,139,250,.18);
+}
+.beta-gate-card .orb-lg{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,#ede9fe,#7c3aed 55%,#2e1065 100%);
+  color:#fff;font-size:30px;font-weight:900;box-shadow:0 0 28px rgba(167,139,250,.55);
+}
+.beta-gate-msg{min-height:20px;font-size:12px;color:#fbbf24;margin:10px 0 8px}
+.beta-gate-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.beta-gate-row{display:flex;gap:6px}
+
+
+.mtab[data-m="urlscan"].on{background:rgba(14,165,233,.18);color:#7dd3fc;border-color:rgba(14,165,233,.45)}
+.mtab[data-m="biolab"].on{background:rgba(52,211,153,.16);color:#6ee7b7;border-color:rgba(52,211,153,.45)}
+.risk-bar{height:10px;background:#1a2840;border-radius:999px;overflow:hidden;margin:8px 0}
+.risk-bar>div{height:100%;transition:width .35s ease}
+.url-verdict{font-size:14px;font-weight:900;padding:9px;border-radius:8px;text-align:center;margin:6px 0}
+.url-verdict.safe{background:rgba(52,211,153,.14);color:#34d399;border:1px solid rgba(52,211,153,.4)}
+.url-verdict.suspicious{background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
+.url-verdict.dangerous{background:rgba(251,113,133,.14);color:#fb7185;border:1px solid rgba(251,113,133,.4)}
+.url-issue{padding:6px 9px;border-radius:6px;margin:4px 0;font-size:11.5px;border-right:3px solid #38bdf8;background:rgba(56,189,248,.07)}
+.url-issue.danger{border-right-color:#fb7185;background:rgba(251,113,133,.08);color:#fecdd3}
+.url-issue.warn{border-right-color:#fbbf24;background:rgba(251,191,36,.08);color:#fde68a}
+.url-issue.ok{border-right-color:#34d399;background:rgba(52,211,153,.08);color:#a7f3d0}
+.batch-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin:4px 0;border-radius:7px;background:#04070d;border-right:3px solid #64748b;cursor:pointer;font-size:11px;direction:ltr;text-align:left}
+.batch-row.danger{border-right-color:#fb7185}.batch-row.warn{border-right-color:#fbbf24}.batch-row.safe{border-right-color:#34d399}
+.batch-row:hover{background:#0f1d33}
+.anat-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:9px}
+.anat-box h4{color:#6ee7b7;font-size:13px;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.anat-num{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#34d399,#059669);color:#041c13;font-weight:900;display:inline-grid;place-items:center;font-size:12px}
+
 </style>
 <script src="eye_guard.js?v=10.7"></script>
+<script src="solar_registry.js?v=10.8"></script>
+<script src="solar_security_core.js?v=10.8"></script>
 </head>
 <body>
+
+<div id="betaGate" role="dialog" aria-label="بوابة حماية كوكب بيطا β">
+  <div class="beta-gate-card">
+    <div class="orb-lg">β</div>
+    <span class="pill-badge" style="display:inline-block;margin-bottom:8px;border-color:rgba(167,139,250,.5);color:#ddd6fe;background:rgba(167,139,250,.14)">بوابة محمية — نفس نظام غاما والدرع</span>
+    <h2 style="color:#ede9fe;font-size:18px;margin-bottom:6px">كوكب بيطا β — دخول موثّق</h2>
+    <p style="color:#94a3b8;font-size:12px;line-height:1.6">محمي بنظام <b>SolarSec</b> الموحّد (جلسة المالك + البصمة البيومترية WebAuthn + رمز 2FA TOTP).</p>
+    <div id="bGateMsg" class="beta-gate-msg"></div>
+    <div class="beta-gate-stack">
+      <a class="btn" style="text-decoration:none;display:block;text-align:center;background:linear-gradient(135deg,#c4b5fd,#7c3aed);color:#090512" href="index.html">← تسجيل الدخول عبر البوابة الرئيسية</a>
+      <button type="button" class="btn cyan" id="bBioVer">🔑 الدخول بالبصمة (WebAuthn)</button>
+      <div class="beta-gate-row" id="bTotpRow">
+        <input id="bTotpIn" type="text" inputmode="numeric" maxlength="6" placeholder="رمز 2FA (6 أرقام)" style="text-align:center;letter-spacing:3px;font-family:monospace">
+        <button type="button" class="btn emerald" id="bTotpVer" style="white-space:nowrap">تحقق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <header>
   <div class="brand">
     <div class="orb">β</div>
     <div>
       <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
-      <div class="sub">PLANET BETA · V10.7 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+      <div class="sub">PLANET BETA · V10.9 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
     </div>
   </div>
   <div class="hdr-actions">
@@ -269,6 +331,8 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
   <button class="mtab" data-m="adv">🛡️ المختبر المتقدم</button>
   <button class="mtab" data-m="vaccine">💉 المُحصّن (Vaccine)</button>
   <button class="mtab" data-m="soc">🎯 مركز SOC المتقدم</button>
+  <button class="mtab" data-m="urlscan">🕳️ الكاشف (روابط)</button>
+  <button class="mtab" data-m="biolab">🧬 المعمل الحيوي</button>
 </nav>
 
 <main>
@@ -713,6 +777,55 @@ README_LOCKED.txt</textarea>
       </div>
     </div>
   </section>
+
+  <!-- ══════════ 8. URL ANALYZER (الكاشف) ══════════ -->
+  <section id="m-urlscan" class="module">
+    <div class="card cyan">
+      <h2>🕳️ الكاشف — محلل الروابط والتصيّد (20 فحصًا) <span class="tag cyan">DEEP URL ANALYSIS</span></h2>
+      <label>الرابط المشبوه</label>
+      <textarea id="ksh_single" style="direction:ltr;text-align:left;min-height:66px;font-family:Consolas,monospace">https://bank-algerie.xyz/login/verify-account?user=admin</textarea>
+      <div class="btns">
+        <button class="btn cyan" onclick="kshAnalyzeOne()">🔍 حلّل الرابط</button>
+        <button class="btn alt" onclick="kshRandomSample()">🧪 مثال عشوائي</button>
+      </div>
+      <div id="ksh_single_out"></div>
+    </div>
+
+    <div class="card cyan">
+      <h2>📊 فحص مجموعة روابط (Batch Mode) <span class="tag cyan">CSV EXPORT</span></h2>
+      <label>الصق الروابط (سطر لكل رابط)</label>
+      <textarea id="ksh_batch" style="direction:ltr;text-align:left;min-height:130px;font-family:Consolas,monospace">https://google.com
+https://g00gle-login.xyz/verify
+https://faceb00k-secure.tk/account
+https://paypa1-verify.xyz/update
+http://192.168.1.1/admin
+https://google.com@evil.com/steal
+https://xn--80ak6aa92e.com
+https://bit.ly/3xY7zQ9
+https://baridimob-secure.xyz/login
+https://microsoft.com</textarea>
+      <div class="btns">
+        <button class="btn cyan" onclick="kshAnalyzeBatch()">📊 تحليل الكل</button>
+        <button class="btn emerald" onclick="kshExportCSV()">📥 تصدير CSV</button>
+      </div>
+      <div id="ksh_batch_out"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. BIO LAB (المعمل الحيوي) ══════════ -->
+  <section id="m-biolab" class="module">
+    <div class="sub-tabs" data-group="biolab">
+      <button class="stab on" data-s="banat">🦠 تشريح الفيروس (7 مكونات)</button>
+      <button class="stab" data-s="burls">🔗 تشريح الروابط (12 تقنية)</button>
+      <button class="stab" data-s="bdetox">💊 بروتوكول نزع السم (7 خطوات)</button>
+      <button class="stab" data-s="bdef">🛡️ الدفاع الشامل</button>
+    </div>
+    <div id="s-banat" class="subview on"></div>
+    <div id="s-burls" class="subview"></div>
+    <div id="s-bdetox" class="subview"></div>
+    <div id="s-bdef" class="subview"></div>
+  </section>
+
 </main>
 
 <div id="eyeModal" class="eye-modal" role="dialog" aria-label="درع بؤبؤ العين">
@@ -1528,6 +1641,236 @@ setInterval(() => {
   }
 }, 30000);
 verifyBetaIntegrity();
+
+
+/* ═══ UNIFIED SOLARSEC GATE (نفس نظام غاما والدرع) ═══ */
+(function initBetaSolarGate() {
+  const S = window.SolarSec;
+  const gate = $('betaGate');
+  const msgEl = $('bGateMsg');
+  const bioBtn = $('bBioVer');
+  const totpRow = $('bTotpRow');
+  const totpIn = $('bTotpIn');
+  const totpBtn = $('bTotpVer');
+
+  function unlockBetaGate() {
+    if (gate) gate.classList.add('hidden');
+  }
+
+  function lockBetaGate(reason) {
+    if (gate) gate.classList.remove('hidden');
+    if (msgEl && reason) msgEl.textContent = reason;
+  }
+
+  // Override lock button to lock via unified SolarSec gate as well
+  window.lockBetaNow = function () {
+    if (S && typeof S.logAudit === 'function') S.logAudit('BETA_LOCK', 'INFO', 'تم قفل كوكب بيطا β يدويًا');
+    closeEyeShield();
+    lockBetaGate('تم قفل كوكب بيطا β — أعد التوثيق للمتابعة.');
+  };
+
+  if (!S) {
+    lockBetaGate('تعذر تحميل نواة الحماية solar_security_core.js — ادخل عبر index.html.');
+    return;
+  }
+
+  // Reject unauthorized guest tokens for Beta lab
+  if (location.search.includes('guest=') || location.search.includes('token=')) {
+    if (typeof S.logAudit === 'function') S.logAudit('BETA_DELEGATION_REJECT', 'CRITICAL', 'رُفض دخول رابط ضيف غير مصرح إلى كوكب بيطا');
+    lockBetaGate('ممنوع: دخول كوكب بيطا يتطلب جلسة موثقة عبر البوابة.');
+    return;
+  }
+
+  // Check centralized owner session + policy (same model as Gamma & Shield)
+  if (!S.hasOwnerSession || !S.hasOwnerSession()) {
+    if (bioBtn) bioBtn.style.display = 'none';
+    if (totpRow) totpRow.style.display = 'none';
+    lockBetaGate('يلزم تسجيل الدخول أولًا من بوابة منظومة النجوم (index.html).');
+    return;
+  }
+
+  const pol = (typeof S.getSecPolicy === 'function' && S.getSecPolicy()) || {};
+  const shieldPol = pol.shield || pol.gamma || {};
+  const needBio = !!shieldPol.bio;
+  const needTotp = !!(shieldPol.totp && typeof S.getTotpSecret === 'function' && S.getTotpSecret());
+
+  if (!needBio && !needTotp) {
+    unlockBetaGate();
+  } else {
+    if (!needBio && bioBtn) bioBtn.style.display = 'none';
+    if (!needTotp && totpRow) totpRow.style.display = 'none';
+    if (msgEl) msgEl.textContent = 'جلسة المالك نشطة — أكمل التحقق (بصمة أو رمز 2FA).';
+  }
+
+  if (bioBtn) {
+    bioBtn.addEventListener('click', async () => {
+      const r = await S.verifyBiometric();
+      if (r && r.ok) unlockBetaGate();
+      else if (msgEl) msgEl.textContent = (r && r.error) || 'فشل التحقق بالبصمة.';
+    });
+  }
+  if (totpBtn && totpIn) {
+    totpBtn.addEventListener('click', async () => {
+      const code = totpIn.value.trim();
+      const r = await S.verifyTotp(code);
+      if (r === true || (r && r.ok)) unlockBetaGate();
+      else if (msgEl) msgEl.textContent = (r && r.error) || 'رمز 2FA غير صحيح.';
+    });
+  }
+})();
+
+
+/* ═══ 8. URL ANALYZER (الكاشف — 20 CHECKS) ═══ */
+const KSH_BRANDS = ['google','facebook','amazon','apple','microsoft','paypal','instagram','whatsapp','netflix','twitter','youtube','linkedin','tiktok','yahoo','gmail','outlook','dropbox','github','cloudflare','telegram','discord','algerie','poste','bna','bdl','cpa','sonatrach','sonelgaz','airalgerie','takwin','tawdif','edirham','baridimob','ccp'];
+const KSH_BAD_TLDS = ['tk','ml','ga','cf','gq','xyz','top','work','click','download','stream','party','review','loan','win','bid','club','webcam'];
+const KSH_PATH_WORDS = ['login','signin','sign-in','verify','verification','account','update','secure','security','confirm','password','reset','unlock','billing','payment','pay','wallet','banking','token'];
+const KSH_SHORTENERS = ['bit.ly','tinyurl.com','goo.gl','t.co','ow.ly','is.gd','buff.ly','cutt.ly','rebrand.ly','shorturl.at','rb.gy'];
+let KSH_LAST_BATCH = [];
+
+function kshLev(a, b) {
+  a = a.toLowerCase(); b = b.toLowerCase();
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i === 0 ? j : j === 0 ? i : 0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+  }
+  return dp[a.length][b.length];
+}
+function kshEnt(s) {
+  const f = {}; for (const c of s) f[c] = (f[c] || 0) + 1;
+  return Object.values(f).reduce((acc, v) => { const p = v / s.length; return acc - p * Math.log2(p); }, 0);
+}
+function kshAnalyze(raw) {
+  const url = String(raw || '').trim();
+  const res = { url, issues: [], score: 0, verdict: 'safe', parts: {} };
+  if (!url) return res;
+  let u;
+  try { u = new URL(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) ? url : 'https://' + url); }
+  catch { res.score = 30; res.verdict = 'suspicious'; res.issues.push(['info', 'صيغة رابط غير صالحة للتحليل']); return res; }
+  const host = u.hostname.toLowerCase();
+  const labels = host.split('.');
+  const tld = labels[labels.length - 1] || '';
+  const subs = labels.slice(0, -2);
+  const dom = labels.slice(-2).join('.');
+  res.parts = { protocol: u.protocol.replace(':',''), host, port: u.port, path: u.pathname, query: u.search.replace(/^\?/,'') };
+
+  if (u.protocol === 'http:') { res.score += 15; res.issues.push(['warn', 'اتصال غير مشفر (HTTP بدل HTTPS)']); }
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) { res.score += 30; res.issues.push(['danger', 'عنوان IP بدل اسم نطاق']); }
+  if (KSH_BAD_TLDS.includes(tld)) { res.score += 25; res.issues.push(['warn', `امتداد نطاق مشبوه (.${tld})`]); }
+  if (!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+    const main = labels[0] || '';
+    for (const b of KSH_BRANDS) {
+      if (main === b && (dom === `${b}.com` || dom === `${b}.dz`)) { res.issues.push(['ok', `مطابقة أصلية للعلامة "${b}"`]); break; }
+      const d = kshLev(main, b);
+      if (d >= 1 && d <= 2 && main.length >= 4) { res.score += 40; res.issues.push(['danger', `تقليد/Typosquatting للعلامة "${b}" (الفرق ${d} حرف)`]); break; }
+      if (subs.some(s => s.includes(b)) && !dom.includes(b)) { res.score += 45; res.issues.push(['danger', `علامة "${b}" داخل نطاق فرعي مضلّل — النطاق الفعلي "${dom}"`]); break; }
+      if (main.includes(b) && main !== b) { res.score += 35; res.issues.push(['danger', `استخدام اسم "${b}" داخل نطاق مركّب قد يكون مزيفًا`]); break; }
+    }
+  }
+  if (/[^\x00-\x7F]/.test(host)) { res.score += 50; res.issues.push(['danger', 'أحرف غير لاتينية — هجوم Homograph محتمل']); }
+  if (host.includes('xn--')) { res.score += 45; res.issues.push(['danger', 'نطاق Punycode (xn--) يخفي أحرفًا دولية']); }
+  if (url.includes('@')) { res.score += 40; res.issues.push(['danger', 'وجود رمز @ يخفي الوجهة الفعلية']); }
+  if (subs.length >= 4) { res.score += 20; res.issues.push(['warn', `عدد مرتفع من النطاقات الفرعية (${subs.length})`]); }
+  if (KSH_SHORTENERS.some(s => host === s || host === 'www.' + s)) { res.score += 20; res.issues.push(['warn', 'رابط مختصر يخفي الوجهة الحقيقية']); }
+  const pHits = KSH_PATH_WORDS.filter(w => u.pathname.toLowerCase().includes(w));
+  if (pHits.length >= 2) { res.score += 15; res.issues.push(['warn', 'مسار حساس: ' + pHits.slice(0,3).join(', ')]); }
+  else if (pHits.length === 1) { res.score += 5; res.issues.push(['info', 'كلمة مسار حساسة: ' + pHits[0]]); }
+  if (res.parts.query.length > 100) { res.score += 10; res.issues.push(['warn', 'Query string طويل جدًا']); }
+  if (host.length > 40) { res.score += 15; res.issues.push(['warn', `نطاق طويل جدًا (${host.length} حرف)`]); }
+  if (/\d{3,}/.test(labels[0] || '')) { res.score += 10; res.issues.push(['warn', 'أرقام كثيرة داخل اسم النطاق']); }
+  if ((host.match(/-/g) || []).length >= 3) { res.score += 15; res.issues.push(['warn', 'كثرة الشرطات (-) داخل النطاق']); }
+  if (u.port && !['80','443'].includes(u.port)) { res.score += 10; res.issues.push(['info', 'منفذ غير قياسي: ' + u.port]); }
+  if (/\.\w+\.\w+$/.test(u.pathname)) { res.score += 20; res.issues.push(['warn', 'امتداد مزدوج في المسار']); }
+  if (/%[0-9a-f]{2}/i.test(u.pathname)) { res.score += 10; res.issues.push(['warn', 'أحرف مشفّرة (%XX) في المسار']); }
+  const ent = kshEnt(labels[0] || '');
+  if (ent > 3.5 && (labels[0] || '').length > 6) { res.score += 15; res.issues.push(['warn', `إنتروبيا نطاق عالية (${ent.toFixed(2)})`]); }
+  if (u.pathname.includes('/..')) { res.score += 30; res.issues.push(['danger', 'محاولة Path Traversal (/..)']); }
+  if (url.length > 200) { res.score += 10; res.issues.push(['warn', `رابط طويل جدًا (${url.length} حرف)`]); }
+
+  res.score = Math.min(100, res.score);
+  res.verdict = res.score >= 60 ? 'dangerous' : res.score >= 30 ? 'suspicious' : 'safe';
+  return res;
+}
+function kshRenderOne(r) {
+  const col = r.verdict === 'dangerous' ? '#fb7185' : r.verdict === 'suspicious' ? '#fbbf24' : '#34d399';
+  const lbl = r.verdict === 'dangerous' ? '🚨 خطير — لا تفتحه' : r.verdict === 'suspicious' ? '⚠️ مشبوه — تحقق أولًا' : '✓ يبدو نظيفًا';
+  const issues = r.issues.map(i => `<div class="url-issue ${i[0]}">${esc(i[1])}</div>`).join('') || '<div class="url-issue ok">لم تُرصد مؤشرات خطر واضحة.</div>';
+  return `<div class="out" style="margin-top:10px">
+    <div class="url-verdict ${r.verdict}">${lbl} (${r.score}/100)</div>
+    <div class="risk-bar"><div style="width:${r.score}%;background:${col}"></div></div>
+    <div style="font-size:11px;color:var(--dim);margin:6px 0;direction:ltr;text-align:left">Protocol: ${esc(r.parts.protocol||'')} | Host: ${esc(r.parts.host||'')} | Path: ${esc(r.parts.path||'')}</div>
+    ${issues}
+  </div>`;
+}
+function kshAnalyzeOne() { $('ksh_single_out').innerHTML = kshRenderOne(kshAnalyze($('ksh_single').value)); }
+function kshRandomSample() {
+  const s = ['https://g00gle-login.xyz/verify-account','https://baridimob-secure.tk/login','https://google.com@evil.com/steal','https://xn--80ak6aa92e.com','http://192.168.1.1/admin','https://amazon.com'];
+  $('ksh_single').value = s[Math.floor(Math.random() * s.length)];
+  kshAnalyzeOne();
+}
+function kshAnalyzeBatch() {
+  const lines = $('ksh_batch').value.split('\n').map(x => x.trim()).filter(Boolean);
+  KSH_LAST_BATCH = lines.map(kshAnalyze);
+  const d = KSH_LAST_BATCH.filter(x => x.verdict === 'dangerous').length;
+  const s = KSH_LAST_BATCH.filter(x => x.verdict === 'suspicious').length;
+  const g = KSH_LAST_BATCH.filter(x => x.verdict === 'safe').length;
+  const rows = [...KSH_LAST_BATCH].sort((a, b) => b.score - a.score).map(r => {
+    const idx = KSH_LAST_BATCH.indexOf(r);
+    const cls = r.verdict === 'dangerous' ? 'danger' : r.verdict === 'suspicious' ? 'warn' : 'safe';
+    return `<div class="batch-row ${cls}" onclick="$('ksh_single').value=KSH_LAST_BATCH[${idx}].url;kshAnalyzeOne();$('ksh_single').scrollIntoView({behavior:'smooth'})"><span>${esc(r.url)}</span><b>${r.score}/100</b></div>`;
+  }).join('');
+  $('ksh_batch_out').innerHTML = `<div class="out"><div class="stat-row"><div class="stat"><b style="color:#fb7185">${d}</b><span>خطير</span></div><div class="stat"><b style="color:#fbbf24">${s}</b><span>مشبوه</span></div><div class="stat"><b style="color:#34d399">${g}</b><span>نظيف</span></div></div>${rows}</div>`;
+}
+function kshExportCSV() {
+  if (!KSH_LAST_BATCH.length) kshAnalyzeBatch();
+  const rows = [['URL','Verdict','Score','Issues'], ...KSH_LAST_BATCH.map(r => [r.url, r.verdict, r.score, r.issues.map(i => i[1]).join(' | ')])];
+  const csv = '\ufeff' + rows.map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `url-analysis-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+/* ═══ 9. BIO LAB (المعمل الحيوي) ═══ */
+function initBioLab() {
+  const anat = [
+    ['1','Infection Vector — ناقل الإصابة','كيف يدخل: بريد تصيّد، USB، تحميل خفي، سلسلة توريد.','فلترة البريد DMARC/SPF، تقييد USB، مراقبة التنزيلات.'],
+    ['2','Loader / Stager — الحمّال','يشغّل أو يجلب الحمولة داخل الذاكرة أو القرص.','مراقبة العمليات، EDR، تحليل حركة الخروج.'],
+    ['3','Payload — الحمولة','ينفذ الأثر الفعلي (فدية، تجسس، باب خلفي، تدمير).','كشف سلوكي، Sandbox، قواعد YARA، نسخ 3-2-1.'],
+    ['4','Persistence — الاستمرارية','Registry Run Keys، مهام مجدولة، خدمات، WMI.','Autoruns (Sysinternals)، مراقبة السجل والمهام.'],
+    ['5','Evasion — المراوغة','تشويش، Packing/UPX، تشفير، Anti-VM/Anti-Debug.','فحص الإنتروبيا، DIE، التحليل الثابت قبل الديناميكي.'],
+    ['6','C2 — القيادة والتحكم','HTTP/HTTPS، DNS Tunneling، Tor، DGA.','فلترة DNS، رصد النبض الدوري، قوائم Threat Intel.'],
+    ['7','Propagation — الانتشار','دودة شبكية، SMB، بريد جماعي، حركة جانبية.','عزل الشبكة (Segmentation)، تعطيل SMBv1، IDS/EDR.']
+  ];
+  $('s-banat').innerHTML = `<div class="card emerald"><h2>🦠 تشريح الفيروس — 7 مكونات دفاعية <span class="tag emerald">TEARDOWN</span></h2>` +
+    anat.map(c => `<div class="anat-box"><h4><span class="anat-num">${c[0]}</span>${c[1]}</h4><div style="font-size:11.5px;color:var(--dim)"><b>الآلية:</b> ${c[2]}<br><span class="g"><b>الكشف والتعطيل:</b> ${c[3]}</span></div></div>`).join('') + `</div>`;
+
+  const tech = [
+    ['Typosquatting','g00gle.test'],['Homograph','аpple.test (سيريلي)'],['Subdomain Trap','paypal.com.evil.test'],
+    ['@ Confusion','google.com@evil.test'],['Long Subdomain','login.secure.paypal.evil.test'],['Suspicious TLD','verify.tk / .xyz'],
+    ['Punycode','xn--80ak6aa92e.test'],['URL Shortener','bit.ly/3xY7zQ9'],['Open Redirect','example.com?url=evil.test'],
+    ['IDN Mix','pаypal.test'],['Double Extension','invoice.pdf.exe'],['Data URI','data:text/html,...']
+  ];
+  $('s-burls').innerHTML = `<div class="card emerald"><h2>🔗 تشريح الروابط الوهمية (12 تقنية) <span class="tag emerald">RFC 2606 .TEST</span></h2>
+    <div class="grid2">${tech.map(t => `<div class="mini-card"><h4>${t[0]}</h4><code style="font-size:11px;color:#fb7185;direction:ltr;display:block">${esc(t[1])}</code></div>`).join('')}</div>
+    <div class="btns"><button class="btn emerald" onclick="$('ksh_single').value='https://paypa1-secure.test/login';document.querySelector('[data-m=urlscan]').click();kshAnalyzeOne();">🕳️ اختبر رابطًا تدريبيًا في الكاشف</button></div></div>`;
+
+  const detox = [
+    ['1','العزل (Isolation)','فصل الشبكة/WiFi أو VLAN فورًا لمنع الانتشار.'],
+    ['2','التحليل الأولي (Triage)','فحص العمليات النشطة والاتصالات وAutoruns.'],
+    ['3','حفظ الأدلة (Preservation)','حفظ السجلات ونسخة الذاكرة/القرص قبل التنظيف.'],
+    ['4','التحليل العميق (Deep Analysis)','تحديد الثغرة المستغلة والنطاق الكامل للضرر.'],
+    ['5','التعطيل (Neutralization)','إزالة جميع آليات الثبات والمهام والخدمات الخبيثة.'],
+    ['6','الاسترجاع (Remediation)','استعادة الملفات من نسخ احتياطية نظيفة وموثقة.'],
+    ['7','التحصين (Vaccination)','ترقيع الثغرات، قواعد YARA/Sigma، وتدريب الفريق.']
+  ];
+  $('s-bdetox').innerHTML = `<div class="card emerald"><h2>💊 بروتوكول نزع السم (7 خطوات) <span class="tag emerald">INCIDENT RESPONSE</span></h2>` +
+    detox.map(s => `<div class="anat-box"><h4><span class="anat-num">${s[0]}</span>${s[1]}</h4><div style="font-size:11.5px;color:var(--dim)">${s[2]}</div></div>`).join('') + `</div>`;
+
+  $('s-bdef').innerHTML = `<div class="card emerald"><h2>🛡️ الدفاع الشامل متعدد الطبقات <span class="tag emerald">DEFENSE IN DEPTH</span></h2>
+    <div class="info"><b>1. الهوية:</b> كلمات مرور قوية + 2FA/TOTP + مبدأ أقل صلاحية.<br><b>2. الأجهزة:</b> تحديثات دورية + EDR/AV + فحص Autoruns.<br><b>3. الشبكة:</b> جدار حماية + DNS Filtering + عزل VLAN + تعطيل SMBv1.<br><b>4. البريد والروابط:</b> SPF/DKIM/DMARC + فحص الروابط بأداة الكاشف.<br><b>5. البيانات:</b> نسخ احتياطية 3-2-1 معزولة + تشفير AES-GCM-256.<br><b>6. الإنسان:</b> وعي دائم ضد الاستعجال والخوف والتصيّد.</div></div>`;
+}
+kshAnalyzeOne();
+initBioLab();
 
 /* INIT */
 renderSoc();
