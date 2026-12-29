@@ -1,5 +1,5 @@
-/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V10.0 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '10.0.0';
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V10.6 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '10.6.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: '',
   shortDomain: '24.khaled.dz',
@@ -26,7 +26,7 @@ window.SOLAR_BODIES = [
   },
   {
     id: 'gamma',
-    nameAr: 'كوكب غاما الماسي V10.0 Γ',
+    nameAr: 'كوكب غاما الماسي V10.6 Γ',
     file: 'planet_gamma.html',
     ownerOnly: false,
     delegable: true,
@@ -38,6 +38,21 @@ window.SOLAR_BODIES = [
     speed: 0.0042,
     angle: 0.7,
     voiceAliases: ['غاما', 'كوكب غاما', 'جاما', 'قمة']
+  },
+  {
+    id: 'beta',
+    nameAr: 'كوكب بيطا β',
+    file: 'planet_beta.html?v=10.6',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'FLEX_OR',
+    color: '#a78bfa',
+    glow: '#7c3aed',
+    radius: 20,
+    orbit: 195,
+    speed: 0.0034,
+    angle: 4.9,
+    voiceAliases: ['بيطا', 'كوكب بيطا', 'بيتا', 'بؤبؤ']
   },
   {
     id: 'shield',

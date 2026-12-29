@@ -155,6 +155,7 @@
     .dock { bottom: 10px !important; right: 10px !important; left: 10px !important; max-width: none !important; justify-content: center !important; }
   }
 </style>
+<script src="eye_guard.js?v=10.7"></script>
 </head>
 <body>
 <canvas id="space"></canvas>
@@ -186,7 +187,7 @@
   <a class="pill sun" href="sun_core.html">☀ الشمس (المالك فقط)</a>
   <a class="pill gamma" href="planet_gamma.html?v=10.0">🪐 كوكب غاما Γ</a>
   <a class="pill" style="border-color:rgba(153,246,228,0.6);color:#ccfbf1;" href="gamma_moon_ai.html?v=10.0">🌙 قمر Γ-1 (AI)</a>
-    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=10.5">🔮 كوكب بيطا β</a>
+    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=10.7">🔮 كوكب بيطا β</a>
   <a class="pill shield" href="planet_shield.html">🛡 كوكب الدرع (المالك فقط)</a>
   <a class="pill" style="border-color:rgba(251,191,36,0.55);color:#fde68a;" href="star_ledger.html?v=10.0">⛓ سجل الهاش (ECDSA)</a>
 </div>
@@ -263,6 +264,21 @@ window.SOLAR_BODIES = [
     speed: 0.0042,
     angle: 0.7,
     voiceAliases: ['غاما', 'كوكب غاما', 'جاما', 'قمة']
+  },
+  {
+    id: 'beta',
+    nameAr: 'كوكب بيطا β',
+    file: 'planet_beta.html?v=10.7',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'FLEX_OR',
+    color: '#a78bfa',
+    glow: '#7c3aed',
+    radius: 20,
+    orbit: 195,
+    speed: 0.0034,
+    angle: 4.9,
+    voiceAliases: ['بيطا', 'كوكب بيطا', 'بيتا', 'بؤبؤ']
   },
   {
     id: 'shield',
@@ -805,6 +821,10 @@ window.SOLAR_BODIES = [
         showToast('تم فهم: ' + raw + ' ← بوابة الشمس', true);
         logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'sun');
         setTimeout(() => onCommand('sun', raw), 350);
+      } else if (/(بيطا|بيتا|بؤبؤ)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← كوكب بيطا β', true);
+        logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'beta');
+        setTimeout(() => onCommand('beta', raw), 350);
       } else if (/(غاما|جاما|قمه)/.test(c)) {
         showToast('تم فهم: ' + raw + ' ← كوكب غاما', true);
         logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'gamma');
@@ -958,7 +978,7 @@ window.SOLAR_BODIES = [
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  // ---- Upgraded Cinematic 3D Star System Canvas (V10.5 — 100% Offline, 60fps) ----
+  // ---- Upgraded Cinematic 3D Star System Canvas (V10.7 — 100% Offline, 60fps) ----
   const cv = document.getElementById('space');
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
@@ -1118,7 +1138,7 @@ window.SOLAR_BODIES = [
       const front = p0.z < 0;
       ctx.strokeStyle = b.id === 'shield'
         ? (front ? 'rgba(96,165,250,0.42)' : 'rgba(96,165,250,0.13)')
-        : (front ? 'rgba(45,212,191,0.45)' : 'rgba(45,212,191,0.14)');
+        : (b.id === 'beta' ? (front ? 'rgba(167,139,250,0.52)' : 'rgba(167,139,250,0.16)') : (front ? 'rgba(45,212,191,0.45)' : 'rgba(45,212,191,0.14)'));
       ctx.lineWidth = front ? 1.5 : 0.9;
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
@@ -1132,7 +1152,7 @@ window.SOLAR_BODIES = [
       const p1 = projectPoint3D(Math.cos(a1) * b.orbit, 0, Math.sin(a1) * b.orbit);
       ctx.strokeStyle = b.id === 'shield'
         ? `rgba(147,197,253,${(1 - f) * 0.65})`
-        : `rgba(94,234,212,${(1 - f) * 0.68})`;
+        : (b.id === 'beta' ? `rgba(196,181,253,${(1 - f) * 0.72})` : `rgba(94,234,212,${(1 - f) * 0.68})`);
       ctx.lineWidth = Math.max(0.8, (1 - f) * 3.0);
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
@@ -1185,6 +1205,44 @@ window.SOLAR_BODIES = [
     ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.32, p.r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
+  }
+
+    function drawBeta3D(p, t) {
+    const r = p.r;
+    // Outer Eye-Core violet/emerald glow
+    const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.55);
+    halo.addColorStop(0, 'rgba(167,139,250,0.52)');
+    halo.addColorStop(0.45, 'rgba(124,58,237,0.22)');
+    halo.addColorStop(1, 'rgba(124,58,237,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.55, 0, Math.PI * 2); ctx.fill();
+
+    // Rotating Eye-Core protection radar ring
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 0.9);
+    ctx.strokeStyle = 'rgba(52,211,153,0.68)';
+    ctx.lineWidth = 1.4; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    // Tilted violet ring
+    ctx.rotate(-0.45);
+    ctx.strokeStyle = 'rgba(196,181,253,0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.85, r * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Main 3D violet sphere
+    const g = ctx.createRadialGradient(p.x - r * 0.35, p.y - r * 0.35, r * 0.1, p.x, p.y, r);
+    g.addColorStop(0, '#ede9fe');
+    g.addColorStop(0.32, '#a78bfa');
+    g.addColorStop(0.75, '#6d28d9');
+    g.addColorStop(1, '#2e1065');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Specular rim & β emblem
+    ctx.strokeStyle = 'rgba(221,214,254,0.75)'; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${Math.max(12, Math.round(r * 0.95))}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('β', p.x, p.y + 1);
   }
 
   function drawGamma3D(p, t) {
@@ -1364,6 +1422,7 @@ window.SOLAR_BODIES = [
       const b = p.b;
       if (b.id === 'sun') drawSun3D(p, t);
       else if (b.id === 'gamma') drawGamma3D(p, t);
+      else if (b.id === 'beta') drawBeta3D(p, t);
       else if (b.id === 'shield') drawShield3D(p, t);
 
       // Crisp pill label under each star/planet
@@ -1372,7 +1431,7 @@ window.SOLAR_BODIES = [
       const tw = ctx.measureText(label).width;
       const ly = p.y + p.r + 22;
       ctx.fillStyle = 'rgba(5,9,20,0.68)';
-      ctx.strokeStyle = b.id === 'sun' ? 'rgba(251,191,36,0.45)' : (b.id === 'shield' ? 'rgba(96,165,250,0.45)' : 'rgba(45,212,191,0.45)');
+      ctx.strokeStyle = b.id === 'sun' ? 'rgba(251,191,36,0.45)' : (b.id === 'beta' ? 'rgba(167,139,250,0.68)' : (b.id === 'shield' ? 'rgba(96,165,250,0.45)' : 'rgba(45,212,191,0.45)'));
       ctx.lineWidth = 1;
       const px = p.x - tw / 2 - 9, pw = tw + 18, py = ly - 13, ph = 21;
       ctx.beginPath();
@@ -1627,7 +1686,7 @@ window.SOLAR_BODIES = [
 </script>
 
 <!-- V10.0 Live Update Verification Pill -->
-<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V10.5...</div>
+<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V10.7...</div>
 <script>
 (function () {
   function runV72Check() {
@@ -1653,7 +1712,7 @@ window.SOLAR_BODIES = [
           pill.style.background = 'rgba(6,78,59,0.94)';
           pill.style.borderColor = '#34d399';
           pill.style.color = '#d1fae5';
-          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V10.5'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
+          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V10.7'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
         } else {
           pill.style.background = 'rgba(136,19,55,0.94)';
           pill.style.borderColor = '#fb7185';
