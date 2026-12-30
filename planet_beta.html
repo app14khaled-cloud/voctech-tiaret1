@@ -281,8 +281,58 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
 .anat-box h4{color:#6ee7b7;font-size:13px;margin-bottom:5px;display:flex;align-items:center;gap:8px}
 .anat-num{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#34d399,#059669);color:#041c13;font-weight:900;display:inline-grid;place-items:center;font-size:12px}
 
+
+.mtab[data-m="immune"].on{background:rgba(16,185,129,.2);color:#6ee7b7;border-color:rgba(16,185,129,.5)}
+.imm-layer{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;margin:7px 0;transition:.25s}
+.imm-layer.active{border-color:#34d399;box-shadow:0 0 18px rgba(52,211,153,.35);background:rgba(52,211,153,.09)}
+.imm-layer h4{color:#6ee7b7;font-size:12.5px;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.imm-num{width:22px;height:22px;border-radius:50%;background:#34d399;color:#041c13;display:inline-grid;place-items:center;font-weight:900;font-size:11px}
+.imm-log{padding:5px 9px;margin:3px 0;border-radius:6px;font:11px/1.6 Consolas,monospace;border-right:3px solid #38bdf8;background:rgba(56,189,248,.07);color:#bae6fd}
+.imm-log.danger{border-right-color:#fb7185;background:rgba(251,113,133,.08);color:#fecdd3}
+.imm-log.detect{border-right-color:#fbbf24;background:rgba(251,191,36,.08);color:#fde68a}
+.imm-log.blocked,.imm-log.good{border-right-color:#34d399;background:rgba(52,211,153,.08);color:#a7f3d0}
+
+
+.mtab[data-m="isolation"].on{background:rgba(56,189,248,.2);color:#7dd3fc;border-color:rgba(56,189,248,.5)}
+.iso-layer{background:var(--bg);border:1px solid var(--line);border-right:4px solid var(--ic,#38bdf8);border-radius:10px;padding:12px;margin:8px 0}
+.iso-layer h4{color:var(--ic,#38bdf8);font-size:13px;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.iso-num{width:23px;height:23px;border-radius:6px;background:var(--ic,#38bdf8);color:#04070d;font-weight:900;display:inline-grid;place-items:center;font-size:11.5px}
+.iso-code-wrap{position:relative;margin:8px 0}
+.iso-code{background:#02040a;border:1px solid var(--line2);border-radius:8px;padding:11px;font:11px/1.65 Consolas,monospace;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;max-height:240px;overflow:auto}
+.iso-copy{position:absolute;top:7px;right:7px;background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.45);border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer}
+.iso-check{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;margin:4px 0;background:var(--bg);border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:11.5px}
+.iso-check input{width:16px;height:16px;accent-color:#34d399;margin-top:2px;flex-shrink:0}
+.iso-check.done{opacity:.6;text-decoration:line-through}
+
+
+.mtab[data-m="fortress"].on{background:rgba(52,211,153,.2);color:#34d399;border-color:rgba(52,211,153,.5)}
+.ft-stack{position:relative;background:#000;border:1px solid #1c2a3f;border-radius:10px;padding:14px;margin:10px 0;font-family:monospace;font-size:11px;line-height:1.85;color:#cbd5e1;white-space:pre-wrap;overflow-x:auto;max-height:500px;overflow-y:auto;direction:ltr;text-align:left}
+.ft-tool{background:linear-gradient(135deg,#141f33,#0e1624);border:1px solid #1c2a3f;border-radius:10px;padding:12px;margin:8px 0;border-right:3px solid #34d399}
+.ft-tool.blue{border-right-color:#38bdf8}
+.ft-tool.amber{border-right-color:#f59e0b}
+.ft-tool.red{border-right-color:#fb7185}
+.ft-tool h3{color:#34d399;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.ft-tool.blue h3{color:#38bdf8}
+.ft-tool.amber h3{color:#f59e0b}
+.ft-tool.red h3{color:#fb7185}
+.ft-tool p{font-size:11.5px;color:#94a3b8;line-height:1.7;margin:3px 0}
+.ft-tool p b{color:#e5b869}
+.ft-cmd{position:relative;background:#000;border-radius:6px;padding:7px 10px;margin:6px 0 2px;font-family:monospace;font-size:10.5px;color:#34d399;word-break:break-all;border-left:2px solid #34d399;direction:ltr;text-align:left}
+.ft-rule{position:relative;background:#000;border:1px solid #2e445e;border-radius:8px;padding:11px;font:11px/1.7 Consolas,monospace;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;margin:8px 0;direction:ltr;text-align:left}
+.ft-rule .v{color:#34d399}.ft-rule .t{color:#e5b869;font-weight:700}.ft-rule .c{color:#64748b;font-style:italic}
+.ft-info{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:10px 12px;font-size:11.5px;color:#34d399;line-height:1.8;margin-top:8px}
+.ft-info b,.ft-warn b,.ft-danger b{color:#e5b869}
+.ft-warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:10px 12px;font-size:11.5px;color:#f59e0b;line-height:1.8;margin-top:8px}
+.ft-danger{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.35);border-radius:8px;padding:10px 12px;font-size:11.5px;color:#fb7185;line-height:1.8;margin-top:8px}
+.ft-chk{display:flex;gap:10px;padding:7px 10px;background:#141f33;border-radius:6px;cursor:pointer;font-size:11.5px;transition:.15s;align-items:flex-start;margin:4px 0}
+.ft-chk:hover{background:#1a2946}
+.ft-chk input{width:15px;height:15px;accent-color:#34d399;flex-shrink:0;margin-top:2px}
+.ft-chk.done{opacity:.55;text-decoration:line-through}
+.ft-prog{height:8px;background:#1c2a3f;border-radius:4px;overflow:hidden;margin:8px 0}
+.ft-prog>div{height:100%;background:linear-gradient(90deg,#34d399,#38bdf8);transition:width .4s}
+
 </style>
-<script src="eye_guard.js?v=10.7"></script>
+<script src="eye_guard.js?v=12.0"></script>
 <script src="solar_registry.js?v=10.8"></script>
 <script src="solar_security_core.js?v=10.8"></script>
 </head>
@@ -312,7 +362,7 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
     <div class="orb">β</div>
     <div>
       <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
-      <div class="sub">PLANET BETA · V10.9 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+      <div class="sub">PLANET BETA · V12.0 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
     </div>
   </div>
   <div class="hdr-actions">
@@ -333,6 +383,9 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
   <button class="mtab" data-m="soc">🎯 مركز SOC المتقدم</button>
   <button class="mtab" data-m="urlscan">🕳️ الكاشف (روابط)</button>
   <button class="mtab" data-m="biolab">🧬 المعمل الحيوي</button>
+  <button class="mtab" data-m="immune">🛡️ الجهاز المناعي</button>
+  <button class="mtab" data-m="isolation">🔒 مختبر العزل</button>
+  <button class="mtab" data-m="fortress">🏰 القلعة (الحماية)</button>
 </nav>
 
 <main>
@@ -824,6 +877,57 @@ https://microsoft.com</textarea>
     <div id="s-burls" class="subview"></div>
     <div id="s-bdetox" class="subview"></div>
     <div id="s-bdef" class="subview"></div>
+  </section>
+
+
+  <!-- ══════════ 10. DIGITAL IMMUNE SYSTEM ══════════ -->
+  <section id="m-immune" class="module">
+    <div class="sub-tabs" data-group="immune">
+      <button class="stab on" data-s="immlayers">🛡️ الطبقات الـ5</button>
+      <button class="stab" data-s="immsim">🎬 محاكاة الهجوم والدفاع</button>
+      <button class="stab" data-s="immhist">📜 CRClean وWelchia</button>
+      <button class="stab" data-s="immdecep">🪤 Deception Tech</button>
+    </div>
+    <div id="s-immlayers" class="subview on"></div>
+    <div id="s-immsim" class="subview"></div>
+    <div id="s-immhist" class="subview"></div>
+    <div id="s-immdecep" class="subview"></div>
+  </section>
+
+
+  <!-- ══════════ 11. ISOLATION LAB (مختبر العزل الجنوني) ══════════ -->
+  <section id="m-isolation" class="module">
+    <div class="sub-tabs" data-group="isolation">
+      <button class="stab on" data-s="isobp">🏗️ البنية (5 طبقات)</button>
+      <button class="stab" data-s="isoscr">⚙️ السكربتات</button>
+      <button class="stab" data-s="isosd">💥 التدمير الذاتي</button>
+      <button class="stab" data-s="isoaud">🔍 تدقيق العزل</button>
+      <button class="stab" data-s="isowf">🎯 سير العمل</button>
+    </div>
+    <div id="s-isobp" class="subview on"></div>
+    <div id="s-isoscr" class="subview"></div>
+    <div id="s-isosd" class="subview"></div>
+    <div id="s-isoaud" class="subview"></div>
+    <div id="s-isowf" class="subview"></div>
+  </section>
+
+
+  <!-- ══════════ 12. FORTRESS DEFENSE LAB (القلعة — مختبر الحماية الشامل) ══════════ -->
+  <section id="m-fortress" class="module">
+    <div class="sub-tabs" data-group="fortress">
+      <button class="stab on" data-s="ftarch">🏗️ المعمارية</button>
+      <button class="stab" data-s="ftstack">🛠️ الأدوات</button>
+      <button class="stab" data-s="ftdetect">🎯 الكشف</button>
+      <button class="stab" data-s="ftresp">🚨 الاستجابة</button>
+      <button class="stab" data-s="fthard">🔒 التحصين</button>
+      <button class="stab" data-s="fttrain">🎓 التدريب</button>
+    </div>
+    <div id="s-ftarch" class="subview on"></div>
+    <div id="s-ftstack" class="subview"></div>
+    <div id="s-ftdetect" class="subview"></div>
+    <div id="s-ftresp" class="subview"></div>
+    <div id="s-fthard" class="subview"></div>
+    <div id="s-fttrain" class="subview"></div>
   </section>
 
 </main>
@@ -1871,6 +1975,634 @@ function initBioLab() {
 }
 kshAnalyzeOne();
 initBioLab();
+
+
+/* ═══ 10. DIGITAL IMMUNE SYSTEM ═══ */
+let immRunning = false;
+let immStats = { threats: 0, blocked: 0, detected: 0, survived: 0 };
+const IMM_ATTACKS = [
+  { name: '🎣 Phishing Email', stages: [
+    ['eg', 'Email Gateway: يفحص ترويسة المرسل', 'info'],
+    ['eg', 'SPF/DMARC فشل — انتحال نطاق', 'detect'],
+    ['eg', '🛡️ حُجِب البريد قبل وصوله للمستخدم', 'blocked']
+  ]},
+  { name: '🔓 Brute Force SSH', stages: [
+    ['fw', 'Firewall: ضغط طلبات على المنفذ 22', 'info'],
+    ['fw', 'رصد 100 محاولة خلال 10 ثوانٍ', 'detect'],
+    ['fw', '🛡️ حُظِر عنوان IP تلقائيًا (Rate Limit)', 'blocked']
+  ]},
+  { name: '💉 SQL Injection', stages: [
+    ['fw', 'WAF: فحص معامل /products?id=1 OR 1=1', 'info'],
+    ['fw', 'توقيع حقن SQL مطابق', 'detect'],
+    ['fw', '🛡️ رُفض الطلب فورًا', 'blocked']
+  ]},
+  { name: '📦 Malware Download', stages: [
+    ['eg', 'Web Filter: محاولة تنزيل من نطاق مصنّف خطر', 'info'],
+    ['eg', 'تطابق مع Threat Intel', 'detect'],
+    ['eg', '🛡️ حُجِب التنزيل', 'blocked']
+  ]},
+  { name: '🎭 USB Malware', stages: [
+    ['edr', 'EDR: توصيل وسائط USB خارجية', 'info'],
+    ['edr', 'اكتشاف ملف تنفيذي مشبوه داخل USB', 'detect'],
+    ['edr', '🛡️ عُزل الملف ومُنع التشغيل', 'blocked']
+  ]},
+  { name: '🕵️ Lateral Movement', stages: [
+    ['ndr', 'NDR: حركة SMB غير اعتيادية بين الأجهزة', 'info'],
+    ['ndr', 'محاولة وصول لخادم خارج الصلاحيات', 'detect'],
+    ['ndr', '🛡️ عُزل الجهاز المصاب على مستوى VLAN', 'blocked']
+  ]},
+  { name: '💥 Zero-day Exploit', stages: [
+    ['edr', 'EDR: عملية PowerShell مشفّرة من عملية متصفح', 'info'],
+    ['edr', 'محاولة إيقاف الحماية — سلوك شاذ حرج', 'detect'],
+    ['soar', 'SOAR: تشغيل playbook الاحتواء الآلي', 'info'],
+    ['soar', '🛡️ إنهاء العملية + عزل الجهاز + تنبيه SOC', 'blocked']
+  ]}
+];
+function initImmuneLab() {
+  const layers = [
+    ['1','🧱 الجلد — Firewall','يمنع الدخول الشبكي غير المصرّح على الحدود (pfSense, iptables, Cloudflare).'],
+    ['2','🍽️ الخلايا البلعمية — EDR/XDR','يراقب سلوك العمليات لحظيًا ويقتل الشاذ داخل الجهاز (Defender, CrowdStrike, SentinelOne).'],
+    ['3','🎯 الخلايا T — SOAR','ينسّق الاستجابة التلقائية بين كل الطبقات في ثوانٍ (Cortex XSOAR, Splunk SOAR).'],
+    ['4','🧠 الذاكرة المناعية — Threat Intel','يحفظ مؤشرات الاختراق العالمية IOC للتعرف المبكر (MISP, OTX, VirusTotal).'],
+    ['5','🪤 الخداع — Deception Tech','ينصب فخاخًا مزيفة؛ أي لمسة لها تعني مهاجمًا مؤكدًا (Canary, Honeypots).']
+  ];
+  $('s-immlayers').innerHTML = `<div class="card emerald"><h2>🛡️ الجهاز المناعي الرقمي — 5 طبقات <span class="tag emerald">DEFENSE IN DEPTH</span></h2>` +
+    layers.map(l => `<div class="imm-layer"><h4><span class="imm-num">${l[0]}</span>${l[1]}</h4><p style="font-size:11.5px;color:var(--dim)">${l[2]}</p></div>`).join('') + `</div>`;
+
+  $('s-immsim').innerHTML = `<div class="card emerald">
+    <h2>🎬 محاكاة هجوم كامل — دفاع كامل <span class="tag emerald">LIVE SIM</span></h2>
+    <div class="stat-row">
+      <div class="stat"><b id="im_threats" style="color:#fb7185">0</b><span>تهديدات</span></div>
+      <div class="stat"><b id="im_blocked" style="color:#fbbf24">0</b><span>محجوبة</span></div>
+      <div class="stat"><b id="im_detected" style="color:#38bdf8">0</b><span>مكتشفة</span></div>
+      <div class="stat"><b id="im_survived" style="color:#34d399">0</b><span>نجحت</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn rose" onclick="immStart()">🚨 بدء المحاكاة</button>
+      <button class="btn alt" onclick="immRunning=false">⏹ إيقاف</button>
+      <button class="btn emerald" onclick="immReset()">🔄 إعادة</button>
+    </div>
+    <div id="imm_log" style="margin-top:10px;max-height:250px;overflow:auto"></div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="imm-layer" id="il_fw"><h4>🧱 Firewall / WAF</h4></div>
+      <div class="imm-layer" id="il_eg"><h4>📧 Email / Web Gateway</h4></div>
+      <div class="imm-layer" id="il_edr"><h4>🍽️ EDR</h4></div>
+      <div class="imm-layer" id="il_ndr"><h4>🌐 NDR</h4></div>
+      <div class="imm-layer" id="il_soar"><h4>🎯 SOAR</h4></div>
+    </div>
+  </div>`;
+
+  $('s-immhist').innerHTML = `<div class="card emerald"><h2>📜 لماذا فشل «الفيروس النافع»؟ <span class="tag emerald">HISTORY</span></h2>
+    <div class="info"><b>1. CRClean (2001):</b> فكرة مضاد ذاتي الانتشار لإزالة CodeRed، بقيت ورقية لاستحالة ضبط انتشارها أو ضمان سلامة الأجهزة السليمة.</div>
+    <div class="danger-box"><b>2. Welchia / Nachi (2003):</b> انتشر تلقائيًا لإزالة Blaster وتثبيت تحديث Microsoft، فتسبب في إصابة وتعطيل أكثر من <b>130,000 جهاز</b> وانهيار شبكات حيوية، وصنّفته برامج الحماية كفيروس واجب الحذف.</div>
+    <div class="warn-box"><b>الخلاصة:</b> الانتشار بلا إذن = ضرر وفيروس قانونيًا وتقنيًا؛ أما <b>EDR</b> و<b>Patch Management</b> فيحققان الإصلاح بإذن وسيطرة كاملة.</div>
+  </div>`;
+
+  $('s-immdecep').innerHTML = `<div class="card emerald"><h2>🪤 تقنيات الخداع السيبراني (Deception Tech) <span class="tag emerald">HONEYPOTS</span></h2>
+    <div class="grid2">
+      <div class="mini-card"><h4>Honeypot (خادم مصيدة)</h4><p style="font-size:11.5px;color:var(--dim)">خادم وهمي معزول لا يستخدمه الموظفون؛ أي اتصال به يولّد تنبيهًا مؤكدًا.</p></div>
+      <div class="mini-card"><h4>Honey Tokens (بيانات فخ)</h4><p style="font-size:11.5px;color:var(--dim)">مفاتيح API أو حسابات وهمية تكشف التسريب فور محاولة استخدامها.</p></div>
+      <div class="mini-card"><h4>Canary Files (ملفات طائر الكناري)</h4><p style="font-size:11.5px;color:var(--dim)">ملفات مصيدة داخل المجلدات المشتركة تنبّه فور بدء أي تشفير فدية.</p></div>
+      <div class="mini-card"><h4>مبدأ الأمان</h4><p style="font-size:11.5px;color:var(--emerald)">نسبة الإنذارات الكاذبة شبه صفر لأن المستخدم العادي لا يلمس الفخ أبدًا.</p></div>
+    </div>
+    <div class="btns"><button class="btn emerald" onclick="document.getElementById('imm_canary_out').innerHTML='<div class=&quot;out bad&quot;><b>🚨 [CANARY ALERT]</b> تم رصد محاولة قراءة لملف المصيدة <code>passwords_backup_decoy.xlsx</code> — تم إرسال تنبيه SOC وعزل المصدر فورًا!</div>'">🧪 محاكاة إنذار Canary</button></div>
+    <div id="imm_canary_out"></div>
+  </div>`;
+}
+function immUpdate() {
+  if ($('im_threats')) $('im_threats').textContent = immStats.threats;
+  if ($('im_blocked')) $('im_blocked').textContent = immStats.blocked;
+  if ($('im_detected')) $('im_detected').textContent = immStats.detected;
+  if ($('im_survived')) $('im_survived').textContent = immStats.survived;
+}
+function immReset() {
+  immRunning = false;
+  immStats = { threats: 0, blocked: 0, detected: 0, survived: 0 };
+  immUpdate();
+  if ($('imm_log')) $('imm_log').innerHTML = '';
+  document.querySelectorAll('.imm-layer').forEach(el => el.classList.remove('active'));
+}
+function immAddLog(msg, cls) {
+  const box = $('imm_log'); if (!box) return;
+  const d = document.createElement('div');
+  d.className = 'imm-log ' + cls;
+  d.textContent = `[${new Date().toLocaleTimeString('en-GB')}] ${msg}`;
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function immFlash(id) {
+  const el = $('il_' + id); if (!el) return;
+  el.classList.add('active');
+  setTimeout(() => el.classList.remove('active'), 900);
+}
+async function immStart() {
+  if (immRunning) return;
+  immReset(); immRunning = true;
+  for (const a of IMM_ATTACKS) {
+    if (!immRunning) break;
+    immStats.threats++; immUpdate();
+    immAddLog('🚨 هجوم: ' + a.name, 'danger');
+    for (const [layer, msg, type] of a.stages) {
+      if (!immRunning) break;
+      await new Promise(r => setTimeout(r, 420));
+      immFlash(layer); immAddLog(msg, type);
+      if (type === 'detect') immStats.detected++;
+      if (type === 'blocked') immStats.blocked++;
+      immUpdate();
+    }
+    await new Promise(r => setTimeout(r, 320));
+  }
+  if (immRunning) immAddLog('✅ اكتملت المحاكاة — صدّت الطبقات كل الهجمات بنجاح.', 'good');
+  immRunning = false;
+}
+initImmuneLab();
+
+
+/* ═══ 11. ISOLATION LAB (مختبر العزل الجنوني) ═══ */
+const ISO_AUDIT_ITEMS = [
+  ['VM','VirtualBox مستقل — VM معزولة عن المضيف'],
+  ['VM','Shared Folders معطّل بالكامل'],
+  ['VM','Clipboard ثنائي الاتجاه معطّل'],
+  ['VM','Drag and Drop معطّل'],
+  ['VM','USB وSerial وParallel معطّلة'],
+  ['VM','Snapshot نظيفة محفوظة قبل التشغيل'],
+  ['Network','Host-Only Network فقط — لا NAT'],
+  ['Network','لا يوجد Bridged Adapter'],
+  ['Network','INetSim يعمل لمحاكاة DNS/HTTP محليًا'],
+  ['Network','قواعد iptables تمنع الخروج للإنترنت'],
+  ['Host','نظام مضيف Linux محصّن (AppArmor/SELinux)'],
+  ['Host','تشغيل VM داخل Firejail عند الحاجة'],
+  ['Host','Wireshark / tcpdump يراقب vboxnet0'],
+  ['Human','عدم تشغيل أي عيّنة على الجهاز المضيف إطلاقًا'],
+  ['Human','عدم نقل USB أو ملفات خام من VM للمضيف'],
+  ['Human','استعادة Snapshot Clean بعد انتهاء كل جلسة']
+];
+const ISO_CHECK_STATE = {};
+
+function isoCopy(id, btn) {
+  const el = $(id); if (!el) return;
+  navigator.clipboard?.writeText(el.textContent || '');
+  if (btn) { const old = btn.textContent; btn.textContent = '✓ نُسخ'; setTimeout(() => btn.textContent = old, 1200); }
+}
+
+function initIsolationLab() {
+  const layers = [
+    ['1','#38bdf8','الطبقة الفيزيائية — جهاز معزول (Air-Gap)','جهاز منفصل تمامًا دون WiFi أو Ethernet لتحقيق أقصى عزل فيزيائي (97%+).'],
+    ['2','#34d399','الشبكة — Faraday Network','Host-Only Network + INetSim + حظر الخروج بـ iptables (لا اتصال إنترنت فعلي).'],
+    ['3','#fbbf24','الآلة الافتراضية — VM Sandbox','تعطيل Clipboard / Drag&Drop / USB / Shared Folders + Snapshot نظيفة قبل كل جلسة.'],
+    ['4','#a78bfa','الجهاز المضيف — Linux Hardened','تقييد VirtualBox عبر AppArmor / Firejail ومراقبة الحركة عبر Wireshark على vboxnet0.'],
+    ['5','#fb7185','الفحص البشري — أنت (الحلقة الأهم)','الانضباط الصارم: عدم التشغيل على المضيف، وعدم نقل ملفات أو USB خارج VM.']
+  ];
+  $('s-isobp').innerHTML = `<div class="card cyan"><h2>🏗️ البنية المعمارية للعزل — 5 طبقات <span class="tag cyan">AIR-GAPPED</span></h2>` +
+    layers.map(l => `<div class="iso-layer" style="--ic:${l[1]}"><h4><span class="iso-num">${l[0]}</span>${l[2]}</h4><p style="font-size:11.5px;color:var(--dim)">${l[3]}</p></div>`).join('') +
+    `<div class="info"><b>معادلة العزل الكلي:</b> <code>0.97 × 0.999 × 0.95 × 0.99 × X ≈ 0.91 × X</code> — كلما ارتفع الانضباط البشري (X) اقترب العزل من أقصاه.</div></div>`;
+
+  const scripts = [
+    ['iso_vb','1. عزل VirtualBox (VBoxManage)',`VBoxManage createvm --name "MalwareLab" --ostype Windows10_64 --register\nVBoxManage modifyvm "MalwareLab" --clipboard-mode disabled --draganddrop disabled --usb off --usbcardreader off --audio-driver none --accelerate3d off\nVBoxManage modifyvm "MalwareLab" --nic1 hostonly --nic2 none --nic3 none --nic4 none\nVBoxManage modifyvm "MalwareLab" --serial1 none --serial2 none --parallel1 none --parallel2 none`],
+    ['iso_ipt','2. حظر الخروج على المضيف (iptables)',`sudo iptables -P OUTPUT DROP\nsudo iptables -P INPUT DROP\nsudo iptables -P FORWARD DROP\nsudo iptables -A INPUT -i lo -j ACCEPT\nsudo iptables -A OUTPUT -o lo -j ACCEPT\nsudo iptables -A OUTPUT -p udp --dport 53 -d 127.0.0.1 -j ACCEPT`],
+    ['iso_inet','3. محاكاة الإنترنت ومراقبة الشبكة (INetSim + tcpdump)',`sudo apt update && sudo apt install -y inetsim\nsudo inetsim\n# في نافذة أخرى لمراقبة الحركة:\nsudo tcpdump -i vboxnet0 -n port 53 -w dns.pcap`],
+    ['iso_snap','4. إدارة اللقطات (Snapshots)',`VBoxManage controlvm "MalwareLab" poweroff\nVBoxManage snapshot "MalwareLab" take "Clean" --description "Clean state"\n# بعد انتهاء التحليل:\nVBoxManage snapshot "MalwareLab" restore "Clean"`],
+    ['iso_fj','5. عزل إضافي للمشغّل (Firejail)',`sudo apt install -y firejail\nfirejail --private --private-dev --no-3d --net=none virtualbox`]
+  ];
+  $('s-isoscr').innerHTML = `<div class="card cyan"><h2>⚙️ سكربتات الضبط والعزل الجاهزة <span class="tag cyan">COPY & RUN</span></h2>` +
+    scripts.map(s => `<div style="margin-bottom:10px"><b style="color:#7dd3fc;font-size:12px">${s[1]}</b><div class="iso-code-wrap"><button class="iso-copy" onclick="isoCopy('${s[0]}',this)">📋 نسخ</button><div class="iso-code" id="${s[0]}">${esc(s[2])}</div></div></div>`).join('') + `</div>`;
+
+  $('s-isosd').innerHTML = `<div class="card cyan"><h2>💥 التدمير الذاتي — الحقيقة التقنية <span class="tag cyan">REALITY CHECK</span></h2>
+    <div class="danger-box"><b>لماذا «التدمير الذاتي التلقائي» وهم؟</b> لأنه يعتمد على شيفرة قابلة للتعطيل أو التجاوز، ولا يملك ضمانًا موثوقًا لمعرفة لحظة خروج العيّنة.</div>
+    <div class="info"><b>البدائل الفعلية الموثوقة (إجراءات لا أوهام):</b><br>1. <b>Snapshot Rollback:</b> استعادة فورية لحالة نظيفة.<br>2. <b>VM Delete + Wipe:</b> <code>VBoxManage unregistervm "MalwareLab" --delete</code> ثم مسح الملفات.<br>3. <b>Disk Encryption:</b> تشفير قرص VM بكلمة مرور قوية.<br>4. <b>Air-Gap:</b> منع الخروج من الأساس.</div></div>`;
+
+  renderIsoAudit();
+
+  $('s-isowf').innerHTML = `<div class="card cyan"><h2>🎯 سير العمل الآمن لتحليل أي عيّنة <span class="tag cyan">SOP</span></h2>
+    <div class="info"><b>1. التحضير:</b> التحقق من قائمة التدقيق (16/16) والتأكد من وجود <code>Snapshot: Clean</code>.<br>
+    <b>2. الفحص الثابت أولًا:</b> حساب SHA-256، Magic Bytes، الإنتروبيا، والسلاسل النصية داخل تبويب «المنشار».<br>
+    <b>3. تشغيل المراقبة:</b> بدء <code>INetSim</code> و<code>Wireshark/tcpdump</code> على واجهة <code>vboxnet0</code>.<br>
+    <b>4. الرصد السلوكي:</b> مراقبة العمليات والسجل والشبكة وحفظ التقرير.<br>
+    <b>5. التوثيق:</b> استخراج IOCs وتوليد قاعدة YARA داخل «مركز SOC المتقدم».<br>
+    <b>6. الاستعادة:</b> إيقاف VM واستعادة <code>Snapshot: Clean</code> فورًا.</div></div>`;
+}
+
+function renderIsoAudit() {
+  const doneCount = Object.values(ISO_CHECK_STATE).filter(Boolean).length;
+  const pct = Math.round((doneCount / ISO_AUDIT_ITEMS.length) * 100);
+  const rows = ISO_AUDIT_ITEMS.map((it, i) => {
+    const chk = !!ISO_CHECK_STATE[i];
+    return `<label class="iso-check ${chk ? 'done' : ''}"><input type="checkbox" ${chk ? 'checked' : ''} onchange="ISO_CHECK_STATE[${i}]=this.checked;renderIsoAudit()"><span><b style="color:#7dd3fc">[${it[0]}]</b> ${it[1]}</span></label>`;
+  }).join('');
+  $('s-isoaud').innerHTML = `<div class="card cyan"><h2>🔍 قائمة تدقيق العزل التفاعلية <span class="tag cyan">${doneCount}/${ISO_AUDIT_ITEMS.length} (${pct}%)</span></h2>
+    <div class="risk-bar"><div style="width:${pct}%;background:${pct===100?'#34d399':pct>=60?'#fbbf24':'#fb7185'}"></div></div>
+    ${rows}
+    <div class="btns"><button class="btn emerald" onclick="ISO_AUDIT_ITEMS.forEach((_,i)=>ISO_CHECK_STATE[i]=true);renderIsoAudit()">✓ تحديد الكل</button><button class="btn alt" onclick="ISO_AUDIT_ITEMS.forEach((_,i)=>ISO_CHECK_STATE[i]=false);renderIsoAudit()">🔄 تصفير القائمة</button></div>
+  </div>`;
+}
+initIsolationLab();
+
+
+/* ══════════ 12. FORTRESS DEFENSE LAB (القلعة — مختبر الحماية الشامل) ══════════ */
+const FT_HARDENING = [
+  { cat: 'Firewall', id: 'fw1', text: 'Default Deny — كل شيء ممنوع إلا ما تفتحه' },
+  { cat: 'Firewall', id: 'fw2', text: 'قاعدة منفصلة لكل خدمة' },
+  { cat: 'Firewall', id: 'fw3', text: 'DNS filtering مفعّل (Pi-hole/NextDNS)' },
+  { cat: 'Firewall', id: 'fw4', text: 'WAF على أي خدمة عامة' },
+  { cat: 'Firewall', id: 'fw5', text: 'Logging — تسجيل كل حركة' },
+  { cat: 'Email', id: 'em1', text: 'SPF record — كل نطاق' },
+  { cat: 'Email', id: 'em2', text: 'DKIM — التوقيع' },
+  { cat: 'Email', id: 'em3', text: 'DMARC — enforce' },
+  { cat: 'Email', id: 'em4', text: 'Spam filter — Rspamd/SpamAssassin' },
+  { cat: 'Email', id: 'em5', text: 'Attachment sandbox' },
+  { cat: 'Identity', id: 'id1', text: '2FA/MFA إجباري على كل حساب' },
+  { cat: 'Identity', id: 'id2', text: 'FIDO2 (security key) للحسابات الحرجة' },
+  { cat: 'Identity', id: 'id3', text: 'Password manager (Bitwarden/KeePassXC)' },
+  { cat: 'Identity', id: 'id4', text: 'Password policy: 12+ · معقد' },
+  { cat: 'Identity', id: 'id5', text: 'PAM للحسابات الحساسة' },
+  { cat: 'Identity', id: 'id6', text: 'Zero Trust — التحقق في كل مرة' },
+  { cat: 'Endpoint', id: 'ep1', text: 'EDR (Wazuh/Velociraptor) على كل جهاز' },
+  { cat: 'Endpoint', id: 'ep2', text: 'Sysmon — سجل موسّع' },
+  { cat: 'Endpoint', id: 'ep3', text: 'Disk Encryption (BitLocker/LUKS)' },
+  { cat: 'Endpoint', id: 'ep4', text: 'Auto-update — تحديث تلقائي' },
+  { cat: 'Endpoint', id: 'ep5', text: 'Application Whitelist (WDAC/AppLocker)' },
+  { cat: 'Endpoint', id: 'ep6', text: 'Autoruns — فحص كل بدء التشغيل' },
+  { cat: 'Network', id: 'nw1', text: 'Network segmentation (VLANs)' },
+  { cat: 'Network', id: 'nw2', text: 'IDS (Suricata) مفعّل' },
+  { cat: 'Network', id: 'nw3', text: 'NDR (Zeek/Arkime)' },
+  { cat: 'Network', id: 'nw4', text: 'Honeypots (T-Pot)' },
+  { cat: 'Network', id: 'nw5', text: 'WPA3 — للشبكات اللاسلكية' },
+  { cat: 'Network', id: 'nw6', text: 'Disable SMBv1 · Telnet · FTP' },
+  { cat: 'Backup', id: 'bk1', text: '3-2-1 Rule' },
+  { cat: 'Backup', id: 'bk2', text: 'Offline backup — USB خارج الجهاز' },
+  { cat: 'Backup', id: 'bk3', text: 'Immutable backup' },
+  { cat: 'Backup', id: 'bk4', text: 'اختبار الاستعادة كل 3 أشهر' },
+  { cat: 'Backup', id: 'bk5', text: 'Encrypted backup' },
+  { cat: 'Human', id: 'hm1', text: 'Security awareness training' },
+  { cat: 'Human', id: 'hm2', text: 'Phishing simulation (GoPhish)' },
+  { cat: 'Human', id: 'hm3', text: 'Incident reporting easy' },
+  { cat: 'Human', id: 'hm4', text: 'Policy — موثّق ومعروف' }
+];
+
+function ftCopyText(txt, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      if (btn) { const o = btn.textContent; btn.textContent = '✓ نُسخ'; setTimeout(() => btn.textContent = o, 1200); }
+    }).catch(() => {});
+  }
+}
+
+function renderFtArch() {
+  $('s-ftarch').innerHTML = `
+    <div class="card emerald">
+      <h2>🏗️ معمارية المختبر — 7 طبقات حماية (Defense in Depth) <span class="tag emerald">COMPLETE STACK</span></h2>
+      <div class="ft-info">
+        <b>الفلسفة:</b> لا طبقة واحدة كافية — طبقات متكاملة تعمل معاً وفق معيار <b>NIST</b>.<br>
+        <b>الهدف:</b> إجبار أي هجوم على تجاوز عدة حواجز متتابعة مع رصد واحتواء واستعادة سريعة.
+      </div>
+    </div>
+    <div class="card emerald">
+      <h2>🗺️ الخريطة الكاملة</h2>
+      <div class="ft-stack">┌─────────────────────────────────────────────────────────────┐
+│  INTERNET                                                   │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  1. PERIMETER (Firewall + IPS + Web Filter)                 │
+│  • pfSense / OPNsense / iptables                            │
+│  • Suricata / Snort (IDS/IPS)                               │
+│  • Cloudflare / WAF  • Pi-hole / NextDNS                    │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  2. EMAIL GATEWAY                                           │
+│  • SPF + DKIM + DMARC  • Rspamd / SpamAssassin              │
+│  • Attachment sandbox  • URL rewriting                      │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  3. IDENTITY (Zero Trust)                                   │
+│  • MFA/2FA (TOTP + FIDO2)  • Bitwarden / KeePassXC          │
+│  • SSO (Keycloak / Authentik)  • Conditional Access  • PAM  │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  4. ENDPOINT (EDR/XDR)                                      │
+│  • Wazuh / Velociraptor / Microsoft Defender                │
+│  • Sysmon  • Autoruns  • WDAC/AppLocker  • BitLocker/LUKS   │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  5. NETWORK (NDR + Segmentation)                            │
+│  • VLANs  • Zeek / Arkime / Malcolm                         │
+│  • Honeypots: T-Pot / OpenCanary  • Wireshark on SPAN       │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  6. DETECTION & RESPONSE (SIEM + SOAR)                      │
+│  • Wazuh / ELK / Splunk / Graylog                           │
+│  • Sigma rules  • YARA scanning  • Shuffle / n8n SOAR       │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+┌───────────────────────▼─────────────────────────────────────┐
+│  7. BACKUP & RECOVERY                                       │
+│  • 3-2-1 Rule  • Offline (Restic / Borg / Veeam)            │
+│  • Immutable & Air-Gapped  • Regular restore tests (3m)     │
+└─────────────────────────────────────────────────────────────┘</div>
+    </div>
+    <div class="card emerald">
+      <h2>📋 الحزمة الأساسية — لا يمكن البدء بدونها</h2>
+      <div class="ft-tool"><h3>1️⃣ Firewall — pfSense / OPNsense</h3><p><b>المكان:</b> جهاز منفصل (mini-PC) أو VM</p><p><b>المبدأ:</b> Default Deny — كل شيء ممنوع إلا ما تفتحه بنفسك</p></div>
+      <div class="ft-tool blue"><h3>2️⃣ SIEM — Wazuh (مفتوح المصدر)</h3><p><b>المكان:</b> سيرفر أو VM منفصلة (4GB RAM)</p><p><b>الدور:</b> يجمع كل السجلات، يحلل، وينبّه</p></div>
+      <div class="ft-tool amber"><h3>3️⃣ EDR — Velociraptor / Sysmon</h3><p><b>المكان:</b> على كل جهاز</p><p><b>الدور:</b> رؤية كاملة للعمليات والشبكة والسجلات للتحليل الجنائي</p></div>
+      <div class="ft-tool"><h3>4️⃣ Backup — Restic / Veeam</h3><p><b>المكان:</b> وسيط خارجي (USB + Cloud)</p><p><b>الدور:</b> استعادة البيانات ومواجهة برمجيات الفدية</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎯 معادلة الواقع</h2>
+      <div class="ft-info">
+        <b>احتمالية استمرار الضرر تنخفض مع كل طبقة:</b> Firewall → EDR → SIEM → Backup.<br>
+        <b>ملاحظة صريحة:</b> لا يوجد نظام محمي بنسبة 100% — هذا المخطط يرفع الكلفة والوقت على المهاجم ويقلل الأثر إلى حده الأدنى.
+      </div>
+    </div>`;
+}
+
+function renderFtStack() {
+  $('s-ftstack').innerHTML = `
+    <div class="card emerald">
+      <h2>🛠️ حزمة الأدوات الكاملة <span class="tag emerald">30+ TOOL</span></h2>
+      <div class="ft-info">كل الأدوات مفتوحة المصدر أو ذات إصدار مجاني — مرجعية للتركيب داخل بيئتك المحلية أو المختبرية.</div>
+    </div>
+    <div class="card emerald">
+      <h2>1. الجدار الناري وتصفية DNS</h2>
+      <div class="ft-tool"><h3>🧱 pfSense / OPNsense</h3><p><b>المنصة:</b> BSD على mini-PC أو VM — Firewall · NAT · VPN · QoS · Suricata</p><div class="ft-cmd">https://www.pfsense.org/download/</div></div>
+      <div class="ft-tool blue"><h3>🌐 Pi-hole / NextDNS</h3><p><b>الغرض:</b> DNS filtering لحجب النطاقات الخبيثة والإعلانات</p><div class="ft-cmd">curl -sSL https://install.pi-hole.net | bash</div></div>
+    </div>
+    <div class="card emerald">
+      <h2>2. الكشف والتفتيش الشبكي</h2>
+      <div class="ft-tool amber"><h3>🔍 Suricata (IDS/IPS)</h3><p><b>الغرض:</b> فحص حزم الشبكة وكشف الهجمات بقواعد ET Open</p><div class="ft-cmd">sudo apt install suricata</div></div>
+      <div class="ft-tool"><h3>📊 Zeek (سابقاً Bro)</h3><p><b>الغرض:</b> تحليل حركة الشبكة وإنتاج سجلات DNS/HTTP/SSL/Connections</p><div class="ft-cmd">sudo apt install zeek</div></div>
+      <div class="ft-tool blue"><h3>🎯 Arkime (سابقاً Moloch)</h3><p><b>الغرض:</b> فهرسة حزم الشبكة مع واجهة بحث سريعة</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>3. SIEM — العقل المركزي</h2>
+      <div class="ft-tool"><h3>🧠 Wazuh</h3><p><b>الغرض:</b> SIEM + XDR مفتوح المصدر (4GB RAM)</p><div class="ft-cmd">curl -sO https://packages.wazuh.com/4.7/wazuh-install.sh</div></div>
+      <div class="ft-tool blue"><h3>📈 ELK Stack / Graylog</h3><p><b>الغرض:</b> Elasticsearch + Logstash + Kibana للبحث والتحليل الضخم</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>4. EDR — دفاع الأجهزة</h2>
+      <div class="ft-tool amber"><h3>👁️ Sysmon</h3><p><b>الغرض:</b> سجل موسّع لأحداث Windows (عمليات، شبكة، Registry)</p><div class="ft-cmd">sysmon64.exe -accepteula -i sysmonconfig.xml</div></div>
+      <div class="ft-tool"><h3>🦖 Velociraptor</h3><p><b>الغرض:</b> Endpoint monitoring + DFIR واستعلامات عن بُعد</p><div class="ft-cmd">velociraptor --config server.config.yaml frontend</div></div>
+      <div class="ft-tool red"><h3>🚫 Autoruns (Sysinternals)</h3><p><b>الغرض:</b> فحص كل آليات البقاء والإقلاع التلقائي</p><div class="ft-cmd">autorunsc64.exe -accepteula -a * -csv &gt; autoruns.csv</div></div>
+    </div>
+    <div class="card emerald">
+      <h2>5. الفخاخ (Deception)</h2>
+      <div class="ft-tool red"><h3>🪤 T-Pot</h3><p><b>الغرض:</b> 20+ نوع honeypot داخل Docker (8GB RAM)</p><div class="ft-cmd">git clone https://github.com/telekom-security/tpotce</div></div>
+      <div class="ft-tool amber"><h3>🐤 Thinkst Canary / OpenCanary</h3><p><b>الغرض:</b> canary tokens وتنبيهات فورية</p><div class="ft-cmd">https://canary.tools/</div></div>
+    </div>
+    <div class="card emerald">
+      <h2>6. النسخ الاحتياطي (Backup)</h2>
+      <div class="ft-tool"><h3>💾 Restic / Borg</h3><p><b>الغرض:</b> نسخ احتياطية مشفّرة ومضغوطة (deduplicated)</p><div class="ft-cmd">restic -r /backup init &amp;&amp; restic -r /backup backup ~/data</div></div>
+      <div class="ft-tool blue"><h3>📦 Veeam Backup Free</h3><p><b>الغرض:</b> Backup كامل لأنظمة Windows والآلات الافتراضية</p></div>
+      <div class="ft-tool amber"><h3>🛡️ قاعدة 3-2-1</h3><p>3 نسخ · وسيطان مختلفان · نسخة واحدة خارج الموقع</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>7. القواعد — الكشف</h2>
+      <div class="ft-tool"><h3>📝 Sigma Rules</h3><p><b>المصدر:</b> sigmahq.io — قواعد سلوكية تُترجم لأي SIEM</p><div class="ft-cmd">git clone https://github.com/SigmaHQ/sigma</div></div>
+      <div class="ft-tool amber"><h3>🎯 YARA Rules</h3><p><b>المصدر:</b> Yara-Rules/rules — كشف الملفات الخبيثة</p><div class="ft-cmd">git clone https://github.com/Yara-Rules/rules</div></div>
+      <div class="ft-tool blue"><h3>🌐 Suricata Rules</h3><p><b>المصدر:</b> Emerging Threats (ET Open)</p><div class="ft-cmd">suricata-update</div></div>
+    </div>
+    <div class="card emerald">
+      <h2>8. الاستجابة والتحكم</h2>
+      <div class="ft-tool"><h3>🚨 TheHive / Cortex</h3><p><b>الغرض:</b> إدارة الحوادث وتتبع التحقيقات</p></div>
+      <div class="ft-tool amber"><h3>⚡ Shuffle / n8n</h3><p><b>الغرض:</b> SOAR لتنفيذ Playbooks تلقائياً</p></div>
+      <div class="ft-tool blue"><h3>🎯 MISP</h3><p><b>الغرض:</b> منصة Threat Intelligence لمشاركة IOCs</p></div>
+    </div>`;
+}
+
+function renderFtDetect() {
+  $('s-ftdetect').innerHTML = `
+    <div class="card emerald">
+      <h2>🎯 قواعد الكشف — جاهزة للاستخدام <span class="tag emerald">DETECTION</span></h2>
+      <div class="ft-info">انسخ أي قاعدة والصقها داخل أداة الترجمة أو محرك الكشف في مختبرك (Sigma · YARA · Suricata).</div>
+    </div>
+    <div class="card emerald"><h2>1. Sigma — PowerShell مشفّر</h2>
+      <div class="ft-rule"><span class="t">title:</span> <span class="v">Suspicious Encoded PowerShell Execution</span>
+<span class="t">id:</span> <span class="v">a1b2c3d4-0001</span>
+<span class="t">status:</span> <span class="v">stable</span>
+<span class="t">tags:</span> [attack.t1059.001, attack.execution]
+<span class="t">logsource:</span>
+  <span class="t">category:</span> <span class="v">process_creation</span>
+  <span class="t">product:</span> <span class="v">windows</span>
+<span class="t">detection:</span>
+  <span class="t">selection:</span>
+    <span class="t">Image|endswith:</span> <span class="v">'\\powershell.exe'</span>
+    <span class="t">CommandLine|contains:</span> ['-enc', '-EncodedCommand', '-e ']
+  <span class="t">condition:</span> <span class="v">selection</span>
+<span class="t">level:</span> <span class="v">high</span></div>
+    </div>
+    <div class="card emerald"><h2>2. Sigma — Run Key Persistence</h2>
+      <div class="ft-rule"><span class="t">title:</span> <span class="v">Registry Run Key Modification</span>
+<span class="t">id:</span> <span class="v">a1b2c3d4-0002</span>
+<span class="t">tags:</span> [attack.t1547.001, attack.persistence]
+<span class="t">logsource:</span>
+  <span class="t">category:</span> <span class="v">registry_set</span>
+  <span class="t">product:</span> <span class="v">windows</span>
+<span class="t">detection:</span>
+  <span class="t">selection:</span>
+    <span class="t">TargetObject|contains:</span> ['\\CurrentVersion\\Run\\', '\\CurrentVersion\\RunOnce\\']
+  <span class="t">condition:</span> <span class="v">selection</span>
+<span class="t">level:</span> <span class="v">medium</span></div>
+    </div>
+    <div class="card emerald"><h2>3. Sigma — LSASS Dump (Mimikatz)</h2>
+      <div class="ft-rule"><span class="t">title:</span> <span class="v">LSASS Memory Dump Attempt</span>
+<span class="t">id:</span> <span class="v">a1b2c3d4-0003</span>
+<span class="t">tags:</span> [attack.t1003.001, attack.credential_access]
+<span class="t">logsource:</span>
+  <span class="t">product:</span> <span class="v">windows</span>
+  <span class="t">service:</span> <span class="v">sysmon</span>
+<span class="t">detection:</span>
+  <span class="t">selection:</span>
+    <span class="t">EventID:</span> <span class="v">10</span>
+    <span class="t">TargetImage|endswith:</span> <span class="v">'\\lsass.exe'</span>
+    <span class="t">GrantedAccess:</span> <span class="v">'0x1010'</span>
+  <span class="t">condition:</span> <span class="v">selection</span>
+<span class="t">level:</span> <span class="v">critical</span></div>
+    </div>
+    <div class="card emerald"><h2>4. Sigma — Failed Login Brute Force</h2>
+      <div class="ft-rule"><span class="t">title:</span> <span class="v">Multiple Failed Logins from Same Source</span>
+<span class="t">id:</span> <span class="v">a1b2c3d4-0004</span>
+<span class="t">tags:</span> [attack.t1110, attack.credential_access]
+<span class="t">logsource:</span>
+  <span class="t">product:</span> <span class="v">windows</span>
+  <span class="t">service:</span> <span class="v">security</span>
+<span class="t">detection:</span>
+  <span class="t">selection:</span> { <span class="t">EventID:</span> <span class="v">4625</span> }
+  <span class="t">timeframe:</span> <span class="v">5m</span>
+  <span class="t">condition:</span> <span class="v">selection | count() by IpAddress &gt; 5</span>
+<span class="t">level:</span> <span class="v">high</span></div>
+    </div>
+    <div class="card emerald"><h2>5. YARA — Suspicious PE Packed</h2>
+      <div class="ft-rule"><span class="t">rule</span> <span class="v">Suspicious_PE_Packed</span> {
+  <span class="t">meta:</span>
+    description = <span class="v">"Detects packed PE files"</span>
+    severity = <span class="v">"medium"</span>
+  <span class="t">strings:</span>
+    $upx = <span class="v">"UPX!"</span>
+    $packer1 = <span class="v">"VMProtect"</span>
+    $packer2 = <span class="v">"Themida"</span>
+    $packer3 = <span class="v">"ASPack"</span>
+  <span class="t">condition:</span>
+    uint16(0) == 0x5A4D and any of them
+}</div>
+    </div>
+    <div class="card emerald"><h2>6. Suricata — Suspicious DNS Query</h2>
+      <div class="ft-rule"><span class="t">alert dns any any -&gt; any any</span> (msg:<span class="v">"Suspicious DNS - known C2 domain"</span>; dns.query; content:<span class="v">"evil-c2.test"</span>; nocase; classtype:<span class="v">trojan-activity</span>; sid:<span class="v">1000001</span>; rev:<span class="v">1</span>;)</div>
+      <div class="ft-info"><b>كيف تستخدمها؟</b> ترجم Sigma بـ <code>pySigma</code> لـ Wazuh/Splunk · افحص YARA بـ <code>yara rule.yar sample.exe</code> · أضف Suricata إلى <code>/etc/suricata/rules/local.rules</code> ثم اختبر بـ <code>sudo suricata -T</code>.</div>
+    </div>`;
+}
+
+function renderFtRespond() {
+  $('s-ftresp').innerHTML = `
+    <div class="card emerald">
+      <h2>🚨 خطط الاستجابة للحوادث <span class="tag emerald">PLAYBOOKS</span></h2>
+      <div class="ft-info">6 مراحل قياسية (Prepare → Identify → Contain → Eradicate → Recover → Lessons Learned) + 6 سيناريوهات هجوم محددة.</div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 1: Ransomware</h2>
+      <div class="ft-danger"><b>الوقت الحرج:</b> أول 15 دقيقة تحدد مصير البيانات.</div>
+      <div class="ft-tool red"><h3>T+0 → T+1 دقيقة: عزل فوري</h3><p>• اقطع الشبكة وأوقف WiFi · <b>لا</b> تُعِد التشغيل · <b>لا</b> تفصل الكهرباء إن أردت حفظ الذاكرة للأدلة · <b>لا</b> تدفع الفدية.</p></div>
+      <div class="ft-tool amber"><h3>T+5 → T+15 دقيقة: احتواء وتحليل</h3><p>• اعزل الجهاز في VLAN مستقل · عطّل الحسابات المشبوهة · افصل USB · حدّد نوع الفدية وتحقق من النسخ الاحتياطية (id-ransomware / nomoreransom.org).</p></div>
+      <div class="ft-tool blue"><h3>T+30 دقيقة → T+2 ساعة: قرار واستعادة</h3><p>• استعد من Backup نظيف على جهاز نظيف · حدّث قواعد EDR/YARA · أبلغ الجهات المختصة.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 2: Compromised Account</h2>
+      <div class="ft-tool amber"><h3>1. تأكيد وعزل</h3><p>• عطّل الحساب فوراً · أنهِ كل الجلسات (revoke tokens) · غيّر كلمة المرور وفعّل 2FA.</p></div>
+      <div class="ft-tool blue"><h3>2. تحقيق وإصلاح</h3><p>• راجع السجلات (من أين دخل وماذا فعل؟) · ابحث عن حسابات backdoor جديدة · راجع الصلاحيات وأضف تنبيهات.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 3: Phishing Email</h2>
+      <div class="ft-tool"><h3>1. تحليل واحتواء</h3><p>• احفظ ملف <code>.eml</code> وافحص SPF/DKIM/DMARC · استخرج الروابط والمرفقات · احذف الرسالة من كل الصناديق واحجب المرسل والروابط.</p></div>
+      <div class="ft-tool red"><h3>2. إذا فتحه المستخدم</h3><p>• اعزل الجهاز · غيّر كلمات المرور · تحقق من تشغيل المرفق أو إدخال البيانات · أضف IOCs لقواعد المنع ودرّب الفريق.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 4: Insider Threat</h2>
+      <div class="ft-tool amber"><h3>توثيق وتصعيد قانوني</h3><p>• راقب مؤشرات DLP/USB/نسخ الملفات الكثيفة · <b>لا تتهم مباشرة</b> · احفظ السجلات الجنائية وأبلغ الإدارة وHR والشؤون القانونية.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 5: Lateral Movement</h2>
+      <div class="ft-tool red"><h3>احتواء ومنع الانتشار</h3><p>• اعزل الأجهزة المصابة · عطّل الحسابات المستغلة · تتبّع أدوات PsExec/WMI/RDP/SMB · عطّل SMBv1 واعزل الشبكات.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🎭 Playbook 6: Zero-Day Exploit</h2>
+      <div class="ft-tool red"><h3>استجابة سريعة بدون توقيع</h3><p>• اعزل الجهاز وعطّل الخدمة المصابة فوراً · حلّل السلوك داخل Sandbox · استخرج IOCs واكتب قاعدة Sigma/YARA مؤقتة حتى صدور الترقيع الرسمي.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>📞 أرقام الطوارئ — الجزائر</h2>
+      <div class="ft-info">
+        <b>الشرطة:</b> 17 · 1548 &nbsp;|&nbsp; <b>الدرك الوطني:</b> 1055 &nbsp;|&nbsp; <b>الحماية المدنية:</b> 14 · 1021<br>
+        <b>ملاحظة:</b> احتفظ بالسجلات كما هي دون تعديل عند التبليغ القانوني.
+      </div>
+    </div>`;
+}
+
+function renderFtHard() {
+  $('s-fthard').innerHTML = `
+    <div class="card emerald">
+      <h2>🔒 قائمة التحصين — ${FT_HARDENING.length} بند <span class="tag emerald">HARDENING</span></h2>
+      <p style="font-size:11.5px;color:#94a3b8;line-height:1.7;margin-bottom:8px">كل بند يضيف طبقة حماية فعلية. يُحفظ تقدمك محلياً في المتصفح.</p>
+      <div class="ft-prog"><div id="ft_hard_prog" style="width:0%"></div></div>
+      <div id="ft_hard_stats" style="text-align:center;font-size:11.5px;color:#94a3b8;margin-bottom:10px">0 / ${FT_HARDENING.length}</div>
+      <div class="btns">
+        <button class="btn emerald" onclick="ftRunHardAudit()">📊 تقرير التدقيق</button>
+        <button class="btn alt" onclick="ftResetHard()">🔄 تصفير القائمة</button>
+      </div>
+      <div id="ft_hard_report"></div>
+    </div>
+    <div class="card emerald"><div id="ft_hard_list"></div></div>`;
+  ftRenderHardList();
+}
+
+function ftRenderHardList() {
+  const saved = JSON.parse(localStorage.getItem('fortress_hardening') || '{}');
+  const byCat = {};
+  FT_HARDENING.forEach(h => {
+    if (!byCat[h.cat]) byCat[h.cat] = [];
+    byCat[h.cat].push(h);
+  });
+  let totalDone = 0;
+  let html = '';
+  Object.entries(byCat).forEach(([cat, items]) => {
+    const done = items.filter(i => saved[i.id]).length;
+    totalDone += done;
+    html += `<div style="margin:12px 0 6px;font-size:11.5px;color:#34d399;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid #1c2a3f;padding-bottom:4px">
+      <span>${cat}</span><span>${done} / ${items.length}</span></div>`;
+    items.forEach(it => {
+      const checked = !!saved[it.id];
+      html += `<label class="ft-chk ${checked ? 'done' : ''}">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="ftToggleHard('${it.id}',this.checked)">
+        <span>${it.text}</span></label>`;
+    });
+  });
+  const pct = Math.round((totalDone / FT_HARDENING.length) * 100);
+  $('ft_hard_list').innerHTML = html;
+  $('ft_hard_prog').style.width = pct + '%';
+  $('ft_hard_stats').textContent = `${totalDone} / ${FT_HARDENING.length} (${pct}%)`;
+}
+
+function ftToggleHard(id, state) {
+  const saved = JSON.parse(localStorage.getItem('fortress_hardening') || '{}');
+  saved[id] = !!state;
+  localStorage.setItem('fortress_hardening', JSON.stringify(saved));
+  ftRenderHardList();
+}
+
+function ftRunHardAudit() {
+  const saved = JSON.parse(localStorage.getItem('fortress_hardening') || '{}');
+  const done = FT_HARDENING.filter(h => saved[h.id]).length;
+  const pct = Math.round((done / FT_HARDENING.length) * 100);
+  const missingCats = {};
+  FT_HARDENING.filter(h => !saved[h.id]).forEach(h => {
+    missingCats[h.cat] = (missingCats[h.cat] || 0) + 1;
+  });
+  const summary = Object.entries(missingCats).map(([c, n]) => `${c}: ${n}`).join(' · ');
+  const cls = pct >= 85 ? 'ft-info' : pct >= 50 ? 'ft-warn' : 'ft-danger';
+  const msg = pct >= 85 ? 'جاهزية عالية جداً — حافظ على الاختبار الدوري للنسخ الاحتياطية.'
+    : pct >= 50 ? 'جاهزية متوسطة — استكمل البنود المتبقية في الهوية وEDR والنسخ الاحتياطي.'
+    : 'جاهزية منخفضة — ابدأ بـ Default Deny، وتفعيل 2FA، والنسخ الاحتياطي 3-2-1.';
+  $('ft_hard_report').innerHTML = `<div class="${cls}"><b>النتيجة: ${done}/${FT_HARDENING.length} (${pct}%)</b><br>${msg}${summary ? '<br><b>المتبقي حسب الفئة:</b> ' + summary : ''}</div>`;
+}
+
+function ftResetHard() {
+  localStorage.removeItem('fortress_hardening');
+  $('ft_hard_report').innerHTML = '';
+  ftRenderHardList();
+}
+
+function renderFtTrain() {
+  $('s-fttrain').innerHTML = `
+    <div class="card emerald">
+      <h2>🎓 مسار التدريب الدفاعي (Blue Team) <span class="tag emerald">ROADMAP</span></h2>
+      <div class="ft-info">خطة عملية من 4 مراحل للتدرب على الدفاع السيبراني في بيئات مصرّح بها فقط.</div>
+    </div>
+    <div class="card emerald">
+      <h2>🗺️ المراحل الأربع</h2>
+      <div class="ft-tool"><h3>المرحلة 1 (الأسابيع 1–4): الأساسيات</h3><p>• الشبكات (TCP/IP, DNS, HTTP, TLS) · أنظمة Linux وWindows · أساسيات التشفير وصلاحيات المستخدمين.</p></div>
+      <div class="ft-tool blue"><h3>المرحلة 2 (الأسابيع 5–8): الرصد والتحليل</h3><p>• تحليل الحزم بـ Wireshark/Zeek · قراءة سجلات Sysmon وWindows Event IDs (4624/4625/4688/10) · تشغيل Wazuh محلياً.</p></div>
+      <div class="ft-tool amber"><h3>المرحلة 3 (الأسابيع 9–12): الكشف والاستجابة</h3><p>• كتابة قواعد Sigma وYARA وSuricata · ممارسة Playbooks الحوادث (Ransomware, Phishing) · ربط التقنيات بـ MITRE ATT&amp;CK.</p></div>
+      <div class="ft-tool red"><h3>المرحلة 4 (مستمرة): التخصص والتدقيق</h3><p>• التحليل الجنائي الرقمي (DFIR) باستخدام Velociraptor · محاكاة Purple Team داخل مختبر معزول · إعداد تقارير تنفيذية واضحة.</p></div>
+    </div>
+    <div class="card emerald">
+      <h2>🗓️ تمرين أسبوعي مقترح</h2>
+      <div class="ft-tool"><h3>روتين 4 ساعات أسبوعياً</h3><p>• <b>ساعة 1:</b> مراجعة تنبيهات وسجلات حقيقية أو مصطنعة · <b>ساعة 2:</b> كتابة أو تحسين قاعدة Sigma/YARA · <b>ساعة 3:</b> تطبيق Playbook واحد (Tabletop Exercise) · <b>ساعة 4:</b> توثيق الدروس المستفادة وتحديث قائمة التحصين.</p></div>
+      <div class="ft-info"><b>منصات تدريب آمنة ومصرّح بها:</b> TryHackMe (مسار SOC Level 1) · LetsDefend · CyberDefenders · Blue Team Labs Online.</div>
+      <div class="ft-info"><b>شهادات دفاعية معترف بها:</b> CompTIA Security+ · CySA+ · BTL1 · SC-200.</div>
+    </div>`;
+}
+
+function initFortressLab() {
+  if (!$('s-ftarch')) return;
+  renderFtArch();
+  renderFtStack();
+  renderFtDetect();
+  renderFtRespond();
+  renderFtHard();
+  renderFtTrain();
+}
+initFortressLab();
 
 /* INIT */
 renderSoc();
