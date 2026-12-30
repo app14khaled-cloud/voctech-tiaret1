@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كوكب دالتا Δ — مختبر تحليل التطبيقات والخوارزميات</title>
+<script src="eye_guard.js?v=12.1"></script>
+<script src="solar_registry.js?v=12.1"></script>
+<style>
+:root{
+  --bg:#04070d;--card:#0e1624;--card2:#141f33;--line:#1c2a3f;--line2:#2e445e;
+  --tx:#f1f5f9;--mut:#94a3b8;--amber:#f59e0b;--gold:#fbbf24;--emerald:#34d399;
+  --cyan:#38bdf8;--violet:#a78bfa;--rose:#fb7185;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:radial-gradient(circle at 18% 0%,rgba(245,158,11,.10),transparent 42%),
+             radial-gradient(circle at 82% 100%,rgba(56,189,248,.08),transparent 42%),var(--bg);
+  color:var(--tx);font:13px/1.65 system-ui,Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:40px
+}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;
+  border-bottom:1px solid var(--line);background:rgba(6,10,18,.95);backdrop-filter:blur(14px);
+  position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#fbbf24,#d97706);
+  color:#0a0906;font-weight:900;font-size:19px;display:grid;place-items:center;
+  box-shadow:0 0 18px rgba(245,158,11,.35)}
+.brand h1{font-size:15px;font-weight:800;color:var(--gold)}
+.brand .sub{font-size:9.5px;color:var(--mut);letter-spacing:.7px;font-family:monospace}
+.hdr-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill-btn{background:rgba(245,158,11,.12);color:var(--gold);border:1px solid rgba(245,158,11,.38);
+  padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;
+  text-decoration:none;font-family:inherit;white-space:nowrap}
+.pill-btn.em{background:rgba(52,211,153,.12);color:var(--emerald);border-color:rgba(52,211,153,.38)}
+.tabs{display:flex;gap:4px;padding:8px 10px;background:#0b1220;border-bottom:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:transparent;border:1px solid transparent;color:var(--mut);padding:8px 13px;
+  border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;
+  font-family:inherit;transition:.15s;flex-shrink:0}
+.tab.on{background:rgba(245,158,11,.16);color:var(--gold);border-color:rgba(245,158,11,.42)}
+main{padding:14px;max-width:1020px;margin:0 auto}
+.view{display:none}.view.on{display:block;animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;color:var(--gold);font-weight:800;margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:9.5px;padding:2px 8px;border-radius:10px;background:rgba(245,158,11,.12);
+  color:var(--gold);border:1px solid rgba(245,158,11,.32);font-family:monospace;font-weight:700}
+.tag.cyan{background:rgba(56,189,248,.12);color:var(--cyan);border-color:rgba(56,189,248,.32)}
+.tag.em{background:rgba(52,211,153,.12);color:var(--emerald);border-color:rgba(52,211,153,.32)}
+.tag.vi{background:rgba(167,139,250,.12);color:var(--violet);border-color:rgba(167,139,250,.32)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.item-card{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-right:3px solid var(--amber);border-radius:10px;padding:12px;cursor:pointer;transition:.15s}
+.item-card:hover,.item-card.sel{border-color:rgba(245,158,11,.6);transform:translateY(-1px)}
+.item-card h3{font-size:13px;color:var(--gold);margin-bottom:4px}
+.item-card p{font-size:11.5px;color:var(--mut);line-height:1.6}
+.item-card.cyan{border-right-color:var(--cyan)}.item-card.cyan h3{color:var(--cyan)}
+.item-card.em{border-right-color:var(--emerald)}.item-card.em h3{color:var(--emerald)}
+.item-card.vi{border-right-color:var(--violet)}.item-card.vi h3{color:var(--violet)}
+.item-card.rose{border-right-color:var(--rose)}.item-card.rose h3{color:var(--rose)}
+label{display:block;color:var(--mut);font-size:11.5px;font-weight:700;margin:8px 0 4px}
+input,textarea,select{width:100%;background:#04070d;color:var(--tx);border:1px solid var(--line2);
+  border-radius:8px;padding:9px 11px;font:12.5px system-ui,Tahoma,sans-serif;outline:none}
+textarea{min-height:80px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+input[type=range]{padding:0;accent-color:var(--amber);height:6px;background:#1c2a3f}
+button.btn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0a0906;border:none;
+  border-radius:8px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+button.btn:hover{filter:brightness(1.08)}
+button.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--amber)}
+button.btn.cyan{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff}
+button.btn.em{background:linear-gradient(135deg,#34d399,#059669);color:#04110b}
+button.btn.rose{background:linear-gradient(135deg,#fb7185,#be123c);color:#fff}
+button.btn.sm{padding:5px 10px;font-size:11px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns .btn{flex:1;min-width:120px}
+.box{background:#04070d;border:1px solid var(--line);border-radius:9px;padding:11px;margin-top:8px;font-size:12px;line-height:1.75}
+.info{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.3);border-radius:9px;padding:10px 12px;font-size:11.8px;color:#fde68a;line-height:1.75;margin-top:8px}
+.info.em{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.3);color:#a7f3d0}
+.info.cyan{background:rgba(56,189,248,.07);border-color:rgba(56,189,248,.3);color:#bae6fd}
+.mono{font-family:Consolas,monospace;direction:ltr;text-align:left;background:#020617;border:1px solid var(--line);
+  border-radius:8px;padding:10px;font-size:11.5px;color:#7dd3fc;overflow-x:auto;white-space:pre-wrap;margin-top:6px}
+.layer-row{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:5px 0;background:var(--card2);
+  border-radius:8px;border-right:3px solid var(--amber);font-size:12px}
+.layer-num{min-width:26px;height:26px;border-radius:50%;background:rgba(245,158,11,.2);color:var(--gold);
+  display:grid;place-items:center;font-weight:800;font-size:11px}
+.bar-wrap{height:9px;background:#1c2a3f;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#34d399);transition:width .35s}
+.pf-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:10px auto;direction:ltr}
+.pf-cell{aspect-ratio:1;border-radius:4px;background:#111c2e;border:1px solid #1e2f4a;cursor:pointer;
+  display:grid;place-items:center;font-size:11px;font-weight:700;user-select:none}
+.pf-cell.wall{background:#334155;border-color:#475569}
+.pf-cell.start{background:#34d399;color:#04110b}
+.pf-cell.goal{background:#f59e0b;color:#0a0906}
+.pf-cell.vis{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.45)}
+.pf-cell.path{background:#a78bfa;border-color:#ddd6fe;color:#04070d}
+.chk{display:flex;gap:10px;padding:8px 10px;background:var(--card2);border-radius:8px;margin:5px 0;
+  cursor:pointer;font-size:12px;align-items:flex-start}
+.chk input{width:16px;height:16px;accent-color:var(--emerald);margin-top:2px;flex-shrink:0}
+.chk.done{opacity:.58;text-decoration:line-through}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+.tbl th{background:#0b1220;color:var(--gold);font-weight:800}
+@media(max-width:600px){main{padding:10px}.card{padding:12px}.hdr{padding:9px 12px}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="brand">
+    <div class="logo">Δ</div>
+    <div>
+      <h1>كوكب دالتا Δ — تحليل التطبيقات والخوارزميات</h1>
+      <div class="sub">PLANET DELTA · V12.1 · APPS · ALGORITHMS · LAWS &amp; LESSONS</div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button class="pill-btn em" type="button" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V12.1</button>
+    <a class="pill-btn" href="index.html?v=12.1">🌌 المنظومة</a>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" data-v="apps">📱 تشريح التطبيقات</button>
+  <button class="tab" data-v="algos">⚙️ مختبر الخوارزميات</button>
+  <button class="tab" data-v="flow">🔄 كيف تعمل؟</button>
+  <button class="tab" data-v="laws">📜 القوانين والمبادئ</button>
+  <button class="tab" data-v="journal">💡 دفتر العبر</button>
+  <button class="tab" data-v="audit">🛡️ التدقيق الأخلاقي</button>
+</div>
+
+<main>
+  <section id="v-apps" class="view on"></section>
+  <section id="v-algos" class="view"></section>
+  <section id="v-flow" class="view"></section>
+  <section id="v-laws" class="view"></section>
+  <section id="v-journal" class="view"></section>
+  <section id="v-audit" class="view"></section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    btn.classList.add('on');
+    $('v-' + btn.dataset.v).classList.add('on');
+  });
+});
+
+/* ══════════ 1. APP ANATOMY & CUSTOM ANALYZER ══════════ */
+const APP_CASES = [
+  {
+    id: 'feed', cls: '', ico: '🎬', name: 'تطبيقات الفيديوهات القصيرة والتوصية',
+    coreAlgo: 'Two-Tower Retrieval + Ranking + Exploration/Exploitation',
+    layers: [
+      'الواجهة: تحميل مسبق (Pre-fetching) للفيديو التالي لضمان انعدام التقطّع',
+      'التتبع: قياس زمن المشاهدة، الإعادة، الإيقاف، والمشاركة لحظياً',
+      'الاسترجاع السريع: اختيار مئات المرشحين من ملايين المقاطع خلال أقل من 50ms',
+      'الترتيب (Ranking): حساب احتمالية التفاعل لكل مرشح بأوزان ديناميكية',
+      'التنويع (Diversity): كسر حلقة التكرار بإدخال مقاطع استكشافية جديدة'
+    ],
+    formula: 'Score = w1·WatchTime + w2·Completion + w3·Share + w4·Freshness - w5·SkipRate',
+    risk: 'خلق فقاعات محتوى (Filter Bubbles) وإدمان التمرير اللانهائي.',
+    law: 'قانون غودهارت (Goodhart): عندما يتحول المقياس إلى هدف، يفقد قيمته كمقياس جيد.',
+    lesson: 'الاحتفاظ بالمستخدم يتحقق بسرعة الاستجابة وجودة الإشارة الضمنية (زمن المشاهدة) أكثر من الإعجابات الظاهرة.'
+  },
+  {
+    id: 'maps', cls: 'cyan', ico: '🗺️', name: 'تطبيقات النقل والخرائط (Ride-Hailing)',
+    coreAlgo: 'Geohash / H3 Indexing + A*/Dijkstra + Bipartite Matching',
+    layers: [
+      'تقسيم الخريطة إلى خلايا جغرافية (H3 Hexagons) لتسريع البحث عن أقرب سائق',
+      'تحديث مواقع السائقين عبر بث خفيف (WebSockets / MQTT) كل عدة ثوانٍ',
+      'حساب أسرع مسار باستخدام خوارزمية A* مع أوزان حركة المرور الحية',
+      'مطابقة الطلبات والسائقين (Matching) لتقليل زمن الانتظار الكلي وليس المسافة فقط',
+      'تسعير ديناميكي (Surge) لموازنة العرض والطلب وقت الذروة'
+    ],
+    formula: 'ETA = RouteCost(distance, liveTraffic) + PickupDelay + HistoricalBias',
+    risk: 'عدم دقة GPS داخل الأماكن المغلقة وتحيّز التسعير المفاجئ.',
+    law: 'قانون ليتل (Little’s Law): L = λ × W — تقليل زمن الانتظار W يزيد سعة النظام تلقائياً.',
+    lesson: 'تقسيم الفضاء الجغرافي إلى فهارس مكانية يحوّل البحث المكلف O(n) إلى استعلام شبه فوري.'
+  },
+  {
+    id: 'chat', cls: 'em', ico: '💬', name: 'تطبيقات المراسلة المشفّرة (E2EE)',
+    coreAlgo: 'Signal Protocol (X3DH + Double Ratchet) + Store-and-Forward',
+    layers: [
+      'توليد مفاتيح التشفير على جهاز المستخدم نفسه وليس على الخادم',
+      'تبادل مفاتيح أولي (X3DH) حتى لو كان الطرف الآخر غير متصل',
+      'تدوير المفاتيح مع كل رسالة (Double Ratchet) لتحقيق السرية الأمامية',
+      'خادم التوجيه يحتفظ بالرسالة المشفّرة مؤقتاً حتى تسليمها (Store-and-Forward)',
+      'التحقق من رقم الأمان (Fingerprint) لمنع هجمات الوسيط'
+    ],
+    formula: 'Key(n+1) = KDF(ChainKey(n), DH_Output)  →  Forward Secrecy',
+    risk: 'اختراق الجهاز نفسه أو النسخ الاحتياطي غير المشفّر يلغي فائدة التشفير.',
+    law: 'مبدأ أقل امتياز: الخادم لا يجب أن يملك القدرة على قراءة ما لا يحتاج لقراءته.',
+    lesson: 'أقوى معمارية أمنية هي التي تجعل حتى مالك الخادم عاجزاً عن كشف محتوى الرسائل.'
+  },
+  {
+    id: 'pay', cls: 'vi', ico: '💳', name: 'تطبيقات الدفع والخدمات المالية',
+    coreAlgo: 'ACID Transactions + Idempotency Keys + Fraud Scoring',
+    layers: [
+      'مفتاح منع التكرار (Idempotency Key) لمنع خصم المبلغ مرتين عند ضعف الشبكة',
+      'قيد محاسبي مزدوج (Double-Entry Ledger) غير قابل للتعديل أو الحذف',
+      'معاملة ذرّية (Atomic ACID): إما ينجح الخصم والإضافة معاً أو يُلغي الاثنان',
+      'محرك كشف الاحتيال: يقيس الموقع والسرعة وسلوك الجهاز قبل الموافقة',
+      'المصادقة متعددة العوامل (OTP / Biometric) لتأكيد العمليات الحرجة'
+    ],
+    formula: 'Σ(Debits) == Σ(Credits)  ∧  Unique(IdempotencyKey)',
+    risk: 'انقطاع الشبكة أثناء التحويل (حالة غامضة بين النجاح والفشل).',
+    law: 'مبرهنة CAP: في المال، نختار الاتساق الصارم (Consistency) قبل التوافر المؤقت.',
+    lesson: 'في الأنظمة المالية لا نعدّل الرصيد أبداً بل نضيف قيداً جديداً يعكس العملية (Append-Only Ledger).'
+  },
+  {
+    id: 'search', cls: '', ico: '🔎', name: 'محركات البحث والفهرسة',
+    coreAlgo: 'Inverted Index + BM25 / PageRank + Query Expansion',
+    layers: [
+      'الزحف (Crawling) وجلب الصفحات واحترام ملف robots.txt',
+      'التحليل اللغوي (Tokenization & Stemming) لتوحيد جذور الكلمات',
+      'الفهرس العكسي (Inverted Index): يربط كل كلمة بقائمة المستندات التي تحويها',
+      'الترتيب حسب الصلة (BM25) والموثوقية والروابط (PageRank)',
+      'التخزين المؤقت (Caching) لأكثر الاستعلامات تكراراً لتقليل الحمل'
+    ],
+    formula: 'Rank(d,q) = α·BM25(d,q) + β·Authority(d) + γ·Freshness(d)',
+    risk: 'التلاعب لتحسين الترتيب (SEO Spam) وتكرار المحتوى.',
+    law: 'مبدأ باريتو (80/20): 20% من الاستعلامات تمثل نحو 80% من زيارات البحث.',
+    lesson: 'تجهيز البيانات مسبقاً في الفهرس العكسي هو ما يجعل البحث في مليارات الصفحات يستغرق أجزاء من الثانية.'
+  },
+  {
+    id: 'shop', cls: 'cyan', ico: '🛒', name: 'منصات التجارة الإلكترونية والأسواق',
+    coreAlgo: 'Collaborative Filtering + Dynamic Inventory Lock + Funnel Optimization',
+    layers: [
+      'كتالوج مفهرس يدعم التصفية السريعة حسب السعر والفئة والتقييم',
+      'حجز مؤقت للمخزون (Reservation TTL) لمنع بيع آخر قطعة لمستخدمين معاً',
+      'توصيات "الذين اشتروا هذا اشتروا أيضاً" (Collaborative Filtering)',
+      'نظام تقييم ومراجعات محمي ضد التقييمات الوهمية',
+      'إدارة دورة الطلب: سلة ← دفع ← تجهيز ← شحن ← إرجاع'
+    ],
+    formula: 'P(Buy) = f(Relevance, PriceDelta, TrustScore, DeliveryETA)',
+    risk: 'التضارب على المخزون (Race Condition) والاحتكاك في خطوة الدفع.',
+    law: 'قانون هيروم (Hyrum’s Law): كل سلوك ظاهر في النظام سيعتمد عليه المستخدمون عاجلاً أم آجلاً.',
+    lesson: 'كل خطوة إضافية في رحلة الشراء تخفض معدل الإتمام بشكل ملموس؛ البساطة ميزة تنافسية.'
+  }
+];
+
+let selectedAppId = APP_CASES[0].id;
+
+function renderApps() {
+  const cur = APP_CASES.find(a => a.id === selectedAppId) || APP_CASES[0];
+  const cards = APP_CASES.map(a => `
+    <div class="item-card ${a.cls} ${a.id===cur.id?'sel':''}" onclick="selectedAppId='${a.id}';renderApps()">
+      <h3>${a.ico} ${a.name}</h3>
+      <p>${a.coreAlgo}</p>
+    </div>`).join('');
+
+  $('v-apps').innerHTML = `
+    <div class="card">
+      <h2>📱 اختر تطبيقاً لتشريحه وفهمه <span class="tag">${APP_CASES.length} نماذج</span></h2>
+      <div class="grid3">${cards}</div>
+    </div>
+    <div class="card">
+      <h2>${cur.ico} تشريح: ${cur.name} <span class="tag cyan">ANATOMY</span></h2>
+      <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px"><b>الخوارزميات الأساسية:</b> <span style="color:#7dd3fc">${cur.coreAlgo}</span></p>
+      ${cur.layers.map((l, i) => `<div class="layer-row"><div class="layer-num">${i+1}</div><div>${l}</div></div>`).join('')}
+      <div class="mono">${cur.formula}</div>
+      <div class="grid2" style="margin-top:8px">
+        <div class="info"><b>📜 القانون المستخلص:</b><br>${cur.law}</div>
+        <div class="info em"><b>💡 العبرة الهندسية:</b><br>${cur.lesson}</div>
+      </div>
+      <div class="box"><b style="color:#fb7185">⚠️ نقاط الخطر والفشل:</b> ${cur.risk}</div>
+    </div>
+    <div class="card">
+      <h2>🧪 محلل التطبيقات المخصّص <span class="tag vi">CUSTOM</span></h2>
+      <div class="grid2">
+        <div><label>اسم التطبيق</label><input id="ca_name" placeholder="مثال: منصة تعلم لغات"></div>
+        <div><label>النوع</label>
+          <select id="ca_type">
+            <option value="social">تواصل ومحتوى وتوصية</option>
+            <option value="market">متجر أو خدمة حجز</option>
+            <option value="finance">دفع أو إدارة مالية</option>
+            <option value="edu">تعليم وإنتاجية وأدوات</option>
+          </select>
+        </div>
+      </div>
+      <label>أهم الميزات التي لاحظتها</label>
+      <textarea id="ca_feat" placeholder="مثال: يرسل إشعارات يومية، يحفظ التقدم، يقترح دروساً حسب مستواك..."></textarea>
+      <div class="btns">
+        <button class="btn" onclick="analyzeCustomApp()">🔍 استخلاص التحليل والقوانين</button>
+        <button class="btn alt" onclick="saveCustomToJournal()">💾 حفظ في دفتر العبر</button>
+      </div>
+      <div id="ca_out"></div>
+    </div>`;
+}
+
+let lastCustomAnalysis = null;
+function analyzeCustomApp() {
+  const name = ($('ca_name').value || 'تطبيق قيد الدراسة').trim();
+  const type = $('ca_type').value;
+  const feat = ($('ca_feat').value || '').trim();
+  const map = {
+    social: {
+      algo: 'خوارزمية ترتيب وجدولة محتوى (Ranking + Cold Start + Diversity)',
+      data: 'الاهتمامات، زمن التفاعل، سجل المشاهدات، وسرعة التمرير',
+      law: 'قانون غودهارت: قياس التفاعل وحده قد يضر جودة المحتوى على المدى الطويل.',
+      lesson: 'ادرس كيف يعالج التطبيق "المستخدم الجديد" (Cold Start Problem) قبل أن يملك عنه بيانات.'
+    },
+    market: {
+      algo: 'بحث وفهرسة + قفل مخزون مؤقت + نظام ثقة وتقييمات',
+      data: 'السعر، التوفر، الموقع الجغرافي، وسجل الطلبات',
+      law: 'قانون باريتو (80/20): غالباً ما تأتي معظم الطلبات من شريحة صغيرة من العناصر الشائعة.',
+      lesson: 'راقب كيف يوازن التطبيق بين تقليل الاحتكاك أثناء الطلب ومنع الاحتيال أو نفاد المخزون.'
+    },
+    finance: {
+      algo: 'دفتر أستاذ غير قابل للتعديل + Idempotency + كشف شذوذ',
+      data: 'هوية المستخدم، الجهاز، الموقع، وتسلسل المعاملات',
+      law: 'مبرهنة CAP: الدقة والاتساق مقدّمان على السرعة أو التوافر الجزئي.',
+      lesson: 'ابحث عن طريقة تعامل التطبيق مع فشل الشبكة في منتصف العملية دون تكرار الخصم.'
+    },
+    edu: {
+      algo: 'التكرار المتباعد (Spaced Repetition / SM-2) + منحنى صعوبة تكيّفي',
+      data: 'معدل الإجابات الصحيحة، زمن الحل، وفترات الانقطاع',
+      law: 'قانون التغذية الراجعة: كلما قل الزمن بين الفعل وتقييمه، تسارع التعلم والالتزام.',
+      lesson: 'قسّم المهمة الكبيرة إلى خطوات دقيقة ذات مكافأة فورية لرفع الاستمرارية.'
+    }
+  };
+  const d = map[type];
+  lastCustomAnalysis = { title: `تحليل: ${name}`, category: type, law: d.law, lesson: d.lesson + (feat ? ` (ملاحظات: ${feat})` : '') };
+  $('ca_out').innerHTML = `
+    <div class="box">
+      <b style="color:#fbbf24">تقرير تشريح مبدئي — ${name}</b><br>
+      • <b>الخوارزميات المرجّحة:</b> ${d.algo}<br>
+      • <b>البيانات الحساسة المتوقعة:</b> ${d.data}<br>
+      • <b>القانون الأقرب:</b> ${d.law}<br>
+      • <b>العبرة التطبيقية:</b> ${d.lesson}
+    </div>`;
+}
+
+function saveCustomToJournal() {
+  if (!lastCustomAnalysis) { analyzeCustomApp(); }
+  if (!lastCustomAnalysis) return;
+  const list = getJournal();
+  list.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), ...lastCustomAnalysis });
+  localStorage.setItem('delta_journal', JSON.stringify(list));
+  $('ca_out').innerHTML += `<div class="info em">✓ حُفظت الدراسة في تبويب «دفتر العبر».</div>`;
+  renderJournal();
+}
+
+/* ══════════ 2. ALGORITHMS LAB (LIVE DEMOS) ══════════ */
+const POSTS = [
+  { id: 'A', title: 'درس عملي قصير في Python', eng: 70, watch: 92, fresh: 85, trust: 95 },
+  { id: 'B', title: 'خبر عاجل مثير للجدل', eng: 96, watch: 40, fresh: 98, trust: 35 },
+  { id: 'C', title: 'تحليل معماري لمحرك بحث', eng: 55, watch: 88, fresh: 60, trust: 92 },
+  { id: 'D', title: 'فيديو ترفيهي سريع (15ث)', eng: 88, watch: 78, fresh: 90, trust: 70 },
+  { id: 'E', title: 'مراجعة أمنية لتطبيق دفع', eng: 62, watch: 95, fresh: 74, trust: 98 }
+];
+
+let pfGrid = Array(100).fill(0);
+pfGrid[23]=1; pfGrid[24]=1; pfGrid[34]=1; pfGrid[44]=1; pfGrid[54]=1; pfGrid[64]=1;
+const PF_START = 0, PF_GOAL = 99;
+
+function renderAlgos() {
+  $('v-algos').innerHTML = `
+    <div class="card">
+      <h2>📊 1. محاكي خوارزمية الترتيب (Feed Ranking) <span class="tag">LIVE</span></h2>
+      <p style="font-size:11.5px;color:#94a3b8;margin-bottom:8px">حرّك الأوزان لترى كيف تغيّر المنصات ترتيب المحتوى الذي يظهر لك فوراً.</p>
+      <div class="grid2">
+        <div>
+          <label>وزن التفاعل (Engagement): <b id="w_eng_v">30</b>%</label>
+          <input type="range" id="w_eng" min="0" max="100" value="30" oninput="updateFeedRank()">
+          <label>وزن زمن المشاهدة (Watch Time): <b id="w_watch_v">40</b>%</label>
+          <input type="range" id="w_watch" min="0" max="100" value="40" oninput="updateFeedRank()">
+        </div>
+        <div>
+          <label>وزن الحداثة (Freshness): <b id="w_fresh_v">15</b>%</label>
+          <input type="range" id="w_fresh" min="0" max="100" value="15" oninput="updateFeedRank()">
+          <label>وزن الموثوقية (Trust): <b id="w_trust_v">15</b>%</label>
+          <input type="range" id="w_trust" min="0" max="100" value="15" oninput="updateFeedRank()">
+        </div>
+      </div>
+      <div id="feed_rank_out"></div>
+    </div>
+    <div class="card">
+      <h2>⚡ 2. مقارنة تعقيد الخوارزميات (Big-O) <span class="tag cyan">COMPLEXITY</span></h2>
+      <label>حجم البيانات (n): <b id="bigo_n_v">1000</b> عنصر</label>
+      <input type="range" id="bigo_n" min="10" max="10000" step="10" value="1000" oninput="updateBigO()">
+      <div id="bigo_out"></div>
+    </div>
+    <div class="card">
+      <h2>🧭 3. محاكي أقصر مسار (BFS Shortest Path) <span class="tag em">PATHFINDING</span></h2>
+      <p style="font-size:11.5px;color:#94a3b8">اضغط على أي خلية لإضافة/إزالة جدار، ثم شغّل البحث لترى عدد الخلايا المستكشفة وأقصر مسار.</p>
+      <div id="pf_wrap"></div>
+      <div class="btns">
+        <button class="btn em" onclick="runBFS()">▶ تشغيل BFS</button>
+        <button class="btn alt" onclick="resetPF()">🔄 إعادة الشبكة</button>
+      </div>
+      <div id="pf_stats" class="info cyan" style="display:none"></div>
+    </div>`;
+  updateFeedRank();
+  updateBigO();
+  drawPF([], []);
+}
+
+function updateFeedRank() {
+  const we = +$('w_eng').value, ww = +$('w_watch').value, wf = +$('w_fresh').value, wt = +$('w_trust').value;
+  $('w_eng_v').textContent = we; $('w_watch_v').textContent = ww;
+  $('w_fresh_v').textContent = wf; $('w_trust_v').textContent = wt;
+  const sum = (we + ww + wf + wt) || 1;
+  const ranked = POSTS.map(p => ({
+    ...p,
+    score: (p.eng*we + p.watch*ww + p.fresh*wf + p.trust*wt) / sum
+  })).sort((a,b) => b.score - a.score);
+  $('feed_rank_out').innerHTML = `<table class="tbl"><thead><tr><th>#</th><th>المحتوى</th><th>النقاط</th><th>الشريط</th></tr></thead><tbody>` +
+    ranked.map((r, i) => `<tr><td>${i+1}</td><td>${r.title}</td><td><b>${r.score.toFixed(1)}</b></td><td style="width:120px"><div class="bar-wrap"><div class="bar-fill" style="width:${r.score}%"></div></div></td></tr>`).join('') +
+    `</tbody></table>`;
+}
+
+function updateBigO() {
+  const n = +$('bigo_n').value;
+  $('bigo_n_v').textContent = n.toLocaleString('en-US');
+  const o1 = 1;
+  const olog = Math.ceil(Math.log2(n));
+  const on = n;
+  const onlog = Math.round(n * Math.log2(n));
+  const on2 = n * n;
+  $('bigo_out').innerHTML = `<table class="tbl"><thead><tr><th>التعقيد</th><th>مثال خوارزمي</th><th>عدد العمليات التقريبي</th></tr></thead><tbody>
+    <tr><td style="direction:ltr;text-align:left">O(1)</td><td>الوصول عبر Hash Table</td><td><b>${o1}</b></td></tr>
+    <tr><td style="direction:ltr;text-align:left">O(log n)</td><td>البحث الثنائي (Binary Search)</td><td><b>${olog.toLocaleString('en-US')}</b></td></tr>
+    <tr><td style="direction:ltr;text-align:left">O(n)</td><td>البحث الخطي (Linear Search)</td><td><b>${on.toLocaleString('en-US')}</b></td></tr>
+    <tr><td style="direction:ltr;text-align:left">O(n log n)</td><td>الترتيب السريع / Merge Sort</td><td><b>${onlog.toLocaleString('en-US')}</b></td></tr>
+    <tr><td style="direction:ltr;text-align:left">O(n²)</td><td>Bubble Sort / حلقة متداخلة</td><td style="color:#fb7185"><b>${on2.toLocaleString('en-US')}</b></td></tr>
+  </tbody></table>
+  <div class="info"><b>العبرة:</b> عند n=${n.toLocaleString('en-US')}، البحث الثنائي أسرع من الخطي بنحو <b>${Math.round(on/olog)}×</b>!</div>`;
+}
+
+function drawPF(visited, path) {
+  const vSet = new Set(visited), pSet = new Set(path);
+  let html = '<div class="pf-grid">';
+  for (let i = 0; i < 100; i++) {
+    let cls = 'pf-cell', txt = '';
+    if (i === PF_START) { cls += ' start'; txt = 'S'; }
+    else if (i === PF_GOAL) { cls += ' goal'; txt = 'G'; }
+    else if (pfGrid[i] === 1) { cls += ' wall'; }
+    else if (pSet.has(i)) { cls += ' path'; txt = '•'; }
+    else if (vSet.has(i)) { cls += ' vis'; }
+    html += `<div class="${cls}" onclick="toggleWall(${i})">${txt}</div>`;
+  }
+  html += '</div>';
+  $('pf_wrap').innerHTML = html;
+}
+function toggleWall(i) {
+  if (i === PF_START || i === PF_GOAL) return;
+  pfGrid[i] = pfGrid[i] ? 0 : 1;
+  drawPF([], []);
+  $('pf_stats').style.display = 'none';
+}
+function resetPF() {
+  pfGrid = Array(100).fill(0);
+  pfGrid[23]=1; pfGrid[24]=1; pfGrid[34]=1; pfGrid[44]=1; pfGrid[54]=1; pfGrid[64]=1;
+  drawPF([], []);
+  $('pf_stats').style.display = 'none';
+}
+function runBFS() {
+  const q = [PF_START], prev = {}, seen = new Set([PF_START]), visited = [];
+  let found = false;
+  while (q.length) {
+    const cur = q.shift();
+    visited.push(cur);
+    if (cur === PF_GOAL) { found = true; break; }
+    const r = Math.floor(cur / 10), c = cur % 10;
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= 10 || nc < 0 || nc >= 10) continue;
+      const nxt = nr * 10 + nc;
+      if (pfGrid[nxt] === 1 || seen.has(nxt)) continue;
+      seen.add(nxt); prev[nxt] = cur; q.push(nxt);
+    }
+  }
+  const path = [];
+  if (found) {
+    let cur = PF_GOAL;
+    while (cur !== undefined && cur !== PF_START) { path.push(cur); cur = prev[cur]; }
+  }
+  drawPF(visited, path);
+  const st = $('pf_stats');
+  st.style.display = 'block';
+  st.innerHTML = found
+    ? `✓ وُجد أقصر مسار: <b>${path.length}</b> خطوة · استُكشفت <b>${visited.length}</b> خلية من أصل 100.`
+    : `✗ المسار مغلق بالكامل — أزل بعض الجدران وأعد التجربة.`;
+}
+
+/* ══════════ 3. HOW APPS WORK (DATA FLOW) ══════════ */
+function renderFlow(cacheHit = true) {
+  const steps = [
+    ['1. ضغطة المستخدم (Client)', 'التطبيق يجهز طلب HTTPS مضغوطاً ويوقعه بتوكن الجلسة.', cacheHit?2:2],
+    ['2. DNS + TLS Handshake', 'تحويل اسم النطاق إلى عنوان IP وتشفير القناة (عادة محفوظة مسبقاً).', 18],
+    ['3. CDN / Load Balancer', 'توزيع الطلب إلى أقرب خادم سليم ومنع الإغراق (Rate Limit).', 8],
+    ['4. Auth & Validation', 'التحقق من الهوية والصلاحية وسلامة المدخلات قبل لمس البيانات.', 6],
+    ['5. الذاكرة المؤقتة (Cache - Redis)', cacheHit ? 'إصابة (Cache Hit): البيانات جاهزة في الذاكرة فوراً دون استعلام قاعدة البيانات!' : 'فقدان (Cache Miss): لا توجد نسخة مؤقتة، ينتقل الطلب لقاعدة البيانات.', cacheHit?2:3],
+    ['6. قاعدة البيانات (DB)', cacheHit ? 'تخطّي الاستعلام الثقيل — توفيراً للزمن والتكلفة.' : 'استعلام مفهرس (Index Seek) وتحديث الذاكرة المؤقتة للمرة القادمة.', cacheHit?0:45],
+    ['7. قائمة الانتظار (Queue)', 'إرسال الإشعارات والتحليلات في الخلفية كي لا ينتظر المستخدم.', 1],
+    ['8. العرض (Render)', 'استلام JSON وتحديث الواجهة بسلاسة.', 5]
+  ];
+  const total = steps.reduce((a, s) => a + s[2], 0);
+  $('v-flow').innerHTML = `
+    <div class="card">
+      <h2>🔄 رحلة ضغطة واحدة داخل أي تطبيق حديث <span class="tag cyan">${total} ms</span></h2>
+      <div class="btns" style="margin-bottom:10px">
+        <button class="btn ${cacheHit?'em':'alt'}" onclick="renderFlow(true)">⚡ محاكاة Cache Hit</button>
+        <button class="btn ${!cacheHit?'':'alt'}" onclick="renderFlow(false)">🐢 محاكاة Cache Miss</button>
+      </div>
+      ${steps.map(s => `<div class="layer-row" style="justify-content:space-between;flex-wrap:wrap">
+        <div><b style="color:#fbbf24">${s[0]}</b><br><span style="font-size:11.5px;color:#cbd5e1">${s[1]}</span></div>
+        <span class="tag ${s[2]===0?'em':s[2]>20?'vi':'cyan'}">${s[2]} ms</span>
+      </div>`).join('')}
+      <div class="info em"><b>الدرس الذهبي:</b> الفرق بين <b>Cache Hit</b> و<b>Cache Miss</b> يوضح لماذا تُصمّم التطبيقات الكبيرة لتجنب استعلام قاعدة البيانات في كل ضغطة!</div>
+    </div>`;
+}
+
+/* ══════════ 4. LAWS & PRINCIPLES LIBRARY ══════════ */
+const LAWS = [
+  ['قانون أمدال (Amdahl’s Law)', 'الأداء', 'سرعة النظام الكلية محدودة بأبطأ جزء لا يمكن تشغيله بالتوازي.', 'S = 1 / ((1 - p) + p/n)', 'تحسين واجهة المستخدم لا ينفع إن كان استعلام قاعدة البيانات بطيئاً.'],
+  ['مبرهنة CAP', 'الأنظمة الموزّعة', 'لا يمكن لنظام موزّع أن يضمن الاتساق (C) والتوافر (A) وتحمّل الانقسام (P) معاً.', 'Choose CP or AP', 'تطبيقات البنوك تختار CP؛ منصات التدوين والتواصل قد تختار AP.'],
+  ['قانون ليتل (Little’s Law)', 'الطوابير والأداء', 'متوسط العناصر داخل النظام = معدل الوصول × متوسط زمن المعالجة.', 'L = λ × W', 'تقليص زمن الطلب إلى النصف يضاعف قدرة الخادم دون شراء عتاد جديد.'],
+  ['قانون كونواي (Conway’s Law)', 'الهندسة والتنظيم', 'التطبيقات ترث هيكل التواصل داخل الفرق التي بنتها.', 'Architecture ≈ Org Chart', 'الفرق المستقلة تنتج خدمات صغيرة واضحة الحدود (Microservices).'],
+  ['مبدأ باريتو (80/20)', 'التصميم والإنتاج', 'نحو 80% من النتائج تأتي من 20% من الأسباب أو الميزات.', '20% Causes → 80% Effect', 'ركّز التحسين والتخزين المؤقت على الـ20% الأكثر استخداماً.'],
+  ['قانون غودهارت (Goodhart)', 'الخوارزميات والمنتج', 'عندما يصبح المقياس هدفاً بحد ذاته يتوقف عن كونه مقياساً جيداً.', 'Target Metric → Gaming', 'التركيز الأعمى على النقرات يشجع العناوين المضللة (Clickbait).'],
+  ['قانون هيروم (Hyrum’s Law)', 'واجهات البرمجة', 'مع كثرة المستخدمين، سيعتمد أحدهم على كل سلوك ظاهر في API.', 'Observable Behavior = Contract', 'حافظ على استقرار عقود البيانات قبل التغيير المفاجئ.'],
+  ['قانون بروكس (Brooks’s Law)', 'إدارة المشاريع', 'إضافة مبرمجين إلى مشروع متأخر يزيده تأخراً في البداية.', 'Comm Lines = n(n-1)/2', 'توزيع المهام بوضوح أهم من تكديس الأشخاص.'],
+  ['قانون بوستل (Postel’s Law)', 'البروتوكولات', 'كن صارماً فيما ترسله، ومرناً فيما تستقبله مع التحقق الأمني.', 'Strict Output · Careful Input', 'الأمان يتطلب عدم قبول مدخلات مشبوهة تحت ذريعة المرونة.'],
+  ['مبدأ أقل امتياز', 'الأمن السيبراني', 'امنح كل مستخدم وخدمة أقل صلاحية تكفي لأداء مهمتها فقط.', 'Least Privilege = Min Blast Radius', 'يمنع تحوّل ثغرة صغيرة إلى اختراق شامل.'],
+  ['مبدأ KISS و YAGNI', 'البساطة', 'أبقِ التصميم بسيطاً ولا تبنِ تعقيداً لم يحتجه الواقع بعد.', 'Simple > Clever', 'كل سطر كود إضافي هو عبء صيانة وثغرة محتملة.'],
+  ['تأثير الحدافة (Flywheel)', 'استراتيجية المنتجات', 'مستخدمون أكثر ← بيانات أفضل ← خدمة أذكى ← مستخدمون أكثر.', 'Compounding Loop', 'قوة التطبيقات الكبرى تكمن في حلقات النمو التراكمية.']
+];
+
+function renderLaws() {
+  $('v-laws').innerHTML = `
+    <div class="card">
+      <h2>📜 مكتبة القوانين والمبادئ الهندسية <span class="tag">${LAWS.length} قانوناً</span></h2>
+      <input id="law_q" placeholder="ابحث عن قانون أو كلمة (مثال: أداء، أمن، CAP، باريتو)..." oninput="filterLaws()">
+      <div id="law_list" style="margin-top:10px"></div>
+    </div>`;
+  filterLaws();
+}
+
+function filterLaws() {
+  const q = ($('law_q').value || '').trim().toLowerCase();
+  const res = LAWS.filter(l => !q || l.join(' ').toLowerCase().includes(q));
+  $('law_list').innerHTML = res.map((l, i) => `
+    <div class="item-card ${['','cyan','em','vi'][i%4]}" style="margin-bottom:8px;cursor:default">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h3>${l[0]}</h3><span class="tag">${l[1]}</span>
+      </div>
+      <p style="color:#e2e8f0;margin:4px 0">${l[2]}</p>
+      <div class="mono" style="margin:6px 0">${l[3]}</div>
+      <p style="color:#a7f3d0"><b>العبرة العملية:</b> ${l[4]}</p>
+    </div>`).join('') || '<div class="box">لا توجد نتائج مطابقة لبحثك.</div>';
+}
+
+/* ══════════ 5. LESSONS JOURNAL (LOCALSTORAGE) ══════════ */
+const DEFAULT_JOURNAL = [
+  { id: 1, date: '2026-12-30', title: 'سرعة التجاوب النفسية', category: 'ux', law: 'عتبة 100ms للإحساس بالفورية', lesson: 'تطبيقات كثيرة تعرض هيكل التحميل (Skeleton) والبيانات المحلية أولاً لإعطاء شعور بالسرعة الفائقة.' },
+  { id: 2, date: '2026-12-30', title: 'التعامل مع ضعف الإنترنت', category: 'arch', law: 'Offline-First', lesson: 'تخزين المسودات محلياً ومزامنتها لاحقاً مع منع التكرار يجعل التطبيق موثوقاً حتى في الشبكات الضعيفة.' }
+];
+
+function getJournal() {
+  try {
+    const raw = localStorage.getItem('delta_journal');
+    return raw ? JSON.parse(raw) : DEFAULT_JOURNAL.slice();
+  } catch (_) { return DEFAULT_JOURNAL.slice(); }
+}
+
+function renderJournal() {
+  const items = getJournal();
+  $('v-journal').innerHTML = `
+    <div class="card">
+      <h2>💡 إضافة دراسة أو عبرة جديدة <span class="tag em">${items.length} سجل</span></h2>
+      <div class="grid2">
+        <div><label>عنوان الدراسة / التطبيق</label><input id="jn_title" placeholder="مثال: دراسة خوارزمية البحث في متجر..."></div>
+        <div><label>التصنيف</label><select id="jn_cat"><option value="algo">خوارزمية</option><option value="arch">معمارية</option><option value="ux">تجربة مستخدم</option><option value="sec">أمن وخصوصية</option></select></div>
+      </div>
+      <label>القانون أو القاعدة المستخلصة</label>
+      <input id="jn_law" placeholder="مثال: كل خطوة إضافية في النموذج تقلل الإتمام">
+      <label>العبرة والتفاصيل</label>
+      <textarea id="jn_lesson" placeholder="اكتب ما لاحظته وكيف يمكن تطبيقه في مشاريعك..."></textarea>
+      <div class="btns">
+        <button class="btn em" onclick="addJournal()">➕ حفظ في الدفتر</button>
+        <button class="btn cyan" onclick="exportJournal()">⬇ تصدير JSON</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📚 سجل الدراسات والعبر</h2>
+      ${items.map(it => `<div class="box" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div>
+          <b style="color:#fbbf24">${it.title}</b> <span class="tag">${it.category}</span> <span style="color:#64748b;font-size:10.5px">${it.date}</span><br>
+          <span style="color:#7dd3fc"><b>القانون:</b> ${it.law}</span><br>
+          <span><b>العبرة:</b> ${it.lesson}</span>
+        </div>
+        <button class="btn rose sm" onclick="delJournal(${it.id})">حذف</button>
+      </div>`).join('') || '<div class="box">الدفتر فارغ حالياً.</div>'}
+    </div>`;
+}
+
+function addJournal() {
+  const title = ($('jn_title').value || '').trim();
+  const lesson = ($('jn_lesson').value || '').trim();
+  if (!title || !lesson) return;
+  const list = getJournal();
+  list.unshift({
+    id: Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    title,
+    category: $('jn_cat').value,
+    law: ($('jn_law').value || 'ملاحظة تطبيقية').trim(),
+    lesson
+  });
+  localStorage.setItem('delta_journal', JSON.stringify(list));
+  renderJournal();
+}
+
+function delJournal(id) {
+  const list = getJournal().filter(x => x.id !== id);
+  localStorage.setItem('delta_journal', JSON.stringify(list));
+  renderJournal();
+}
+
+function exportJournal() {
+  const blob = new Blob([JSON.stringify(getJournal(), null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'planet_delta_lessons.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* ══════════ 6. ETHICAL & SECURITY AUDIT ══════════ */
+const AUDIT_ITEMS = [
+  'أدرس التطبيق لأغراض تعليمية وتصميمية ودفاعية مشروعة فقط (بدون اختراق أو تعطيل).',
+  'مراجعة أذونات التطبيق (الكاميرا، الموقع، جهات الاتصال) وهل هي ضرورية فعلاً.',
+  'فحص سياسة الخصوصية: ما البيانات المجموعة ومع من تتم مشاركتها؟',
+  'رصد الأنماط المظلمة (Dark Patterns) مثل صعوبة إلغاء الاشتراك أو الإشعارات المزعجة.',
+  'التحقق من شفافية الخوارزمية: هل يستطيع المستخدم فهم سبب ظهور المحتوى؟',
+  'تقييم الاعتماد على طرف ثالث ومخاطر انقطاع الخدمة أو تسريب المفاتيح.',
+  'توثيق العبر والقوانين بلغة واضحة دون نسخ كود أو محتوى محمي بحقوق النشر.'
+];
+
+function renderAudit() {
+  const saved = JSON.parse(localStorage.getItem('delta_audit') || '{}');
+  const done = AUDIT_ITEMS.filter((_, i) => saved[i]).length;
+  const pct = Math.round((done / AUDIT_ITEMS.length) * 100);
+  $('v-audit').innerHTML = `
+    <div class="card">
+      <h2>🛡️ قائمة التدقيق الأخلاقي والهندسي <span class="tag em">${done}/${AUDIT_ITEMS.length} (${pct}%)</span></h2>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+      ${AUDIT_ITEMS.map((t, i) => `<label class="chk ${saved[i]?'done':''}">
+        <input type="checkbox" ${saved[i]?'checked':''} onchange="toggleAudit(${i},this.checked)">
+        <span>${t}</span></label>`).join('')}
+      <div class="btns">
+        <button class="btn em" onclick="setAllAudit(true)">✓ تحديد الكل</button>
+        <button class="btn alt" onclick="setAllAudit(false)">🔄 تصفير</button>
+      </div>
+      <div class="info">ملاحظة: كوكب دالتا يعمل محلياً بالكامل داخل المتصفح لحفظ دراساتك وعبرك بأمان دون إرسال أي بيانات لخوادم خارجية.</div>
+    </div>`;
+}
+function toggleAudit(i, v) {
+  const s = JSON.parse(localStorage.getItem('delta_audit') || '{}');
+  s[i] = !!v; localStorage.setItem('delta_audit', JSON.stringify(s)); renderAudit();
+}
+function setAllAudit(val) {
+  const s = {}; if (val) AUDIT_ITEMS.forEach((_, i) => s[i] = true);
+  localStorage.setItem('delta_audit', JSON.stringify(s)); renderAudit();
+}
+
+/* INIT */
+renderApps();
+renderAlgos();
+renderFlow(true);
+renderLaws();
+renderJournal();
+renderAudit();
+</script>
+</body>
+</html>

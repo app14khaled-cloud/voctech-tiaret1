@@ -1,4 +1,4 @@
-const CACHE_NAME = 'star-system-v12.0';
+const CACHE_NAME = 'star-system-v12.1';
 const ASSETS = [
   'index.html',
   'sun_core.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   'gamma_moon_ai.html',
   'star_ledger.html',
   'planet_beta.html',
-  'eye_guard.js?v=12.0',
+  'planet_delta.html',
+  'eye_guard.js?v=12.1',
   'gamma_real_offers.js',
   'rnfc_user_staged.js',
   'gamma_data.js',

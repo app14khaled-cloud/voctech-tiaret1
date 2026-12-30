@@ -9,11 +9,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.gstatic.com; base-uri 'self'; object-src 'none';">
-<title>منظومة النجوم ثلاثية الأبعاد — V12.0</title>
+<title>منظومة النجوم ثلاثية الأبعاد — V12.1</title>
 <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=12.0">
+  <link rel="manifest" href="manifest.json?v=12.1">
 <meta name="theme-color" content="#04070d">
 <style>
   :root { --bg:#04070d; --card:rgba(10,17,32,.9); --bd:#1e293b; --ac:#38bdf8; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#e2e8f0; }
@@ -98,7 +98,7 @@
   }
 
 
-  /* V12.0 Cinematic Interstellar Black Hole */
+  /* V12.1 Cinematic Interstellar Black Hole */
   #bhOverlay {
     background: radial-gradient(circle at center, #0c0618 0%, #020309 55%, #000 100%) !important;
   }
@@ -155,7 +155,7 @@
     .dock { bottom: 10px !important; right: 10px !important; left: 10px !important; max-width: none !important; justify-content: center !important; }
   }
 </style>
-<script src="eye_guard.js?v=12.0"></script>
+<script src="eye_guard.js?v=12.1"></script>
 </head>
 <body>
 <canvas id="space"></canvas>
@@ -163,7 +163,7 @@
 <div class="topbar">
   <div class="brand">
     <img src="data:image/jpeg;base64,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" alt="logo">
-    <div><b>منظومة النجوم 3D</b><small>V12.0 · Zero-Trust</small></div>
+    <div><b>منظومة النجوم 3D</b><small>V12.1 · Zero-Trust</small></div>
   </div>
   <div class="controls">
     <button class="btn" id="toggleOrbit">⏸ إيقاف الدوران</button>
@@ -185,12 +185,13 @@
 
 <div class="dock">
   <a class="pill sun" href="sun_core.html">☀ الشمس (المالك فقط)</a>
-  <a class="pill gamma" href="planet_gamma.html?v=12.0">🪐 كوكب غاما Γ</a>
-  <a class="pill" style="border-color:rgba(153,246,228,0.6);color:#ccfbf1;" href="gamma_moon_ai.html?v=12.0">🌙 قمر Γ-1 (AI)</a>
-    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=12.0">🔮 كوكب بيطا β</a>
+  <a class="pill gamma" href="planet_gamma.html?v=12.1">🪐 كوكب غاما Γ</a>
+  <a class="pill" style="border-color:rgba(153,246,228,0.6);color:#ccfbf1;" href="gamma_moon_ai.html?v=12.1">🌙 قمر Γ-1 (AI)</a>
+    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=12.1">🔮 كوكب بيطا β</a>
+  <a class="pill" style="border-color:rgba(245,158,11,0.68);color:#fde68a;" href="planet_delta.html?v=12.1">Δ كوكب دالتا</a>
   <a class="pill shield" href="planet_shield.html">🛡 كوكب الدرع (المالك فقط)</a>
-  <a class="pill" style="border-color:rgba(251,191,36,0.55);color:#fde68a;" href="star_ledger.html?v=12.0">⛓ سجل الهاش (ECDSA)</a>
-  <button class="pill" type="button" style="border-color:rgba(52,211,153,0.65);color:#a7f3d0;cursor:pointer;" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V12.0</button>
+  <a class="pill" style="border-color:rgba(251,191,36,0.55);color:#fde68a;" href="star_ledger.html?v=12.1">⛓ سجل الهاش (ECDSA)</a>
+  <button class="pill" type="button" style="border-color:rgba(52,211,153,0.65);color:#a7f3d0;cursor:pointer;" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V12.1</button>
 </div>
 
 <div id="authOverlay" class="overlay">
@@ -225,7 +226,7 @@
 </div>
 
 <script>
-/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V12.0 (Zero-Trust) */
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V12.1 (Zero-Trust) */
 window.SOLAR_REGISTRY_VERSION = '10.0.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: '',
@@ -254,7 +255,7 @@ window.SOLAR_BODIES = [
   {
     id: 'gamma',
     nameAr: 'كوكب غاما Γ',
-    file: 'planet_gamma.html?v=12.0',
+    file: 'planet_gamma.html?v=12.1',
     ownerOnly: false,
     delegable: true,
     lockMode: 'FLEX_OR', // WebAuthn OR TOTP OR Limited Guest Key (read-only)
@@ -269,7 +270,7 @@ window.SOLAR_BODIES = [
   {
     id: 'beta',
     nameAr: 'كوكب بيطا β',
-    file: 'planet_beta.html?v=12.0',
+    file: 'planet_beta.html?v=12.1',
     ownerOnly: false,
     delegable: true,
     lockMode: 'FLEX_OR',
@@ -295,12 +296,27 @@ window.SOLAR_BODIES = [
     speed: 0.0029,
     angle: 3.1,
     voiceAliases: ['الدرع', 'درع', 'كوكب الدرع', 'الحماية', 'حماية']
+  },
+  {
+    id: 'delta',
+    nameAr: 'كوكب دالتا Δ',
+    file: 'planet_delta.html?v=12.1',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'OPEN_LOCAL',
+    color: '#f59e0b',
+    glow: '#d97706',
+    radius: 21,
+    orbit: 278,
+    speed: 0.0024,
+    angle: 1.9,
+    voiceAliases: ['دالتا', 'دلتا', 'كوكب دالتا', 'كوكب دلتا', 'خوارزميات']
   }
 ];
 
 </script>
 <script>
-/* النواة الأمنية الموحّدة V12.0 — NIST SP 800-207 + OWASP File Upload + Hash-Chain Audit + Silent Voice */
+/* النواة الأمنية الموحّدة V12.1 — NIST SP 800-207 + OWASP File Upload + Hash-Chain Audit + Silent Voice */
 (function () {
   'use strict';
 
@@ -788,7 +804,7 @@ window.SOLAR_BODIES = [
     const onCommand = options.onCommand || function (target) {
       if (target === 'index') location.href = 'index.html';
       else if (target === 'sun') location.href = 'sun_core.html';
-      else if (target === 'gamma') location.href = 'planet_gamma.html?v=12.0';
+      else if (target === 'gamma') location.href = 'planet_gamma.html?v=12.1';
       else if (target === 'shield') location.href = 'planet_shield.html';
       else if (target === 'lock') { lockSessionNow(); location.href = 'index.html'; }
     };
@@ -901,7 +917,7 @@ window.SOLAR_BODIES = [
   }
 
   
-  // V12.0: Automatic Inactivity Session Lock (15 minutes)
+  // V12.1: Automatic Inactivity Session Lock (15 minutes)
   let _idleTimer = null;
   function resetIdleTimer() {
     clearTimeout(_idleTimer);
@@ -918,7 +934,7 @@ window.SOLAR_BODIES = [
   resetIdleTimer();
 
   
-  // V12.0: Centralized Security Toggles (managed ONLY INSIDE Sun after Owner login!)
+  // V12.1: Centralized Security Toggles (managed ONLY INSIDE Sun after Owner login!)
   const SEC_POL_KEY = 'solar_sec_policy_v56';
   function getSecPolicy() {
     try {
@@ -979,7 +995,7 @@ window.SOLAR_BODIES = [
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  // ---- Upgraded Cinematic 3D Star System Canvas (V12.0 — 100% Offline, 60fps) ----
+  // ---- Upgraded Cinematic 3D Star System Canvas (V12.1 — 100% Offline, 60fps) ----
   const cv = document.getElementById('space');
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
@@ -1046,7 +1062,7 @@ window.SOLAR_BODIES = [
     zoom = Math.max(0.50, Math.min(2.00, zoom - e.deltaY * 0.0008)); updateZoomPct();
   }, { passive: false });
 
-  // V12.0 Interactive 3D Program Controls + Touch Pinch Zoom
+  // V12.1 Interactive 3D Program Controls + Touch Pinch Zoom
   const bindBtn = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
   const updateZoomPct = () => { const zEl = document.getElementById('zoomPct'); if (zEl) zEl.textContent = Math.round(zoom * 100) + '%'; };
   bindBtn('camZoomIn', () => { zoom = Math.min(2.00, zoom + 0.15); updateZoomPct(); });
@@ -1139,7 +1155,7 @@ window.SOLAR_BODIES = [
       const front = p0.z < 0;
       ctx.strokeStyle = b.id === 'shield'
         ? (front ? 'rgba(96,165,250,0.42)' : 'rgba(96,165,250,0.13)')
-        : (b.id === 'beta' ? (front ? 'rgba(167,139,250,0.52)' : 'rgba(167,139,250,0.16)') : (front ? 'rgba(45,212,191,0.45)' : 'rgba(45,212,191,0.14)'));
+        : (b.id === 'beta' ? (front ? 'rgba(167,139,250,0.52)' : 'rgba(167,139,250,0.16)') : (b.id === 'delta' ? (front ? 'rgba(245,158,11,0.54)' : 'rgba(245,158,11,0.17)') : (front ? 'rgba(45,212,191,0.45)' : 'rgba(45,212,191,0.14)')));
       ctx.lineWidth = front ? 1.5 : 0.9;
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
@@ -1153,7 +1169,7 @@ window.SOLAR_BODIES = [
       const p1 = projectPoint3D(Math.cos(a1) * b.orbit, 0, Math.sin(a1) * b.orbit);
       ctx.strokeStyle = b.id === 'shield'
         ? `rgba(147,197,253,${(1 - f) * 0.65})`
-        : (b.id === 'beta' ? `rgba(196,181,253,${(1 - f) * 0.72})` : `rgba(94,234,212,${(1 - f) * 0.68})`);
+        : (b.id === 'beta' ? `rgba(196,181,253,${(1 - f) * 0.72})` : (b.id === 'delta' ? `rgba(251,191,36,${(1 - f) * 0.74})` : `rgba(94,234,212,${(1 - f) * 0.68})`));
       ctx.lineWidth = Math.max(0.8, (1 - f) * 3.0);
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
@@ -1339,6 +1355,51 @@ window.SOLAR_BODIES = [
     ctx.fillText('قمر Γ-1', mx, my + mr + 11);
   }
 
+
+  function drawDelta3D(p, t) {
+    const r = p.r;
+    // Golden algorithmic halo
+    const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.5);
+    halo.addColorStop(0, 'rgba(251,191,36,0.62)');
+    halo.addColorStop(0.45, 'rgba(217,119,6,0.24)');
+    halo.addColorStop(1, 'rgba(217,119,6,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.5, 0, Math.PI * 2); ctx.fill();
+
+    // Tilted algorithmic data ring
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(0.28 + Math.sin(t * 0.5) * 0.08);
+    ctx.strokeStyle = 'rgba(251,191,36,0.58)'; ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.65, r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+
+    // 3D Amber-Gold sphere
+    const sg = ctx.createRadialGradient(p.x - r * 0.34, p.y - r * 0.34, r * 0.1, p.x, p.y, r);
+    sg.addColorStop(0, '#fef3c7');
+    sg.addColorStop(0.42, '#f59e0b');
+    sg.addColorStop(0.82, '#b45309');
+    sg.addColorStop(1, '#451a03');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Delta glyph Δ
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.font = `bold ${Math.round(r * 0.96)}px system-ui`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Δ', p.x, p.y + 1);
+
+    // Orbiting Algorithm Moon (Δ-1)
+    const dmAng = t * 1.05 + 2.4;
+    const dmX = p.x + Math.cos(dmAng) * (r * 2.02);
+    const dmY = p.y + Math.sin(dmAng) * (r * 0.88);
+    ctx.strokeStyle = 'rgba(251,191,36,0.34)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(dmX, dmY); ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(dmX, dmY, 4.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(186,230,253,0.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(dmX, dmY, 6.8, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('قمر Δ-1', dmX, dmY + 14);
+  }
+
   function drawShield3D(p, t) {
     // Blue energy halo
     const gr = ctx.createRadialGradient(p.x, p.y, p.r * 0.25, p.x, p.y, p.r * 2.35);
@@ -1379,7 +1440,7 @@ window.SOLAR_BODIES = [
       ctx.beginPath(); ctx.arc(sx, sy, Math.max(2, p.r * 0.12), 0, Math.PI * 2); ctx.fill();
     }
   
-    // V12.0 Rotating hexagonal energy shield + Sentinel Moon (D-1)
+    // V12.1 Rotating hexagonal energy shield + Sentinel Moon (D-1)
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-t * 0.45);
     ctx.strokeStyle = 'rgba(147,197,253,0.52)'; ctx.lineWidth = 1.25;
     ctx.beginPath();
@@ -1459,6 +1520,7 @@ window.SOLAR_BODIES = [
       else if (b.id === 'gamma') drawGamma3D(p, t);
       else if (b.id === 'beta') drawBeta3D(p, t);
       else if (b.id === 'shield') drawShield3D(p, t);
+      else if (b.id === 'delta') drawDelta3D(p, t);
 
       // Crisp pill label under each star/planet
       const label = b.nameAr;
@@ -1667,13 +1729,13 @@ window.SOLAR_BODIES = [
       else if (cmd === 'resume') { paused = false; document.getElementById('toggleOrbit').textContent = '⏸ إيقاف الدوران'; }
       else if (cmd === 'lock') { S.lockSessionNow(); overlay.classList.remove('hidden'); }
       else if (cmd === 'sun') location.href = 'sun_core.html';
-      else if (cmd === 'gamma') location.href = 'planet_gamma.html?v=12.0';
+      else if (cmd === 'gamma') location.href = 'planet_gamma.html?v=12.1';
       else if (cmd === 'shield') location.href = 'planet_shield.html';
       else if (cmd === 'index') { yaw = 0.2; tilt = 0.48; paused = false; document.getElementById('toggleOrbit').textContent = '⏸ إيقاف الدوران'; }
     }
   });
 
-  // V12.0: Wire card voice button directly to silent voice HUD mic
+  // V12.1: Wire card voice button directly to silent voice HUD mic
   const cardVoiceBtn = document.getElementById('cardVoiceBtn');
   if (cardVoiceBtn) {
     cardVoiceBtn.addEventListener('click', () => {
@@ -1689,7 +1751,7 @@ window.SOLAR_BODIES = [
       }
     });
   }
-  // V12.0: Firebase Auth Email Link (passwordless, sent to user's own email inbox)
+  // V12.1: Firebase Auth Email Link (passwordless, sent to user's own email inbox)
   const emailLinkBtn = document.getElementById('emailLinkBtn');
   if (emailLinkBtn) {
     emailLinkBtn.addEventListener('click', async () => {
@@ -1720,24 +1782,24 @@ window.SOLAR_BODIES = [
 })();
 </script>
 
-<!-- V12.0 Live Update Verification Pill -->
-<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V12.0...</div>
+<!-- V12.1 Live Update Verification Pill -->
+<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V12.1...</div>
 <script>
 (function () {
   function runV72Check() {
     const pill = document.getElementById('v72StatusPill');
     if (!pill) return;
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js?v=12.0').then((r) => r.update()).catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=12.1').then((r) => r.update()).catch(() => {});
     }
     if ('caches' in window) {
-      caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v12.0') caches.delete(k); })).catch(() => {});
+      caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v12.1') caches.delete(k); })).catch(() => {});
     }
     const okReg = window.SOLAR_REGISTRY_VERSION === '10.0.0';
     if (location.protocol.startsWith('http')) {
       const checks = ['planet_gamma.html', 'gamma_real_offers.js', 'sun_core.html', 'planet_shield.html', 'icon-192.png', 'icon-512.png', 'rnfc_user_staged.js'];
       Promise.all(checks.map((f) =>
-        fetch(f + '?v=12.0&_t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
+        fetch(f + '?v=12.1&_t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
           .then((r) => r.ok ? null : f)
           .catch(() => f)
       )).then((res) => {
@@ -1747,7 +1809,7 @@ window.SOLAR_BODIES = [
           pill.style.background = 'rgba(6,78,59,0.94)';
           pill.style.borderColor = '#34d399';
           pill.style.color = '#d1fae5';
-          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V12.0'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
+          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V12.1'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
         } else {
           pill.style.background = 'rgba(136,19,55,0.94)';
           pill.style.borderColor = '#fb7185';
@@ -1757,7 +1819,7 @@ window.SOLAR_BODIES = [
       });
     } else {
       if (okReg) {
-        pill.textContent = '✅ المنظومة V12.0 جاهزة (محلي)';
+        pill.textContent = '✅ المنظومة V12.1 جاهزة (محلي)';
       } else {
         pill.style.background = 'rgba(136,19,55,0.94)';
         pill.style.borderColor = '#fb7185';
@@ -1774,7 +1836,7 @@ window.SOLAR_BODIES = [
 </script>
 
 <script>
-  // V12.0 Auto-restore active Device Cookie Black Hole lock on reload (browser-scoped, silent)
+  // V12.1 Auto-restore active Device Cookie Black Hole lock on reload (browser-scoped, silent)
   (async () => {
     if (window.SolarSecurityCore && typeof window.SolarSecurityCore.getDeviceBlackHoleRemainingSec === 'function') {
       const remSec = await window.SolarSecurityCore.getDeviceBlackHoleRemainingSec();

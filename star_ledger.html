@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0e1a">
-  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V12.0</title>
+  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V12.1</title>
   <style>
     :root { --bg:#070b14; --card:#0f172a; --bd:rgba(251,191,36,0.28); --gold:#fbbf24; --teal:#2dd4bf; --ok:#22c55e; --bad:#ef4444; --tx:#f8fafc; --mut:#94a3b8; }
     * { box-sizing:border-box; }
@@ -32,17 +32,17 @@
     .kpi b { font-size:18px; color:var(--gold); display:block; }
     .kpi small { font-size:10.5px; color:var(--mut); }
   </style>
-<script src="eye_guard.js?v=12.0"></script>
+<script src="eye_guard.js?v=12.1"></script>
 </head>
 <body>
   <header>
     <div class="brand">
       <b>⛓ سجل التحقق وسلسلة الهاش (SHA-256 · ECDSA P-256)</b>
-      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V12.0</small>
+      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V12.1</small>
     </div>
     <div class="row">
       <a class="btn alt" href="index.html">🌌 منظومة النجوم</a>
-      <a class="btn alt" href="planet_gamma.html?v=12.0">🪐 كوكب غاما</a>
+      <a class="btn alt" href="planet_gamma.html?v=12.1">🪐 كوكب غاما</a>
     </div>
   </header>
 
@@ -108,7 +108,7 @@
       }
 
       async function initGenesis() {
-        const g = { index: 0, prevHash: '0'.repeat(64), ts: '2026-12-28T00:00:00Z', payload: 'GENESIS — منظومة النجوم ثلاثية الأبعاد V12.0', sig: 'GENESIS', pub: '', nonce: 0, hash: '' };
+        const g = { index: 0, prevHash: '0'.repeat(64), ts: '2026-12-28T00:00:00Z', payload: 'GENESIS — منظومة النجوم ثلاثية الأبعاد V12.1', sig: 'GENESIS', pub: '', nonce: 0, hash: '' };
         await mineBlock(g);
         chain = [g];
         render();
