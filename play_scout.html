@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مستكشف التعلّم من التطبيقات (Play Scout) — V15.4</title>
+<script src="eye_guard.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 20% 0%,rgba(52,211,153,.11),transparent 42%),radial-gradient(circle at 80% 100%,rgba(56,189,248,.10),transparent 42%),#03060d;color:#f1f5f9;font:13.5px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:rgba(4,8,16,.94);border-bottom:1px solid rgba(52,211,153,.32);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.hdr h1{font-size:14.5px;color:#6ee7b7;font-weight:900}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,.4);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:12px}
+.card{background:#0d1525;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13.5px;color:#7dd3fc;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+label{display:block;font-size:11.5px;color:#94a3b8;margin:7px 0 4px;font-weight:700}
+input[type=text],textarea,select{width:100%;background:#020617;color:#f1f5f9;border:1px solid #2e445e;border-radius:9px;padding:9px;font:12.5px Tahoma,Arial,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,a.btn{background:linear-gradient(135deg,#34d399,#059669);color:#06120e;border:none;border-radius:9px;padding:9px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 150px}
+button.alt,a.btn.alt{background:transparent;color:#7dd3fc;border:1px solid rgba(56,189,248,.5)}
+button.gold{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19}
+button:hover,a.btn:hover{filter:brightness(1.08)}
+.pkg-box{background:#020617;border:1px solid rgba(52,211,153,.4);border-radius:10px;padding:11px;margin-top:10px}
+.pkg-name{font:bold 14px monospace;color:#6ee7b7;direction:ltr;text-align:center}
+.note-item{background:#09101c;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-top:8px}
+.note-item b{color:#fde68a}
+.muted{color:#94a3b8;font-size:11.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <h1>📱 مستكشف التعلّم الهندسي من التطبيقات — Play Scout (V15.4)</h1>
+  <nav class="nav">
+    <a href="index.html?v=15.4">🌌 المنظومة (الدخول)</a>
+    <a href="planet_delta.html?v=15.4">Δ دالتا</a>
+    <a href="binary_explorer.html?v=15.4">🔬 فحص APK محلي</a>
+    <a href="stellar_lab.html?v=15.4">🌠 STELLAR V2</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>1) الصق رابط تطبيق من Google Play أو معرّف الحزمة (Package Name)</h2>
+    <input id="playInput" type="text" placeholder="مثال: https://play.google.com/store/apps/details?id=org.telegram.messenger" value="https://play.google.com/store/apps/details?id=org.telegram.messenger">
+    <div class="btns">
+      <button type="button" onclick="parsePlay()">🔍 استخراج المعرّف وتجهيز بطاقة التعلّم</button>
+      <a class="btn alt" href="binary_explorer.html?v=15.4">🔬 أو فحص ملف APK من هاتفك محلياً</a>
+    </div>
+    <div id="pkgResult"></div>
+    <p class="muted">هذه الأداة مخصّصة للدراسة الهندسية النظيفة (Clean-Room Learning): تستخرج المعرّف العام فقط وتفتح روابط الفحص الرسمية دون نسخ أو تحميل أي تطبيق محمي.</p>
+  </div>
+
+  <div class="card">
+    <h2>2) ورقة التعلّم الهندسي النظيف (كيف أطوّر برنامجي؟)</h2>
+    <div class="grid">
+      <div>
+        <label>اسم التطبيق الذي تدرسه</label>
+        <input id="ln_app" type="text" placeholder="مثال: Telegram / Notion / Duolingo">
+      </div>
+      <div>
+        <label>المعمارية المرجّحة</label>
+        <select id="ln_arch">
+          <option value="محلي مستقل (Local-First)">محلي مستقل (Local-First)</option>
+          <option value="سحابي مركزي (Cloud)">سحابي مركزي (Cloud)</option>
+          <option value="هجين متزامن (Hybrid)" selected>هجين متزامن (Hybrid)</option>
+          <option value="موزّع (Edge)">موزّع (Edge)</option>
+        </select>
+      </div>
+    </div>
+    <label>ما المشكلة الحقيقية التي يحلّها التطبيق؟</label>
+    <textarea id="ln_prob" rows="2" placeholder="مثال: مراسلة سريعة تعمل حتى مع إنترنت ضعيف..."></textarea>
+    <label>أفضل 3 أفكار تجربة مستخدم (UX) تريد التعلّم منها</label>
+    <textarea id="ln_ux" rows="2" placeholder="1) سرعة الفتح... 2) بساطة الشاشة الرئيسية... 3) ..."></textarea>
+    <label>الفكرة الأصلية التي ستبنيها بشكل مختلف في تطبيقك</label>
+    <textarea id="ln_idea" rows="2" placeholder="كيف ستطور هذه الفكرة لتناسب مشروعك أنت؟"></textarea>
+    <div class="btns">
+      <button type="button" class="gold" onclick="saveNote()">💾 حفظ في دفتر التعلّم</button>
+      <button type="button" class="alt" onclick="exportNoteMd()">⬇️ تصدير الورقة (Markdown)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3) ملاحظاتك المحفوظة محلياً <span id="notesCount" style="font:bold 11px monospace;color:#6ee7b7">0</span></h2>
+    <div id="notesList"><p class="muted">لا توجد ملاحظات محفوظة بعد.</p></div>
+  </div>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => window.SolarCore ? window.SolarCore.escHtml(s) : String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS_KEY = 'delta_play_scout_notes_v15';
+let currentPkg = '';
+
+function extractPackageName(raw) {
+  const txt = (raw || '').trim();
+  if (!txt) return '';
+  try {
+    if (/^https?:\/\//i.test(txt)) {
+      const u = new URL(txt);
+      const id = u.searchParams.get('id');
+      if (id && /^[a-zA-Z0-9._-]+$/.test(id)) return id;
+    }
+  } catch (_) {}
+  if (/^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)+$/.test(txt)) return txt;
+  return '';
+}
+
+function parsePlay() {
+  const pkg = extractPackageName($('playInput').value);
+  currentPkg = pkg;
+  if (!pkg) {
+    $('pkgResult').innerHTML = '<div class="pkg-box" style="border-color:#fb7185;color:#fda4af">لم يتم العثور على معرّف حزمة صالح (مثال: <code>org.telegram.messenger</code>).</div>';
+    return;
+  }
+  const ep = encodeURIComponent(pkg);
+  $('ln_app').value = $('ln_app').value || pkg;
+  $('pkgResult').innerHTML =
+    '<div class="pkg-box">' +
+      '<div class="pkg-name">' + esc(pkg) + '</div>' +
+      '<div class="btns">' +
+        '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=' + ep + '">🛍️ صفحة Google Play</a>' +
+        '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://reports.exodus-privacy.eu.org/en/reports/' + ep + '/latest/">🛡️ تقرير المتتبعات (Exodus)</a>' +
+        '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://github.com/search?q=' + ep + '&type=repositories">💻 بدائل مفتوحة المصدر (GitHub)</a>' +
+      '</div>' +
+    '</div>';
+}
+
+function getNotes() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (_) { return []; }
+}
+function renderNotes() {
+  const list = getNotes();
+  $('notesCount').textContent = String(list.length);
+  $('notesList').innerHTML = list.length
+    ? list.map((n, i) =>
+        '<div class="note-item">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+            '<b>' + esc(n.app) + ' <span style="font-weight:400;color:#7dd3fc">(' + esc(n.arch) + ')</span></b>' +
+            '<button type="button" class="alt" style="flex:0 0 auto;padding:3px 9px;font-size:11px" onclick="delNote(' + i + ')">حذف</button>' +
+          '</div>' +
+          (n.prob ? '<div class="muted">المشكلة: ' + esc(n.prob) + '</div>' : '') +
+          (n.ux ? '<div class="muted">أفكار UX: ' + esc(n.ux) + '</div>' : '') +
+          (n.idea ? '<div style="color:#6ee7b7;font-size:12px;margin-top:4px">فكرتك الأصلية: ' + esc(n.idea) + '</div>' : '') +
+        '</div>'
+      ).join('')
+    : '<p class="muted">لا توجد ملاحظات محفوظة بعد.</p>';
+}
+function saveNote() {
+  const app = ($('ln_app').value || currentPkg || '').trim();
+  if (!app) return;
+  const list = getNotes();
+  list.unshift({
+    app, pkg: currentPkg, arch: $('ln_arch').value,
+    prob: $('ln_prob').value.trim(),
+    ux: $('ln_ux').value.trim(),
+    idea: $('ln_idea').value.trim(),
+    date: new Date().toISOString().slice(0, 10)
+  });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 30))); } catch (_) {}
+  renderNotes();
+}
+function delNote(i) {
+  const list = getNotes();
+  list.splice(i, 1);
+  try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch (_) {}
+  renderNotes();
+}
+function exportNoteMd() {
+  const app = ($('ln_app').value || currentPkg || 'app_study').trim();
+  const md = '# ورقة تعلّم هندسي نظيف — ' + app + '\n\n' +
+    '- معرّف الحزمة: ' + (currentPkg || 'غير محدد') + '\n' +
+    '- المعمارية المرجّحة: ' + $('ln_arch').value + '\n\n' +
+    '## المشكلة التي يحلّها\n' + ($('ln_prob').value || '-') + '\n\n' +
+    '## أفضل 3 أفكار UX\n' + ($('ln_ux').value || '-') + '\n\n' +
+    '## فكرتي الأصلية لتطوير برنامجي\n' + ($('ln_idea').value || '-') + '\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+  a.download = 'learning_note.md';
+  a.click();
+}
+
+parsePlay();
+renderNotes();
+</script>
+</body>
+</html>

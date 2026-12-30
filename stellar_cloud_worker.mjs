@@ -1,5 +1,5 @@
 /**
- * STELLAR V2 Cloudflare Worker Edge API (V16.0)
+ * STELLAR V2 Cloudflare Worker Edge API (V15.4)
  * Deploy on Cloudflare Workers (Free Tier).
  * Configure optional env vars in Worker settings:
  *   - ALLOWED_ORIGIN (e.g. https://yourusername.github.io)
@@ -96,7 +96,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
 
     if (url.pathname === '/api/health' && request.method === 'GET') {
-      return new Response(JSON.stringify({ status: 'ok', version: 'STELLAR V2 Edge Worker V16.0', runtime: 'cloudflare-workers' }), { headers });
+      return new Response(JSON.stringify({ status: 'ok', version: 'STELLAR V2 Edge Worker V15.4', runtime: 'cloudflare-workers' }), { headers });
     }
 
     if (url.pathname === '/api/evaluate' && request.method === 'POST') {
@@ -114,7 +114,7 @@ export default {
         const signature = await hmacHex(env.SIGNING_SECRET, `${runId}|${candidates[0].id}|${candidates[0].score}`);
         return new Response(JSON.stringify({
           run_id: runId,
-          version: 'STELLAR V2 Edge Worker V16.0',
+          version: 'STELLAR V2 Edge Worker V15.4',
           idea, constraints: c, weights, seed,
           candidates, evolution_trace: trace, pareto_frontier: frontier,
           signature_hmac_sha256: signature,

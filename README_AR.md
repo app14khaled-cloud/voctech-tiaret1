@@ -1,4 +1,4 @@
-# منظومة النجوم ثلاثية الأبعاد — الإصدار V16.0
+# منظومة النجوم ثلاثية الأبعاد — الإصدار V15.4
 
 ## خريطة الأجرام والأقمار (5 أجرام رئيسية + 4 أقمار مدارية)
 1. **الشمس — النواة السيادية (`sun_core.html`)** — للمالك فقط (`TRIPLE_AND`: WebAuthn + كلمة سر خاصة + TOTP).
@@ -7,36 +7,36 @@
 4. **كوكب دالتا Δ (`planet_delta.html`)** — مختبر تحليل التطبيقات ودراسة الخوارزميات واستخلاص القوانين والعبر (7 مختبرات تفاعلية: تشريح التطبيقات، محاكيات الخوارزميات، تدفق البيانات، مكتبة 12 قانوناً، دفتر العبر المحلي، AlgoScope Clone لتحليل الكود والمشاريع المصرّح بها، التدقيق الأخلاقي) مع ملف `algoscope_clone.py` المرفق ومعه **قمر Δ-1 الخوارزميات**.
 5. **كوكب الدرع (`planet_shield.html`)** — للمالك فقط بدرع سداسي الطاقة ومعه **قمر D-1 الحارس** المرتبط بسجل الهاش (`star_ledger.html` — `ECDSA P-256` + `SHA-256`).
 
-## المنظومة الدفاعية الموحّدة (`eye_guard.js` V16.0)
+## المنظومة الدفاعية الموحّدة (`eye_guard.js` V15.4)
 - مفعّلة في **11/11 صفحات HTML** مع **تغطية CSP كاملة (11/11)** وسياسة `no-referrer` ومكافحة التأطير (`frame-ancestors 'none'`).
 - مراقب مخالفات `securitypolicyviolation` ومراقب حقن DOM (`MutationObserver`).
 - أدوات تشفير محلية حقيقية (`AES-GCM-256` / `PBKDF2-100K` / `SHA-256`).
-- زر **🛡️ درع V16.0** في الشريط السفلي يعرض لوحة حالة الحماية الحية وسجل الأحداث.
+- زر **🛡️ درع V15.4** في الشريط السفلي يعرض لوحة حالة الحماية الحية وسجل الأحداث.
 
 ## ملاحظة تقنية صريحة
 استضافة GitHub Pages ثابتة (Static Hosting)؛ لذا فإن طبقات `CSP` و`MutationObserver` و`WebCrypto` و`SolarSec` تعمل كحماية محلية حقيقية داخل المتصفح، ولا تغني عن خادم خلفي أو Cloudflare Worker لفرض ملفات تعريف الارتباط `HttpOnly` أو القيود على مستوى الشبكة.
 
-## ترقية كوكب دالتا — AlgoScope Ultimate 2.0 + Hyper 3.0 (V16.0)
+## ترقية كوكب دالتا — AlgoScope Ultimate 2.0 + Hyper 3.0 (V15.4)
 أُدرجت جميع ملفات التحليل المتقدم مسطّحةً دون مجلدات فرعية لتوافق WinRAR على أندرويد:
 - `algoscope_clone.py` (النسخ والتحقق بـ SHA-256)
 - `algoscope_main.py` (محرك Ultimate 2.0 — يوضع كـ `algoscope/__main__.py` عند التشغيل المحلي كحزمة)
 - `algoscope_advanced.py` (محرك Hyper 3.0 — يوضع كـ `algoscope/advanced.py`)
 - `algoscope_test_core.py` و`algoscope_test_advanced.py` (اختبارات `unittest`)
 
-## بوابة العوالم الموازية — AlgoScope TITAN 4.0 (V16.0)
+## بوابة العوالم الموازية — AlgoScope TITAN 4.0 (V15.4)
 - أُضيف التبويب الثامن داخل `planet_delta.html`: مجرة علاقات متحركة (`Canvas`)، بصمة **DNA خوارزمية** من `SHA-256`، توليد **`API_CONTRACT.md`** و**`architecture.dot`** و**`titan_audit.json`**، ومحاكي **العوالم الموازية (3 معماريات)**.
 - ملفات سطح المكتب المرفقة مسطّحة داخل الأرشيف: `algoscope_titan.py` · `algoscope_studio.py` · `algoscope_test_titan.py`.
 
-## مصنع التطبيقات الفوري — GENESIS 5.0 (V16.0)
+## مصنع التطبيقات الفوري — GENESIS 5.0 (V15.4)
 - أُضيف التبويب التاسع داخل `planet_delta.html` لتحويل مواصفات `JSON` إلى تطبيق ويب عربي مستقل (`HTML`) قابل للتنزيل والتشغيل فوراً مع CRUD وبحث وتصدير JSON وفحص أمني للمعرّفات.
 - ملفات مرفقة مسطّحة: `app_spec.json` · `algoscope_test_genesis.py`.
 
-## QUANTUM 6.0 — المصمم البصري + AutoSpec (V16.0)
+## QUANTUM 6.0 — المصمم البصري + AutoSpec (V15.4)
 - أُضيفت صفحة **`quantum_designer.html`** (مؤمّنة بـ `CSP` و`eye_guard.js`) لتصميم `app_spec.json` بصرياً.
 - أُضيف التبويب العاشر داخل `planet_delta.html` لاستنتاج مواصفات التطبيق تلقائياً من أصناف Python `@dataclass` وإرسالها مباشرةً إلى `GENESIS 5.0`.
 - ملفات مرفقة مسطّحة: `algoscope_genesis.py` · `algoscope_test_autospec.py`.
 
-## دمج Evolution Lab V1 (V16.0)
+## دمج Evolution Lab V1 (V15.4)
 - أُدمجت صفحة **`evolution_lab.html`** (مستقلة ومحمية بـ `CSP` و`eye_guard.js`) لمقارنة 3 معماريات (محلية، سحابية، هجينة) وفق أوزان قابلة للتعديل وتصدير تقرير JSON.
 - أُضيف منطق استنتاج المتطلبات بالكلمات المفتاحية (`inferIdeaHints`) داخل مختبر الأفكار في `planet_delta.html`.
 - أُرفق ملف **`evolution_lab_app.py`** لمن يرغب بتشغيله محلياً عبر Python أو Termux (`http://127.0.0.1:8765`).

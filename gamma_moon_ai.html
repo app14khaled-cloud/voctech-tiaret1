@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
-  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V16.0</title>
+  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V15.4</title>
   <style>
     :root {
       --bg: #030712;
@@ -93,45 +93,22 @@
     .kpi .l { font-size: 10.5px; color: var(--muted); }
     .muted { color: var(--muted); font-size: 12px; }
   </style>
-<script src="eye_guard.js?v=16.0"></script>
-<script src="solar_3d_core.js?v=16.0"></script>
+<script src="eye_guard.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
 </head>
 <body>
-<section id="nasa-gamma-moon-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #6ee7b766;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-    <strong style="color:#a78bfa;font-size:13.5px">🌙 القمر Γ-1 — نواة التحليل المدارية ثلاثية الأبعاد (FDIR)</strong>
-    <span id="gammaMoonFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">NOMINAL</span>
-  </div>
-  <canvas id="gammaMoon3dCanvas" style="width:100%;height:200px;border-radius:10px;border:1px solid #38bdf844;display:block;background:#020617"></canvas>
-  
-</section>
-<script>
-(function(){
-  if (!window.SolarCore) return;
-  const nodes = [{name:'NLP',health:100},{name:'METRICS',health:100},{name:'RISK',health:100},{name:'EXPORT',health:100}];
-  window.SolarCore.mountOrbital3D(document.getElementById('gammaMoon3dCanvas'), {
-    coreColor: '#a78bfa', ringColor: '#38bdf8', accentColor: '#6ee7b7',
-    hexShield: false, label: 'MOON Γ-1 · V16.0', nodes: nodes
-  });
-  const fdir = window.SolarCore.evaluateFDIR(nodes);
-  const b = document.getElementById('gammaMoonFdirBadge');
-  if (b) b.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
-  
-})();
-</script>
-
   <header>
     <div class="brand">
       <div class="moon-orb">Γ-1</div>
       <div>
         <b>قمر غاما Γ-1 — برنامج الذكاء الاصطناعي</b>
-        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V16.0</small>
+        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V15.4</small>
       </div>
     </div>
     <div class="nav-btns">
       <a class="btn" href="index.html">🌌 منظومة النجوم</a>
       <button class="btn" id="btnThemeMoon" title="تبديل المظهر">☀️</button>
-      <a class="btn primary" href="planet_gamma.html?v=16.0">🪐 كوكب غاما</a>
+      <a class="btn primary" href="planet_gamma.html?v=15.4">🪐 كوكب غاما</a>
     </div>
   </header>
 
@@ -214,7 +191,7 @@
 
   </main>
 
-  <script src="gamma_real_offers.js?v=16.0"></script>
+  <script src="gamma_real_offers.js?v=15.4"></script>
   <script>
     (function () {
       let DS = { sourceFile: '—', tiaret: [], national: { total: 0, wilayaCount: 0, tiaretRank: 18, topWilayas: [] } };
@@ -438,7 +415,7 @@
       }
 
 
-      // ================= V16.0 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
+      // ================= V15.4 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
       function parseNums() {
         const raw = (document.getElementById('statInput')?.value || '').trim();
         return raw.split(/[\s,;،]+/).map(Number).filter((x) => Number.isFinite(x));
@@ -595,7 +572,28 @@
     })();
   </script>
 
-
+<section id="nasa-gamma-moon-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #6ee7b766;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <strong style="color:#a78bfa;font-size:13.5px">🌙 القمر Γ-1 — نواة التحليل المدارية ثلاثية الأبعاد (FDIR)</strong>
+    <span id="gammaMoonFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">NOMINAL</span>
+  </div>
+  <canvas id="gammaMoon3dCanvas" style="width:100%;height:200px;border-radius:10px;border:1px solid #38bdf844;display:block;background:#020617"></canvas>
+  
+</section>
+<script>
+(function(){
+  if (!window.SolarCore) return;
+  const nodes = [{name:'NLP',health:100},{name:'METRICS',health:100},{name:'RISK',health:100},{name:'EXPORT',health:100}];
+  window.SolarCore.mountOrbital3D(document.getElementById('gammaMoon3dCanvas'), {
+    coreColor: '#a78bfa', ringColor: '#38bdf8', accentColor: '#6ee7b7',
+    hexShield: false, label: 'MOON Γ-1 · V15.4', nodes: nodes
+  });
+  const fdir = window.SolarCore.evaluateFDIR(nodes);
+  const b = document.getElementById('gammaMoonFdirBadge');
+  if (b) b.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
+  
+})();
+</script>
 
 </body>
 </html>

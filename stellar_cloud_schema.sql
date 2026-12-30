@@ -1,4 +1,4 @@
--- STELLAR V2 Cloud Schema for Supabase / PostgreSQL (V16.0)
+-- STELLAR V2 Cloud Schema for Supabase / PostgreSQL (V15.4)
 -- Execute in Supabase SQL Editor. Owner-scoped via Row Level Security (auth.uid()).
 
 create extension if not exists pgcrypto;

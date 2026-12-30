@@ -332,38 +332,12 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
 .ft-prog>div{height:100%;background:linear-gradient(90deg,#34d399,#38bdf8);transition:width .4s}
 
 </style>
-<script src="eye_guard.js?v=16.0"></script>
+<script src="eye_guard.js?v=15.4"></script>
 <script src="solar_registry.js?v=10.8"></script>
 <script src="solar_security_core.js?v=10.8"></script>
-<script src="solar_3d_core.js?v=16.0"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
 </head>
 <body>
-<section id="nasa-beta-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #34d39966;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-    <strong style="color:#38bdf8;font-size:13.5px">🛡️ كوكبة الدفاع ثلاثية الأبعاد — كوكب بيطا β (FDIR + Power of Ten)</strong>
-    <span id="betaFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">NOMINAL</span>
-  </div>
-  <canvas id="beta3dCanvas" style="width:100%;height:200px;border-radius:10px;border:1px solid #a78bfa44;display:block;background:#020617"></canvas>
-  <details style="margin-top:8px"><summary style="cursor:pointer;color:#7dd3fc;font-size:12px;font-weight:700">📋 قواعد NASA/JPL Power of Ten للبرمجيات الحرجة (10 قواعد)</summary><ol id="betaP10" style="margin:6px 0 0 0;padding-right:20px;font-size:11.5px;color:#cbd5e1;line-height:1.7"></ol></details>
-</section>
-<script>
-(function(){
-  if (!window.SolarCore) return;
-  const nodes = [{name:'CRYPTO',health:100},{name:'CSP',health:100},{name:'SANDBOX',health:100},{name:'CASTLE',health:100}];
-  window.SolarCore.mountOrbital3D(document.getElementById('beta3dCanvas'), {
-    coreColor: '#38bdf8', ringColor: '#a78bfa', accentColor: '#34d399',
-    hexShield: true, label: 'BETA β · V16.0', nodes: nodes
-  });
-  const fdir = window.SolarCore.evaluateFDIR(nodes);
-  const b = document.getElementById('betaFdirBadge');
-  if (b) b.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
-  const p10 = document.getElementById('betaP10');
-  if (p10 && window.SolarCore.NASA_POWER_OF_10) {
-    p10.innerHTML = window.SolarCore.NASA_POWER_OF_10.map(r => '<li>' + window.SolarCore.escHtml(r) + '</li>').join('');
-  }
-})();
-</script>
-
 
 <div id="betaGate" role="dialog" aria-label="بوابة حماية كوكب بيطا β">
   <div class="beta-gate-card">
@@ -389,7 +363,7 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
     <div class="orb">β</div>
     <div>
       <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
-      <div class="sub">PLANET BETA · V16.0 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+      <div class="sub">PLANET BETA · V15.4 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
     </div>
   </div>
   <div class="hdr-actions">
@@ -2637,7 +2611,31 @@ resetFs();
 renderTypes();
 </script>
 
-
+<section id="nasa-beta-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #34d39966;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <strong style="color:#38bdf8;font-size:13.5px">🛡️ كوكبة الدفاع ثلاثية الأبعاد — كوكب بيطا β (FDIR + Power of Ten)</strong>
+    <span id="betaFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">NOMINAL</span>
+  </div>
+  <canvas id="beta3dCanvas" style="width:100%;height:200px;border-radius:10px;border:1px solid #a78bfa44;display:block;background:#020617"></canvas>
+  <details style="margin-top:8px"><summary style="cursor:pointer;color:#7dd3fc;font-size:12px;font-weight:700">📋 قواعد NASA/JPL Power of Ten للبرمجيات الحرجة (10 قواعد)</summary><ol id="betaP10" style="margin:6px 0 0 0;padding-right:20px;font-size:11.5px;color:#cbd5e1;line-height:1.7"></ol></details>
+</section>
+<script>
+(function(){
+  if (!window.SolarCore) return;
+  const nodes = [{name:'CRYPTO',health:100},{name:'CSP',health:100},{name:'SANDBOX',health:100},{name:'CASTLE',health:100}];
+  window.SolarCore.mountOrbital3D(document.getElementById('beta3dCanvas'), {
+    coreColor: '#38bdf8', ringColor: '#a78bfa', accentColor: '#34d399',
+    hexShield: true, label: 'BETA β · V15.4', nodes: nodes
+  });
+  const fdir = window.SolarCore.evaluateFDIR(nodes);
+  const b = document.getElementById('betaFdirBadge');
+  if (b) b.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
+  const p10 = document.getElementById('betaP10');
+  if (p10 && window.SolarCore.NASA_POWER_OF_10) {
+    p10.innerHTML = window.SolarCore.NASA_POWER_OF_10.map(r => '<li>' + window.SolarCore.escHtml(r) + '</li>').join('');
+  }
+})();
+</script>
 
 </body>
 </html>

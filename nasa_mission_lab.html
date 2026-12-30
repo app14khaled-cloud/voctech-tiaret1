@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مختبر هندسة الفضاء (NASA/JPL-Inspired) — V15.4</title>
+<script src="eye_guard.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 20% 0%,rgba(56,189,248,.12),transparent 42%),radial-gradient(circle at 80% 100%,rgba(251,191,36,.10),transparent 42%),#03060d;color:#f1f5f9;font:13px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:rgba(4,8,16,.94);border-bottom:1px solid rgba(56,189,248,.32);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.hdr h1{font-size:14.5px;color:#fbbf24;font-weight:900}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,.4);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:12px}
+.card{background:#0d1525;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13.5px;color:#7dd3fc;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.badge{font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}
+.badge.warn{background:rgba(251,191,36,.18);color:#fde68a;border-color:rgba(251,191,36,.5)}
+.badge.bad{background:rgba(251,113,133,.18);color:#fda4af;border-color:rgba(251,113,133,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:flex;justify-content:space-between;font-size:11.5px;color:#cbd5e1;margin-bottom:4px;font-weight:700}
+input[type=range]{width:100%;accent-color:#fbbf24}
+input[type=text],input[type=number]{width:100%;background:#020617;color:#f1f5f9;border:1px solid #2e445e;border-radius:8px;padding:8px;font:12px monospace}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.kpi{background:#020617;border:1px solid rgba(56,189,248,.28);border-radius:10px;padding:9px;text-align:center}
+.kpi b{display:block;font-size:18px;color:#fbbf24;font-family:monospace}
+.kpi span{font-size:10.5px;color:#94a3b8}
+canvas{width:100%;height:210px;display:block;background:#020617;border-radius:10px;border:1px solid #1e293b}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;border-radius:8px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+button.gold{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19}
+button.red{background:linear-gradient(135deg,#fb7185,#be123c)}
+.out{background:#020617;border:1px solid #2e445e;border-radius:8px;padding:10px;margin-top:8px;font:11.5px/1.65 monospace;color:#e2e8f0;direction:ltr;text-align:left;white-space:pre-wrap}
+.sub-btn{background:#131f33;border:1px solid #334155;color:#f1f5f9;border-radius:10px;padding:9px;cursor:pointer;text-align:center;font-weight:700;font-size:12px}
+.sub-btn.caution{border-color:#fbbf24;color:#fde68a}
+.sub-btn.crit{border-color:#fb7185;color:#fda4af}
+.note{font-size:11px;color:#94a3b8;margin-top:8px;line-height:1.6}
+ol.p10{padding-right:20px;font-size:12px;color:#cbd5e1;line-height:1.75}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <h1>🚀 مختبر هندسة الفضاء — مستوحى من معايير NASA / JPL (V15.4)</h1>
+  <nav class="nav">
+    <a href="index.html?v=15.4">🌌 المنظومة (الدخول)</a>
+    <a href="planet_delta.html?v=15.4">Δ دالتا</a>
+    <a href="stellar_lab.html?v=15.4">🌠 STELLAR V2</a>
+    <a href="aegis_omega_soc.html?v=15.4">🛡️ AEGIS-Ω</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>1) نواة FDIR المدارية ثلاثية الأبعاد <span class="badge" id="fdirBadge">NOMINAL · 100%</span></h2>
+    <canvas id="mission3d"></canvas>
+    <div class="grid" style="margin-top:10px" id="subGrid"></div>
+    <p class="note" id="fdirAction">انقر على أي نظام فرعي لمحاكاة عطل (Nominal → Caution → Critical) ومشاهدة استجابة FDIR فوراً.</p>
+  </div>
+
+  <div class="card">
+    <h2>2) معادلة تسيولكوفسكي للصاروخ (Delta-v)</h2>
+    <div class="grid">
+      <div><label><span>النبض النوعي Isp (ثانية)</span><b id="v_isp">315</b></label><input id="isp" type="range" min="180" max="465" value="315" oninput="calcRocket()"></div>
+      <div><label><span>الكتلة الجافة m_f (طن)</span><b id="v_dry">25</b></label><input id="dry" type="range" min="2" max="150" value="25" oninput="calcRocket()"></div>
+      <div><label><span>كتلة الوقود (طن)</span><b id="v_fuel">220</b></label><input id="fuel" type="range" min="5" max="900" value="220" oninput="calcRocket()"></div>
+    </div>
+    <div class="kpis" id="rocketOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>3) ميكانيكا المدار الأرضي (Vis-Viva &amp; Escape Velocity)</h2>
+    <div class="grid">
+      <div><label><span>الارتفاع فوق الأرض (كم)</span><b id="v_alt">408 km (ISS)</b></label><input id="alt" type="range" min="160" max="36000" step="10" value="408" oninput="calcOrbit()"></div>
+    </div>
+    <div class="kpis" id="orbitOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>4) مرشّح كالمان الحقيقي (1D Kalman Filter — Apollo Guidance Style)</h2>
+    <canvas id="kalmanCv"></canvas>
+    <div class="btns">
+      <button type="button" class="gold" onclick="runKalman()">▶ تشغيل محاكاة كالمان جديدة</button>
+    </div>
+    <div class="note" id="kalmanNote">الخط الرمادي: القياس المشوّش · الأخضر: الحقيقة · الذهبي: تقدير كالمان المنقّى.</div>
+  </div>
+
+  <div class="card">
+    <h2>5) مولّد حزم الفضاء CCSDS 133.0-B-2 + كشف الخطأ CRC-16/CCITT-FALSE</h2>
+    <div class="grid">
+      <div><label><span>APID (0–2047)</span></label><input id="cc_apid" type="number" min="0" max="2047" value="257"></div>
+      <div><label><span>Sequence Count</span></label><input id="cc_seq" type="number" min="0" max="16383" value="1"></div>
+      <div><label><span>Payload النصي</span></label><input id="cc_msg" type="text" value="SOLAR_TELEMETRY_OK"></div>
+    </div>
+    <div class="btns">
+      <button type="button" onclick="genCCSDS(false)">توليد إطار سليم</button>
+      <button type="button" class="red" onclick="genCCSDS(true)">⚡ محاكاة قلب بت (Bit-Flip) وفحص CRC-16</button>
+    </div>
+    <div class="out" id="cc_out"></div>
+  </div>
+
+  <div class="card">
+    <h2>6) قواعد JPL / NASA Power of Ten للبرمجيات الحرجة</h2>
+    <ol class="p10" id="p10List"></ol>
+    <p class="note">تنويه أمانة علمية: كل الحسابات والمعادلات هنا حقيقية وتعمل محلياً داخل المتصفح لأغراض تعليمية وهندسية مستوحاة من معايير الفضاء المفتوحة؛ وليست اعتماداً رسمياً من NASA.</p>
+  </div>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+const SUBS = [
+  { name: 'POWER', health: 100 },
+  { name: 'COMMS', health: 100 },
+  { name: 'ADCS', health: 100 },
+  { name: 'THERMAL', health: 100 },
+  { name: 'PAYLOAD', health: 100 }
+];
+let orbitCtrl = null;
+
+function renderFDIR() {
+  $('subGrid').innerHTML = SUBS.map((s, i) => {
+    const cls = s.health < 35 ? 'crit' : s.health < 60 ? 'caution' : '';
+    return `<button type="button" class="sub-btn ${cls}" onclick="cycleSub(${i})">${s.name}<br><span style="font-family:monospace">${s.health}%</span></button>`;
+  }).join('');
+  if (window.SolarCore) {
+    const r = window.SolarCore.evaluateFDIR(SUBS);
+    const b = $('fdirBadge');
+    b.textContent = `${r.mode} · ${r.healthAvg}%`;
+    b.className = 'badge ' + (r.mode === 'SAFE_MODE' ? 'bad' : r.mode === 'CAUTION' ? 'warn' : '');
+    $('fdirAction').textContent = 'قرار FDIR: ' + r.action + (r.faulted.length ? ' (' + r.faulted.join(', ') + ')' : '');
+  }
+}
+function cycleSub(i) {
+  SUBS[i].health = SUBS[i].health === 100 ? 50 : SUBS[i].health === 50 ? 20 : 100;
+  renderFDIR();
+}
+
+function calcRocket() {
+  const g0 = 9.80665;
+  const isp = +$('isp').value, dry = +$('dry').value, fuel = +$('fuel').value;
+  $('v_isp').textContent = isp; $('v_dry').textContent = dry; $('v_fuel').textContent = fuel;
+  const m0 = dry + fuel;
+  const dv = isp * g0 * Math.log(m0 / dry);
+  const dvKm = dv / 1000;
+  const ratio = m0 / dry;
+  const reach = dvKm >= 12.5 ? 'مدار قمر / ما بين الكواكب' : dvKm >= 9.4 ? 'يصل لمدار أرضي منخفض (LEO)' : 'تحت مداري (Sub-orbital)';
+  $('rocketOut').innerHTML =
+    `<div class="kpi"><b>${Math.round(dv).toLocaleString()}</b><span>Δv (m/s)</span></div>` +
+    `<div class="kpi"><b>${dvKm.toFixed(2)}</b><span>Δv (km/s)</span></div>` +
+    `<div class="kpi"><b>${ratio.toFixed(2)}×</b><span>نسبة الكتلة m0/mf</span></div>` +
+    `<div class="kpi"><b style="font-size:13px;color:#6ee7b7">${reach}</b><span>المهمة الممكنة</span></div>`;
+}
+
+function calcOrbit() {
+  const Re = 6371, mu = 398600.4418;
+  const alt = +$('alt').value;
+  $('v_alt').textContent = alt + ' km' + (Math.abs(alt - 408) < 30 ? ' (≈ ISS)' : Math.abs(alt - 35786) < 400 ? ' (≈ GEO)' : '');
+  const r = Re + alt;
+  const vOrb = Math.sqrt(mu / r);
+  const vEsc = Math.sqrt(2 * mu / r);
+  const periodMin = (2 * Math.PI * Math.sqrt((r ** 3) / mu)) / 60;
+  $('orbitOut').innerHTML =
+    `<div class="kpi"><b>${vOrb.toFixed(2)}</b><span>سرعة المدار (km/s)</span></div>` +
+    `<div class="kpi"><b>${vEsc.toFixed(2)}</b><span>سرعة الهروب (km/s)</span></div>` +
+    `<div class="kpi"><b>${periodMin.toFixed(1)}</b><span>الزمن المداري (دقيقة)</span></div>` +
+    `<div class="kpi"><b>${r.toLocaleString()}</b><span>نصف القطر (km)</span></div>`;
+}
+
+function runKalman() {
+  const cv = $('kalmanCv'); if (!cv || !cv.getContext) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(280, cv.clientWidth || 600), h = 210;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const N = 60, truth = [], meas = [], est = [];
+  let x = 0, p = 1, q = 0.08, r = 4.5;
+  let errMeas = 0, errEst = 0;
+  for (let i = 0; i < N; i++) {
+    const tr = Math.sin(i * 0.16) * 10 + 15;
+    const z = tr + (Math.random() - 0.5) * 9;
+    // Predict
+    p += q;
+    // Update
+    const k = p / (p + r);
+    x += k * (z - x);
+    p *= (1 - k);
+    truth.push(tr); meas.push(z); est.push(x);
+    errMeas += Math.abs(z - tr); errEst += Math.abs(x - tr);
+  }
+  const xo = i => 20 + (i / (N - 1)) * (w - 40);
+  const yo = v => h - 20 - ((v + 2) / 34) * (h - 40);
+  [['#64748b', meas, 1.3], ['#34d399', truth, 2], ['#fbbf24', est, 2.5]].forEach(([col, arr, lw]) => {
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+    arr.forEach((v, i) => { if (i === 0) ctx.moveTo(xo(i), yo(v)); else ctx.lineTo(xo(i), yo(v)); });
+    ctx.stroke();
+  });
+  $('kalmanNote').textContent = `متوسط الخطأ الخام: ${(errMeas / N).toFixed(2)} | بعد مرشّح كالمان: ${(errEst / N).toFixed(2)} (الأخضر: الحقيقة · الرمادي: القياس · الذهبي: كالمان)`;
+}
+
+function genCCSDS(corrupt) {
+  if (!window.SolarCore || !window.SolarCore.buildCCSDSFrame) return;
+  const apid = Math.max(0, Math.min(2047, parseInt($('cc_apid').value || '257', 10) || 257));
+  const seq = Math.max(0, Math.min(16383, parseInt($('cc_seq').value || '1', 10) || 1));
+  const msg = $('cc_msg').value || 'SOLAR_OK';
+  const payload = new TextEncoder().encode(msg);
+  const fr = window.SolarCore.buildCCSDSFrame(apid, seq, payload, false);
+
+  const hdrBytes = window.SolarCore.buildCCSDSHeader(apid, seq, payload.length + 2, false).bytes;
+  const full = new Uint8Array(hdrBytes.length + payload.length);
+  full.set(hdrBytes, 0); full.set(payload, hdrBytes.length);
+  if (corrupt && full.length > 0) full[full.length - 1] ^= 0x01; // flip 1 bit
+  const checkCrc = window.SolarCore.crc16Ccitt(full).toString(16).padStart(4, '0').toUpperCase();
+  const ok = checkCrc === fr.crcHex;
+  $('cc_out').textContent =
+    `Standard : ${fr.standard}\n` +
+    `Header   : ${fr.headerHex} (APID=${fr.fields.apid}, SEQ=${fr.fields.seqCount}, TYPE=${fr.fields.type})\n` +
+    `Tx CRC16 : 0x${fr.crcHex}\n` +
+    `Rx CRC16 : 0x${checkCrc}\n` +
+    `Status   : ${ok ? 'INTEGRITY OK ✓ (no error detected)' : 'CORRUPTION DETECTED ✗ (bit-flip caught by CRC-16!)'}`;
+}
+
+if (window.SolarCore) {
+  orbitCtrl = window.SolarCore.mountOrbital3D($('mission3d'), {
+    coreColor: '#38bdf8', ringColor: '#fbbf24', accentColor: '#34d399',
+    hexShield: true, label: 'SPACE LAB · V15.4', nodes: SUBS
+  });
+  $('p10List').innerHTML = window.SolarCore.NASA_POWER_OF_10.map(r => '<li>' + window.SolarCore.escHtml(r) + '</li>').join('');
+}
+renderFDIR();
+calcRocket();
+calcOrbit();
+runKalman();
+genCCSDS(false);
+</script>
+</body>
+</html>

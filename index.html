@@ -1,255 +1,1881 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-ancestors 'none'; base-uri 'self';">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#02050c">
-<title>منظومة النجوم ثلاثية الأبعاد — V16.0</title>
-<link rel="manifest" href="manifest.json">
-<script src="eye_guard.js?v=16.0"></script>
-<script src="solar_3d_core.js?v=16.0"></script>
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.gstatic.com; base-uri 'self'; object-src 'none';">
+<title>منظومة النجوم ثلاثية الأبعاد — V15.4</title>
+<link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="manifest.json?v=15.4">
+<meta name="theme-color" content="#04070d">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#02050c;color:#f8fafc;font-family:Tahoma,Arial,sans-serif;touch-action:none}
-#space3d{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
-#space3d:active{cursor:grabbing}
-.topbar{position:fixed;top:10px;inset-inline:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.pill{pointer-events:auto;background:rgba(4,9,20,.78);backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px;color:#f8fafc}
-.pill.ok{border-color:rgba(52,211,153,.45);color:#6ee7b7;font-family:monospace;font-size:11px}
-.pill button{background:none;border:none;color:#fde68a;font:bold 11.5px Tahoma;cursor:pointer}
-.planet-card{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:25;width:min(360px,calc(100vw - 24px));background:rgba(7,13,26,.92);backdrop-filter:blur(16px);border:1px solid rgba(251,191,36,.45);border-radius:16px;padding:12px 14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
-.planet-card.on{display:block}
-.planet-card h2{font-size:15px;color:#fde68a;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
-.planet-card p{font-size:12px;color:#cbd5e1;margin-bottom:9px}
-.planet-card .actions{display:flex;gap:8px}
-.planet-card a{flex:1;text-align:center;text-decoration:none;background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19;font-weight:900;font-size:12.5px;padding:9px;border-radius:10px}
-.planet-card button{background:rgba(148,163,184,.16);color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
-.dock{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:6px;padding:7px;border-radius:999px;background:rgba(4,9,20,.84);backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,.32);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
-.dock::-webkit-scrollbar{display:none}
-.dock button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:#e2e8f0;padding:8px 13px;border-radius:999px;font:700 12px Tahoma;cursor:pointer;white-space:nowrap;transition:.15s}
-.dock button.on,.dock button:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5);color:#fff}
-.hint{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:10;font-size:11px;color:rgba(203,213,225,.72);pointer-events:none;white-space:nowrap}
+  :root { --bg:#04070d; --card:rgba(10,17,32,.9); --bd:#1e293b; --ac:#38bdf8; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#e2e8f0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(ellipse at 50% 45%,#0b152a 0%,#04070d 72%,#020308 100%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; overflow:hidden; height:100vh; width:100vw; user-select:none; }
+  canvas#space { position:fixed; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+  canvas#space:active { cursor:grabbing; }
+  .topbar { position:fixed; top:12px; right:12px; left:12px; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:10px; pointer-events:none; }
+  .topbar > * { pointer-events:auto; }
+  .brand { display:flex; align-items:center; gap:10px; background:rgba(6,12,24,.82); border:1px solid #1e3a5f; border-radius:999px; padding:6px 14px; backdrop-filter:blur(8px); }
+  .brand img { width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--ac); }
+  .brand b { font-size:13px; color:#f8fafc; }
+  .brand small { color:#7dd3fc; font-size:11px; margin-right:6px; }
+  .controls { display:flex; gap:6px; flex-wrap:wrap; }
+  .btn { background:rgba(15,23,42,.88); color:#e2e8f0; border:1px solid #334155; border-radius:999px; padding:7px 12px; font-size:12px; cursor:pointer; font-weight:600; }
+  .btn:hover { border-color:var(--ac); color:#fff; }
+  .btn.danger { border-color:#7f1d1d; color:#fca5a5; }
+  .dock { position:fixed; bottom:14px; right:14px; z-index:20; display:flex; gap:6px; flex-wrap:wrap; max-width:52vw; }
+  .pill { background:rgba(10,17,32,.88); border:1px solid #334155; color:#f1f5f9; border-radius:999px; padding:8px 13px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; }
+  .pill.sun { border-color:#f59e0b; color:#fde68a; }
+  .pill.gamma { border-color:#14b8a6; color:#99f6e4; }
+  .pill.shield { border-color:#3b82f6; color:#bfdbfe; }
+  .overlay { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; background:rgba(2,6,18,.88); backdrop-filter:blur(10px); padding:16px; }
+  .overlay.hidden { display:none; }
+  .card { width:100%; max-width:440px; background:var(--card); border:1px solid #1e3a5f; border-radius:20px; padding:22px; box-shadow:0 20px 60px rgba(0,0,0,.65); }
+  .card h1 { font-size:18px; margin-bottom:6px; color:#f8fafc; }
+  .card p { font-size:12.5px; color:#94a3b8; line-height:1.65; margin-bottom:14px; }
+  label { display:block; font-size:12px; color:#cbd5e1; margin:10px 0 4px; }
+  input, textarea { width:100%; background:#060c18; color:#f8fafc; border:1px solid #334155; border-radius:10px; padding:10px 12px; font-size:13px; outline:none; }
+  input:focus, textarea:focus { border-color:var(--ac); }
+  .submit { width:100%; margin-top:14px; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; border:none; border-radius:12px; padding:11px; font-size:14px; font-weight:700; cursor:pointer; }
+  .msg { margin-top:10px; font-size:12px; min-height:18px; color:#fca5a5; }
+  .msg.ok { color:#6ee7b7; }
+  .badge { display:inline-block; background:rgba(56,189,248,.12); border:1px solid #0284c7; color:#7dd3fc; font-size:11px; padding:2px 8px; border-radius:999px; margin-bottom:8px; }
+  #bhOverlay { position:fixed; inset:0; z-index:999; background:#000; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18px; }
+  #bhOverlay canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+  #bhOverlay .bhBox { position:relative; z-index:2; background:rgba(0,0,0,.65); border:1px solid #ef4444; border-radius:18px; padding:20px 26px; max-width:420px; }
+  #bhTimer { font-size:44px; font-weight:800; color:#f87171; letter-spacing:2px; margin:8px 0; font-variant-numeric:tabular-nums; }
+
+  .hud3d {
+    position: fixed; bottom: 14px; left: 14px; z-index: 20;
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    background: rgba(5, 9, 20, 0.72); backdrop-filter: blur(10px);
+    border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 14px;
+    padding: 6px 8px; max-width: 44vw;
+  }
+  .hud3d button {
+    background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px;
+    padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .hud3d button:hover { border-color: #2dd4bf; color: #5eead4; }
+  .hud3d label { font-size: 10.5px; color: #cbd5e1; display: flex; align-items: center; gap: 4px; }
+  .hud3d input[type=range] { width: 62px; accent-color: #2dd4bf; }
+  @media (max-width: 680px) {
+    .hud3d { bottom: 64px; left: 10px; right: 10px; max-width: none; justify-content: center; }
+  }
+
+
+  .hud3d {
+    position: fixed; bottom: 18px; left: 14px; z-index: 40 !important;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: rgba(5, 9, 20, 0.84) !important; backdrop-filter: blur(12px);
+    border: 1px solid rgba(94, 234, 212, 0.42) !important; border-radius: 16px !important;
+    padding: 7px 10px !important; max-width: 48vw;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+  .hud3d button.zoom-btn {
+    min-width: 40px; min-height: 40px; font-size: 20px !important;
+    background: rgba(13, 148, 136, 0.28) !important;
+    border: 1px solid rgba(94, 234, 212, 0.65) !important;
+    color: #f0fdfa !important; border-radius: 12px !important;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hud3d button.zoom-btn:active { transform: scale(0.94); background: rgba(13, 148, 136, 0.55) !important; }
+  .zoom-pill {
+    font-size: 12px; font-weight: 800; color: #5eead4;
+    min-width: 46px; text-align: center; direction: ltr;
+  }
+  @media (max-width: 680px) {
+    .hud3d { bottom: 72px !important; left: 10px !important; right: 10px !important; max-width: none !important; justify-content: center; }
+  }
+
+
+  /* V15.4 Cinematic Interstellar Black Hole */
+  #bhOverlay {
+    background: radial-gradient(circle at center, #0c0618 0%, #020309 55%, #000 100%) !important;
+  }
+  .bhStars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 90px 70px, #bae6fd, transparent),
+      radial-gradient(1.2px 1.2px at 160px 140px, #fde68a, transparent);
+    background-size: 210px 210px;
+    opacity: 0.45;
+    animation: bhDrift 14s linear infinite;
+  }
+  .bhSingularity {
+    position: relative; width: 220px; height: 220px;
+    display: grid; place-items: center; margin: 0 auto 14px;
+  }
+  .bhRingOuter {
+    position: absolute; width: 212px; height: 212px; border-radius: 50%;
+    background: conic-gradient(from 15deg, #f6d1a0, #ff6c21, #5825c9, #39b7fc, #ffd8a5, #ff6c21);
+    filter: blur(10px); opacity: 0.92;
+    animation: bhSpin 3.4s linear infinite;
+  }
+  .bhRingInner {
+    position: absolute; width: 162px; height: 162px; border-radius: 50%;
+    background: conic-gradient(from 190deg, rgba(255,247,214,0.9), rgba(255,108,33,0.4), rgba(57,183,252,0.8), rgba(88,37,201,0.5), rgba(255,247,214,0.9));
+    filter: blur(4px);
+    animation: bhSpinRev 2.2s linear infinite;
+  }
+  .bhPhotonTilt {
+    position: absolute; width: 248px; height: 68px; border-radius: 50%;
+    border: 2px solid rgba(255, 216, 165, 0.52);
+    box-shadow: 0 0 22px rgba(255, 108, 33, 0.45);
+    transform: rotate(-18deg);
+    pointer-events: none;
+  }
+  .bhCore {
+    position: absolute; width: 122px; height: 122px; border-radius: 50%;
+    background: #000000;
+    box-shadow: 0 0 22px 10px #000, 0 0 42px rgba(120, 76, 249, 0.72), inset 0 0 18px rgba(57, 183, 252, 0.25);
+  }
+  @keyframes bhSpin { to { transform: rotate(360deg); } }
+  @keyframes bhSpinRev { to { transform: rotate(-360deg); } }
+  @keyframes bhDrift { to { background-position: 210px 210px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bhRingOuter, .bhRingInner, .bhStars { animation: none; }
+  }
+
+  @media (max-width: 680px) {
+    #silentVoiceHud { bottom: 132px !important; left: 10px !important; right: 10px !important; justify-content: flex-start !important; }
+    #silentVoiceHud #svMicBtn { padding: 8px 11px !important; font-size: 12px !important; }
+    #silentVoiceHud #svTextCmd { width: 130px !important; flex: 1 1 auto !important; max-width: 55vw !important; }
+    .hud3d { bottom: 68px !important; left: 10px !important; right: 10px !important; max-width: none !important; justify-content: center !important; }
+    .dock { bottom: 10px !important; right: 10px !important; left: 10px !important; max-width: none !important; justify-content: center !important; }
+  }
 </style>
+<script src="eye_guard.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
 </head>
 <body>
-<canvas id="space3d"></canvas>
+<canvas id="space"></canvas>
 
 <div class="topbar">
-  <div class="pill">🌌 منظومة النجوم 3D <span style="color:#fbbf24">V16.0</span></div>
-  <div style="display:flex;gap:6px">
-    <div class="pill ok" id="fdirTop">● NOMINAL</div>
-    <div class="pill"><button type="button" onclick="resetCam()">↺ إعادة</button></div>
+  <div class="brand">
+    <img src="data:image/jpeg;base64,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" alt="logo">
+    <div><b>منظومة النجوم 3D</b><small>V15.4 · Zero-Trust</small></div>
   </div>
-</div>
-<div class="hint">اسحب للتدوير ثلاثي الأبعاد · اضغط على أي كوكب للدخول</div>
-
-<div class="planet-card" id="pCard">
-  <h2><span id="pcTitle"></span><span id="pcCode" style="font:bold 11px monospace;color:#7dd3fc"></span></h2>
-  <p id="pcDesc"></p>
-  <div class="actions">
-    <a id="pcLink" href="planet_delta.html?v=16.0">دخول ←</a>
-    <button type="button" onclick="closeCard()">إغلاق</button>
+  <div class="controls">
+    <button class="btn" id="toggleOrbit">⏸ إيقاف الدوران</button>
+    <button class="btn danger" id="btnLock">🔒 قفل الجلسة</button>
   </div>
 </div>
 
-<nav class="dock" id="dock"></nav>
+
+<div class="hud3d" aria-label="أدوات التكبير والتصغير والكاميرا">
+  <button id="camZoomOut" class="zoom-btn" title="تصغير">－</button>
+  <span id="zoomPct" class="zoom-pill">100%</span>
+  <button id="camZoomIn" class="zoom-btn" title="تكبير">＋</button>
+  <button id="camPreset3D" title="منظور 3D">3D</button>
+  <button id="camPresetTop" title="نظرة علوية">أعلى</button>
+  <button id="camPresetSide" title="نظرة جانبية">جانبي</button>
+  <button id="camReset" title="إعادة الضبط">↺</button>
+  <label>السرعة <input id="orbitSpeedRange" type="range" min="0.2" max="2.8" step="0.1" value="1"></label>
+</div>
+
+<div class="dock">
+  <a class="pill sun" href="sun_core.html">☀ الشمس (المالك فقط)</a>
+  <a class="pill gamma" href="planet_gamma.html?v=15.4">🪐 كوكب غاما Γ</a>
+  <a class="pill" style="border-color:rgba(153,246,228,0.6);color:#ccfbf1;" href="gamma_moon_ai.html?v=15.4">🌙 قمر Γ-1 (AI)</a>
+    <a class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;" href="planet_beta.html?v=15.4">🔮 كوكب بيطا β</a>
+  <a class="pill" style="border-color:rgba(245,158,11,0.68);color:#fde68a;" href="planet_delta.html?v=15.4">Δ كوكب دالتا</a>
+  <a class="pill shield" href="planet_shield.html">🛡 كوكب الدرع (المالك فقط)</a>
+  <a class="pill" style="border-color:rgba(251,191,36,0.55);color:#fde68a;" href="star_ledger.html?v=15.4">⛓ سجل الهاش (ECDSA)</a>
+  <button class="pill" type="button" style="border-color:rgba(52,211,153,0.65);color:#a7f3d0;cursor:pointer;" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V15.4</button>
+</div>
+
+<div id="authOverlay" class="overlay">
+  <div class="card">
+    <span class="badge">منطقة محمية</span>
+    <h1>بوابة الدخول إلى منظومة النجوم</h1>
+    <p>أدخل بيانات الحساب للمتابعة.</p>
+    <label for="emailIn">البريد الإلكتروني</label>
+    <input id="emailIn" type="email" autocomplete="username" placeholder="name@example.com">
+    <label for="passIn">كلمة المرور</label>
+    <input id="passIn" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button class="submit" id="loginBtn">تحقق والدخول</button>
+    
+    <div class="msg" id="authMsg"></div>
+  </div>
+</div>
+
+<div id="bhOverlay" role="dialog" aria-modal="true" aria-label="حجب مؤقت">
+  <div class="bhStars"></div>
+  <canvas id="bhCanvas"></canvas>
+  <div class="bhBox" style="background:rgba(2,6,23,0.72);border-color:rgba(120,76,249,0.55);max-width:360px;text-align:center;">
+    <div class="bhSingularity">
+      <div class="bhRingOuter"></div>
+      <div class="bhRingInner"></div>
+      <div class="bhPhotonTilt"></div>
+      <div class="bhCore"></div>
+    </div>
+    <div style="color:#fca5a5;font-weight:800;font-size:16px;">🌀 تم عزل هذا المتصفح مؤقتاً</div>
+    <div id="bhTimer">02:00</div>
+    <p style="font-size:11.5px;color:#cbd5e1;line-height:1.6;margin:6px 0 0;">تم تجاوز الحد المسموح لمحاولات الدخول. هذا العزل يخص هذا المتصفح فقط (كوكيز الجهاز) ولا يؤثر على بقية المستخدمين أو على نظام تشغيل جهازك وملفاتك.</p>
+  </div>
+</div>
 
 <script>
-'use strict';
-const BODIES = [
-  { id:'sun', name:'الشمس', code:'SUN', color:'#fbbf24', core:'#fff7d6', r:34, orbit:0, speed:0, inc:0, desc:'مقر القيادة المركزية ونواة FDIR وحزم CCSDS.', href:'sun_core.html?v=16.0', moon:false },
-  { id:'gamma', name:'غاما Γ', code:'Γ', color:'#38bdf8', core:'#dbeafe', r:15, orbit:98, speed:0.46, inc:0.12, desc:'منظومة البيانات والتحليلات والقمر AI Γ-1.', href:'planet_gamma.html?v=16.0', moon:true },
-  { id:'beta', name:'بيطا β', code:'β', color:'#a78bfa', core:'#ede9fe', r:14, orbit:148, speed:0.34, inc:-0.14, desc:'مختبر التشفير والأمن الدفاعي (12 مختبراً + Power of Ten).', href:'planet_beta.html?v=16.0', moon:true },
-  { id:'delta', name:'دالتا Δ', code:'Δ', color:'#f59e0b', core:'#fef3c7', r:17, orbit:205, speed:0.25, inc:0.10, desc:'بوابة هادئة: STELLAR V2، المستكشف الثنائي، وAEGIS-Ω 3D.', href:'planet_delta.html?v=16.0', moon:true },
-  { id:'shield', name:'الدرع', code:'SHIELD', color:'#34d399', core:'#d1fae5', r:15, orbit:262, speed:0.18, inc:-0.08, desc:'القبة السداسية ثلاثية الأبعاد وسجل الهاش المتسلسل D-1.', href:'planet_shield.html?v=16.0', moon:true, ring:true }
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب V15.4 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '10.0.0';
+window.SOLAR_CONFIG = {
+  ownerEmailHint: '',
+  shortDomain: '24.khaled.dz',
+  firebaseProjectId: 'voctech-tiaret',
+  blackHoleSeconds: 120,
+  maxFailedAttempts: 3,
+  privacyMode: 'STRICT_ZERO_LEAK'
+};
+window.SOLAR_BODIES = [
+  {
+    id: 'sun',
+    nameAr: 'الشمس — النواة السيادية',
+    file: 'sun_core.html',
+    ownerOnly: true,
+    delegable: false,
+    lockMode: 'TRIPLE_AND', // WebAuthn + Private Password + TOTP
+    color: '#ffae33',
+    glow: '#ff5e00',
+    radius: 40,
+    orbit: 0,
+    speed: 0,
+    angle: 0,
+    voiceAliases: ['الشمس', 'شمس', 'النواة', 'نواة']
+  },
+  {
+    id: 'gamma',
+    nameAr: 'كوكب غاما Γ',
+    file: 'planet_gamma.html?v=15.4',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'FLEX_OR', // WebAuthn OR TOTP OR Limited Guest Key (read-only)
+    color: '#2dd4bf',
+    glow: '#0d9488',
+    radius: 22,
+    orbit: 150,
+    speed: 0.0042,
+    angle: 0.7,
+    voiceAliases: ['غاما', 'كوكب غاما', 'جاما', 'قمة']
+  },
+  {
+    id: 'beta',
+    nameAr: 'كوكب بيطا β',
+    file: 'planet_beta.html?v=15.4',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'FLEX_OR',
+    color: '#a78bfa',
+    glow: '#7c3aed',
+    radius: 20,
+    orbit: 195,
+    speed: 0.0034,
+    angle: 4.9,
+    voiceAliases: ['بيطا', 'كوكب بيطا', 'بيتا', 'بؤبؤ']
+  },
+  {
+    id: 'shield',
+    nameAr: 'كوكب الدرع',
+    file: 'planet_shield.html',
+    ownerOnly: true,
+    delegable: false,
+    lockMode: 'OWNER_OR', // Owner-only: WebAuthn OR TOTP
+    color: '#60a5fa',
+    glow: '#2563eb',
+    radius: 19,
+    orbit: 235,
+    speed: 0.0029,
+    angle: 3.1,
+    voiceAliases: ['الدرع', 'درع', 'كوكب الدرع', 'الحماية', 'حماية']
+  },
+  {
+    id: 'delta',
+    nameAr: 'كوكب دالتا Δ',
+    file: 'planet_delta.html?v=15.4',
+    ownerOnly: false,
+    delegable: true,
+    lockMode: 'OPEN_LOCAL',
+    color: '#f59e0b',
+    glow: '#d97706',
+    radius: 21,
+    orbit: 278,
+    speed: 0.0024,
+    angle: 1.9,
+    voiceAliases: ['دالتا', 'دلتا', 'كوكب دالتا', 'كوكب دلتا', 'خوارزميات']
+  }
 ];
 
-const cv = document.getElementById('space3d');
-const ctx = cv.getContext('2d');
-let W = 800, H = 600, DPR = 1;
-let yaw = 0.45, pitch = 0.42, zoom = 1.0, t = 0;
-let dragging = false, lx = 0, ly = 0, moved = 0;
-let selectedId = null;
-let projectedBodies = [];
+</script>
+<script>
+/* النواة الأمنية الموحّدة V15.4 — NIST SP 800-207 + OWASP File Upload + Hash-Chain Audit + Silent Voice */
+(function () {
+  'use strict';
 
-const STARS = Array.from({length: 190}, (_, i) => ({
-  x: Math.sin(i * 12.9898) * 900,
-  y: Math.cos(i * 78.233) * 520,
-  z: Math.sin(i * 39.425) * 900,
-  s: 0.7 + (i % 4) * 0.45,
-  a: 0.35 + (i % 5) * 0.13
-}));
+  const AUDIT_DB = 'solar_audit_vault_v5';
+  const AUDIT_STORE = 'events';
+  const VAULT_DB = 'solar_vault_archive_v1';
+  const VAULT_STORE = 'snapshots';
+  const BANNED_KEY = 'solar_banned_devices_v1';
+  const GUEST_KEYS = 'solar_guest_keys_v5';
+  const LINKS_KEY = 'solar_access_links_v5';
+  const OWNER_PASS_KEY = 'solar_sun_owner_pass_hash_v5';
+  const TOTP_SECRET_KEY = 'solar_totp_secret_b32_v5';
+  const WEBAUTHN_CRED_KEY = 'solar_webauthn_cred_id_v5';
+  const SESSION_KEY = 'solar_active_session_v5';
+  const PRIVACY_KEY = 'solar_privacy_policy_v5';
 
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth; H = window.innerHeight;
-  cv.width = W * DPR; cv.height = H * DPR;
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-function project3D(x, y, z) {
-  const cy = Math.cos(yaw), sy = Math.sin(yaw);
-  const cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const rx = x * cy - z * sy;
-  const rz = x * sy + z * cy;
-  const ry = y * cp - rz * sp;
-  const fz = y * sp + rz * cp;
-  const fov = 620 * zoom * (Math.min(W, H) < 600 ? 0.72 : 1.0);
-  const depth = fov + fz + 420;
-  const scale = depth > 40 ? fov / depth : 0.01;
-  return { sx: W / 2 + rx * scale, sy: H / 2 + ry * scale, z: fz, scale };
-}
-
-function drawOrbitRing(radius, inc, col) {
-  ctx.strokeStyle = col;
-  ctx.globalAlpha = 0.22;
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  for (let i = 0; i <= 72; i++) {
-    const a = (i / 72) * Math.PI * 2;
-    const x = Math.cos(a) * radius;
-    const z = Math.sin(a) * radius;
-    const y = Math.sin(a) * radius * inc;
-    const p = project3D(x, y, z);
-    if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+  // ---- XSS Safe Escape ----
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-}
 
-function drawSphere(sx, sy, rad, core, col, isSun, isSelected, hasHex) {
-  // Outer glow
-  const glow = ctx.createRadialGradient(sx, sy, rad * 0.2, sx, sy, rad * (isSun ? 3.2 : 2.3));
-  glow.addColorStop(0, col + (isSun ? 'AA' : '55'));
-  glow.addColorStop(1, 'rgba(2,5,12,0)');
-  ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(sx, sy, rad * (isSun ? 3.2 : 2.3), 0, Math.PI * 2); ctx.fill();
+  // ---- Crypto helpers ----
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(String(text));
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
-  // Shaded 3D body
-  const sg = ctx.createRadialGradient(sx - rad * 0.34, sy - rad * 0.34, rad * 0.1, sx, sy, rad);
-  sg.addColorStop(0, '#ffffff');
-  sg.addColorStop(0.28, core);
-  sg.addColorStop(0.72, col);
-  sg.addColorStop(1, '#09101e');
-  ctx.fillStyle = sg;
-  ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
+  async function pbkdf2Hex(password, saltHex, iterations = 120000) {
+    const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+    const salt = new Uint8Array((saltHex.match(/.{2}/g) || []).map(h => parseInt(h, 16)));
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, keyMat, 256);
+    return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
-  if (hasHex) {
-    ctx.strokeStyle = 'rgba(110,231,183,0.68)';
+  function randomHex(bytes = 16) {
+    const a = new Uint8Array(bytes);
+    crypto.getRandomValues(a);
+    return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getDeviceId() {
+    let id = localStorage.getItem('solar_device_id_v5');
+    if (!id) {
+      id = 'DEV-' + randomHex(6).toUpperCase();
+      localStorage.setItem('solar_device_id_v5', id);
+    }
+    return id;
+  }
+
+  // ---- Device Ban ----
+  function getBannedDevices() {
+    try { return JSON.parse(localStorage.getItem(BANNED_KEY) || '[]'); } catch { return []; }
+  }
+  function isCurrentDeviceBanned() {
+    const id = getDeviceId();
+    return getBannedDevices().some(d => d.id === id && d.active !== false);
+  }
+  function banCurrentDevice(reason) {
+    const id = getDeviceId();
+    const list = getBannedDevices().filter(d => d.id !== id);
+    list.unshift({ id, reason: reason || '3 failed attempts (Black Hole)', at: new Date().toISOString(), active: true });
+    localStorage.setItem(BANNED_KEY, JSON.stringify(list));
+    logAudit('DEVICE_BAN', 'CRITICAL', 'تم حظر الجهاز محلياً: ' + id + ' | ' + (reason || ''));
+  }
+  function unbanDevice(id) {
+    const list = getBannedDevices().map(d => d.id === id ? Object.assign({}, d, { active: false, unbannedAt: new Date().toISOString() }) : d);
+    localStorage.setItem(BANNED_KEY, JSON.stringify(list));
+    logAudit('DEVICE_UNBAN', 'INFO', 'رفع الحظر عن الجهاز: ' + id);
+  }
+
+  // ---- IndexedDB Helpers ----
+  function openDB(name, store) {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(name, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(store)) {
+          db.createObjectStore(store, { keyPath: 'seq', autoIncrement: true });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  // ---- Immutable Append-Only Hash-Chain Audit Log ----
+  async function logAudit(action, severity, detail, target) {
+    const entry = {
+      at: new Date().toISOString(),
+      deviceId: getDeviceId(),
+      page: location.pathname.split('/').pop() || 'index.html',
+      action: String(action || 'EVENT'),
+      severity: String(severity || 'INFO'),
+      target: String(target || ''),
+      detail: String(detail || '').slice(0, 500),
+      prevHash: 'GENESIS'
+    };
+    try {
+      const db = await openDB(AUDIT_DB, AUDIT_STORE);
+      const last = await new Promise((resolve) => {
+        const tx = db.transaction(AUDIT_STORE, 'readonly');
+        const st = tx.objectStore(AUDIT_STORE);
+        const cur = st.openCursor(null, 'prev');
+        cur.onsuccess = () => resolve(cur.result ? cur.result.value : null);
+        cur.onerror = () => resolve(null);
+      });
+      if (last && last.hash) entry.prevHash = last.hash;
+      entry.hash = await sha256Hex(JSON.stringify(entry));
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(AUDIT_STORE, 'readwrite');
+        tx.objectStore(AUDIT_STORE).add(entry);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch {
+      // Fallback bounded mirror in localStorage
+      try {
+        const arr = JSON.parse(localStorage.getItem('solar_audit_fallback_v5') || '[]');
+        if (arr.length && arr[0].hash) entry.prevHash = arr[0].hash;
+        entry.hash = await sha256Hex(JSON.stringify(entry));
+        arr.unshift(entry);
+        localStorage.setItem('solar_audit_fallback_v5', JSON.stringify(arr.slice(0, 150)));
+      } catch {}
+    }
+    return entry;
+  }
+
+  async function getAuditLogs(limit = 300) {
+    try {
+      const db = await openDB(AUDIT_DB, AUDIT_STORE);
+      const rows = await new Promise((resolve) => {
+        const tx = db.transaction(AUDIT_STORE, 'readonly');
+        const req = tx.objectStore(AUDIT_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+      db.close();
+      return rows.slice(-limit).reverse();
+    } catch {
+      try { return JSON.parse(localStorage.getItem('solar_audit_fallback_v5') || '[]'); } catch { return []; }
+    }
+  }
+
+  async function verifyAuditChain() {
+    const rowsDesc = await getAuditLogs(5000);
+    const rows = rowsDesc.slice().reverse();
+    let prev = 'GENESIS';
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (r.prevHash !== prev) return { ok: false, brokenAt: r.seq || i + 1, count: rows.length };
+      const copy = Object.assign({}, r);
+      const savedHash = copy.hash;
+      delete copy.hash;
+      delete copy.seq;
+      const calc = await sha256Hex(JSON.stringify(copy));
+      if (calc !== savedHash) return { ok: false, brokenAt: r.seq || i + 1, count: rows.length };
+      prev = savedHash;
+    }
+    return { ok: true, count: rows.length };
+  }
+
+  // ---- Permanent Phone Archive Vault (solar_vault_archive_v1) ----
+  async function saveVaultSnapshot(planetId, label, payload) {
+    const db = await openDB(VAULT_DB, VAULT_STORE);
+    const rec = { planetId, label, at: new Date().toISOString(), payload };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, 'readwrite');
+      tx.objectStore(VAULT_STORE).add(rec);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+    await logAudit('VAULT_SNAPSHOT', 'INFO', 'حفظ نسخة أرشيفية دائمة للكوكب: ' + label, planetId);
+    return rec;
+  }
+
+  async function listVaultSnapshots() {
+    try {
+      const db = await openDB(VAULT_DB, VAULT_STORE);
+      const rows = await new Promise((resolve) => {
+        const tx = db.transaction(VAULT_STORE, 'readonly');
+        const req = tx.objectStore(VAULT_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+      db.close();
+      return rows.reverse();
+    } catch { return []; }
+  }
+
+  // ---- WebAuthn / Passkey (Platform Biometric) ----
+  function isWebAuthnSupported() {
+    return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+  }
+  async function registerBiometric(label) {
+    if (!isWebAuthnSupported()) return { ok: false, error: 'المتصفح أو الجهاز لا يدعم WebAuthn حالياً.' };
+    try {
+      const challenge = new Uint8Array(32);
+      crypto.getRandomValues(challenge);
+      const userId = new Uint8Array(16);
+      crypto.getRandomValues(userId);
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp: { name: 'منظومة النجوم — خالد' },
+          user: { id: userId, name: label || 'owner-khaled', displayName: 'خالد (المالك)' },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 60000
+        }
+      });
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+      localStorage.setItem(WEBAUTHN_CRED_KEY, b64);
+      await logAudit('WEBAUTHN_REGISTER', 'INFO', 'تم تسجيل بصمة WebAuthn بنجاح');
+      return { ok: true, id: b64 };
+    } catch (err) {
+      await logAudit('WEBAUTHN_FAIL', 'WARN', 'فشل تسجيل البصمة: ' + (err && err.message || err));
+      return { ok: false, error: (err && err.message) || 'تم إلغاء عملية البصمة' };
+    }
+  }
+  async function verifyBiometric() {
+    const saved = localStorage.getItem(WEBAUTHN_CRED_KEY);
+    if (!saved) return { ok: false, error: 'لم تُسجَّل بصمة بعد. اضغط تسجيل البصمة أولاً.' };
+    if (!isWebAuthnSupported()) return { ok: false, error: 'المتصفح لا يدعم WebAuthn.' };
+    try {
+      const rawId = Uint8Array.from(atob(saved), c => c.charCodeAt(0));
+      const challenge = new Uint8Array(32);
+      crypto.getRandomValues(challenge);
+      await navigator.credentials.get({
+        publicKey: { challenge, allowCredentials: [{ id: rawId, type: 'public-key' }], userVerification: 'required', timeout: 60000 }
+      });
+      await logAudit('WEBAUTHN_VERIFY', 'INFO', 'تحقق بصمة ناجح');
+      return { ok: true };
+    } catch (err) {
+      await logAudit('WEBAUTHN_DENY', 'WARN', 'فشل تحقق البصمة');
+      return { ok: false, error: (err && err.message) || 'لم تكتمل البصمة' };
+    }
+  }
+
+  // ---- RFC 6238 TOTP / 2FA ----
+  const B32_ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  function generateTotpSecret(len = 20) {
+    const a = new Uint8Array(len);
+    crypto.getRandomValues(a);
+    let out = '';
+    for (let i = 0; i < len; i++) out += B32_ALPHA[a[i] % 32];
+    localStorage.setItem(TOTP_SECRET_KEY, out);
+    logAudit('TOTP_SETUP', 'INFO', 'تم توليد سر مصادقة ثنائية (TOTP) محلي جديد');
+    return out;
+  }
+  function getTotpSecret() {
+    return localStorage.getItem(TOTP_SECRET_KEY) || '';
+  }
+  function base32ToBytes(b32) {
+    const clean = String(b32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+    let bits = '';
+    for (let i = 0; i < clean.length; i++) bits += B32_ALPHA.indexOf(clean[i]).toString(2).padStart(5, '0');
+    const bytes = [];
+    for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+    return new Uint8Array(bytes);
+  }
+  async function computeTotp(secretB32, stepOffset = 0) {
+    const keyBytes = base32ToBytes(secretB32);
+    if (!keyBytes.length) return '';
+    const counter = Math.floor(Date.now() / 30000) + stepOffset;
+    const msg = new ArrayBuffer(8);
+    const dv = new DataView(msg);
+    dv.setUint32(4, counter >>> 0, false);
+    dv.setUint32(0, Math.floor(counter / 0x100000000), false);
+    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, msg));
+    const off = sig[sig.length - 1] & 0x0f;
+    const code = ((sig[off] & 0x7f) << 24) | ((sig[off + 1] & 0xff) << 16) | ((sig[off + 2] & 0xff) << 8) | (sig[off + 3] & 0xff);
+    return String(code % 1000000).padStart(6, '0');
+  }
+  async function verifyTotp(userCode) {
+    const secret = getTotpSecret();
+    if (!secret) return { ok: false, error: 'لم يُفعَّل رمز 2FA بعد.' };
+    const clean = String(userCode || '').replace(/\D/g, '');
+    if (clean.length !== 6) return { ok: false, error: 'أدخل رمزاً مكوّناً من 6 أرقام.' };
+    for (const off of [-1, 0, 1]) {
+      if ((await computeTotp(secret, off)) === clean) {
+        await logAudit('TOTP_VERIFY', 'INFO', 'تحقق 2FA ناجح');
+        return { ok: true };
+      }
+    }
+    await logAudit('TOTP_DENY', 'WARN', 'رمز 2FA غير صحيح');
+    return { ok: false, error: 'رمز المصادقة الثنائية غير صحيح.' };
+  }
+
+  // ---- Sun Owner Private Password (Local Only, PBKDF2) ----
+  async function setOwnerPassword(pass) {
+    if (!pass || pass.length < 8) return { ok: false, error: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.' };
+    const salt = randomHex(16);
+    const hash = await pbkdf2Hex(pass, salt);
+    localStorage.setItem(OWNER_PASS_KEY, JSON.stringify({ salt, hash, iter: 120000, setAt: new Date().toISOString() }));
+    await logAudit('OWNER_PASS_SET', 'INFO', 'تم حفظ تجزئة كلمة مرور المالك محلياً (PBKDF2-SHA256)');
+    return { ok: true };
+  }
+  function hasOwnerPassword() {
+    return !!localStorage.getItem(OWNER_PASS_KEY);
+  }
+  async function verifyOwnerPassword(pass) {
+    try {
+      const rec = JSON.parse(localStorage.getItem(OWNER_PASS_KEY) || 'null');
+      if (!rec) return { ok: false, error: 'لم تُعيَّن كلمة مرور المالك بعد.' };
+      const hash = await pbkdf2Hex(pass, rec.salt, rec.iter || 120000);
+      if (hash === rec.hash) {
+        await logAudit('OWNER_PASS_OK', 'INFO', 'تحقق كلمة مرور المالك ناجح');
+        return { ok: true };
+      }
+      await logAudit('OWNER_PASS_DENY', 'WARN', 'كلمة مرور المالك خاطئة');
+      return { ok: false, error: 'كلمة المرور غير صحيحة.' };
+    } catch { return { ok: false, error: 'خطأ في التحقق المحلي.' }; }
+  }
+
+  // ---- Note 22 & 23: Least-Privilege Guest Keys (Sun & Shield HARD-BLOCKED) ----
+  function getGuestKeys() {
+    try { return JSON.parse(localStorage.getItem(GUEST_KEYS) || '[]'); } catch { return []; }
+  }
+  function saveGuestKeys(list) {
+    localStorage.setItem(GUEST_KEYS, JSON.stringify(list));
+  }
+  async function createGuestKey({ label, target, scope, expiresHours, maxUses }) {
+    // HARD SECURITY INVARIANT (Note #23): NEVER delegate Sun or Shield!
+    if (target === 'sun' || target === 'shield' || /sun_core|planet_shield/i.test(String(target))) {
+      await logAudit('DELEGATION_BLOCKED', 'CRITICAL', 'محاولة مرفوضة لمنح صلاحية إلى الشمس أو الدرع', String(target));
+      throw new Error('ممنوع أمنياً: لا يمكن منح أي صلاحية دخول إلى الشمس أو كوكب الدرع.');
+    }
+    const rawPass = 'GT-' + randomHex(3).toUpperCase() + '-' + randomHex(3).toUpperCase();
+    const salt = randomHex(8);
+    const hash = await sha256Hex(salt + ':' + rawPass);
+    const rec = {
+      id: 'GK-' + randomHex(4).toUpperCase(),
+      label: String(label || 'ضيف غير مسمى').slice(0, 80),
+      target: 'gamma',
+      scope: String(scope || 'READ_ONLY'), // READ_ONLY | VIEW_TIMETABLE | VIEW_OFFERS
+      salt,
+      hash,
+      createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + Math.max(1, Number(expiresHours || 24)) * 3600 * 1000).toISOString(),
+      maxUses: Math.max(1, Number(maxUses || 3)),
+      usedCount: 0,
+      revoked: false
+    };
+    const list = getGuestKeys();
+    list.unshift(rec);
+    saveGuestKeys(list);
+    await logAudit('GUEST_KEY_CREATE', 'INFO', 'توليد مفتاح ضيف محدود الصلاحية لـ: ' + rec.label + ' (' + rec.scope + ')', 'gamma');
+    return { record: rec, plainOnce: rawPass };
+  }
+  async function verifyGuestKey(rawPass, targetPlanet) {
+    // HARD BLOCK for Sun & Shield
+    if (targetPlanet === 'sun' || targetPlanet === 'shield') {
+      await logAudit('DELEGATION_DENY', 'CRITICAL', 'رُفض استخدام رمز ضيف على: ' + targetPlanet, targetPlanet);
+      return { ok: false, error: 'ممنوع مطلقاً: الشمس وكوكب الدرع للمالك فقط.' };
+    }
+    const list = getGuestKeys();
+    for (const k of list) {
+      if (k.revoked) continue;
+      if (Date.now() > new Date(k.expiresAt).getTime()) continue;
+      if (k.usedCount >= k.maxUses) continue;
+      const calc = await sha256Hex(k.salt + ':' + String(rawPass || '').trim());
+      if (calc === k.hash) {
+        k.usedCount += 1;
+        saveGuestKeys(list);
+        await logAudit('GUEST_KEY_USE', 'INFO', 'استخدام رمز ضيف محدود: ' + k.label + ' (' + k.usedCount + '/' + k.maxUses + ')', 'gamma');
+        return { ok: true, key: k };
+      }
+    }
+    await logAudit('GUEST_KEY_FAIL', 'WARN', 'محاولة دخول برمز ضيف غير صالح أو منتهي', targetPlanet);
+    return { ok: false, error: 'رمز الضيف غير صالح أو منتهي أو مُبطَل.' };
+  }
+  async function revokeGuestKey(id) {
+    const list = getGuestKeys().map(k => k.id === id ? Object.assign({}, k, { revoked: true, revokedAt: new Date().toISOString() }) : k);
+    saveGuestKeys(list);
+    await logAudit('GUEST_KEY_REVOKE', 'WARN', 'إبطال رمز ضيف: ' + id, 'gamma');
+  }
+
+  // ---- OWASP Suspicious File Blocker ----
+  const ALLOWED_EXTS = new Set(['csv', 'json', 'zip', 'pdf', 'txt', 'png', 'jpg', 'jpeg', 'html', 'yml', 'yaml']);
+  const EXEC_EXTS = new Set(['exe', 'msi', 'bat', 'cmd', 'ps1', 'sh', 'vbs', 'jar', 'apk', 'dll', 'scr', 'php', 'phtml', 'jsp', 'aspx', 'com']);
+  const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB
+
+  async function inspectUploadedFile(file, opts) {
+    const options = opts || {};
+    const reasons = [];
+    const name = String(file && file.name || '');
+    const size = Number(file && file.size || 0);
+    const maxBytes = options.maxBytes || MAX_FILE_BYTES;
+    const allowHtml = !!options.allowHtml;
+
+    if (!file) return { safe: false, blocked: true, reasons: ['لا يوجد ملف'] };
+    if (name.length > 140) reasons.push('اسم الملف طويل بشكل غير طبيعي (>140 حرف)');
+    if (/(\.\.[\/]|%00| |:)/.test(name)) reasons.push('محاولة اجتياز مسار أو محرف خطير في اسم الملف');
+
+    const parts = name.toLowerCase().split('.');
+    if (parts.length < 2) reasons.push('ملف بدون امتداد واضح');
+    const ext = parts[parts.length - 1];
+    // Double extension check (e.g. report.pdf.exe or file.csv.php)
+    for (let i = 1; i < parts.length - 1; i++) {
+      if (EXEC_EXTS.has(parts[i])) reasons.push('امتداد مزدوج خطير مكتشف: .' + parts[i]);
+    }
+    if (EXEC_EXTS.has(ext)) reasons.push('امتداد تنفيذي محظور: .' + ext);
+    if (!ALLOWED_EXTS.has(ext)) reasons.push('امتداد غير مدرج في القائمة البيضاء: .' + ext);
+    if (ext === 'html' && !allowHtml) reasons.push('ملفات HTML غير مسموح بها في هذا القسم');
+    if (size === 0) reasons.push('ملف فارغ (0 بايت)');
+    if (size > maxBytes) reasons.push('حجم الملف يتجاوز الحد الأقصى المسموح (' + Math.round(maxBytes / 1048576) + ' MB)');
+
+    // Magic bytes inspection
+    let head = new Uint8Array(0);
+    try {
+      head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    } catch { reasons.push('تعذرت قراءة ترويسة الملف الثنائية'); }
+    const hexHead = Array.from(head).map(b => b.toString(16).padStart(2, '0')).join('');
+    // PE/EXE (MZ), ELF, Mach-O
+    if (hexHead.startsWith('4d5a') || hexHead.startsWith('7f454c46') || hexHead.startsWith('cafebabe')) {
+      reasons.push('بصمة ثنائية لملف تنفيذي (MZ/ELF) مموّه!');
+    }
+    if (ext === 'zip' && !hexHead.startsWith('504b0304') && !hexHead.startsWith('504b0506')) {
+      reasons.push('البصمة الثنائية لا تطابق ملف ZIP حقيقي (Magic Bytes mismatch)');
+    }
+    if (ext === 'pdf' && !hexHead.startsWith('25504446')) {
+      reasons.push('البصمة الثنائية لا تطابق ملف PDF حقيقي');
+    }
+    if (ext === 'png' && !hexHead.startsWith('89504e47')) {
+      reasons.push('البصمة الثنائية لا تطابق صورة PNG حقيقية');
+    }
+    if ((ext === 'jpg' || ext === 'jpeg') && !hexHead.startsWith('ffd8ff')) {
+      reasons.push('البصمة الثنائية لا تطابق صورة JPEG حقيقية');
+    }
+
+    // Text payload scan for CSV / JSON / TXT
+    if (ext === 'csv' || ext === 'json' || ext === 'txt') {
+      try {
+        const sample = await file.slice(0, 262144).text();
+        if (/<script[\s>]|javascript:|onerror\s*=|onload\s*=|eval\s*\(|new\s+Function\s*\(/i.test(sample)) {
+          reasons.push('محتوى نصي مشبوه (وسم script أو eval أو حمولة XSS)');
+        }
+      } catch {}
+    }
+
+    const safe = reasons.length === 0;
+    await logAudit(
+      safe ? 'FILE_SCAN_OK' : 'FILE_BLOCKED',
+      safe ? 'INFO' : 'CRITICAL',
+      (safe ? 'فحص ملف آمن: ' : 'حظر ملف مشبوه: ') + name + (reasons.length ? ' — ' + reasons.join(' | ') : '')
+    );
+    return { safe, blocked: !safe, name, size, ext, magic: hexHead.slice(0, 8).toUpperCase(), reasons };
+  }
+
+  // ---- Privacy Policy & Session Lock ----
+  function getPrivacyPolicy() {
+    try {
+      return Object.assign({
+        strictCsp: true,
+        redactSensitive: true,
+        requireConsentOnExport: true,
+        noBackgroundMic: true,
+        noThirdPartyTelemetry: true
+      }, JSON.parse(localStorage.getItem(PRIVACY_KEY) || '{}'));
+    } catch {
+      return { strictCsp: true, redactSensitive: true, requireConsentOnExport: true, noBackgroundMic: true, noThirdPartyTelemetry: true };
+    }
+  }
+  function savePrivacyPolicy(p) {
+    localStorage.setItem(PRIVACY_KEY, JSON.stringify(p));
+    logAudit('PRIVACY_UPDATE', 'INFO', 'تحديث إعدادات سياسة الخصوصية الصارمة');
+  }
+  function lockSessionNow() {
+    sessionStorage.removeItem(SESSION_KEY);
+    logAudit('SESSION_LOCK', 'INFO', 'قفل ومسح الجلسة النشطة فوراً');
+  }
+
+  // ---- Note 24: Silent Arabic Voice Navigator (Push-to-Talk, ZERO TTS!) ----
+  function initSilentVoiceNav(opts) {
+    const options = opts || {};
+    const onCommand = options.onCommand || function (target) {
+      if (target === 'index') location.href = 'index.html';
+      else if (target === 'sun') location.href = 'sun_core.html';
+      else if (target === 'gamma') location.href = 'planet_gamma.html?v=15.4';
+      else if (target === 'shield') location.href = 'planet_shield.html';
+      else if (target === 'lock') { lockSessionNow(); location.href = 'index.html'; }
+    };
+
+    const wrap = document.createElement('div');
+    wrap.id = 'silentVoiceHud';
+    wrap.style.cssText = 'position:fixed;bottom:86px;left:14px;z-index:9960;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;max-width:calc(100vw - 28px);direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;';
+    wrap.innerHTML =
+      '<button id="svMicBtn" type="button" title="أوامر صوتية صامتة بالعربية (اضغط للتحدث)" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45);">🎤 أمر صوتي صامت</button>' +
+      '<input id="svTextCmd" type="text" placeholder="قل/اكتب: النظام الشمسي / غاما / الشمس / الدرع" style="background:rgba(15,23,42,.92);color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:8px 12px;font-size:12px;width:140px;max-width:36vw;outline:none;">' +
+      '<span id="svToast" style="display:none;background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid #10b981;border-radius:999px;padding:6px 12px;font-size:12px;"></span>';
+    document.body.appendChild(wrap);
+
+    const btn = wrap.querySelector('#svMicBtn');
+    const txt = wrap.querySelector('#svTextCmd');
+    const toast = wrap.querySelector('#svToast');
+
+    function showToast(msg, ok) {
+      toast.textContent = msg;
+      toast.style.display = 'inline-block';
+      toast.style.borderColor = ok ? '#10b981' : '#f59e0b';
+      toast.style.color = ok ? '#6ee7b7' : '#fde68a';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    }
+
+    function dispatchArabicCommand(raw) {
+      const c = String(raw || '').trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+      if (!c) return;
+      if (/(شمس|نواه|النواه)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← بوابة الشمس', true);
+        logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'sun');
+        setTimeout(() => onCommand('sun', raw), 350);
+      } else if (/(بيطا|بيتا|بؤبؤ)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← كوكب بيطا β', true);
+        logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'beta');
+        setTimeout(() => onCommand('beta', raw), 350);
+      } else if (/(غاما|جاما|قمه)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← كوكب غاما', true);
+        logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'gamma');
+        setTimeout(() => onCommand('gamma', raw), 350);
+      } else if (/(درع|حمايه|الحمايه)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← بوابة الدرع', true);
+        logAudit('VOICE_NAV', 'INFO', 'أمر صوتي صامت: ' + raw, 'shield');
+        setTimeout(() => onCommand('shield', raw), 350);
+      } else if (/(شمسي|الشمسي|رجوع|نظام|النظام|رئيسيه|الرئيسيه|فضاء|منظومه|المنظومه)/.test(c)) {
+        showToast('تم فهم: ' + raw + ' ← النظام الشمسي', true);
+        setTimeout(() => onCommand('index', raw), 350);
+      } else if (/(اوقف|توقف|ثبت|وقف)/.test(c)) {
+        showToast('تم فهم: إيقاف الدوران', true);
+        onCommand('pause', raw);
+      } else if (/(شغل|دور|استأنف|حرك)/.test(c)) {
+        showToast('تم فهم: تشغيل الدوران', true);
+        onCommand('resume', raw);
+      } else if (/(قفل|اقفل|خروج|اغلق)/.test(c)) {
+        showToast('تم فهم: قفل الجلسة', true);
+        setTimeout(() => onCommand('lock', raw), 300);
+      } else {
+        showToast('لم يُطابق الأمر: ' + raw, false);
+      }
+    }
+
+    txt.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        dispatchArabicCommand(txt.value);
+        txt.value = '';
+      }
+    });
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      btn.textContent = '⌨️ متصفح بدون ميكروفون';
+      btn.addEventListener('click', () => {
+        showToast('المتصفح لا يدعم Web Speech API — استخدم خانة الكتابة', false);
+        txt.focus();
+      });
+      return;
+    }
+
+    let rec = null;
+    let listening = false;
+    btn.addEventListener('click', () => {
+      if (listening && rec) {
+        try { rec.stop(); } catch {}
+        return;
+      }
+      rec = new SR();
+      rec.lang = 'ar-DZ';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      listening = true;
+      btn.textContent = '🔴 جارٍ الاستماع...';
+      btn.style.borderColor = '#ef4444';
+      btn.style.color = '#fca5a5';
+      rec.onresult = (ev) => {
+        const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+        dispatchArabicCommand(transcript);
+      };
+      rec.onerror = (ev) => {
+        showToast('تعذّر الالتقاط الصوتي: ' + (ev.error || 'غير معروف'), false);
+      };
+      rec.onend = () => {
+        listening = false;
+        btn.textContent = '🎤 أمر صوتي صامت';
+        btn.style.borderColor = '#38bdf8';
+        btn.style.color = '#38bdf8';
+      };
+      try { rec.start(); } catch { listening = false; }
+    });
+  }
+
+  
+  // V15.4: Automatic Inactivity Session Lock (15 minutes)
+  let _idleTimer = null;
+  function resetIdleTimer() {
+    clearTimeout(_idleTimer);
+    _idleTimer = setTimeout(() => {
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        lockSessionNow();
+        if (!location.pathname.endsWith('index.html') && location.pathname !== '/') {
+          location.href = 'index.html';
+        }
+      }
+    }, 15 * 60 * 1000);
+  }
+  ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdleTimer, { passive: true }));
+  resetIdleTimer();
+
+  
+  // V15.4: Centralized Security Toggles (managed ONLY INSIDE Sun after Owner login!)
+  const SEC_POL_KEY = 'solar_sec_policy_v56';
+  function getSecPolicy() {
+    try {
+      return Object.assign({
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      }, JSON.parse(localStorage.getItem(SEC_POL_KEY) || '{}'));
+    } catch {
+      return {
+        sun: { bio: false, totp: false },
+        shield: { bio: false, totp: false },
+        gamma: { bio: false, totp: false }
+      };
+    }
+  }
+  function saveSecPolicy(pol) {
+    localStorage.setItem(SEC_POL_KEY, JSON.stringify(pol));
+    logAudit('SEC_POLICY_UPDATE', 'INFO', 'تحديث سياسة البصمة و2FA المركزية من داخل الشمس');
+  }
+  function hasOwnerSession() {
+    try {
+      const ss = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      return !!(ss && ss.role === 'owner' && ss.uid);
+    } catch { return false; }
+  }
+
+  window.SolarSec = {
+    escapeHtml, sha256Hex, pbkdf2Hex, randomHex, getDeviceId,
+    getBannedDevices, isCurrentDeviceBanned, banCurrentDevice, unbanDevice,
+    logAudit, getAuditLogs, verifyAuditChain,
+    saveVaultSnapshot, listVaultSnapshots,
+    isWebAuthnSupported, registerBiometric, verifyBiometric,
+    generateTotpSecret, getTotpSecret, computeTotp, verifyTotp,
+    setOwnerPassword, hasOwnerPassword, verifyOwnerPassword,
+    getGuestKeys, createGuestKey, verifyGuestKey, revokeGuestKey,
+    inspectUploadedFile,
+    getSecPolicy, saveSecPolicy, hasOwnerSession,
+    getPrivacyPolicy, savePrivacyPolicy, lockSessionNow,
+    initSilentVoiceNav,
+    KEYS: { BANNED_KEY, GUEST_KEYS, LINKS_KEY, OWNER_PASS_KEY, TOTP_SECRET_KEY, WEBAUTHN_CRED_KEY, SESSION_KEY, PRIVACY_KEY }
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const S = window.SolarSec;
+  const CFG_KEY = 'solar_firebase_config_v5';
+  const DEFAULT_FB_CFG = {"apiKey": "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ", "authDomain": "voctech-tiaret.firebaseapp.com", "projectId": "voctech-tiaret", "storageBucket": "voctech-tiaret.firebasestorage.app", "messagingSenderId": "385803274204", "appId": "1:385803274204:web:aceb8f38799cbb1696f119", "measurementId": "G-MSDTTNVPQT"};
+  if (!localStorage.getItem(CFG_KEY)) { localStorage.setItem(CFG_KEY, JSON.stringify(DEFAULT_FB_CFG)); }
+
+  const FAIL_KEY = 'solar_failed_attempts_v5';
+
+  // ---- Service Worker Registration (PWA) ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // ---- Upgraded Cinematic 3D Star System Canvas (V15.4 — 100% Offline, 60fps) ----
+  const cv = document.getElementById('space');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Deep 3D parallax starfield with spectral colors
+  const starColors = ['#e2e8f0', '#bae6fd', '#fde68a', '#c4b5fd', '#99f6e4'];
+  const stars3D = Array.from({ length: 320 }, () => {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const dist = 420 + Math.random() * 780;
+    return {
+      x: dist * Math.sin(phi) * Math.cos(theta),
+      y: dist * Math.cos(phi) * 0.72,
+      z: dist * Math.sin(phi) * Math.sin(theta),
+      r: Math.random() * 1.65 + 0.35,
+      a: Math.random() * 0.65 + 0.25,
+      tw: Math.random() * 2.5 + 0.6,
+      ph: Math.random() * Math.PI * 2,
+      col: starColors[Math.floor(Math.random() * starColors.length)]
+    };
+  });
+
+  // 3D Stardust / Asteroid belt particles
+  const dustBelt = Array.from({ length: 110 }, (_, i) => ({
+    angle: (i / 110) * Math.PI * 2 + Math.random() * 0.15,
+    orbit: 88 + Math.random() * 34,
+    yOff: (Math.random() - 0.5) * 14,
+    speed: 0.0012 + Math.random() * 0.0018,
+    r: Math.random() * 1.45 + 0.45,
+    a: 0.18 + Math.random() * 0.36
+  }));
+
+  // Shooting stars / meteors
+  const meteors = [];
+  function spawnMeteor() {
+    if (meteors.length >= 2) return;
+    meteors.push({
+      x: Math.random() * W * 0.8 + W * 0.1,
+      y: Math.random() * H * 0.35,
+      vx: -(5 + Math.random() * 4),
+      vy: 2.2 + Math.random() * 2.2,
+      life: 1,
+      len: 75 + Math.random() * 55
+    });
+  }
+  setInterval(() => { if (Math.random() < 0.65) spawnMeteor(); }, 4200);
+
+  let yaw = 0.22, tilt = 0.48, zoom = 1.0, paused = false, slowFactor = 1;
+  let dragging = false, moved = false, startX = 0, startY = 0, lx = 0, ly = 0;
+  let projectedBodies = [];
+
+  // Optional mouse wheel zoom on desktop
+  cv.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoom = Math.max(0.50, Math.min(2.00, zoom - e.deltaY * 0.0008)); updateZoomPct();
+  }, { passive: false });
+
+  // V15.4 Interactive 3D Program Controls + Touch Pinch Zoom
+  const bindBtn = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+  const updateZoomPct = () => { const zEl = document.getElementById('zoomPct'); if (zEl) zEl.textContent = Math.round(zoom * 100) + '%'; };
+  bindBtn('camZoomIn', () => { zoom = Math.min(2.00, zoom + 0.15); updateZoomPct(); });
+  bindBtn('camZoomOut', () => { zoom = Math.max(0.50, zoom - 0.15); updateZoomPct(); });
+  bindBtn('camPreset3D', () => { tilt = 0.48; zoom = 1.0; updateZoomPct(); });
+  bindBtn('camPresetTop', () => { tilt = 1.24; zoom = 0.96; updateZoomPct(); });
+  bindBtn('camPresetSide', () => { tilt = 0.16; zoom = 1.08; updateZoomPct(); });
+  bindBtn('camReset', () => { yaw = 0.22; tilt = 0.48; zoom = 1.0; slowFactor = 1; updateZoomPct(); const sr = document.getElementById('orbitSpeedRange'); if (sr) sr.value = '1'; });
+  const srEl = document.getElementById('orbitSpeedRange');
+  if (srEl) srEl.addEventListener('input', () => { if (!dragging) slowFactor = parseFloat(srEl.value) || 1; });
+
+  let pinchDist0 = 0, zoom0 = 1;
+  cv.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      pinchDist0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      zoom0 = zoom;
+    }
+  }, { passive: true });
+  cv.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && pinchDist0 > 10) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      zoom = Math.max(0.50, Math.min(2.00, zoom0 * (d / pinchDist0))); updateZoomPct();
+    }
+  }, { passive: true });
+
+
+  function projectPoint3D(x, y, z) {
+    const cx = W / 2, cy = H / 2 + 8;
+    const scale = (W < H ? Math.min(W / 560, H / 720) : Math.min(W, H) / 680) * zoom;
+    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+    const rx = x * cosY - z * sinY;
+    const rz1 = x * sinY + z * cosY;
+    const sinT = Math.sin(tilt), cosT = Math.cos(tilt);
+    const ry = y * cosT + rz1 * sinT;
+    const rz = -y * sinT + rz1 * cosT;
+    const persp = 1 / (1 + rz / 1050);
+    return { x: cx + rx * scale * persp, y: cy + ry * scale * persp, z: rz, persp, scale };
+  }
+
+  function projectBody(b) {
+    const x = Math.cos(b.angle) * b.orbit;
+    const z = Math.sin(b.angle) * b.orbit;
+    const p = projectPoint3D(x, 0, z);
+    return { x: p.x, y: p.y, r: b.radius * p.scale * p.persp, z: p.z, persp: p.persp, b };
+  }
+
+  function drawNebula(t) {
+    const cx = W * 0.5, cy = H * 0.5;
+    // Milky way diagonal veil
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.42);
+    const mw = ctx.createLinearGradient(0, -H * 0.28, 0, H * 0.28);
+    mw.addColorStop(0, 'rgba(0,0,0,0)');
+    mw.addColorStop(0.5, 'rgba(56,189,248,0.065)');
+    mw.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = mw;
+    ctx.fillRect(-W, -H * 0.28, W * 2, H * 0.56);
+    ctx.restore();
+
+    const g1 = ctx.createRadialGradient(W * 0.24, H * 0.24, 10, W * 0.24, H * 0.24, W * 0.58);
+    g1.addColorStop(0, 'rgba(37,99,235,0.20)');
+    g1.addColorStop(0.5, 'rgba(79,70,229,0.07)');
+    g1.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+    const g2 = ctx.createRadialGradient(W * 0.78, H * 0.74, 10, W * 0.78, H * 0.74, W * 0.5);
+    g2.addColorStop(0, 'rgba(20,184,166,0.18)');
+    g2.addColorStop(0.55, 'rgba(13,148,136,0.06)');
+    g2.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+    // Warm central star ambient aura
+    const pulse = 0.08 + 0.02 * Math.sin(t * 1.4);
+    const g3 = ctx.createRadialGradient(cx, cy + 8, 8, cx, cy + 8, Math.min(W, H) * 0.45);
+    g3.addColorStop(0, `rgba(251,191,36,${pulse})`);
+    g3.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawOrbitTrail(b) {
+    if (b.orbit <= 0) return;
+    // Full subtle 3D orbit ring (back/front depth shaded)
+    const segs = 72;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      const p0 = projectPoint3D(Math.cos(a0) * b.orbit, 0, Math.sin(a0) * b.orbit);
+      const p1 = projectPoint3D(Math.cos(a1) * b.orbit, 0, Math.sin(a1) * b.orbit);
+      const front = p0.z < 0;
+      ctx.strokeStyle = b.id === 'shield'
+        ? (front ? 'rgba(96,165,250,0.42)' : 'rgba(96,165,250,0.13)')
+        : (b.id === 'beta' ? (front ? 'rgba(167,139,250,0.52)' : 'rgba(167,139,250,0.16)') : (b.id === 'delta' ? (front ? 'rgba(245,158,11,0.54)' : 'rgba(245,158,11,0.17)') : (front ? 'rgba(45,212,191,0.45)' : 'rgba(45,212,191,0.14)')));
+      ctx.lineWidth = front ? 1.5 : 0.9;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    }
+    // Glowing comet tail behind body
+    const tailSegs = 22;
+    for (let i = 0; i < tailSegs; i++) {
+      const f = i / tailSegs;
+      const a0 = b.angle - f * 0.55;
+      const a1 = b.angle - (f + 1 / tailSegs) * 0.55;
+      const p0 = projectPoint3D(Math.cos(a0) * b.orbit, 0, Math.sin(a0) * b.orbit);
+      const p1 = projectPoint3D(Math.cos(a1) * b.orbit, 0, Math.sin(a1) * b.orbit);
+      ctx.strokeStyle = b.id === 'shield'
+        ? `rgba(147,197,253,${(1 - f) * 0.65})`
+        : (b.id === 'beta' ? `rgba(196,181,253,${(1 - f) * 0.72})` : (b.id === 'delta' ? `rgba(251,191,36,${(1 - f) * 0.74})` : `rgba(94,234,212,${(1 - f) * 0.68})`));
+      ctx.lineWidth = Math.max(0.8, (1 - f) * 3.0);
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    }
+  }
+
+  function drawSun3D(p, t) {
+    // Rotating solar corona rays
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(t * 0.08);
+    const rays = 14;
+    for (let i = 0; i < rays; i++) {
+      const ang = (i / rays) * Math.PI * 2;
+      const len = p.r * (1.85 + 0.35 * Math.sin(t * 2.1 + i * 1.7));
+      const grad = ctx.createLinearGradient(0, 0, Math.cos(ang) * len, Math.sin(ang) * len);
+      grad.addColorStop(0, 'rgba(255,214,102,0.34)');
+      grad.addColorStop(1, 'rgba(255,115,0,0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = p.r * 0.18;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * p.r * 0.75, Math.sin(ang) * p.r * 0.75);
+      ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Multi-layer pulsing plasma glow
+    const gr = ctx.createRadialGradient(p.x, p.y, p.r * 0.18, p.x, p.y, p.r * 3.4);
+    gr.addColorStop(0, 'rgba(255,247,214,0.95)');
+    gr.addColorStop(0.28, 'rgba(255,180,50,0.58)');
+    gr.addColorStop(0.55, 'rgba(255,95,0,0.18)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2); ctx.fill();
+
+    // Sphere core
+    const sg = ctx.createRadialGradient(p.x - p.r * 0.25, p.y - p.r * 0.28, p.r * 0.08, p.x, p.y, p.r);
+    sg.addColorStop(0, '#fffbeb');
+    sg.addColorStop(0.42, '#fbbf24');
+    sg.addColorStop(0.82, '#ea580c');
+    sg.addColorStop(1, '#7c2d12');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+
+    // Subtle rotating solar flare rings
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(-0.18 + Math.sin(t * 0.4) * 0.05);
+    ctx.strokeStyle = 'rgba(253,224,71,0.36)';
     ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.32, p.r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+    function drawBeta3D(p, t) {
+    const r = p.r;
+    // Outer Eye-Core violet/emerald glow
+    const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.55);
+    halo.addColorStop(0, 'rgba(167,139,250,0.52)');
+    halo.addColorStop(0.45, 'rgba(124,58,237,0.22)');
+    halo.addColorStop(1, 'rgba(124,58,237,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.55, 0, Math.PI * 2); ctx.fill();
+
+    // Rotating Eye-Core protection radar ring
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 0.9);
+    ctx.strokeStyle = 'rgba(52,211,153,0.68)';
+    ctx.lineWidth = 1.4; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.48, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    // Tilted violet ring
+    ctx.rotate(-0.45);
+    ctx.strokeStyle = 'rgba(196,181,253,0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.85, r * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Main 3D violet sphere
+    const g = ctx.createRadialGradient(p.x - r * 0.35, p.y - r * 0.35, r * 0.1, p.x, p.y, r);
+    g.addColorStop(0, '#ede9fe');
+    g.addColorStop(0.32, '#a78bfa');
+    g.addColorStop(0.75, '#6d28d9');
+    g.addColorStop(1, '#2e1065');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Specular rim & β emblem
+    ctx.strokeStyle = 'rgba(221,214,254,0.75)'; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${Math.max(12, Math.round(r * 0.95))}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('β', p.x, p.y + 1);
+    // Orbiting Fortress Security Moon (β-1)
+    const bmAng = t * 1.15 + 1.2;
+    const bmX = p.x + Math.cos(bmAng) * (r * 2.05);
+    const bmY = p.y + Math.sin(bmAng) * (r * 0.92);
+    ctx.strokeStyle = 'rgba(52,211,153,0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(bmX, bmY); ctx.stroke();
+    ctx.fillStyle = '#34d399';
+    ctx.beginPath(); ctx.arc(bmX, bmY, 4.6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(167,243,208,0.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(bmX, bmY, 7.2, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#a7f3d0'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('قمر β-1', bmX, bmY + 15);
+  }
+
+  function drawGamma3D(p, t) {
+    // Back half of Saturn-style dual rings (behind sphere)
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(-0.30);
+    ctx.strokeStyle = 'rgba(45,212,191,0.38)'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.72, p.r * 0.46, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(153,246,228,0.28)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.98, p.r * 0.54, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Outer halo
+    const gr = ctx.createRadialGradient(p.x, p.y, p.r * 0.3, p.x, p.y, p.r * 2.4);
+    gr.addColorStop(0, 'rgba(45,212,191,0.75)');
+    gr.addColorStop(0.45, 'rgba(13,148,136,0.28)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2); ctx.fill();
+
+    // 3D sphere body
+    const sg = ctx.createRadialGradient(p.x - p.r * 0.36, p.y - p.r * 0.36, p.r * 0.08, p.x, p.y, p.r);
+    sg.addColorStop(0, '#f0fdfa');
+    sg.addColorStop(0.38, '#2dd4bf');
+    sg.addColorStop(0.78, '#0f766e');
+    sg.addColorStop(1, '#042f2e');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+
+    // Subtle holographic longitude meridian lines
+    ctx.save();
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.clip();
+    ctx.strokeStyle = 'rgba(204,251,241,0.22)'; ctx.lineWidth = 0.9;
+    const phase = (t * 0.6) % Math.PI;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.abs(Math.cos(phase)) * p.r, p.r, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Crisp Gamma emblem
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = `800 ${Math.max(9, Math.round(p.r * 0.72))}px system-ui`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Γ', p.x, p.y + 1);
+    ctx.textBaseline = 'alphabetic';
+
+    // Front half of dual rings (in front of sphere)
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(-0.30);
+    ctx.strokeStyle = 'rgba(94,234,212,0.78)'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.72, p.r * 0.46, 0, 0, Math.PI); ctx.stroke();
+    ctx.strokeStyle = 'rgba(240,253,250,0.52)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.98, p.r * 0.54, 0, 0, Math.PI); ctx.stroke();
+    ctx.restore();
+
+    // Orbiting AI Moon Γ-1 (clickable!)
+    const ma = t * 1.05;
+    const mx = p.x + Math.cos(ma) * p.r * 2.55;
+    const my = p.y + Math.sin(ma) * p.r * 0.92;
+    const mr = Math.max(6.2, p.r * 0.30);
+    window.__GAMMA_MOON_HIT__ = { x: mx, y: my, r: Math.max(22, mr + 14) };
+    // Moon orbit ring
+    ctx.save();
+    ctx.strokeStyle = 'rgba(153,246,228,0.22)'; ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 2.55, p.r * 0.92, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    // Moon glow + body
+    const mgr = ctx.createRadialGradient(mx, my, mr * 0.2, mx, my, mr * 2.2);
+    mgr.addColorStop(0, 'rgba(204,251,241,0.9)'); mgr.addColorStop(1, 'rgba(45,212,191,0)');
+    ctx.fillStyle = mgr; ctx.beginPath(); ctx.arc(mx, my, mr * 2.2, 0, Math.PI * 2); ctx.fill();
+    const msh = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+    msh.addColorStop(0, '#ffffff'); msh.addColorStop(0.45, '#99f6e4'); msh.addColorStop(1, '#0f766e');
+    ctx.fillStyle = msh; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#042f2e'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('AI', mx, my + 0.5); ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ccfbf1'; ctx.font = 'bold 9.5px system-ui';
+    ctx.fillText('قمر Γ-1', mx, my + mr + 11);
+  }
+
+
+  function drawDelta3D(p, t) {
+    const r = p.r;
+    // Golden algorithmic halo
+    const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.5);
+    halo.addColorStop(0, 'rgba(251,191,36,0.62)');
+    halo.addColorStop(0.45, 'rgba(217,119,6,0.24)');
+    halo.addColorStop(1, 'rgba(217,119,6,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.5, 0, Math.PI * 2); ctx.fill();
+
+    // Tilted algorithmic data ring
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(0.28 + Math.sin(t * 0.5) * 0.08);
+    ctx.strokeStyle = 'rgba(251,191,36,0.58)'; ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.65, r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+
+    // 3D Amber-Gold sphere
+    const sg = ctx.createRadialGradient(p.x - r * 0.34, p.y - r * 0.34, r * 0.1, p.x, p.y, r);
+    sg.addColorStop(0, '#fef3c7');
+    sg.addColorStop(0.42, '#f59e0b');
+    sg.addColorStop(0.82, '#b45309');
+    sg.addColorStop(1, '#451a03');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Delta glyph Δ
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.font = `bold ${Math.round(r * 0.96)}px system-ui`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Δ', p.x, p.y + 1);
+
+    // Orbiting Algorithm Moon (Δ-1)
+    const dmAng = t * 1.05 + 2.4;
+    const dmX = p.x + Math.cos(dmAng) * (r * 2.02);
+    const dmY = p.y + Math.sin(dmAng) * (r * 0.88);
+    ctx.strokeStyle = 'rgba(251,191,36,0.34)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(dmX, dmY); ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(dmX, dmY, 4.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(186,230,253,0.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(dmX, dmY, 6.8, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('قمر Δ-1', dmX, dmY + 14);
+  }
+
+  function drawShield3D(p, t) {
+    // Blue energy halo
+    const gr = ctx.createRadialGradient(p.x, p.y, p.r * 0.25, p.x, p.y, p.r * 2.35);
+    gr.addColorStop(0, 'rgba(96,165,250,0.8)');
+    gr.addColorStop(0.45, 'rgba(37,99,235,0.28)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.35, 0, Math.PI * 2); ctx.fill();
+
+    // Metallic 3D sphere
+    const sg = ctx.createRadialGradient(p.x - p.r * 0.35, p.y - p.r * 0.35, p.r * 0.08, p.x, p.y, p.r);
+    sg.addColorStop(0, '#eff6ff');
+    sg.addColorStop(0.4, '#60a5fa');
+    sg.addColorStop(0.8, '#1d4ed8');
+    sg.addColorStop(1, '#0c1938');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+
+    // Dual counter-rotating 3D defense shells
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(t * 0.55);
+    ctx.strokeStyle = 'rgba(147,197,253,0.72)'; ctx.lineWidth = 1.6;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.arc(0, 0, p.r * 1.28, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.rotate(-t * 1.1);
+    ctx.strokeStyle = 'rgba(191,219,254,0.45)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.48, p.r * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Sentinel satellites
+    for (let s = 0; s < 2; s++) {
+      const sa = t * 1.45 + s * Math.PI;
+      const sx = p.x + Math.cos(sa) * p.r * 1.56;
+      const sy = p.y + Math.sin(sa) * p.r * 0.62;
+      ctx.fillStyle = '#dbeafe';
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(2, p.r * 0.12), 0, Math.PI * 2); ctx.fill();
+    }
+  
+    // V15.4 Rotating hexagonal energy shield + Sentinel Moon (D-1)
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-t * 0.45);
+    ctx.strokeStyle = 'rgba(147,197,253,0.52)'; ctx.lineWidth = 1.25;
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
-      const a = t * 0.8 + (Math.PI / 3) * i;
-      const hx = sx + Math.cos(a) * (rad * 1.48);
-      const hy = sy + Math.sin(a) * (rad * 1.48);
+      const a = (i * Math.PI) / 3;
+      const hx = Math.cos(a) * p.r * 1.48;
+      const hy = Math.sin(a) * p.r * 1.48;
       if (i === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
     }
-    ctx.closePath(); ctx.stroke();
+    ctx.closePath(); ctx.stroke(); ctx.restore();
+    const dmAng = -t * 0.95 + 0.5;
+    const dmX = p.x + Math.cos(dmAng) * (p.r * 2.1);
+    const dmY = p.y + Math.sin(dmAng) * (p.r * 0.95);
+    ctx.strokeStyle = 'rgba(251,191,36,0.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(dmX, dmY); ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(dmX, dmY, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('قمر D-1', dmX, dmY + 14);
   }
 
-  if (isSelected) {
-    ctx.strokeStyle = '#fde68a';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(sx, sy, rad + 6, 0, Math.PI * 2); ctx.stroke();
-  }
-}
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const t = performance.now() * 0.001;
+    drawNebula(t);
 
-function render() {
-  t += 0.014;
-  if (!dragging) yaw += 0.0014;
-
-  const bg = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, Math.max(W, H) * 0.72);
-  bg.addColorStop(0, '#0b132b');
-  bg.addColorStop(1, '#02050c');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Parallax 3D stars
-  STARS.forEach(s => {
-    const p = project3D(s.x, s.y, s.z);
-    if (p.sx < 0 || p.sx > W || p.sy < 0 || p.sy > H) return;
-    ctx.fillStyle = `rgba(226,232,240,${s.a})`;
-    ctx.fillRect(p.sx, p.sy, s.s, s.s);
-  });
-
-  // Draw orbits
-  BODIES.forEach(b => { if (b.orbit > 0) drawOrbitRing(b.orbit, b.inc, b.color); });
-
-  // Compute & depth-sort bodies
-  projectedBodies = BODIES.map(b => {
-    const ang = t * b.speed + (b.orbit * 0.03);
-    const x = b.orbit ? Math.cos(ang) * b.orbit : 0;
-    const z = b.orbit ? Math.sin(ang) * b.orbit : 0;
-    const y = b.orbit ? Math.sin(ang) * b.orbit * b.inc : 0;
-    const p = project3D(x, y, z);
-    return { b, x, y, z, sx: p.sx, sy: p.sy, zDepth: p.z, rad: Math.max(8, b.r * p.scale * 1.15) };
-  }).sort((a, b) => b.zDepth - a.zDepth);
-
-  projectedBodies.forEach(it => {
-    drawSphere(it.sx, it.sy, it.rad, it.b.core, it.b.color, it.b.id === 'sun', it.b.id === selectedId, Boolean(it.b.ring));
-    if (it.b.moon) {
-      const ma = t * 1.9 + it.b.orbit;
-      const mp = project3D(it.x + Math.cos(ma) * (it.b.r + 14), it.y + Math.sin(ma) * 6, it.z + Math.sin(ma) * (it.b.r + 14));
-      ctx.fillStyle = '#e2e8f0';
-      ctx.beginPath(); ctx.arc(mp.sx, mp.sy, Math.max(2.5, 4 * mp.scale), 0, Math.PI * 2); ctx.fill();
+    // 3D Starfield
+    for (const s of stars3D) {
+      const p = projectPoint3D(s.x, s.y, s.z);
+      if (p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) continue;
+      ctx.globalAlpha = s.a * (0.68 + 0.32 * Math.sin(t * s.tw + s.ph));
+      ctx.fillStyle = s.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.4, s.r * p.persp), 0, Math.PI * 2); ctx.fill();
     }
-    ctx.font = 'bold 11px Tahoma,Arial';
-    ctx.fillStyle = '#f8fafc';
-    ctx.textAlign = 'center';
-    ctx.fillText(it.b.name, it.sx, it.sy + it.rad + 14);
+    ctx.globalAlpha = 1;
+
+    // Shooting stars
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      const mg = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * (m.len / 6), m.y - m.vy * (m.len / 6));
+      mg.addColorStop(0, `rgba(255,255,255,${m.life})`);
+      mg.addColorStop(1, 'rgba(125,211,252,0)');
+      ctx.strokeStyle = mg; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * (m.len / 6), m.y - m.vy * (m.len / 6));
+      ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= 0.018;
+      if (m.life <= 0) meteors.splice(i, 1);
+    }
+
+    // Orbits & glowing comet trails
+    for (const b of window.SOLAR_BODIES) drawOrbitTrail(b);
+
+    // 3D Stardust / asteroid belt (back half)
+    const beltProj = dustBelt.map((d) => {
+      if (!paused) d.angle += d.speed * slowFactor;
+      const p = projectPoint3D(Math.cos(d.angle) * d.orbit, d.yOff, Math.sin(d.angle) * d.orbit);
+      return { p, d };
+    });
+    for (const { p, d } of beltProj) {
+      if (p.z < 0) continue;
+      ctx.globalAlpha = d.a * 0.7;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.5, d.r * p.persp), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (!paused) {
+      for (const b of window.SOLAR_BODIES) b.angle += b.speed * slowFactor;
+    }
+
+    projectedBodies = window.SOLAR_BODIES.map(projectBody).sort((a, b) => b.z - a.z);
+    for (const p of projectedBodies) {
+      const b = p.b;
+      if (b.id === 'sun') drawSun3D(p, t);
+      else if (b.id === 'gamma') drawGamma3D(p, t);
+      else if (b.id === 'beta') drawBeta3D(p, t);
+      else if (b.id === 'shield') drawShield3D(p, t);
+      else if (b.id === 'delta') drawDelta3D(p, t);
+
+      // Crisp pill label under each star/planet
+      const label = b.nameAr;
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      const tw = ctx.measureText(label).width;
+      const ly = p.y + p.r + 22;
+      ctx.fillStyle = 'rgba(5,9,20,0.68)';
+      ctx.strokeStyle = b.id === 'sun' ? 'rgba(251,191,36,0.45)' : (b.id === 'beta' ? 'rgba(167,139,250,0.68)' : (b.id === 'shield' ? 'rgba(96,165,250,0.45)' : 'rgba(45,212,191,0.45)'));
+      ctx.lineWidth = 1;
+      const px = p.x - tw / 2 - 9, pw = tw + 18, py = ly - 13, ph = 21;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 10);
+      else ctx.rect(px, py, pw, ph);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, p.x, ly + 1);
+    }
+
+    // 3D Stardust / asteroid belt (front half)
+    for (const { p, d } of beltProj) {
+      if (p.z >= 0) continue;
+      ctx.globalAlpha = d.a;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.55, d.r * p.persp), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // ---- Instant Single-Tap UX (14px drag threshold, >=36px hit radius, slow orbit on pointerdown) ----
+  cv.addEventListener('pointerdown', e => {
+    dragging = true; moved = false; slowFactor = 0.08;
+    startX = lx = e.clientX; startY = ly = e.clientY;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 14) moved = true;
+    yaw += (e.clientX - lx) * 0.006;
+    tilt = Math.max(0.22, Math.min(1.2, tilt + (e.clientY - ly) * 0.004));
+    lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false; slowFactor = 1;
+    if (!moved) {
+      for (let i = projectedBodies.length - 1; i >= 0; i--) {
+        const p = projectedBodies[i];
+        if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= Math.max(36, p.r + 16)) {
+          S.logAudit('PLANET_TAP', 'INFO', 'الانتقال باللمس إلى: ' + p.b.nameAr, p.b.id);
+          location.href = p.b.file;
+          break;
+        }
+      }
+    }
   });
 
-  requestAnimationFrame(render);
-}
+  document.getElementById('toggleOrbit').addEventListener('click', (e) => {
+    paused = !paused;
+    e.target.textContent = paused ? '▶ تشغيل الدوران' : '⏸ إيقاف الدوران';
+  });
+  document.getElementById('btnLock').addEventListener('click', () => {
+    S.lockSessionNow();
+    document.getElementById('authOverlay').classList.remove('hidden');
+  });
 
-function selectBody(id) {
-  const b = BODIES.find(x => x.id === id);
-  if (!b) return;
-  selectedId = id;
-  document.getElementById('pcTitle').textContent = b.name;
-  document.getElementById('pcCode').textContent = b.code;
-  document.getElementById('pcDesc').textContent = b.desc;
-  document.getElementById('pcLink').href = b.href;
-  document.getElementById('pCard').classList.add('on');
-  document.querySelectorAll('.dock button').forEach(btn => btn.classList.toggle('on', btn.dataset.id === id));
-}
-function closeCard() {
-  selectedId = null;
-  document.getElementById('pCard').classList.remove('on');
-  document.querySelectorAll('.dock button').forEach(btn => btn.classList.remove('on'));
-}
-function resetCam() { yaw = 0.45; pitch = 0.42; zoom = 1.0; }
-
-document.getElementById('dock').innerHTML = BODIES.map(b =>
-  `<button type="button" data-id="${b.id}" onclick="selectBody('${b.id}')">${b.name}</button>`
-).join('');
-
-cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; });
-window.addEventListener('pointermove', e => {
-  if (!dragging) return;
-  const dx = e.clientX - lx, dy = e.clientY - ly;
-  moved += Math.hypot(dx, dy);
-  yaw += dx * 0.007; pitch = Math.max(-0.9, Math.min(1.1, pitch + dy * 0.006));
-  lx = e.clientX; ly = e.clientY;
-});
-window.addEventListener('pointerup', e => {
-  if (dragging && moved < 8) {
-    const hit = projectedBodies.slice().reverse().find(it => Math.hypot(e.clientX - it.sx, e.clientY - it.sy) <= it.rad + 14);
-    if (hit) selectBody(hit.b.id);
+  // ---- Harmless Visual Black Hole (02:00) + Device Ban ----
+  function startBlackHole(reason, previewOnly) {
+    const ov = document.getElementById('bhOverlay');
+    ov.style.display = 'flex';
+    document.getElementById('authOverlay').classList.add('hidden');
+    const bcv = document.getElementById('bhCanvas');
+    const bctx = bcv.getContext('2d');
+    bcv.width = window.innerWidth; bcv.height = window.innerHeight;
+    const cols = '01ΓΔΣΦΨΩ#*%'.split('');
+    const particles = Array.from({ length: 90 }, () => ({
+      ang: Math.random() * Math.PI * 2,
+      rad: Math.random() * Math.max(bcv.width, bcv.height) * 0.65 + 40,
+      spd: 0.015 + Math.random() * 0.03,
+      ch: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let rem = (window.SOLAR_CONFIG && window.SOLAR_CONFIG.blackHoleSeconds) || 120;
+    if (!previewOnly && window.SolarSecurityCore && typeof window.SolarSecurityCore.setDeviceBlackHoleLock === 'function') {
+      window.SolarSecurityCore.setDeviceBlackHoleLock(rem);
+    }
+    const timerEl = document.getElementById('bhTimer');
+    let raf = 0;
+    function frame() {
+      bctx.fillStyle = 'rgba(0,0,0,0.22)';
+      bctx.fillRect(0, 0, bcv.width, bcv.height);
+      const cx = bcv.width / 2, cy = bcv.height / 2;
+      const g = bctx.createRadialGradient(cx, cy, 24, cx, cy, 130);
+      g.addColorStop(0, '#000'); g.addColorStop(0.55, 'rgba(239,68,68,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g; bctx.beginPath(); bctx.arc(cx, cy, 130, 0, Math.PI * 2); bctx.fill();
+      bctx.fillStyle = '#38bdf8'; bctx.font = '13px monospace';
+      for (const p of particles) {
+        p.ang += p.spd; p.rad -= 1.4;
+        if (p.rad < 25) p.rad = Math.max(bcv.width, bcv.height) * 0.6;
+        bctx.fillText(p.ch, cx + Math.cos(p.ang) * p.rad, cy + Math.sin(p.ang) * p.rad);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    frame();
+    const iv = setInterval(() => {
+      rem--;
+      const m = String(Math.floor(Math.max(0, rem) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, rem) % 60).padStart(2, '0');
+      timerEl.textContent = m + ':' + s;
+      if (rem <= 0) {
+        clearInterval(iv); cancelAnimationFrame(raf);
+        if (!previewOnly) { S.banCurrentDevice(reason || '3 failed attempts'); timerEl.textContent = 'محظور'; } else { ov.style.display = 'none'; overlay.classList.remove('hidden'); }
+      }
+    }, 1000);
   }
-  dragging = false;
-});
-cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.0008)); }, { passive: false });
 
-if (window.SolarCore) {
-  const f = window.SolarCore.evaluateFDIR(BODIES.map(b => ({ name: b.name, health: 100 })));
-  document.getElementById('fdirTop').textContent = '● ' + f.mode + ' ' + f.healthAvg + '%';
-}
+  // ---- Auth Gate (Firebase Auth default, fail-closed, NO auto-register!) ----
+  const overlay = document.getElementById('authOverlay');
+  const msgEl = document.getElementById('authMsg');
+  if (S.isCurrentDeviceBanned()) {
+    msgEl.textContent = 'هذا الجهاز محظور محلياً حالياً. تواصل مع المالك لرفع الحظر من داخل الشمس.';
+    document.getElementById('loginBtn').disabled = true;
+  } else if (sessionStorage.getItem(S.KEYS.SESSION_KEY)) {
+    overlay.classList.add('hidden');
+  }
 
-window.addEventListener('resize', resize);
-resize();
-render();
+  document.getElementById('saveFbBtn')?.addEventListener('click', () => {
+    try {
+      const parsed = JSON.parse(document.getElementById('fbCfg').value.trim());
+      if (!parsed.apiKey || !parsed.projectId) throw new Error('يلزم وجود apiKey و projectId');
+      localStorage.setItem(CFG_KEY, JSON.stringify(parsed));
+      msgEl.className = 'msg ok';
+      msgEl.textContent = 'تم حفظ إعدادات Firebase بنجاح (' + parsed.projectId + ').';
+      S.logAudit('FIREBASE_CFG_SAVED', 'INFO', 'تحديث إعدادات Firebase: ' + parsed.projectId);
+    } catch (err) {
+      msgEl.className = 'msg';
+      msgEl.textContent = 'صيغة JSON غير صحيحة: ' + err.message;
+    }
+  });
+
+  document.getElementById('loginBtn').addEventListener('click', async () => {
+    if (S.isCurrentDeviceBanned()) return;
+    const email = document.getElementById('emailIn').value.trim();
+    const pass = document.getElementById('passIn').value;
+    if (!email || !pass) { msgEl.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.'; return; }
+
+    const cfgRaw = localStorage.getItem(CFG_KEY);
+    if (!cfgRaw) {
+      const fails = (Number(localStorage.getItem(FAIL_KEY) || '0') + 1);
+      localStorage.setItem(FAIL_KEY, String(fails));
+      msgEl.textContent = 'بيانات الدخول غير صحيحة.';
+      await S.logAudit('LOGIN_BLOCKED_NO_FB', 'WARN', 'محاولة دخول دون إعداد Firebase Web Config (' + fails + '/3)');
+      if (fails >= 3) {
+        localStorage.setItem(FAIL_KEY, '0');
+        startBlackHole('3 failed attempts (no Firebase config)');
+      }
+      return;
+    }
+    let cfg;
+    try { cfg = JSON.parse(cfgRaw); } catch { msgEl.textContent = 'تعذر إتمام الدخول حالياً.'; return; }
+    try {
+      const url = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(cfg.apiKey);
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.idToken) {
+        const fails = (Number(localStorage.getItem(FAIL_KEY) || '0') + 1);
+        localStorage.setItem(FAIL_KEY, String(fails));
+        await S.logAudit('LOGIN_FAIL', 'WARN', 'فشل دخول Firebase (' + fails + '/3)');
+        const fbErr = (data && data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status); msgEl.textContent = 'رفض Firebase الدخول (' + fails + '/3): ' + fbErr;
+        if (fails >= 3) {
+          localStorage.setItem(FAIL_KEY, '0');
+          startBlackHole('3 failed Firebase login attempts');
+        }
+        return;
+      }
+      localStorage.setItem(FAIL_KEY, '0');
+      sessionStorage.setItem(S.KEYS.SESSION_KEY, JSON.stringify({ role: 'owner', email: data.email, uid: data.localId, at: Date.now() }));
+      await S.logAudit('LOGIN_OK', 'INFO', 'دخول المالك عبر Firebase Auth بنجاح');
+      overlay.classList.add('hidden');
+    } catch (err) {
+      msgEl.textContent = 'تعذر إتمام الدخول حالياً.';
+    }
+  });
+
+  document.getElementById('guestBtn')?.addEventListener('click', async () => {
+    const code = document.getElementById('guestCode').value.trim();
+    const res = await S.verifyGuestKey(code, 'gamma');
+    if (!res.ok) {
+      msgEl.className = 'msg';
+      msgEl.textContent = res.error;
+      return;
+    }
+    sessionStorage.setItem(S.KEYS.SESSION_KEY, JSON.stringify({ role: 'guest', scope: res.key.scope, label: res.key.label, target: 'gamma', at: Date.now() }));
+    location.href = 'planet_gamma.html?guest=1';
+  });
+
+  // ---- Note 24: Silent Arabic Voice Navigator ----
+  S.initSilentVoiceNav({
+    onCommand: (cmd) => {
+      if (cmd === 'pause') { paused = true; document.getElementById('toggleOrbit').textContent = '▶ تشغيل الدوران'; }
+      else if (cmd === 'resume') { paused = false; document.getElementById('toggleOrbit').textContent = '⏸ إيقاف الدوران'; }
+      else if (cmd === 'lock') { S.lockSessionNow(); overlay.classList.remove('hidden'); }
+      else if (cmd === 'sun') location.href = 'sun_core.html';
+      else if (cmd === 'gamma') location.href = 'planet_gamma.html?v=15.4';
+      else if (cmd === 'shield') location.href = 'planet_shield.html';
+      else if (cmd === 'index') { yaw = 0.2; tilt = 0.48; paused = false; document.getElementById('toggleOrbit').textContent = '⏸ إيقاف الدوران'; }
+    }
+  });
+
+  // V15.4: Wire card voice button directly to silent voice HUD mic
+  const cardVoiceBtn = document.getElementById('cardVoiceBtn');
+  if (cardVoiceBtn) {
+    cardVoiceBtn.addEventListener('click', () => {
+      const m = document.getElementById('svMicBtn');
+      if (m) m.click();
+    });
+  }
+  const previewBhBtn = document.getElementById('previewBhBtn');
+  if (previewBhBtn) {
+    previewBhBtn.addEventListener('click', () => {
+      if (confirm('تشغيل معاينة بصرية آمنة للثقب الأسود (02:00)؟ لن يُحظر جهازك في وضع المعاينة.')) {
+        startBlackHole('PREVIEW_ONLY', true);
+      }
+    });
+  }
+  // V15.4: Firebase Auth Email Link (passwordless, sent to user's own email inbox)
+  const emailLinkBtn = document.getElementById('emailLinkBtn');
+  if (emailLinkBtn) {
+    emailLinkBtn.addEventListener('click', async () => {
+      const email = document.getElementById('emailIn').value.trim();
+      const cfgRaw = localStorage.getItem(CFG_KEY);
+      if (!email) { msgEl.className = 'msg'; msgEl.textContent = 'اكتب بريدك الإلكتروني أولاً.'; return; }
+      if (!cfgRaw) { msgEl.className = 'msg'; msgEl.textContent = 'تعذر إتمام الطلب حالياً.'; return; }
+      try {
+        const cfg = JSON.parse(cfgRaw);
+        const url = 'https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(cfg.apiKey);
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ requestType: 'EMAIL_SIGNIN', email, continueUrl: location.origin + location.pathname })
+        });
+        const data = await res.json();
+        if (!res.ok) { msgEl.className = 'msg'; msgEl.textContent = 'خطأ من Firebase: ' + ((data.error && data.error.message) || res.status); return; }
+        msgEl.className = 'msg ok';
+        msgEl.textContent = '✓ تم إرسال رابط دخول لمرة واحدة إلى بريدك (' + email + ').';
+        await S.logAudit('EMAIL_LINK_SENT', 'INFO', 'إرسال رابط دخول لمرة واحدة عبر Firebase Auth');
+      } catch (err) {
+        msgEl.className = 'msg';
+        msgEl.textContent = 'تعذر إرسال الرابط حالياً.';
+      }
+    });
+  }
+
+})();
 </script>
+
+<!-- V15.4 Live Update Verification Pill -->
+<div id="v72StatusPill" style="position:fixed;top:64px;right:14px;z-index:9990;transition:opacity .4s ease;padding:8px 14px;border-radius:999px;font-family:Cairo,Tahoma,sans-serif;font-size:12px;font-weight:700;background:rgba(6,78,59,0.92);color:#d1fae5;border:1px solid #34d399;box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer;direction:rtl;" title="اضغط لإعادة فحص حالة التحديث">⏳ جارٍ فحص التحديث V15.4...</div>
+<script>
+(function () {
+  function runV72Check() {
+    const pill = document.getElementById('v72StatusPill');
+    if (!pill) return;
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js?v=15.4').then((r) => r.update()).catch(() => {});
+    }
+    if ('caches' in window) {
+      caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v15.4') caches.delete(k); })).catch(() => {});
+    }
+    const okReg = window.SOLAR_REGISTRY_VERSION === '10.0.0';
+    if (location.protocol.startsWith('http')) {
+      const checks = ['planet_gamma.html', 'gamma_real_offers.js', 'sun_core.html', 'planet_shield.html', 'icon-192.png', 'icon-512.png', 'rnfc_user_staged.js'];
+      Promise.all(checks.map((f) =>
+        fetch(f + '?v=15.4&_t=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
+          .then((r) => r.ok ? null : f)
+          .catch(() => f)
+      )).then((res) => {
+        const missing = res.filter(Boolean);
+        if (!okReg) missing.unshift('solar_registry.js');
+        if (missing.length === 0) {
+          pill.style.background = 'rgba(6,78,59,0.94)';
+          pill.style.borderColor = '#34d399';
+          pill.style.color = '#d1fae5';
+          pill.textContent = '✅ تم تحديث المنظومة بالكامل إلى V15.4'; setTimeout(() => { pill.style.opacity = '0'; setTimeout(() => { pill.style.display = 'none'; }, 450); }, 4000);
+        } else {
+          pill.style.background = 'rgba(136,19,55,0.94)';
+          pill.style.borderColor = '#fb7185';
+          pill.style.color = '#ffe4e6';
+          pill.textContent = '❌ التحديث ناقص: ' + missing.join('، ');
+        }
+      });
+    } else {
+      if (okReg) {
+        pill.textContent = '✅ المنظومة V15.4 جاهزة (محلي)';
+      } else {
+        pill.style.background = 'rgba(136,19,55,0.94)';
+        pill.style.borderColor = '#fb7185';
+        pill.textContent = '❌ نسخة قديمة: استبدل solar_registry.js';
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runV72Check);
+  else runV72Check();
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'v72StatusPill') runV72Check();
+  });
+})();
+</script>
+
+<script>
+  // V15.4 Auto-restore active Device Cookie Black Hole lock on reload (browser-scoped, silent)
+  (async () => {
+    if (window.SolarSecurityCore && typeof window.SolarSecurityCore.getDeviceBlackHoleRemainingSec === 'function') {
+      const remSec = await window.SolarSecurityCore.getDeviceBlackHoleRemainingSec();
+      if (remSec > 0) {
+        const oldSec = window.SOLAR_CONFIG ? window.SOLAR_CONFIG.blackHoleSeconds : 120;
+        if (window.SOLAR_CONFIG) window.SOLAR_CONFIG.blackHoleSeconds = remSec;
+        if (typeof startBlackHole === 'function') startBlackHole('RESTORED_DEVICE_COOKIE_LOCK', true);
+        if (window.SOLAR_CONFIG) window.SOLAR_CONFIG.blackHoleSeconds = oldSec;
+      }
+    }
+  })();
+</script>
+
+<div id="missionTelemetryBar" style="position:fixed;left:10px;bottom:10px;z-index:40;background:rgba(2,6,23,.84);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.42);border-radius:10px;padding:6px 10px;font:10.5px monospace;color:#e2e8f0;direction:ltr;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 20px)">
+  <span id="mtMode" style="color:#6ee7b7;font-weight:900">● NOMINAL</span>
+  <span id="mtFrame" style="color:#7dd3fc">CCSDS: --</span>
+  <span id="mtCrc" style="color:#fbbf24">CRC16: --</span>
+</div>
+<script>
+(function(){
+  if (!window.SolarCore || !window.SolarCore.buildCCSDSFrame) return;
+  const f = window.SolarCore.evaluateFDIR([
+    {name:'SUN',health:100},{name:'GAMMA',health:100},{name:'BETA',health:100},{name:'DELTA',health:100},{name:'SHIELD',health:100}
+  ]);
+  const mEl = document.getElementById('mtMode');
+  const fEl = document.getElementById('mtFrame');
+  const cEl = document.getElementById('mtCrc');
+  if (mEl) mEl.textContent = '● ' + f.mode + ' ' + f.healthAvg + '%';
+  let seq = 1;
+  function pulse() {
+    const fr = window.SolarCore.buildCCSDSFrame(0x001, seq++, 'SOLAR_V15_1', false);
+    if (fEl) fEl.textContent = 'CCSDS: ' + fr.headerHex;
+    if (cEl) cEl.textContent = 'CRC16: 0x' + fr.crcHex;
+  }
+  pulse();
+  setInterval(pulse, 4000);
+})();
+</script>
+
 </body>
 </html>

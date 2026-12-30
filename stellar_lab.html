@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https://*.run.app https://*.onrender.com https://*.workers.dev https://*.supabase.co https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self';">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STELLAR V2 — محرك التطور المعماري (V16.0)</title>
-<script src="eye_guard.js?v=16.0"></script>
-<script src="solar_3d_core.js?v=16.0"></script>
+<title>STELLAR V2 — محرك التطور المعماري (V15.4)</title>
+<script src="eye_guard.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=15.4"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:radial-gradient(circle at 15% 0%,rgba(251,191,36,.12),transparent 42%),radial-gradient(circle at 85% 100%,rgba(56,189,248,.12),transparent 42%),#04070d;color:#f1f5f9;font:13px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
@@ -48,8 +48,8 @@ pre{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:11px;
 <header class="hdr">
   <h1>🌠 STELLAR V2 — محرك التطور المعماري وجبهة باريتو</h1>
   <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <a href="planet_delta.html?v=16.0">← كوكب دالتا Δ</a>
-    <a href="index.html?v=16.0">🌌 المنظومة 3D</a>
+    <a href="planet_delta.html?v=15.4">← كوكب دالتا Δ</a>
+    <a href="index.html?v=15.4">🌌 المنظومة 3D</a>
   </div>
 </header>
 <main>
@@ -188,8 +188,8 @@ function runStellar(withBench) {
   }
 
   const best = cands[0];
-  const bp = `# مخطط هندسي أولي — ${best.name} (STELLAR V2 · V16.0)\n\n## الفكرة\n${idea}\n\n## المعمارية المتصدرة (${best.score}/100)\n- النشر: ${best.architecture.deploy}\n- قاعدة البيانات: ${best.architecture.db}\n- المزامنة: ${best.architecture.sync}\n- جبهة باريتو: ${frontier.join(', ')}\n- بذرة التطور: ${seed} (6 أجيال × 12 فرداً)`;
-  lastRes = {version:'STELLAR V2 · V16.0', idea, constraints:c, flags, seed, candidates:cands, trace, frontier, bench, blueprint:bp};
+  const bp = `# مخطط هندسي أولي — ${best.name} (STELLAR V2 · V15.4)\n\n## الفكرة\n${idea}\n\n## المعمارية المتصدرة (${best.score}/100)\n- النشر: ${best.architecture.deploy}\n- قاعدة البيانات: ${best.architecture.db}\n- المزامنة: ${best.architecture.sync}\n- جبهة باريتو: ${frontier.join(', ')}\n- بذرة التطور: ${seed} (6 أجيال × 12 فرداً)`;
+  lastRes = {version:'STELLAR V2 · V15.4', idea, constraints:c, flags, seed, candidates:cands, trace, frontier, bench, blueprint:bp};
 
   $('st_flags').innerHTML = Object.entries({multi_org:'متعدد المؤسسات',documents:'وثائق وأرشيف',analytics:'تحليلات وتقارير',mobile:'هاتف / Android'})
     .map(([k,l])=>`<span class="flag ${flags[k]?'on':''}">${flags[k]?'✓':'○'} ${l}</span>`).join('');
