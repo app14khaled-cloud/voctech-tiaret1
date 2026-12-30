@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>متفردة الفوضى 3D — RK4 Strange Attractors V16.7</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#01030a;color:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+  canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  canvas#c:active{cursor:grabbing}
+  .hud-top{position:fixed;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:20}
+  .hud-bot{position:fixed;bottom:10px;left:10px;right:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:20}
+  .glass{background:rgba(5,10,24,0.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,0.28);border-radius:13px;box-shadow:0 8px 32px rgba(0,0,0,0.55);pointer-events:auto}
+  .brand{padding:8px 13px}
+  .brand h1{font-size:13.5px;font-weight:800}
+  .brand span{font-size:9.5px;font-family:monospace;color:#38bdf8}
+  .bar{display:flex;gap:5px;flex-wrap:wrap;padding:5px;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:#f1f5f9;font-size:11px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+  .btn:hover{border-color:#38bdf8;background:rgba(56,189,248,0.2)}
+  .btn.active{background:linear-gradient(135deg,rgba(14,165,233,0.48),rgba(124,58,237,0.48));border-color:#38bdf8;color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.48);color:#fbbf24}
+  .mono{padding:7px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#7dd3fc;direction:ltr;text-align:left}
+  input[type=range]{width:78px;accent-color:#38bdf8}
+  label.sl{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#cbd5e1;padding:0 3px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header class="hud-top">
+  <div class="glass brand">
+    <h1>🌀 متفردة الفوضى 3D (RK4 Singularity)</h1>
+    <span>STRANGE ATTRACTORS • 4,160 LIVE POINTS • V16.7</span>
+  </div>
+  <nav class="glass bar" id="attTabs">
+    <button class="btn active" data-a="lorenz" type="button">🦋 لورنز</button>
+    <button class="btn" data-a="aizawa" type="button">🌌 أيزاوا</button>
+    <button class="btn" data-a="thomas" type="button">〰 توماس</button>
+    <button class="btn" data-a="rossler" type="button">🌀 روسِلِر</button>
+  </nav>
+  <div class="glass bar">
+    <a class="btn btn-gold" href="master_portal_3010.html">🏛 البوابة</a>
+    <a class="btn" href="index.html">↩ الرئيسية</a>
+  </div>
+</header>
+
+<footer class="hud-bot">
+  <div class="glass bar">
+    <button class="btn" id="btnPal" type="button">🎨 لون: نيون</button>
+    <button class="btn active" id="btnAuto" type="button">↻ دوران تلقائي</button>
+    <button class="btn" id="btnReseed" type="button">💥 إعادة بذر</button>
+    <button class="btn btn-gold" id="btnSnap" type="button">📸 حفظ PNG</button>
+    <label class="sl">سرعة <input id="spd" type="range" min="0.2" max="2.5" step="0.1" value="1"></label>
+  </div>
+  <div class="glass mono" id="tele">RK4 READY...</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  let W=0, H=0, DPR=1;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W*DPR); canvas.height = Math.floor(H*DPR);
+    canvas.style.width = W+'px'; canvas.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  window.addEventListener('resize', resize); resize();
+
+  const ATTRACTORS = {
+    lorenz: {
+      dt: 0.0085, scale: 11.5, offset: [0,0,-24],
+      deriv(x,y,z){ return [10*(y-x), x*(28-z)-y, x*y-(8/3)*z]; },
+      seed(){ return [(Math.random()-0.5)*16, (Math.random()-0.5)*16, 12+Math.random()*22]; }
+    },
+    aizawa: {
+      dt: 0.015, scale: 145, offset: [0,0,-0.4],
+      deriv(x,y,z){
+        const a=0.95, b=0.7, c=0.6, d=3.5, e=0.25, f=0.1;
+        return [(z-b)*x - d*y, d*x + (z-b)*y, c + a*z - (z*z*z)/3 - (x*x+y*y)*(1+e*z) + f*z*x*x*x];
+      },
+      seed(){ return [(Math.random()-0.5)*0.6, (Math.random()-0.5)*0.6, (Math.random()-0.5)*0.6]; }
+    },
+    thomas: {
+      dt: 0.08, scale: 72, offset: [0,0,0],
+      deriv(x,y,z){ const b=0.208186; return [Math.sin(y)-b*x, Math.sin(z)-b*y, Math.sin(x)-b*z]; },
+      seed(){ return [(Math.random()-0.5)*4, (Math.random()-0.5)*4, (Math.random()-0.5)*4]; }
+    },
+    rossler: {
+      dt: 0.032, scale: 16, offset: [0,0,-4],
+      deriv(x,y,z){ return [-y-z, x+0.2*y, 0.2+z*(x-5.7)]; },
+      seed(){ return [(Math.random()-0.5)*10, (Math.random()-0.5)*10, 1+Math.random()*4]; }
+    }
+  };
+
+  const PALETTES = [
+    { name:'نيون', fn:(t)=>`hsl(${195 + t*145}, 95%, 64%)` },
+    { name:'حمم', fn:(t)=>`hsl(${8 + t*48}, 98%, 58%)` },
+    { name:'زمرد', fn:(t)=>`hsl(${140 + t*70}, 92%, 60%)` },
+    { name:'طيف', fn:(t)=>`hsl(${(t*360)%360}, 95%, 62%)` }
+  ];
+
+  let mode='lorenz', palIdx=0, autoRot=true, speed=1.0;
+  let yaw=0.45, pitch=0.35, zoom=1.0, drag=false, lx=0, ly=0;
+  const COUNT = 160, TRAIL = 26;
+  let pts = [];
+
+  function reseed(){
+    const att = ATTRACTORS[mode];
+    pts = Array.from({length:COUNT}, (_,i)=>{
+      const [x,y,z] = att.seed();
+      return { x, y, z, trail: [], c: i/COUNT };
+    });
+    ctx.fillStyle='#01030a'; ctx.fillRect(0,0,W,H);
+  }
+
+  function rk4Step(p, att, dt){
+    const d1 = att.deriv(p.x, p.y, p.z);
+    const d2 = att.deriv(p.x+0.5*dt*d1[0], p.y+0.5*dt*d1[1], p.z+0.5*dt*d1[2]);
+    const d3 = att.deriv(p.x+0.5*dt*d2[0], p.y+0.5*dt*d2[1], p.z+0.5*dt*d2[2]);
+    const d4 = att.deriv(p.x+dt*d3[0], p.y+dt*d3[1], p.z+dt*d3[2]);
+    p.x += (dt/6)*(d1[0]+2*d2[0]+2*d3[0]+d4[0]);
+    p.y += (dt/6)*(d1[1]+2*d2[1]+2*d3[1]+d4[1]);
+    p.z += (dt/6)*(d1[2]+2*d2[2]+2*d3[2]+d4[2]);
+    if(!Number.isFinite(p.x) || Math.abs(p.x)>200 || Math.abs(p.y)>200 || Math.abs(p.z)>200){
+      const s = att.seed(); p.x=s[0]; p.y=s[1]; p.z=s[2]; p.trail=[];
+    }
+  }
+
+  function proj(x,y,z, att){
+    const sx=(x+att.offset[0])*att.scale, sy=(y+att.offset[1])*att.scale, sz=(z+att.offset[2])*att.scale;
+    const cy=Math.cos(yaw), syw=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    const rx=sx*cy - sz*syw;
+    const rz1=sx*syw + sz*cy;
+    const ry=sy*cp - rz1*sp;
+    const rz=sy*sp + rz1*cp;
+    const fov=760, dist=fov+rz;
+    if(dist<40) return null;
+    const sc=(fov/dist)*zoom*(Math.min(W,H)/720);
+    return [W*0.5 + rx*sc, H*0.5 + ry*sc];
+  }
+
+  // Controls
+  document.querySelectorAll('#attTabs .btn').forEach(btn=>btn.addEventListener('click', ()=>{
+    mode = btn.dataset.a;
+    document.querySelectorAll('#attTabs .btn').forEach(b=>b.classList.toggle('active', b===btn));
+    reseed();
+  }));
+  document.getElementById('btnPal').addEventListener('click', e=>{
+    palIdx=(palIdx+1)%PALETTES.length;
+    e.currentTarget.textContent='🎨 لون: '+PALETTES[palIdx].name;
+  });
+  document.getElementById('btnAuto').addEventListener('click', e=>{
+    autoRot=!autoRot; e.currentTarget.classList.toggle('active', autoRot);
+  });
+  document.getElementById('btnReseed').addEventListener('click', reseed);
+  document.getElementById('spd').addEventListener('input', e=>{ speed=parseFloat(e.target.value); });
+  document.getElementById('btnSnap').addEventListener('click', ()=>{
+    const a=document.createElement('a'); a.download=`singularity_${mode}.png`; a.href=canvas.toDataURL('image/png'); a.click();
+  });
+
+  canvas.addEventListener('pointerdown', e=>{ drag=true; lx=e.clientX; ly=e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e=>{
+    if(!drag) return;
+    yaw += (e.clientX-lx)*0.007;
+    pitch = Math.max(-1.45, Math.min(1.45, pitch+(e.clientY-ly)*0.007));
+    lx=e.clientX; ly=e.clientY;
+  });
+  canvas.addEventListener('pointerup', ()=>{ drag=false; });
+  canvas.addEventListener('wheel', e=>{ e.preventDefault(); zoom=Math.max(0.45, Math.min(2.6, zoom*(e.deltaY>0?0.92:1.09))); }, {passive:false});
+
+  let last=performance.now(), frames=0, ft=0, fps=60;
+  function loop(ts){
+    const dt = Math.min(0.05, (ts-last)/1000); last=ts;
+    frames++; ft+=dt; if(ft>=0.6){ fps=Math.round(frames/ft); frames=0; ft=0; }
+    if(autoRot && !drag) yaw += dt*0.26;
+
+    ctx.fillStyle = 'rgba(1, 3, 10, 0.24)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    const att = ATTRACTORS[mode];
+    const pal = PALETTES[palIdx];
+    const stepDt = att.dt * speed;
+
+    for(let i=0;i<pts.length;i++){
+      const p = pts[i];
+      rk4Step(p, att, stepDt);
+      p.trail.push([p.x,p.y,p.z]);
+      if(p.trail.length>TRAIL) p.trail.shift();
+      if(p.trail.length>2){
+        ctx.strokeStyle = pal.fn(p.c);
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        let started=false;
+        for(let k=0;k<p.trail.length;k++){
+          const q = proj(p.trail[k][0], p.trail[k][1], p.trail[k][2], att);
+          if(!q) continue;
+          if(!started){ ctx.moveTo(q[0],q[1]); started=true; } else ctx.lineTo(q[0],q[1]);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    document.getElementById('tele').textContent = `FPS: ${fps} | RK4: ${mode.toUpperCase()} | FILAMENTS: ${COUNT} | POINTS: ${COUNT*TRAIL}`;
+    requestAnimationFrame(loop);
+  }
+  reseed();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

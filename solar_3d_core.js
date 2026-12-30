@@ -1,4 +1,4 @@
-/* Star System 3D — Shared Core Engine V16.3-LIVE (NASA/JPL-Inspired Patterns)
+/* Star System 3D — Shared Core Engine V17.0-GENESIS (NASA/JPL-Inspired Patterns)
  * - CCSDS 133.0-B-2 6-byte primary packet header builder
  * - FDIR (Fault Detection, Isolation, and Recovery) state evaluator
  * - JPL/NASA "Power of Ten" safety-critical review checklist
@@ -92,11 +92,18 @@
     frameNoCrc.set(hdr.bytes, 0);
     frameNoCrc.set(p, hdr.bytes.length);
     const crc = crc16Ccitt(frameNoCrc);
+    const fullFrame = new Uint8Array(frameNoCrc.length + 2);
+    fullFrame.set(frameNoCrc, 0);
+    fullFrame[frameNoCrc.length] = (crc >> 8) & 0xFF;
+    fullFrame[frameNoCrc.length + 1] = crc & 0xFF;
     return {
       standard: 'CCSDS 133.0-B-2 + CRC-16/CCITT-FALSE',
       headerHex: hdr.hex,
+      hex: hdr.hex,
+      crc: crc,
       crcHex: crc.toString(16).padStart(4, '0').toUpperCase(),
-      totalBytes: frameNoCrc.length + 2,
+      bytes: fullFrame,
+      totalBytes: fullFrame.length,
       fields: hdr.fields
     };
   }
@@ -277,7 +284,7 @@
   }
 
   global.SolarCore = {
-    version: 'V16.3-LIVE',
+    version: 'V17.0-GENESIS',
     escHtml: escHtml,
     calcEntropy: calcEntropy,
     sha256Hex: sha256Hex,

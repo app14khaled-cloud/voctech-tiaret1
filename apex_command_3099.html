@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>قيادة APEX الآمنة — الشمس / غاما / بيتا / دالتا V16.9</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root{--bg:#01040c;--panel:rgba(7,14,34,0.86);--border:rgba(56,189,248,0.28);--cyan:#38bdf8;--gold:#fbbf24;--emerald:#34d399;--violet:#a78bfa;--rose:#fb7185;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(circle at 14% 10%,rgba(251,191,36,0.12),transparent 36%),radial-gradient(circle at 86% 88%,rgba(56,189,248,0.14),transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+  .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:15.5px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--gold)}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{border-color:var(--cyan);background:rgba(56,189,248,0.2)}
+  .btn.active{background:linear-gradient(135deg,rgba(14,165,233,0.48),rgba(124,58,237,0.48));border-color:var(--cyan);color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.48);color:var(--gold)}
+  .panel{display:none;padding:16px}
+  .panel.active{display:block}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+  .card{background:rgba(10,18,40,0.72);border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:9px}
+  .card h2{font-size:13.5px;font-weight:800;color:var(--cyan)}
+  input.txt,textarea.txt,select.txt{width:100%;padding:8px 10px;border-radius:9px;border:1px solid rgba(56,189,248,0.32);background:rgba(2,6,23,0.88);color:#f8fafc;font-size:12.5px;font-family:inherit}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.55;direction:ltr;text-align:left;background:rgba(2,6,23,0.86);border:1px solid rgba(56,189,248,0.22);border-radius:9px;padding:9px;color:#7dd3fc;white-space:pre-wrap;word-break:break-word}
+  canvas{width:100%;border-radius:10px;background:rgba(2,6,23,0.84);border:1px solid rgba(56,189,248,0.22);display:block}
+  .list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+  .item{padding:8px 10px;border-radius:9px;background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.2);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🏛 منصة APEX الآمنة — الكواكب الأربعة V16.9</h1>
+      <span>QUANTUM-SAFE CONCEPTS • SM-2 PEDAGOGY • DEFENSIVE URL TRIAGE • CLEAN-ROOM ALGOS</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="master_portal_3010.html">🏛 البوابة الموحدة</a>
+      <a class="btn" href="index.html">↩ الرئيسية</a>
+    </div>
+  </header>
+
+  <nav class="glass row" style="padding:8px;">
+    <button class="btn active" data-t="sun" type="button">☀ الشمس: أمان ما بعد الكم</button>
+    <button class="btn" data-t="gamma" type="button">🟢 غاما: البيداغوجيا والتسيير (SM-2)</button>
+    <button class="btn" data-t="beta" type="button">🛡 بيتا: فحص دفاعي للروابط + YARA</button>
+    <button class="btn" data-t="delta" type="button">🧬 دالتا: مقارنة الخوارزميات والتعلم النظيف</button>
+  </nav>
+
+  <!-- SUN -->
+  <section class="glass panel active" id="p-sun">
+    <div class="grid-2">
+      <div class="card">
+        <h2>فاحص قوة المفاتيح والجاهزية لما بعد الكم</h2>
+        <label style="font-size:11.5px;color:#cbd5e1;">اختر نوع التشفير:</label>
+        <select class="txt" id="pqcSel">
+          <option value="RSA-2048">RSA-2048 (كلاسيكي — مهدد مستقبلاً بحواسيب كمية كبيرة)</option>
+          <option value="AES-128">AES-128 (متماثل — فعالية كمية ~64 بت أمام Grover)</option>
+          <option value="AES-256" selected>AES-256 (متماثل قوي — فعالية كمية ~128 بت)</option>
+          <option value="SHA-256">SHA-256 (تجزئة قوية وموصى بها)</option>
+          <option value="ML-KEM-768">ML-KEM-768 / Kyber (معيار NIST لما بعد الكم)</option>
+          <option value="ML-DSA-65">ML-DSA-65 / Dilithium (توقيع NIST لما بعد الكم)</option>
+        </select>
+        <div class="mono" id="pqcOut"></div>
+      </div>
+      <div class="card">
+        <h2>بصمة النزاهة المحلية (Web Crypto SHA-256 + CCSDS)</h2>
+        <input class="txt" id="sunMsg" type="text" value="SUN_COMMAND_CORE_V16.9">
+        <button class="btn btn-gold" id="btnSunSign" type="button">🔐 حساب بصمة النزاهة وإطار CCSDS</button>
+        <div class="mono" id="sunHashOut">اضغط للحساب المحلي الفوري...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMMA -->
+  <section class="glass panel" id="p-gamma">
+    <div class="grid-2">
+      <div class="card">
+        <h2>مُجدوِل المراجعة التكيّفي (SM-2 Spaced Repetition)</h2>
+        <input class="txt" id="studyTopic" type="text" placeholder="اكتب درسًا أو مهارة (مثال: معادلة كالمان أو FFT)...">
+        <div class="row">
+          <select class="txt" id="studyScore" style="flex:1">
+            <option value="5">5 — إتقان تام</option>
+            <option value="4" selected>4 — جيد</option>
+            <option value="3">3 — صعب قليلًا</option>
+            <option value="2">2 — أحتاج مراجعة قريبة</option>
+          </select>
+          <button class="btn btn-gold" id="btnAddStudy" type="button">➕ إضافة / جدولة</button>
+        </div>
+        <div class="list" id="studyList"></div>
+      </div>
+      <div class="card">
+        <h2>مؤشر الإتقان والتقدم</h2>
+        <canvas id="gammaChart" height="190"></canvas>
+        <div class="mono" id="gammaSummary">الحفظ تلقائي داخل متصفحك (localStorage).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BETA (DEFENSIVE ONLY) -->
+  <section class="glass panel" id="p-beta">
+    <div class="grid-2">
+      <div class="card">
+        <h2>فاحص روابط استدلالي دفاعي (محلي فقط — بدون اتصال)</h2>
+        <input class="txt" id="urlInput" type="text" placeholder="أدخل رابطًا لفحصه نصيًا دون فتحه (مثال: http://192.168.1.1/login)">
+        <button class="btn btn-gold" id="btnCheckUrl" type="button">🔍 تحليل المؤشرات النصية</button>
+        <div class="mono" id="urlOut">يفحص هذا المحلل أنماط الرابط نصيًا فقط (HTTPS، IP خام، @، Punycode، طول النطاقات الفرعية) ولا يتصل بالرابط إطلاقًا.</div>
+      </div>
+      <div class="card">
+        <h2>مولّد قاعدة YARA تعليمية دفاعية (Static IOC Template)</h2>
+        <input class="txt" id="yaraName" type="text" value="Suspicious_Macro_Pattern">
+        <input class="txt" id="yaraStr" type="text" value="AutoOpen">
+        <button class="btn" id="btnGenYara" type="button">🛡 توليد قالب قاعدة دفاعية</button>
+        <div class="mono" id="yaraOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELTA (CLEAN-ROOM ALGORITHMS) -->
+  <section class="glass panel" id="p-delta">
+    <div class="grid-2">
+      <div class="card">
+        <h2>مقارنة خوارزميات الفرز حيًّا (Bubble vs Insertion)</h2>
+        <canvas id="sortCanvas" height="180"></canvas>
+        <div class="row">
+          <button class="btn btn-gold" id="btnRunBubble" type="button">▶ Bubble Sort</button>
+          <button class="btn" id="btnRunInsert" type="button">▶ Insertion Sort</button>
+          <button class="btn" id="btnShuffle" type="button">🎲 خلط العناصر</button>
+        </div>
+        <div class="mono" id="sortOut">اختر خوارزمية لمشاهدة المقارنات والتبديلات خطوة بخطوة.</div>
+      </div>
+      <div class="card">
+        <h2>بطاقة التعلم النظيف وتصدير الملاحظات (Clean-Room)</h2>
+        <input class="txt" id="crTitle" type="text" placeholder="اسم الفكرة أو الخوارزمية التي تتعلمها">
+        <textarea class="txt" id="crNotes" rows="5" placeholder="دوّن كيف تعمل الفكرة بأسلوبك الخاص دون نسخ أي شيفرة مغلقة..."></textarea>
+        <button class="btn btn-gold" id="btnExportCR" type="button">⬇ تصدير delta_cleanroom.md</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="note"><strong>تنويه شفاف وأمانة علمية:</strong> هذا المختبر مصمّم للتعلم والدفاع فقط: لا يحتوي على فيروسات أو أدوات هجومية أو روابط خبيثة، ولا يقوم بنسخ البرامج المغلقة أو تفكيكها. فحص الروابط نصي محلي فقط، ومعايير PQC معروضة كمعلومات تعليمية (تطبيقها الفعلي في الإنتاج يحتاج مكتبات مدقّقة خارجية).</p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const SC = window.SolarCore || null;
+
+  // Tabs
+  document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('active', x===b));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='p-'+b.dataset.t));
+    if(b.dataset.t==='gamma') drawStudyChart();
+    if(b.dataset.t==='delta') drawSort();
+  }));
+
+  /* SUN */
+  const PQC_INFO = {
+    'RSA-2048': 'الحالة: غير مقاوم كميًّا على المدى الطويل (خوارزمية Shor).\nالبديل الموصى به: الانتقال التدريجي إلى ML-KEM لتبادل المفاتيح.',
+    'AES-128': 'الحالة: متوسط أمام الحوسبة الكمية (تأثير Grover يخفض القوة الفعّالة إلى ~64 بت).\nالبديل: AES-256.',
+    'AES-256': 'الحالة: قوي وموصى به حاليًا (~128 بت فعّالة أمام Grover).',
+    'SHA-256': 'الحالة: آمن ومستخدم في التحقق من النزاهة والتوقيعات.',
+    'ML-KEM-768': 'الحالة: معيار NIST (FIPS 203) لتبادل المفاتيح المقاوم للكم.\nملاحظة: يتطلب مكتبة معتمدة في بيئة الإنتاج.',
+    'ML-DSA-65': 'الحالة: معيار NIST (FIPS 204) للتوقيعات الرقمية المقاومة للكم.'
+  };
+  function updatePqc(){
+    const k = document.getElementById('pqcSel').value;
+    document.getElementById('pqcOut').textContent = `${k}\n${PQC_INFO[k]}`;
+  }
+  document.getElementById('pqcSel').addEventListener('change', updatePqc);
+  updatePqc();
+
+  async function signSun(){
+    const msg = document.getElementById('sunMsg').value;
+    let hash = 'unavailable';
+    if(window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+      hash = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    const f = SC && SC.buildCCSDSFrame ? SC.buildCCSDSFrame(0x101, 1, msg, false) : null;
+    document.getElementById('sunHashOut').textContent =
+      `SHA-256: ${hash}\nCCSDS_HDR: ${f?f.headerHex:'—'} | CRC-16: 0x${f?f.crcHex:'—'}`;
+  }
+  document.getElementById('btnSunSign').addEventListener('click', signSun);
+  signSun();
+
+  /* GAMMA SM-2 */
+  const KEY = 'star_gamma_sm2_v1';
+  let cards = [];
+  try { cards = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(_) { cards = []; }
+  if(!cards.length){
+    cards = [
+      { title:'CCSDS + CRC-16', q:5, days:6 },
+      { title:'FFT (Cooley-Tukey)', q:4, days:3 },
+      { title:'Power of Ten', q:4, days:3 }
+    ];
+  }
+  function saveCards(){ try { localStorage.setItem(KEY, JSON.stringify(cards)); } catch(_) {} }
+  function renderStudy(){
+    const list = document.getElementById('studyList'); list.textContent = '';
+    cards.forEach((c, i)=>{
+      const div = document.createElement('div'); div.className='item';
+      const txt = document.createElement('span'); txt.textContent = `${c.title} — إتقان ${c.q}/5 (مراجعة بعد ${c.days} يوم)`;
+      const del = document.createElement('button'); del.className='btn'; del.type='button'; del.textContent='حذف';
+      del.addEventListener('click', ()=>{ cards.splice(i,1); saveCards(); renderStudy(); drawStudyChart(); });
+      div.appendChild(txt); div.appendChild(del); list.appendChild(div);
+    });
+    const avg = cards.length ? (cards.reduce((a,c)=>a+c.q,0)/cards.length).toFixed(2) : '0.00';
+    document.getElementById('gammaSummary').textContent = `TOPICS: ${cards.length} | AVG_MASTERY: ${avg}/5 | SAVED IN LOCALSTORAGE`;
+  }
+  function drawStudyChart(){
+    const c = document.getElementById('gammaChart'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 360, h = 190; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    if(!cards.length) return;
+    const bw = Math.max(20, (w-24)/cards.length - 8);
+    cards.forEach((it,i)=>{
+      const bh = (it.q/5)*(h-40);
+      const x = 12 + i*(bw+8);
+      ctx.fillStyle = it.q>=4 ? '#34d399' : '#fbbf24';
+      ctx.fillRect(x, h-bh-22, bw, bh);
+      ctx.fillStyle='#e2e8f0'; ctx.font='10px system-ui'; ctx.textAlign='center';
+      ctx.fillText(it.title.slice(0,8), x+bw/2, h-6);
+    });
+  }
+  document.getElementById('btnAddStudy').addEventListener('click', ()=>{
+    const t = document.getElementById('studyTopic').value.trim();
+    const q = parseInt(document.getElementById('studyScore').value, 10);
+    if(!t) return;
+    const days = q>=5 ? 6 : (q===4 ? 3 : (q===3 ? 2 : 1));
+    cards.push({ title:t, q, days });
+    document.getElementById('studyTopic').value='';
+    saveCards(); renderStudy(); drawStudyChart();
+  });
+  renderStudy();
+
+  /* BETA DEFENSIVE URL TRIAGE */
+  document.getElementById('btnCheckUrl').addEventListener('click', ()=>{
+    const raw = document.getElementById('urlInput').value.trim();
+    if(!raw){ document.getElementById('urlOut').textContent='أدخل رابطًا نصيًا أولًا.'; return; }
+    const flags = [];
+    let risk = 0;
+    try {
+      const u = new URL(raw);
+      if(u.protocol !== 'https:'){ flags.push('لا يستخدم HTTPS المشفّر'); risk += 25; }
+      if(/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)){ flags.push('يستخدم عنوان IP خام بدل اسم نطاق'); risk += 35; }
+      if(raw.includes('@')){ flags.push('يحتوي على @ (قد تُستخدم لتمويه النطاق)'); risk += 30; }
+      if(u.hostname.includes('xn--')){ flags.push('يحتوي على Punycode (xn--) لاحتمال تشابه بصري'); risk += 25; }
+      if(u.hostname.split('.').length > 4){ flags.push('عدد كبير من النطاقات الفرعية'); risk += 20; }
+      if(raw.length > 100){ flags.push('رابط طويل بشكل غير معتاد'); risk += 10; }
+      const level = risk>=50 ? 'مرتفع — لا تفتح الرابط' : (risk>=20 ? 'متوسط — تحقّق يدويًا' : 'منخفض نصيًا (هذا ليس ضمان أمان)');
+      document.getElementById('urlOut').textContent = `HOST: ${u.hostname}\nSCORE: ${risk}/100 (${level})\nFLAGS:\n- ` + (flags.length?flags.join('\n- '):'لا توجد مؤشرات نصية ظاهرة.');
+    } catch(_) {
+      document.getElementById('urlOut').textContent = 'صيغة الرابط غير صالحة (تأكد من كتابة http:// أو https://).';
+    }
+  });
+  function genYara(){
+    const nm = document.getElementById('yaraName').value.replace(/[^a-zA-Z0-9_]/g,'_') || 'Sample_Rule';
+    const st = document.getElementById('yaraStr').value.replace(/"/g,'') || 'indicator';
+    document.getElementById('yaraOut').textContent =
+`rule ${nm} {
+  meta:
+    purpose = "Defensive educational template"
+  strings:
+    $s1 = "${st}" ascii wide nocase
+  condition:
+    $s1
+}`;
+  }
+  document.getElementById('btnGenYara').addEventListener('click', genYara);
+  genYara();
+
+  /* DELTA SORT VISUALIZER */
+  let arr = [], hiA = -1, hiB = -1, sorting = false;
+  function shuffle(){
+    if(sorting) return;
+    arr = Array.from({length:24}, ()=>10 + Math.floor(Math.random()*90));
+    hiA=-1; hiB=-1; drawSort();
+  }
+  function drawSort(){
+    const c = document.getElementById('sortCanvas'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 360, h = 180; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    const bw = (w-16)/arr.length;
+    arr.forEach((v,i)=>{
+      const bh = (v/105)*(h-18);
+      ctx.fillStyle = (i===hiA||i===hiB) ? '#fbbf24' : '#38bdf8';
+      ctx.fillRect(8+i*bw+1, h-bh-6, Math.max(2, bw-2), bh);
+    });
+  }
+  async function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+  document.getElementById('btnRunBubble').addEventListener('click', async ()=>{
+    if(sorting) return; sorting=true; let cmp=0, swp=0;
+    for(let i=0;i<arr.length;i++){
+      for(let j=0;j<arr.length-i-1;j++){
+        cmp++; hiA=j; hiB=j+1;
+        if(arr[j]>arr[j+1]){ [arr[j],arr[j+1]]=[arr[j+1],arr[j]]; swp++; }
+        drawSort(); document.getElementById('sortOut').textContent=`BUBBLE SORT | CMP: ${cmp} | SWAPS: ${swp}`;
+        await sleep(16);
+      }
+    }
+    hiA=-1; hiB=-1; drawSort(); sorting=false;
+  });
+  document.getElementById('btnRunInsert').addEventListener('click', async ()=>{
+    if(sorting) return; sorting=true; let cmp=0, swp=0;
+    for(let i=1;i<arr.length;i++){
+      let key=arr[i], j=i-1;
+      while(j>=0 && (++cmp) && arr[j]>key){
+        arr[j+1]=arr[j]; hiA=j; hiB=j+1; swp++; j--;
+        drawSort(); document.getElementById('sortOut').textContent=`INSERTION SORT | CMP: ${cmp} | SHIFTS: ${swp}`;
+        await sleep(22);
+      }
+      arr[j+1]=key;
+    }
+    hiA=-1; hiB=-1; drawSort(); sorting=false;
+  });
+  document.getElementById('btnShuffle').addEventListener('click', shuffle);
+  shuffle();
+
+  document.getElementById('btnExportCR').addEventListener('click', ()=>{
+    const t = document.getElementById('crTitle').value.trim() || 'ملاحظة تعلم';
+    const n = document.getElementById('crNotes').value.trim() || '—';
+    const md = `# ${t}\n\n${n}\n`;
+    const blob = new Blob([md], {type:'text/markdown;charset=utf-8'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='delta_cleanroom.md'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 500);
+  });
+})();
+</script>
+</body>
+</html>

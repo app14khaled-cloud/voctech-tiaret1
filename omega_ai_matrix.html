@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مختبر التقنيات الأربعة المستلهمة — NASA / Tensor / PageRank / Attention — V16.6</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root{--bg:#01040c;--panel:rgba(7,14,34,0.84);--border:rgba(56,189,248,0.28);--cyan:#38bdf8;--gold:#fbbf24;--emerald:#34d399;--violet:#a78bfa;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,0.14),transparent 36%),radial-gradient(circle at 86% 88%,rgba(167,139,250,0.14),transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+  .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:15.5px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--cyan)}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{border-color:var(--cyan);background:rgba(56,189,248,0.2)}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .btn-primary{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(125,211,252,0.55);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:13px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{padding:14px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--c,var(--cyan))}
+  .card h2{font-size:14px;font-weight:800;color:var(--c,var(--cyan))}
+  .card small{font-size:10.5px;color:var(--muted)}
+  canvas{width:100%;border-radius:10px;background:rgba(2,6,23,0.82);border:1px solid rgba(148,163,184,0.2);display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.55;direction:ltr;text-align:left;background:rgba(2,6,23,0.85);border:1px solid rgba(56,189,248,0.22);border-radius:9px;padding:8px;color:#7dd3fc;white-space:pre-wrap;word-break:break-word}
+  input.txt{width:100%;padding:8px 10px;border-radius:9px;border:1px solid rgba(56,189,248,0.32);background:rgba(2,6,23,0.86);color:#f8fafc;font-size:12.5px}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>⚡ مصفوفة OMEGA — 4 خوارزميات عالمية حيّة V16.6</h1>
+      <span>FDIR MONTE-CARLO • TENSOR MATMUL • PAGERANK • SELF-ATTENTION</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="master_portal_3010.html">🏛 البوابة الموحدة</a>
+      <a class="btn" href="cosmos_command.html">🌌 الكون 3D</a>
+      <a class="btn" href="index.html">↩ الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 1. NASA-Inspired FDIR Monte Carlo -->
+    <article class="glass card" style="--c:#38bdf8">
+      <div><h2>🛰 محاكي أعطال FDIR (مستلهم من مفاهيم NASA)</h2><small>اختبار إجهاد مونتي كارلو على 1000 دورة قراءة عشوائية</small></div>
+      <canvas id="fdirCanvas" height="140"></canvas>
+      <button class="btn btn-primary" id="btnRunFdir" type="button">⚡ تشغيل 1000 دورة اختبار FDIR</button>
+      <div class="mono" id="fdirOut">اضغط لتشغيل 1000 دورة تحقق عشوائي على محرك FDIR...</div>
+    </article>
+
+    <!-- 2. NVIDIA-Inspired Tensor Matrix Compute -->
+    <article class="glass card" style="--c:#34d399">
+      <div><h2>🟩 اختبار ضرب المصفوفات (Float32Array Tensor)</h2><small>مقارنة الأداء العددي الحقيقي لحوسبة المصفوفات 96×96</small></div>
+      <canvas id="matCanvas" height="140"></canvas>
+      <button class="btn btn-primary" id="btnRunMat" type="button">⚡ تشغيل Benchmark 96×96</button>
+      <div class="mono" id="matOut">اضغط لقياس سرعة ضرب المصفوفات الفعلية (MFLOP/s)...</div>
+    </article>
+
+    <!-- 3. Google-Inspired PageRank -->
+    <article class="glass card" style="--c:#fbbf24">
+      <div><h2>🔎 خوارزمية PageRank (ترتيب أهمية الكواكب)</h2><small>تكرار القوى (Power Iteration) على شبكة روابط المنظومة</small></div>
+      <canvas id="prCanvas" height="140"></canvas>
+      <button class="btn btn-gold" id="btnRunPR" type="button">⟳ حساب تقارب PageRank (25 دورة)</button>
+      <div class="mono" id="prOut">اضغط لحساب ترتيب الأهمية داخل منظومتك...</div>
+    </article>
+
+    <!-- 4. Transformer / Self-Attention Inspired -->
+    <article class="glass card" style="--c:#a78bfa">
+      <div><h2>🧠 خريطة الانتباه الذاتي (Self-Attention)</h2><small>حساب softmax(QKᵀ / √d) حيًّا على رموز جملتك</small></div>
+      <input class="txt" id="attInput" type="text" value="الشمس غاما بيتا دالتا درع">
+      <canvas id="attCanvas" height="175"></canvas>
+      <div class="mono" id="attOut">عدّل الكلمات لمشاهدة تحديث مصفوفة الانتباه لحظيًا...</div>
+    </article>
+  </main>
+
+  <p class="note"><strong>تنويه شفاف وأمانة علمية:</strong> هذه المحركات التعليمية الأربع مستلهمة من خوارزميات هندسية عامة ومنشورة (FDIR، ضرب المصفوفات، PageRank، وآلية Self-Attention)، وتعمل 100% محليًا داخل متصفحك. ليست منتجات رسمية ولا تتصل بخدمات أو شرائح NASA أو NVIDIA أو Google أو OpenAI.</p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const SC = window.SolarCore || null;
+
+  /* 1. FDIR 1000-cycle Monte Carlo */
+  document.getElementById('btnRunFdir').addEventListener('click', ()=>{
+    let nom=0, caut=0, safe=0;
+    for(let i=0;i<1000;i++){
+      const nodes = [
+        {name:'SUN', health: 55 + Math.random()*45},
+        {name:'GAMMA', health: 50 + Math.random()*50},
+        {name:'BETA', health: 45 + Math.random()*55},
+        {name:'DELTA', health: 50 + Math.random()*50}
+      ];
+      const r = SC && SC.evaluateFDIR ? SC.evaluateFDIR(nodes) : {mode:'NOMINAL'};
+      if(r.mode==='NOMINAL') nom++; else if(r.mode==='CAUTION') caut++; else safe++;
+    }
+    const c = document.getElementById('fdirCanvas'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 320, h = 140; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    const items = [['NOMINAL',nom,'#34d399'],['CAUTION',caut,'#fbbf24'],['SAFE_MODE',safe,'#fb7185']];
+    const bw = (w-48)/3;
+    items.forEach(([lbl,val,col],i)=>{
+      const bh = (val/1000)*(h-36);
+      const x = 16 + i*(bw+8);
+      ctx.fillStyle = col; ctx.fillRect(x, h-bh-22, bw, bh);
+      ctx.fillStyle='#e2e8f0'; ctx.font='bold 10px monospace'; ctx.textAlign='center';
+      ctx.fillText(lbl+': '+val, x+bw/2, h-6);
+    });
+    document.getElementById('fdirOut').textContent = `CYCLES: 1000 | NOMINAL: ${nom} | CAUTION: ${caut} | SAFE_MODE: ${safe}`;
+  });
+
+  /* 2. Tensor Matrix Multiplication 96x96 */
+  const matHist = [];
+  document.getElementById('btnRunMat').addEventListener('click', ()=>{
+    const N = 96;
+    const A = new Float32Array(N*N), B = new Float32Array(N*N), C = new Float32Array(N*N);
+    for(let i=0;i<N*N;i++){ A[i] = Math.sin(i*0.1); B[i] = Math.cos(i*0.1); }
+    const t0 = performance.now();
+    for(let i=0;i<N;i++){
+      const rA = i*N;
+      for(let k=0;k<N;k++){
+        const aik = A[rA+k];
+        const rB = k*N;
+        for(let j=0;j<N;j++) C[rA+j] += aik * B[rB+j];
+      }
+    }
+    const ms = Math.max(0.2, performance.now()-t0);
+    const mflops = (2*N*N*N) / (ms*1000);
+    matHist.push(mflops); if(matHist.length>8) matHist.shift();
+    const c = document.getElementById('matCanvas'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 320, h = 140; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    const mx = Math.max(...matHist, 1), bw = (w-24)/Math.max(matHist.length,1)-6;
+    matHist.forEach((v,i)=>{
+      const bh = (v/mx)*(h-24);
+      ctx.fillStyle = i===matHist.length-1 ? '#34d399' : '#0ea5e9';
+      ctx.fillRect(12+i*(bw+6), h-bh-10, bw, bh);
+    });
+    document.getElementById('matOut').textContent = `SIZE: 96×96 | TIME: ${ms.toFixed(2)} ms | THROUGHPUT: ${mflops.toFixed(1)} MFLOP/s | C[0]=${C[0].toFixed(3)}`;
+  });
+
+  /* 3. PageRank Power Iteration */
+  document.getElementById('btnRunPR').addEventListener('click', ()=>{
+    const names = ['Sun','Gamma','Beta','Delta','Shield','Ledger'];
+    const adj = [
+      [1,2,3,4,5], // Sun -> all
+      [0,4,3],     // Gamma
+      [0,4,5],     // Beta
+      [0,1,2,5],   // Delta
+      [0,1,2],     // Shield
+      [0,3]        // Ledger
+    ];
+    const N = names.length, d = 0.85;
+    let rank = new Float64Array(N).fill(1/N);
+    for(let iter=0;iter<25;iter++){
+      const next = new Float64Array(N).fill((1-d)/N);
+      for(let i=0;i<N;i++){
+        const share = d * rank[i] / adj[i].length;
+        for(const to of adj[i]) next[to] += share;
+      }
+      rank = next;
+    }
+    const c = document.getElementById('prCanvas'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 320, h = 140; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    const mx = Math.max(...rank);
+    const bw = (w-24)/N - 6;
+    names.forEach((nm,i)=>{
+      const bh = (rank[i]/mx)*(h-34);
+      const x = 12+i*(bw+6);
+      ctx.fillStyle = i===0 ? '#fbbf24' : '#38bdf8';
+      ctx.fillRect(x, h-bh-22, bw, bh);
+      ctx.fillStyle='#e2e8f0'; ctx.font='bold 10px monospace'; ctx.textAlign='center';
+      ctx.fillText(nm, x+bw/2, h-7);
+    });
+    document.getElementById('prOut').textContent = names.map((n,i)=>`${n}: ${(rank[i]*100).toFixed(1)}%`).join(' | ');
+  });
+
+  /* 4. Self-Attention Heatmap */
+  function drawAttention(){
+    const raw = document.getElementById('attInput').value.trim();
+    const toks = raw.split(/\s+/).filter(Boolean).slice(0, 7);
+    if(!toks.length) return;
+    const dim = 8;
+    const vec = (tok) => {
+      const v = new Float64Array(dim);
+      for(let i=0;i<dim;i++){
+        let h = 2166136261 + i*31;
+        for(let c=0;c<tok.length;c++) h = Math.imul(h ^ tok.charCodeAt(c), 16777619);
+        v[i] = ((h >>> 0) % 1000) / 500 - 1;
+      }
+      return v;
+    };
+    const vecs = toks.map(vec);
+    const scale = 1 / Math.sqrt(dim);
+    const mat = toks.map((_, i)=>{
+      const scores = toks.map((__, j)=>{
+        let s = 0; for(let k=0;k<dim;k++) s += vecs[i][k]*vecs[j][k];
+        return s * scale * 2.2;
+      });
+      const m = Math.max(...scores);
+      const ex = scores.map(x=>Math.exp(x-m));
+      const sum = ex.reduce((a,b)=>a+b,0);
+      return ex.map(x=>x/sum);
+    });
+
+    const c = document.getElementById('attCanvas'), ctx = c.getContext('2d');
+    const w = c.clientWidth || 320, h = 175; c.width=w; c.height=h;
+    ctx.clearRect(0,0,w,h);
+    const n = toks.length, pad = 48;
+    const cw = (w-pad-10)/n, ch = (h-30)/n;
+    for(let i=0;i<n;i++){
+      ctx.fillStyle='#cbd5e1'; ctx.font='10px system-ui'; ctx.textAlign='left';
+      ctx.fillText(toks[i].slice(0,6), 4, 20 + i*ch + ch*0.6);
+      for(let j=0;j<n;j++){
+        const a = mat[i][j];
+        ctx.fillStyle = `rgba(167,139,250,${0.12 + a*0.88})`;
+        ctx.fillRect(pad + j*cw + 1, 20 + i*ch + 1, cw-2, ch-2);
+        ctx.fillStyle = a > 0.45 ? '#020617' : '#e2e8f0';
+        ctx.font='bold 9.5px monospace'; ctx.textAlign='center';
+        ctx.fillText((a*100).toFixed(0)+'%', pad + j*cw + cw/2, 20 + i*ch + ch*0.6);
+      }
+    }
+    document.getElementById('attOut').textContent = `TOKENS: ${n} | DIM: ${dim} | SOFTMAX(QKᵀ/√d) COMPUTED LIVE`;
+  }
+  document.getElementById('attInput').addEventListener('input', drawAttention);
+  drawAttention();
+  document.getElementById('btnRunFdir').click();
+  document.getElementById('btnRunMat').click();
+  document.getElementById('btnRunPR').click();
+})();
+</script>
+</body>
+</html>

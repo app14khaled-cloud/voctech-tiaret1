@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مختبر التركيب الصوتي والحياة الاصطناعية والـ A* — V16.4</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root{--bg:#01040c;--panel:rgba(7,14,34,0.84);--border:rgba(56,189,248,0.28);--cyan:#38bdf8;--gold:#fbbf24;--emerald:#34d399;--violet:#a78bfa;--rose:#fb7185;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(circle at 15% 12%,rgba(167,139,250,0.14),transparent 38%),radial-gradient(circle at 85% 88%,rgba(56,189,248,0.12),transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+  .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:15.5px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--cyan)}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+  .btn:hover{border-color:var(--cyan);background:rgba(56,189,248,0.2)}
+  .btn.active{background:linear-gradient(135deg,rgba(14,165,233,0.48),rgba(109,40,217,0.48));border-color:var(--cyan);color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .panel{display:none;padding:16px}
+  .panel.active{display:block}
+  canvas{width:100%;border-radius:11px;background:rgba(2,6,23,0.82);border:1px solid rgba(56,189,248,0.24);display:block;touch-action:none}
+  .keys{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
+  @media(max-width:600px){.keys{grid-template-columns:repeat(4,1fr)}}
+  .key-btn{padding:16px 6px;border-radius:10px;border:1px solid rgba(56,189,248,0.4);background:linear-gradient(180deg,rgba(15,23,42,0.92),rgba(30,41,59,0.92));color:#f8fafc;font-family:monospace;font-weight:800;font-size:12px;cursor:pointer;transition:.1s}
+  .key-btn:active,.key-btn.lit{background:linear-gradient(180deg,#0284c7,#7c3aed);transform:scale(0.96);box-shadow:0 0 18px rgba(56,189,248,0.45)}
+  .sl-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cbd5e1;margin-top:8px}
+  .sl-row input[type=range]{flex:1;accent-color:var(--cyan)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;direction:ltr;text-align:left;background:rgba(2,6,23,0.84);border:1px solid rgba(56,189,248,0.22);border-radius:9px;padding:8px 10px;color:#7dd3fc;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🎛 مختبر التركيب الصوتي والحياة الاصطناعية والـ A* — V16.4</h1>
+      <span>WEB AUDIO SYNTH • CONWAY LIFE • A* PATHFINDING</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="live_hub_3010.html">🔴 المركز الحيّ</a>
+      <a class="btn" href="cosmos_command.html">🌌 الكون 3D</a>
+      <a class="btn" href="index.html">↩ الرئيسية</a>
+    </div>
+  </header>
+
+  <nav class="glass row" style="padding:8px;">
+    <button class="btn active" data-tab="synth" type="button">🎹 مُركّب الصوت الفضائي</button>
+    <button class="btn" data-tab="life" type="button">🧬 الحياة الاصطناعية (Conway)</button>
+    <button class="btn" data-tab="astar" type="button">🧭 أقصر مسار ذكي (A*)</button>
+  </nav>
+
+  <!-- TAB 1: WEB AUDIO SYNTH -->
+  <section class="glass panel active" id="p-synth">
+    <canvas id="oscCanvas" height="170"></canvas>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn active" data-wf="sawtooth" type="button">Sawtooth</button>
+      <button class="btn" data-wf="sine" type="button">Sine</button>
+      <button class="btn" data-wf="square" type="button">Square</button>
+      <button class="btn" data-wf="triangle" type="button">Triangle</button>
+      <button class="btn btn-gold" id="btnSciFiPulse" type="button">🚀 نبضة إقلاع فضائي</button>
+    </div>
+    <div class="sl-row"><span>مرشّح التردد (Filter Cutoff):</span><input id="cutSlider" type="range" min="180" max="6000" value="1800"><span id="cutVal" style="font-family:monospace;color:var(--gold)">1800 Hz</span></div>
+    <div class="keys" id="pianoKeys"></div>
+    <div class="mono" id="synthOut">WEB AUDIO READY — اضغط أي مفتاح لتوليد موجة صوتية حقيقية وراسم إشارة حيّ.</div>
+  </section>
+
+  <!-- TAB 2: CONWAY GAME OF LIFE -->
+  <section class="glass panel" id="p-life">
+    <canvas id="lifeCanvas" height="320"></canvas>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn active" id="btnLifePlay" type="button">▶ تشغيل</button>
+      <button class="btn" id="btnLifeStep" type="button">⏭ جيل +1</button>
+      <button class="btn" id="btnLifeRand" type="button">🎲 عشوائي</button>
+      <button class="btn btn-gold" id="btnLifeGlider" type="button">✈ Glider</button>
+      <button class="btn" id="btnLifeClear" type="button">↺ مسح</button>
+    </div>
+    <div class="mono" id="lifeOut">GEN: 0 | ALIVE: 0 | اضغط أو اسحب فوق الشبكة لرسم خلايا جديدة.</div>
+  </section>
+
+  <!-- TAB 3: A* PATHFINDING -->
+  <section class="glass panel" id="p-astar">
+    <canvas id="astarCanvas" height="320"></canvas>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn btn-gold" id="btnRunAstar" type="button">⚡ إيجاد أقصر مسار (A*)</button>
+      <button class="btn" id="btnMaze" type="button">🧱 متاهة عشوائية</button>
+      <button class="btn" id="btnClearWalls" type="button">↺ مسح الجدران</button>
+    </div>
+    <div class="mono" id="astarOut">اضغط أو اسحب لرسم الجدران ثم شغّل خوارزمية A*!</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // Tabs
+  document.querySelectorAll('[data-tab]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active', b===btn));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='p-'+btn.dataset.tab));
+      if(btn.dataset.tab==='life') drawLife();
+      if(btn.dataset.tab==='astar') drawAstar();
+    });
+  });
+
+  /* ==================== 1. WEB AUDIO SYNTH ==================== */
+  let actx = null, analyser = null, waveType = 'sawtooth';
+  const oscC = document.getElementById('oscCanvas'), oCtx = oscC.getContext('2d');
+  function ensureAudio(){
+    if(!actx){
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = actx.createAnalyser(); analyser.fftSize = 512;
+      analyser.connect(actx.destination);
+    }
+    if(actx.state === 'suspended') actx.resume();
+  }
+  function playTone(freq, dur, label){
+    ensureAudio();
+    const osc = actx.createOscillator();
+    const flt = actx.createBiquadFilter();
+    const gain = actx.createGain();
+    osc.type = waveType; osc.frequency.value = freq;
+    flt.type = 'lowpass'; flt.frequency.value = parseInt(document.getElementById('cutSlider').value, 10);
+    flt.Q.value = 4.5;
+    gain.gain.setValueAtTime(0.001, actx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.28, actx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    osc.connect(flt); flt.connect(gain); gain.connect(analyser);
+    osc.start(); osc.stop(actx.currentTime + dur + 0.04);
+    document.getElementById('synthOut').textContent = `PLAYING: ${label} (${freq.toFixed(1)} Hz) | WAVE: ${waveType.toUpperCase()} | CUTOFF: ${flt.frequency.value} Hz`;
+  }
+  const NOTES = [
+    ['C4',261.6],['D4',293.7],['E4',329.6],['F4',349.2],['G4',392.0],['A4',440.0],
+    ['B4',493.9],['C5',523.3],['D5',587.3],['E5',659.3],['G5',784.0],['C6',1046.5]
+  ];
+  const pk = document.getElementById('pianoKeys');
+  NOTES.forEach(([nm, fr])=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='key-btn'; b.textContent=nm;
+    b.addEventListener('pointerdown', ()=>{
+      playTone(fr, 0.55, nm);
+      b.classList.add('lit'); setTimeout(()=>b.classList.remove('lit'), 180);
+    });
+    pk.appendChild(b);
+  });
+  document.querySelectorAll('[data-wf]').forEach(b=>b.addEventListener('click', ()=>{
+    waveType = b.dataset.wf;
+    document.querySelectorAll('[data-wf]').forEach(x=>x.classList.toggle('active', x===b));
+  }));
+  document.getElementById('cutSlider').addEventListener('input', e=>{
+    document.getElementById('cutVal').textContent = e.target.value + ' Hz';
+  });
+  document.getElementById('btnSciFiPulse').addEventListener('click', ()=>{
+    ensureAudio();
+    const osc = actx.createOscillator(), g = actx.createGain();
+    osc.type='sawtooth';
+    osc.frequency.setValueAtTime(110, actx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, actx.currentTime + 0.9);
+    g.gain.setValueAtTime(0.01, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.26, actx.currentTime + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 1.0);
+    osc.connect(g); g.connect(analyser); osc.start(); osc.stop(actx.currentTime + 1.05);
+    document.getElementById('synthOut').textContent = 'LAUNCH SWEEP: 110 Hz → 880 Hz';
+  });
+  function drawOsc(){
+    const w = oscC.clientWidth || 640, h = 170;
+    if(oscC.width !== w){ oscC.width = w; oscC.height = h; }
+    oCtx.clearRect(0,0,w,h);
+    oCtx.strokeStyle='rgba(148,163,184,0.18)'; oCtx.beginPath(); oCtx.moveTo(0,h/2); oCtx.lineTo(w,h/2); oCtx.stroke();
+    oCtx.strokeStyle='#38bdf8'; oCtx.lineWidth=2.4; oCtx.beginPath();
+    if(analyser){
+      const arr = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(arr);
+      for(let i=0;i<arr.length;i++){
+        const x = i/(arr.length-1)*w, y = (arr[i]/128)*h/2;
+        if(i===0) oCtx.moveTo(x,y); else oCtx.lineTo(x,y);
+      }
+    } else {
+      oCtx.moveTo(0,h/2); oCtx.lineTo(w,h/2);
+    }
+    oCtx.stroke();
+    requestAnimationFrame(drawOsc);
+  }
+  requestAnimationFrame(drawOsc);
+
+  /* ==================== 2. CONWAY GAME OF LIFE ==================== */
+  const LC = 60, LR = 34;
+  let life = new Uint8Array(LC*LR), lifeRun = false, lifeGen = 0, lifeIv = null;
+  const lc = document.getElementById('lifeCanvas'), lx = lc.getContext('2d');
+  function seedRand(){
+    lifeGen = 0;
+    for(let i=0;i<life.length;i++) life[i] = Math.random() < 0.28 ? 1 : 0;
+    drawLife();
+  }
+  function seedGlider(){
+    life.fill(0); lifeGen = 0;
+    [[2,1],[3,2],[1,3],[2,3],[3,3]].forEach(([x,y])=>{ life[y*LC+x]=1; });
+    [[22,12],[23,13],[21,14],[22,14],[23,14]].forEach(([x,y])=>{ life[y*LC+x]=1; });
+    drawLife();
+  }
+  function stepLife(){
+    const next = new Uint8Array(LC*LR);
+    for(let y=0;y<LR;y++){
+      for(let x=0;x<LC;x++){
+        let n = 0;
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+          if(!dx && !dy) continue;
+          const nx=(x+dx+LC)%LC, ny=(y+dy+LR)%LR;
+          n += life[ny*LC+nx];
+        }
+        const cur = life[y*LC+x];
+        next[y*LC+x] = (cur && (n===2 || n===3)) || (!cur && n===3) ? 1 : 0;
+      }
+    }
+    life = next; lifeGen++;
+    drawLife();
+  }
+  function drawLife(){
+    const w = lc.clientWidth || 640, h = 320;
+    if(lc.width !== w){ lc.width = w; lc.height = h; }
+    lx.clearRect(0,0,w,h);
+    const cw = w/LC, ch = h/LR;
+    let alive = 0;
+    for(let y=0;y<LR;y++){
+      for(let x=0;x<LC;x++){
+        if(life[y*LC+x]){
+          alive++;
+          lx.fillStyle = (x+y)%2 ? '#34d399' : '#38bdf8';
+          lx.fillRect(x*cw+0.8, y*ch+0.8, Math.max(1,cw-1.6), Math.max(1,ch-1.6));
+        }
+      }
+    }
+    document.getElementById('lifeOut').textContent = `GEN: ${lifeGen} | ALIVE: ${alive} | GRID: ${LC}×${LR}`;
+  }
+  let lDrag = false;
+  function paintLife(e){
+    const r = lc.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left)/r.width * LC);
+    const y = Math.floor((e.clientY - r.top)/r.height * LR);
+    if(x>=0 && x<LC && y>=0 && y<LR){ life[y*LC+x]=1; drawLife(); }
+  }
+  lc.addEventListener('pointerdown', e=>{ lDrag=true; paintLife(e); });
+  lc.addEventListener('pointermove', e=>{ if(lDrag) paintLife(e); });
+  window.addEventListener('pointerup', ()=>{ lDrag=false; });
+  document.getElementById('btnLifePlay').addEventListener('click', e=>{
+    lifeRun = !lifeRun;
+    e.currentTarget.textContent = lifeRun ? '⏸ إيقاف' : '▶ تشغيل';
+    if(lifeRun) lifeIv = setInterval(stepLife, 110); else clearInterval(lifeIv);
+  });
+  document.getElementById('btnLifeStep').addEventListener('click', stepLife);
+  document.getElementById('btnLifeRand').addEventListener('click', seedRand);
+  document.getElementById('btnLifeGlider').addEventListener('click', seedGlider);
+  document.getElementById('btnLifeClear').addEventListener('click', ()=>{ life.fill(0); lifeGen=0; drawLife(); });
+  seedRand();
+
+  /* ==================== 3. A* PATHFINDING ==================== */
+  const AC = 28, AR = 14;
+  const start = [2, 7], goal = [25, 7];
+  let walls = new Uint8Array(AC*AR), visited = new Set(), path = [];
+  const ac = document.getElementById('astarCanvas'), ax = ac.getContext('2d');
+  function idx(x,y){ return y*AC+x; }
+  function randMaze(){
+    walls.fill(0); visited.clear(); path=[];
+    for(let i=0;i<walls.length;i++) if(Math.random()<0.27) walls[i]=1;
+    walls[idx(start[0],start[1])]=0; walls[idx(goal[0],goal[1])]=0;
+    drawAstar();
+  }
+  function drawAstar(){
+    const w = ac.clientWidth || 640, h = 320;
+    if(ac.width !== w){ ac.width = w; ac.height = h; }
+    ax.clearRect(0,0,w,h);
+    const cw=w/AC, ch=h/AR;
+    for(let y=0;y<AR;y++){
+      for(let x=0;x<AC;x++){
+        const k = idx(x,y);
+        if(walls[k]) ax.fillStyle='#334155';
+        else if(visited.has(k)) ax.fillStyle='rgba(56,189,248,0.28)';
+        else ax.fillStyle='rgba(15,23,42,0.55)';
+        ax.fillRect(x*cw+1,y*ch+1,cw-2,ch-2);
+      }
+    }
+    path.forEach(([x,y])=>{ ax.fillStyle='#fbbf24'; ax.fillRect(x*cw+3,y*ch+3,cw-6,ch-6); });
+    ax.fillStyle='#34d399'; ax.fillRect(start[0]*cw+2,start[1]*ch+2,cw-4,ch-4);
+    ax.fillStyle='#fb7185'; ax.fillRect(goal[0]*cw+2,goal[1]*ch+2,cw-4,ch-4);
+  }
+  function runAstar(){
+    visited.clear(); path=[];
+    const hCost = (x,y)=>Math.abs(x-goal[0])+Math.abs(y-goal[1]);
+    const gScore = new Map([[idx(start[0],start[1]), 0]]);
+    const came = new Map();
+    const open = [[start[0],start[1], hCost(start[0],start[1])]];
+    let found = false;
+    while(open.length){
+      open.sort((a,b)=>a[2]-b[2]);
+      const [cx,cy] = open.shift();
+      const ck = idx(cx,cy);
+      if(visited.has(ck)) continue;
+      visited.add(ck);
+      if(cx===goal[0] && cy===goal[1]){ found=true; break; }
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const nx=cx+dx, ny=cy+dy;
+        if(nx<0||nx>=AC||ny<0||ny>=AR) continue;
+        const nk = idx(nx,ny);
+        if(walls[nk] || visited.has(nk)) continue;
+        const ng = (gScore.get(ck)||0) + 1;
+        if(!gScore.has(nk) || ng < gScore.get(nk)){
+          came.set(nk, ck); gScore.set(nk, ng);
+          open.push([nx, ny, ng + hCost(nx,ny)]);
+        }
+      }
+    }
+    if(found){
+      let cur = idx(goal[0],goal[1]);
+      while(cur !== undefined){
+        path.push([cur%AC, Math.floor(cur/AC)]);
+        cur = came.get(cur);
+      }
+      document.getElementById('astarOut').textContent = `FOUND SHORTEST PATH | LENGTH: ${path.length} | VISITED: ${visited.size}`;
+    } else {
+      document.getElementById('astarOut').textContent = `NO PATH FOUND (مسدود بالجدران) | VISITED: ${visited.size}`;
+    }
+    drawAstar();
+  }
+  let aDrag = false;
+  function paintWall(e){
+    const r = ac.getBoundingClientRect();
+    const x = Math.floor((e.clientX-r.left)/r.width*AC);
+    const y = Math.floor((e.clientY-r.top)/r.height*AR);
+    if(x>=0&&x<AC&&y>=0&&y<AR&&!(x===start[0]&&y===start[1])&&!(x===goal[0]&&y===goal[1])){
+      walls[idx(x,y)]=1; drawAstar();
+    }
+  }
+  ac.addEventListener('pointerdown', e=>{ aDrag=true; paintWall(e); });
+  ac.addEventListener('pointermove', e=>{ if(aDrag) paintWall(e); });
+  window.addEventListener('pointerup', ()=>{ aDrag=false; });
+  document.getElementById('btnRunAstar').addEventListener('click', runAstar);
+  document.getElementById('btnMaze').addEventListener('click', randMaze);
+  document.getElementById('btnClearWalls').addEventListener('click', ()=>{ walls.fill(0); visited.clear(); path=[]; drawAstar(); });
+  randMaze();
+})();
+</script>
+</body>
+</html>

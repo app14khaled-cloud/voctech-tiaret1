@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مختبر GENESIS التطوري — Genetic Rockets + Boids + L-Systems V17.0</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#01030a;color:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+  canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  .hud-top{position:fixed;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:20}
+  .hud-bot{position:fixed;bottom:10px;left:10px;right:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:20}
+  .glass{background:rgba(5,10,24,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,0.28);border-radius:13px;box-shadow:0 8px 32px rgba(0,0,0,0.55);pointer-events:auto}
+  .brand{padding:8px 13px}
+  .brand h1{font-size:13.5px;font-weight:800}
+  .brand span{font-size:9.5px;font-family:monospace;color:#38bdf8}
+  .bar{display:flex;gap:5px;flex-wrap:wrap;padding:5px;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:#f1f5f9;font-size:11px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .btn:hover{border-color:#38bdf8;background:rgba(56,189,248,0.2)}
+  .btn.active{background:linear-gradient(135deg,rgba(14,165,233,0.48),rgba(124,58,237,0.48));border-color:#38bdf8;color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.48);color:#fbbf24}
+  .mono{padding:7px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#7dd3fc;direction:ltr;text-align:left}
+  label.sl{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#cbd5e1}
+  input[type=range]{width:66px;accent-color:#38bdf8}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header class="hud-top">
+  <div class="glass brand">
+    <h1>🧬 مختبر GENESIS التطوري (V17.0)</h1>
+    <span>GENETIC ROCKETS • BOIDS AI • L-SYSTEM FRACTALS</span>
+  </div>
+  <nav class="glass bar" id="tabs">
+    <button class="btn active" data-m="rockets" type="button">🚀 صواريخ تتعلم جينيًا</button>
+    <button class="btn" data-m="boids" type="button">🦅 ذكاء الأسراب (Boids)</button>
+    <button class="btn" data-m="lsys" type="button">🌿 فركتل L-System</button>
+  </nav>
+  <div class="glass bar">
+    <a class="btn btn-gold" href="master_portal_3010.html">🏛 البوابة</a>
+    <a class="btn" href="index.html">↩ الرئيسية</a>
+  </div>
+</header>
+
+<footer class="hud-bot">
+  <div class="glass bar" id="ctrls"></div>
+  <div class="glass mono" id="tele">GENESIS READY</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+  const ctrls=document.getElementById('ctrls'), tele=document.getElementById('tele');
+  let W=0, H=0, DPR=1, mode='rockets';
+  let ptrX=-999, ptrY=-999, ptrDown=false;
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=Math.floor(W*DPR); canvas.height=Math.floor(H*DPR);
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    if(mode==='rockets') resetRockets();
+    else if(mode==='boids') initBoids();
+    else drawLSystem();
+  }
+  window.addEventListener('resize', resize);
+
+  /* ==================== 1. GENETIC ROCKETS ==================== */
+  const LIFE=150, POP=28;
+  let rockets=[], rGen=1, rTick=0, rHits=0, rBest=0;
+  function randVec(){ const a=Math.random()*Math.PI*2; return [Math.cos(a)*0.36, Math.sin(a)*0.36]; }
+  function mkDNA(){ return Array.from({length:LIFE}, randVec); }
+  function mkRocket(dna){
+    return { x:W*0.5, y:H*0.86, vx:0, vy:0, dna:dna||mkDNA(), done:false, crash:false, fit:0, col:dna?'#38bdf8':'#a78bfa' };
+  }
+  function getObs(){ return { x:W*0.26, y:H*0.5, w:W*0.48, h:16 }; }
+  function getTarget(){ return { x:W*0.5, y:H*0.18, r:16 }; }
+  function resetRockets(){
+    rGen=1; rTick=0; rHits=0; rBest=0;
+    rockets = Array.from({length:POP}, ()=>mkRocket());
+  }
+  function nextGen(){
+    const tgt=getTarget();
+    let maxFit=0.001, hits=0;
+    rockets.forEach(r=>{
+      const d = Math.hypot(r.x-tgt.x, r.y-tgt.y);
+      r.fit = 1 / (d + 1);
+      if(r.done){ r.fit *= 10; hits++; }
+      if(r.crash) r.fit *= 0.12;
+      if(r.fit > maxFit) maxFit = r.fit;
+    });
+    rHits = hits; rBest = Math.round(maxFit*1000);
+    const pool=[];
+    rockets.forEach(r=>{
+      const n = Math.max(1, Math.min(20, Math.floor((r.fit/maxFit)*20)));
+      for(let i=0;i<n;i++) pool.push(r.dna);
+    });
+    rockets = Array.from({length:POP}, ()=>{
+      const pA = pool[Math.floor(Math.random()*pool.length)];
+      const pB = pool[Math.floor(Math.random()*pool.length)];
+      const mid = Math.floor(Math.random()*LIFE);
+      const child = [];
+      for(let i=0;i<LIFE;i++){
+        child.push(Math.random()<0.03 ? randVec() : (i<mid ? pA[i] : pB[i]));
+      }
+      return mkRocket(child);
+    });
+    rGen++; rTick=0;
+  }
+  function stepDrawRockets(){
+    ctx.fillStyle='rgba(1,3,10,0.28)'; ctx.fillRect(0,0,W,H);
+    const obs=getObs(), tgt=getTarget();
+    // Target
+    const g=ctx.createRadialGradient(tgt.x,tgt.y,2,tgt.x,tgt.y,tgt.r*2.4);
+    g.addColorStop(0,'#fef08a'); g.addColorStop(0.5,'rgba(52,211,153,0.45)'); g.addColorStop(1,'rgba(1,3,10,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(tgt.x,tgt.y,tgt.r*2.4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(tgt.x,tgt.y,tgt.r,0,Math.PI*2); ctx.fill();
+    // Obstacle
+    ctx.fillStyle='#fb7185'; ctx.fillRect(obs.x,obs.y,obs.w,obs.h);
+
+    rockets.forEach(r=>{
+      if(!r.done && !r.crash){
+        const f=r.dna[rTick]||[0,0];
+        r.vx+=f[0]; r.vy+=f[1];
+        const sp=Math.hypot(r.vx,r.vy); if(sp>6.5){ r.vx=r.vx/sp*6.5; r.vy=r.vy/sp*6.5; }
+        r.x+=r.vx; r.y+=r.vy;
+        if(Math.hypot(r.x-tgt.x, r.y-tgt.y)<tgt.r+5) r.done=true;
+        if(r.x<0||r.x>W||r.y<0||r.y>H||(r.x>obs.x&&r.x<obs.x+obs.w&&r.y>obs.y&&r.y<obs.y+obs.h)) r.crash=true;
+      }
+      ctx.save(); ctx.translate(r.x,r.y); ctx.rotate(Math.atan2(r.vy,r.vx));
+      ctx.fillStyle = r.done ? '#34d399' : (r.crash ? '#64748b' : '#fbbf24');
+      ctx.beginPath(); ctx.moveTo(8,0); ctx.lineTo(-6,-3.5); ctx.lineTo(-6,3.5); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    rTick++;
+    if(rTick>=LIFE) nextGen();
+    tele.textContent=`GEN: ${rGen} | TICK: ${rTick}/${LIFE} | LAST_HITS: ${rHits}/${POP}`;
+  }
+
+  /* ==================== 2. BOIDS FLOCKING AI ==================== */
+  let boids=[], sepW=1.5, aliW=1.0, cohW=1.0;
+  function initBoids(){
+    boids = Array.from({length:130}, ()=>({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4
+    }));
+  }
+  function stepDrawBoids(){
+    ctx.fillStyle='rgba(1,3,10,0.28)'; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<boids.length;i++){
+      const b=boids[i];
+      let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,cnt=0;
+      for(let j=0;j<boids.length;j++){
+        if(i===j) continue;
+        const o=boids[j];
+        const dx=o.x-b.x, dy=o.y-b.y, d=Math.hypot(dx,dy);
+        if(d>0 && d<58){
+          if(d<24){ sx -= dx/d; sy -= dy/d; }
+          ax += o.vx; ay += o.vy;
+          cx += o.x; cy += o.y;
+          cnt++;
+        }
+      }
+      if(cnt>0){
+        b.vx += (sx/cnt)*0.18*sepW + (ax/cnt - b.vx)*0.04*aliW + ((cx/cnt - b.x)*0.008)*cohW;
+        b.vy += (sy/cnt)*0.18*sepW + (ay/cnt - b.vy)*0.04*aliW + ((cy/cnt - b.y)*0.008)*cohW;
+      }
+      if(ptrDown){
+        const dx=ptrX-b.x, dy=ptrY-b.y, d=Math.hypot(dx,dy)||1;
+        if(d<160){ b.vx -= dx/d*0.45; b.vy -= dy/d*0.45; }
+      }
+      const sp=Math.hypot(b.vx,b.vy)||1;
+      const lim=4.2; if(sp>lim){ b.vx=b.vx/sp*lim; b.vy=b.vy/sp*lim; }
+      b.x=(b.x+b.vx+W)%W; b.y=(b.y+b.vy+H)%H;
+
+      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(Math.atan2(b.vy,b.vx));
+      ctx.fillStyle = sp>3.4 ? '#fbbf24' : '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(7,0); ctx.lineTo(-5,-3); ctx.lineTo(-5,3); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    tele.textContent=`BOIDS: ${boids.length} | SEP: ${sepW.toFixed(1)} | ALI: ${aliW.toFixed(1)} | COH: ${cohW.toFixed(1)}`;
+  }
+
+  /* ==================== 3. L-SYSTEM FRACTALS ==================== */
+  let lPreset='tree', lDepth=5;
+  const LDEFS = {
+    tree: { ax:'F', rule:{F:'FF+[+F-F-F]-[-F+F+F]'}, ang:22.5, len:0.46, col:'#34d399', startA:-90, maxD:4 },
+    plant: { ax:'X', rule:{X:'F+[[X]-X]-F[-FX]+X', F:'FF'}, ang:24, len:0.50, col:'#38bdf8', startA:-90, maxD:5 },
+    crystal: { ax:'F++F++F', rule:{F:'F-F++F-F'}, ang:60, len:0.33, col:'#a78bfa', startA:0, maxD:4 }
+  };
+  function drawLSystem(){
+    ctx.fillStyle='#01030a'; ctx.fillRect(0,0,W,H);
+    const def = LDEFS[lPreset];
+    const d = Math.min(lDepth, def.maxD);
+    let str = def.ax;
+    for(let i=0;i<d;i++){
+      let nxt='';
+      for(let k=0;k<str.length;k++){
+        const ch=str[k];
+        nxt += def.rule[ch] || ch;
+        if(nxt.length>28000) break;
+      }
+      str = nxt;
+    }
+    let x = lPreset==='crystal' ? W*0.32 : W*0.5;
+    let y = lPreset==='crystal' ? H*0.64 : H*0.86;
+    let ang = def.startA * Math.PI/180;
+    const step = (lPreset==='crystal' ? Math.min(W,H)*0.38 : Math.min(W,H)*0.22) * Math.pow(def.len, d-1);
+    const radAng = def.ang * Math.PI/180;
+    const stack=[];
+    ctx.strokeStyle=def.col; ctx.lineWidth=1.4; ctx.beginPath();
+    for(let i=0;i<str.length;i++){
+      const c=str[i];
+      if(c==='F'){
+        const nx=x+Math.cos(ang)*step, ny=y+Math.sin(ang)*step;
+        ctx.moveTo(x,y); ctx.lineTo(nx,ny); x=nx; y=ny;
+      } else if(c==='+') ang += radAng;
+      else if(c==='-') ang -= radAng;
+      else if(c==='[') stack.push([x,y,ang]);
+      else if(c===']' && stack.length){ [x,y,ang]=stack.pop(); }
+    }
+    ctx.stroke();
+    tele.textContent=`L-SYSTEM: ${lPreset.toUpperCase()} | DEPTH: ${d} | CMDS: ${str.length}`;
+  }
+
+  function buildCtrls(){
+    ctrls.textContent='';
+    const addBtn=(txt,act,fn)=>{
+      const b=document.createElement('button'); b.type='button'; b.className='btn'+(act?' active':''); b.textContent=txt; b.addEventListener('click',fn); ctrls.appendChild(b);
+    };
+    if(mode==='rockets'){
+      addBtn('↺ جيل جديد', false, resetRockets);
+    } else if(mode==='boids'){
+      const mkSl=(lbl,val,fn)=>{
+        const lb=document.createElement('label'); lb.className='sl'; lb.textContent=lbl+' ';
+        const ip=document.createElement('input'); ip.type='range'; ip.min='0'; ip.max='3'; ip.step='0.1'; ip.value=val;
+        ip.addEventListener('input', e=>fn(parseFloat(e.target.value))); lb.appendChild(ip); ctrls.appendChild(lb);
+      };
+      mkSl('تباعد', sepW, v=>{sepW=v;});
+      mkSl('محاذاة', aliW, v=>{aliW=v;});
+      mkSl('تماسك', cohW, v=>{cohW=v;});
+    } else {
+      addBtn('شجرة', lPreset==='tree', ()=>{ lPreset='tree'; buildCtrls(); drawLSystem(); });
+      addBtn('نبات', lPreset==='plant', ()=>{ lPreset='plant'; buildCtrls(); drawLSystem(); });
+      addBtn('بلورة', lPreset==='crystal', ()=>{ lPreset='crystal'; buildCtrls(); drawLSystem(); });
+      addBtn('عمق +', false, ()=>{ lDepth = lDepth>=5?2:lDepth+1; drawLSystem(); });
+      addBtn('📸 PNG', false, ()=>{ const a=document.createElement('a'); a.download='lsystem_'+lPreset+'.png'; a.href=canvas.toDataURL('image/png'); a.click(); });
+    }
+  }
+
+  document.querySelectorAll('#tabs .btn').forEach(b=>b.addEventListener('click', ()=>{
+    mode=b.dataset.m;
+    document.querySelectorAll('#tabs .btn').forEach(x=>x.classList.toggle('active', x===b));
+    ctx.fillStyle='#01030a'; ctx.fillRect(0,0,W,H);
+    buildCtrls();
+    if(mode==='rockets') resetRockets();
+    else if(mode==='boids') initBoids();
+    else drawLSystem();
+  }));
+
+  canvas.addEventListener('pointerdown', e=>{ ptrDown=true; ptrX=e.clientX; ptrY=e.clientY; });
+  canvas.addEventListener('pointermove', e=>{ ptrX=e.clientX; ptrY=e.clientY; });
+  window.addEventListener('pointerup', ()=>{ ptrDown=false; });
+
+  function loop(){
+    if(mode==='rockets') stepDrawRockets();
+    else if(mode==='boids') stepDrawBoids();
+    requestAnimationFrame(loop);
+  }
+  resize();
+  buildCtrls();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
