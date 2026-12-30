@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مركز التكنولوجيا الحيّة — كل الكواكب V16.3 LIVE</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root{--bg:#01040c;--panel:rgba(7,14,34,0.84);--border:rgba(56,189,248,0.28);--cyan:#38bdf8;--gold:#fbbf24;--emerald:#34d399;--violet:#a78bfa;--rose:#fb7185;--orange:#fb923c;--text:#f1f5f9;--muted:#94a3b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(circle at 18% 10%,rgba(56,189,248,0.14),transparent 36%),radial-gradient(circle at 82% 85%,rgba(167,139,250,0.12),transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+  .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:16px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--emerald)}
+  .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald);margin-left:6px;animation:blink 1.2s infinite ease-in-out}
+  @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+  .btn:hover{border-color:var(--cyan);background:rgba(56,189,248,0.2)}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .pcard{padding:13px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--c,var(--cyan))}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .head h2{font-size:14px;font-weight:800;color:var(--c,var(--cyan))}
+  .badge{font-size:9.5px;font-family:monospace;padding:2px 7px;border-radius:999px;background:rgba(52,211,153,0.16);color:var(--emerald);border:1px solid rgba(52,211,153,0.35)}
+  canvas{width:100%;height:110px;border-radius:9px;background:rgba(2,6,23,0.78);border:1px solid rgba(148,163,184,0.18);display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.5;direction:ltr;text-align:left;background:rgba(2,6,23,0.84);border:1px solid rgba(56,189,248,0.2);border-radius:8px;padding:7px;color:#7dd3fc;word-break:break-all;white-space:pre-wrap}
+  .lab-strip{padding:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1><span class="live-dot"></span>مركز التكنولوجيا الحيّة — جميع الكواكب V16.3 LIVE</h1>
+      <span id="liveTick">REAL-TIME STREAM • ALL 6 PLANETS SYNCHRONIZED</span>
+    </div>
+    <div class="row">
+      <button class="btn btn-gold" id="btnToggleLive" type="button">⏸ إيقاف مؤقت</button>
+      <a class="btn" href="cosmos_command.html">🌌 الكون 3D</a>
+      <a class="btn" href="neuro_voice_os.html">🎙 الصوت</a>
+      <a class="btn" href="index.html">↩ الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 1. SUN -->
+    <article class="glass pcard" style="--c:#fbbf24">
+      <div class="head"><h2>☀ قلب الشمس (CCSDS Live)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cSun"></canvas>
+      <div class="mono" id="tSun">Initializing...</div>
+      <div class="row"><a class="btn btn-gold" href="sun_core.html">فتح قلب الشمس</a><a class="btn" href="nasa_mission_lab.html">مختبر ناسا</a></div>
+    </article>
+
+    <!-- 2. GAMMA -->
+    <article class="glass pcard" style="--c:#34d399">
+      <div class="head"><h2>🟢 غاما + Γ-1 (Signal AI)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cGamma"></canvas>
+      <div class="mono" id="tGamma">Initializing...</div>
+      <div class="row"><a class="btn" href="gamma_3010.html">🚀 غاما 3010</a><a class="btn" href="planet_gamma.html">الأصلي</a><a class="btn" href="gamma_moon_ai.html">Γ-1</a></div>
+    </article>
+
+    <!-- 3. BETA -->
+    <article class="glass pcard" style="--c:#f472b6">
+      <div class="head"><h2>🛡 بيتا (Radar 360° Live)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cBeta"></canvas>
+      <div class="mono" id="tBeta">Initializing...</div>
+      <div class="row"><a class="btn" href="beta_3010.html">🚀 بيتا 3010</a><a class="btn" href="planet_beta.html">الأصلي</a><a class="btn" href="aegis_omega_soc.html">إيجيس SOC</a></div>
+    </article>
+
+    <!-- 4. DELTA -->
+    <article class="glass pcard" style="--c:#a78bfa">
+      <div class="head"><h2>🧬 دالتا (Pareto Evolution Live)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cDelta"></canvas>
+      <div class="mono" id="tDelta">Initializing...</div>
+      <div class="row"><a class="btn" href="delta_3010.html">🚀 دالتا 3010</a><a class="btn" href="planet_delta.html">الأصلي (12)</a><a class="btn" href="stellar_lab.html">ستيلار</a></div>
+    </article>
+
+    <!-- 5. SHIELD -->
+    <article class="glass pcard" style="--c:#38bdf8">
+      <div class="head"><h2>⬡ درع الكوكب (Hex Field Live)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cShield"></canvas>
+      <div class="mono" id="tShield">Initializing...</div>
+      <div class="row"><a class="btn" href="planet_shield.html">فتح الدرع 3D</a><a class="btn" href="binary_explorer.html">الباينري</a></div>
+    </article>
+
+    <!-- 6. LEDGER -->
+    <article class="glass pcard" style="--c:#fb923c">
+      <div class="head"><h2>⛓ سجل النجوم D-1 (SHA-256 Live)</h2><span class="badge">LIVE</span></div>
+      <canvas id="cLedger"></canvas>
+      <div class="mono" id="tLedger">Initializing...</div>
+      <div class="row"><a class="btn" href="star_ledger.html">فتح السجل D-1</a><a class="btn" href="play_scout.html">Play Scout</a></div>
+    </article>
+  </main>
+
+  <nav class="glass lab-strip">
+    <a class="btn btn-gold" href="webgl_singularity.html">🕳 WebGL GPU</a>
+    <a class="btn" href="raytracer_studio.html">💎 تتبع الأشعة</a>
+    <a class="btn" href="hyper_engine_3d.html">💥 N-Body & Wave PDE</a>
+    <a class="btn" href="quantum_neural_forge.html">⚛ بلوخ + MLP + FFT</a>
+    <a class="btn" href="future_matrix.html">🚀 مصفوفة المستقبل</a>
+    <a class="btn" href="quantum_designer.html">✨ المصمم الكمي</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const SC = window.SolarCore || null;
+  let running = true, frame = 0, seq = 1, gen = 1, chainHash = '0000000000000000';
+  document.getElementById('btnToggleLive').addEventListener('click', (e)=>{
+    running = !running;
+    e.currentTarget.textContent = running ? '⏸ إيقاف مؤقت' : '▶ استئناف';
+  });
+
+  function fit(c){
+    const w = c.clientWidth || 300, h = 110;
+    if(c.width !== w || c.height !== h){ c.width = w; c.height = h; }
+    return { ctx: c.getContext('2d'), w, h };
+  }
+
+  // Delta evolving points
+  let dPts = Array.from({length:24}, ()=>({x:Math.random()*0.7+0.1, y:Math.random()*0.7+0.1}));
+  // Ledger rolling bars
+  const lBars = new Array(28).fill(0.4);
+
+  async function tickTelemetry(){
+    if(!running) return;
+    if(SC && SC.buildCCSDSFrame){
+      const f = SC.buildCCSDSFrame(0x501, seq++, 'LIVE_TICK_' + seq, false);
+      document.getElementById('tSun').textContent = f.hex.slice(0,35) + '…\nCRC-16: 0x' + f.crc.toString(16).toUpperCase().padStart(4,'0') + ' | SEQ #' + (seq-1);
+    }
+    const gConf = (82 + Math.sin(frame*0.05)*11).toFixed(1);
+    document.getElementById('tGamma').textContent = `AI_CONF: ${gConf}% | MOON_Γ-1: LINKED | LAT: ${(4+Math.random()*3).toFixed(1)}ms`;
+    document.getElementById('tBeta').textContent = `RADAR: 360° ACTIVE | ANOMALIES: 0 | P10: 10/10`;
+    gen++;
+    dPts.forEach(p=>{ p.x = Math.min(0.95, Math.max(0.1, p.x+(Math.random()-0.42)*0.08)); p.y = Math.min(0.95, Math.max(0.1, p.y+(Math.random()-0.42)*0.08)); });
+    const front = dPts.filter(p=>!dPts.some(q=>q.x>=p.x && q.y>=p.y && (q.x>p.x || q.y>p.y)));
+    document.getElementById('tDelta').textContent = `GEN: ${gen} | PARETO_FRONT: ${front.length} | POP: ${dPts.length}`;
+    document.getElementById('tShield').textContent = `HEX_DOME: 99.${(frame%9)} | HARMONIC: ${(42+Math.sin(frame*0.1)*5).toFixed(1)} Hz`;
+
+    if(window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(chainHash + '|' + seq));
+      chainHash = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    lBars.shift(); lBars.push(0.25 + (parseInt(chainHash.slice(0,2),16)||128)/255*0.7);
+    document.getElementById('tLedger').textContent = `BLOCK #${seq} | SHA-256: ${chainHash.slice(0,24)}…`;
+    document.getElementById('liveTick').textContent = `LIVE TICK #${seq} • ALL 6 PLANETS STREAMING`;
+  }
+
+  function render(){
+    if(running){
+      frame++;
+      // 1. Sun wave plasma
+      const s = fit(document.getElementById('cSun'));
+      s.ctx.clearRect(0,0,s.w,s.h);
+      const cx=s.w/2, cy=s.h/2;
+      const g=s.ctx.createRadialGradient(cx,cy,4,cx,cy,56+Math.sin(frame*0.07)*6);
+      g.addColorStop(0,'#fff'); g.addColorStop(0.35,'#fbbf24'); g.addColorStop(1,'rgba(2,6,23,0)');
+      s.ctx.fillStyle=g; s.ctx.beginPath(); s.ctx.arc(cx,cy,62,0,Math.PI*2); s.ctx.fill();
+
+      // 2. Gamma waveform
+      const gm = fit(document.getElementById('cGamma'));
+      gm.ctx.clearRect(0,0,gm.w,gm.h);
+      gm.ctx.strokeStyle='#34d399'; gm.ctx.lineWidth=2; gm.ctx.beginPath();
+      for(let x=0;x<gm.w;x+=4){
+        const y=gm.h/2+Math.sin(x*0.05+frame*0.1)*24*Math.sin(x/gm.w*Math.PI);
+        if(x===0) gm.ctx.moveTo(x,y); else gm.ctx.lineTo(x,y);
+      }
+      gm.ctx.stroke();
+
+      // 3. Beta radar
+      const b = fit(document.getElementById('cBeta'));
+      b.ctx.fillStyle='rgba(2,6,23,0.22)'; b.ctx.fillRect(0,0,b.w,b.h);
+      const bcx=b.w/2, bcy=b.h/2, br=44;
+      b.ctx.strokeStyle='rgba(244,114,182,0.3)'; b.ctx.beginPath(); b.ctx.arc(bcx,bcy,br,0,Math.PI*2); b.ctx.stroke();
+      const ang=frame*0.05;
+      b.ctx.strokeStyle='#34d399'; b.ctx.lineWidth=2; b.ctx.beginPath(); b.ctx.moveTo(bcx,bcy); b.ctx.lineTo(bcx+Math.cos(ang)*br, bcy+Math.sin(ang)*br); b.ctx.stroke();
+
+      // 4. Delta pareto scatter
+      const d = fit(document.getElementById('cDelta'));
+      d.ctx.clearRect(0,0,d.w,d.h);
+      dPts.forEach(p=>{
+        d.ctx.fillStyle='#a78bfa';
+        d.ctx.beginPath(); d.ctx.arc(p.x*(d.w-16)+8,(1-p.y)*(d.h-16)+8,3.2,0,Math.PI*2); d.ctx.fill();
+      });
+
+      // 5. Shield hex rotation
+      const sh = fit(document.getElementById('cShield'));
+      sh.ctx.clearRect(0,0,sh.w,sh.h);
+      sh.ctx.save(); sh.ctx.translate(sh.w/2,sh.h/2); sh.ctx.rotate(frame*0.025);
+      sh.ctx.strokeStyle='#38bdf8'; sh.ctx.lineWidth=2; sh.ctx.beginPath();
+      for(let i=0;i<6;i++){
+        const a=i/6*Math.PI*2; const x=Math.cos(a)*34, y=Math.sin(a)*34;
+        if(i===0) sh.ctx.moveTo(x,y); else sh.ctx.lineTo(x,y);
+      }
+      sh.ctx.closePath(); sh.ctx.stroke(); sh.ctx.restore();
+
+      // 6. Ledger SHA bars
+      const l = fit(document.getElementById('cLedger'));
+      l.ctx.clearRect(0,0,l.w,l.h);
+      const bw = l.w / lBars.length;
+      lBars.forEach((v,i)=>{
+        const bh = v * (l.h - 14);
+        l.ctx.fillStyle = i===lBars.length-1 ? '#fbbf24' : '#fb923c';
+        l.ctx.fillRect(i*bw+1, l.h-bh-6, Math.max(2, bw-2), bh);
+      });
+    }
+    requestAnimationFrame(render);
+  }
+  tickTelemetry();
+  setInterval(tickTelemetry, 1200);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

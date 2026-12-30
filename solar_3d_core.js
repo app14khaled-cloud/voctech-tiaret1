@@ -1,4 +1,4 @@
-/* Star System 3D — Shared Core Engine V15.4 (NASA/JPL-Inspired Patterns)
+/* Star System 3D — Shared Core Engine V16.3-LIVE (NASA/JPL-Inspired Patterns)
  * - CCSDS 133.0-B-2 6-byte primary packet header builder
  * - FDIR (Fault Detection, Isolation, and Recovery) state evaluator
  * - JPL/NASA "Power of Ten" safety-critical review checklist
@@ -277,7 +277,7 @@
   }
 
   global.SolarCore = {
-    version: 'V15.4',
+    version: 'V16.3-LIVE',
     escHtml: escHtml,
     calcEntropy: calcEntropy,
     sha256Hex: sha256Hex,

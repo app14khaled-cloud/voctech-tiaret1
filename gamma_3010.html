@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>كوكب غاما 3010 — لوحة التحكم المستقبلية</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+
+  :root {
+    --bg:#01040d; --panel:rgba(7,14,34,0.84); --border:rgba(56,189,248,0.28);
+    --text:#f1f5f9; --muted:#94a3b8; --gold:#fbbf24; --cyan:#38bdf8;
+    --emerald:#34d399; --violet:#a78bfa; --rose:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px;
+    background-image:radial-gradient(circle at 15% 12%,var(--glow1,rgba(52,211,153,0.14)),transparent 40%),
+                     radial-gradient(circle at 85% 88%,var(--glow2,rgba(56,189,248,0.12)),transparent 42%);
+  }
+  .wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:16px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--accent,var(--cyan))}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+  .btn:hover{border-color:var(--accent,var(--cyan));background:rgba(56,189,248,0.18)}
+  .btn-accent{background:linear-gradient(135deg,var(--accent,#38bdf8),#0f172a);border-color:var(--accent,#38bdf8);color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:13px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{padding:14px;display:flex;flex-direction:column;gap:10px}
+  .card h2{font-size:13.5px;font-weight:800;color:var(--accent,var(--cyan))}
+  canvas{width:100%;border-radius:11px;background:rgba(2,6,23,0.78);border:1px solid rgba(148,163,184,0.2);display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;direction:ltr;text-align:left;background:rgba(2,6,23,0.85);border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:9px;color:#7dd3fc;word-break:break-all;white-space:pre-wrap}
+  .sl-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cbd5e1}
+  .sl-row input[type=range]{flex:1;accent-color:var(--accent,var(--cyan))}
+  .sl-row .v{font-family:monospace;color:var(--gold);min-width:34px;direction:ltr;text-align:left}
+  input.txt,textarea.txt{width:100%;padding:8px 10px;border-radius:9px;font-size:12px;border:1px solid rgba(56,189,248,0.3);background:rgba(2,6,23,0.86);color:#f8fafc;font-family:inherit}
+  .chk-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;font-size:11.5px}
+  .chk-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.16)}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18)}
+
+:root{--accent:#34d399;--glow1:rgba(52,211,153,0.18);--glow2:rgba(16,185,129,0.12);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🟢 كوكب غاما — لوحة التحكم المستقبلية (3010)</h1>
+      <span>GAMMA COMMAND CORE • MOON Γ-1 • NEURAL RADAR • V16.2</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="planet_gamma.html">↩ غاما الأصلي</a>
+      <a class="btn" href="beta_3010.html">🛡 بيتا 3010</a>
+      <a class="btn" href="delta_3010.html">🧬 دالتا 3010</a>
+      <a class="btn" href="future_matrix.html">🚀 المصفوفة</a>
+      <a class="btn" href="index.html">الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="glass card">
+      <h2>النواة الهولوغرامية + قمر Γ-1</h2>
+      <canvas id="gOrb" height="230"></canvas>
+      <div class="mono" id="gCcsds">جاري بناء إطار CCSDS...</div>
+      <div class="row">
+        <button class="btn btn-accent" id="btnGPkt" type="button">⟳ إرسال نبضة قياس CCSDS</button>
+        <a class="btn" href="gamma_moon_ai.html">فتح Γ-1</a>
+        <a class="btn" href="gamma_shield.html">درع غاما</a>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <h2>مصفوفة القرار العصبي الخماسية (Radar)</h2>
+      <canvas id="gRadar" height="230"></canvas>
+      <div class="sl-row"><span>نقاء الإشارة</span><input id="r0" type="range" min="10" max="100" value="88"><span class="v" id="r0v">88</span></div>
+      <div class="sl-row"><span>الأمان والتمويه</span><input id="r1" type="range" min="10" max="100" value="92"><span class="v" id="r1v">92</span></div>
+      <div class="sl-row"><span>كفاءة الطاقة</span><input id="r2" type="range" min="10" max="100" value="79"><span class="v" id="r2v">79</span></div>
+      <div class="sl-row"><span>دقة Γ-1</span><input id="r3" type="range" min="10" max="100" value="85"><span class="v" id="r3v">85</span></div>
+      <div class="sl-row"><span>سرعة الاستجابة</span><input id="r4" type="range" min="10" max="100" value="81"><span class="v" id="r4v">81</span></div>
+      <div class="mono" id="gScore">INDEX: —</div>
+    </section>
+
+    <section class="glass card">
+      <h2>موزّع طاقة المفاعل (100% Budget)</h2>
+      <div class="sl-row"><span>ذكاء Γ-1</span><input id="p0" type="range" min="5" max="70" value="35"><span class="v" id="p0v">35%</span></div>
+      <div class="sl-row"><span>درع غاما</span><input id="p1" type="range" min="5" max="70" value="30"><span class="v" id="p1v">30%</span></div>
+      <div class="sl-row"><span>الرادار</span><input id="p2" type="range" min="5" max="70" value="20"><span class="v" id="p2v">20%</span></div>
+      <div class="sl-row"><span>الذاكرة</span><input id="p3" type="range" min="5" max="70" value="15"><span class="v" id="p3v">15%</span></div>
+      <canvas id="gBar" height="90"></canvas>
+      <div class="mono" id="gLog">SYSTEM READY — جميع الأنظمة مستقرة.</div>
+    </section>
+  </main>
+
+  <p class="note">تنويه شفاف: لوحة غاما 3010 تعمل بالكامل محليًا داخل المتصفح كواجهة تحكم ومحاكاة تعليمية متقدمة دون اتصال بأجهزة أو شبكات خارجية.</p>
+</div>
+<script>
+(function(){
+  'use strict';
+  const SC = window.SolarCore || null;
+  let seq = 1;
+  function sendPkt(){
+    if(SC && SC.buildCCSDSFrame){
+      const f = SC.buildCCSDSFrame(0x410, seq++, 'GAMMA_3010_NOMINAL', false);
+      document.getElementById('gCcsds').textContent = f.hex + '\nCRC-16: 0x' + f.crc.toString(16).toUpperCase().padStart(4,'0') + ' | SEQ: ' + (seq-1);
+    }
+  }
+  document.getElementById('btnGPkt').addEventListener('click', sendPkt);
+  sendPkt();
+
+  // Rotating Gamma core + Moon Γ-1
+  const oc = document.getElementById('gOrb'), ox = oc.getContext('2d');
+  let t = 0;
+  function drawOrb(){
+    t += 0.028;
+    const w = oc.clientWidth || 320, h = 230;
+    if(oc.width !== w){ oc.width = w; oc.height = h; }
+    ox.clearRect(0,0,w,h);
+    const cx = w/2, cy = h/2;
+    const bg = ox.createRadialGradient(cx,cy,10,cx,cy,95);
+    bg.addColorStop(0,'rgba(52,211,153,0.4)'); bg.addColorStop(1,'rgba(2,6,23,0)');
+    ox.fillStyle = bg; ox.beginPath(); ox.arc(cx,cy,95,0,Math.PI*2); ox.fill();
+    for(let i=0;i<3;i++){
+      ox.save(); ox.translate(cx,cy); ox.rotate(i*0.55 + t*0.18*(i%2?-1:1));
+      ox.strokeStyle = i===1 ? 'rgba(251,191,36,0.55)' : 'rgba(52,211,153,0.45)';
+      ox.lineWidth = 1.4; ox.beginPath(); ox.ellipse(0,0,66+i*14,22+i*5,0,0,Math.PI*2); ox.stroke(); ox.restore();
+    }
+    const cg = ox.createRadialGradient(cx-10,cy-10,4,cx,cy,32);
+    cg.addColorStop(0,'#ecfdf5'); cg.addColorStop(0.45,'#34d399'); cg.addColorStop(1,'#064e3b');
+    ox.fillStyle = cg; ox.beginPath(); ox.arc(cx,cy,32,0,Math.PI*2); ox.fill();
+    const mx = cx + Math.cos(t*1.6)*78, my = cy + Math.sin(t*1.6)*28;
+    ox.fillStyle = '#fde047'; ox.beginPath(); ox.arc(mx,my,7,0,Math.PI*2); ox.fill();
+    ox.fillStyle = '#e2e8f0'; ox.font = 'bold 10px monospace'; ox.textAlign='center'; ox.fillText('Γ-1', mx, my-11);
+    requestAnimationFrame(drawOrb);
+  }
+  requestAnimationFrame(drawOrb);
+
+  // Pentagon Radar
+  const rc = document.getElementById('gRadar'), rx = rc.getContext('2d');
+  const labels = ['الإشارة','الأمان','الطاقة','Γ-1','السرعة'];
+  function drawRadar(){
+    const vals = [0,1,2,3,4].map(i=>parseInt(document.getElementById('r'+i).value,10));
+    vals.forEach((v,i)=>document.getElementById('r'+i+'v').textContent=v);
+    const w = rc.clientWidth || 320, h = 230;
+    if(rc.width !== w){ rc.width = w; rc.height = h; }
+    rx.clearRect(0,0,w,h);
+    const cx = w/2, cy = h/2, R = 80;
+    for(let lvl=1;lvl<=4;lvl++){
+      rx.strokeStyle = 'rgba(148,163,184,0.22)'; rx.beginPath();
+      for(let i=0;i<5;i++){
+        const a = -Math.PI/2 + i*(Math.PI*2/5), rr = R*lvl/4;
+        const x = cx+Math.cos(a)*rr, y = cy+Math.sin(a)*rr;
+        if(i===0) rx.moveTo(x,y); else rx.lineTo(x,y);
+      }
+      rx.closePath(); rx.stroke();
+    }
+    rx.fillStyle = 'rgba(52,211,153,0.28)'; rx.strokeStyle = '#34d399'; rx.lineWidth = 2;
+    rx.beginPath();
+    vals.forEach((v,i)=>{
+      const a = -Math.PI/2 + i*(Math.PI*2/5), rr = R*(v/100);
+      const x = cx+Math.cos(a)*rr, y = cy+Math.sin(a)*rr;
+      if(i===0) rx.moveTo(x,y); else rx.lineTo(x,y);
+    });
+    rx.closePath(); rx.fill(); rx.stroke();
+    rx.fillStyle = '#e2e8f0'; rx.font = 'bold 11px system-ui'; rx.textAlign='center';
+    labels.forEach((lb,i)=>{
+      const a = -Math.PI/2 + i*(Math.PI*2/5);
+      rx.fillText(lb, cx+Math.cos(a)*(R+20), cy+Math.sin(a)*(R+20)+4);
+    });
+    const avg = vals.reduce((a,b)=>a+b,0)/5;
+    document.getElementById('gScore').textContent = `GAMMA_INDEX: ${avg.toFixed(1)}% | STATUS: ${avg>=80?'OPTIMAL_3010':avg>=60?'BALANCED':'TUNING_NEEDED'}`;
+  }
+  [0,1,2,3,4].forEach(i=>document.getElementById('r'+i).addEventListener('input', drawRadar));
+  drawRadar();
+
+  // Power allocator
+  const bc = document.getElementById('gBar'), bx = bc.getContext('2d');
+  const cols = ['#34d399','#38bdf8','#fbbf24','#a78bfa'];
+  function drawPower(){
+    const raw = [0,1,2,3].map(i=>parseInt(document.getElementById('p'+i).value,10));
+    const sum = raw.reduce((a,b)=>a+b,0) || 1;
+    const norm = raw.map(v=>Math.round(v/sum*100));
+    norm.forEach((v,i)=>document.getElementById('p'+i+'v').textContent = v+'%');
+    const w = bc.clientWidth || 320, h = 90;
+    if(bc.width !== w){ bc.width = w; bc.height = h; }
+    bx.clearRect(0,0,w,h);
+    let x = 8;
+    norm.forEach((v,i)=>{
+      const bw = Math.max(8, (w-16)*(v/100));
+      bx.fillStyle = cols[i]; bx.fillRect(x, 26, bw-3, 38); x += bw;
+    });
+    document.getElementById('gLog').textContent = `POWER BALANCED (100%): AI=${norm[0]}% | SHIELD=${norm[1]}% | RADAR=${norm[2]}% | MEM=${norm[3]}%`;
+  }
+  [0,1,2,3].forEach(i=>document.getElementById('p'+i).addEventListener('input', drawPower));
+  drawPower();
+})();
+</script>
+</body>
+</html>

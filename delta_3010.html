@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>كوكب دالتا 3010 — مختبر الابتكار والتطور الخارق</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+
+  :root {
+    --bg:#01040d; --panel:rgba(7,14,34,0.84); --border:rgba(56,189,248,0.28);
+    --text:#f1f5f9; --muted:#94a3b8; --gold:#fbbf24; --cyan:#38bdf8;
+    --emerald:#34d399; --violet:#a78bfa; --rose:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px;
+    background-image:radial-gradient(circle at 15% 12%,var(--glow1,rgba(52,211,153,0.14)),transparent 40%),
+                     radial-gradient(circle at 85% 88%,var(--glow2,rgba(56,189,248,0.12)),transparent 42%);
+  }
+  .wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:16px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--accent,var(--cyan))}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+  .btn:hover{border-color:var(--accent,var(--cyan));background:rgba(56,189,248,0.18)}
+  .btn-accent{background:linear-gradient(135deg,var(--accent,#38bdf8),#0f172a);border-color:var(--accent,#38bdf8);color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:13px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{padding:14px;display:flex;flex-direction:column;gap:10px}
+  .card h2{font-size:13.5px;font-weight:800;color:var(--accent,var(--cyan))}
+  canvas{width:100%;border-radius:11px;background:rgba(2,6,23,0.78);border:1px solid rgba(148,163,184,0.2);display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;direction:ltr;text-align:left;background:rgba(2,6,23,0.85);border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:9px;color:#7dd3fc;word-break:break-all;white-space:pre-wrap}
+  .sl-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cbd5e1}
+  .sl-row input[type=range]{flex:1;accent-color:var(--accent,var(--cyan))}
+  .sl-row .v{font-family:monospace;color:var(--gold);min-width:34px;direction:ltr;text-align:left}
+  input.txt,textarea.txt{width:100%;padding:8px 10px;border-radius:9px;font-size:12px;border:1px solid rgba(56,189,248,0.3);background:rgba(2,6,23,0.86);color:#f8fafc;font-family:inherit}
+  .chk-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;font-size:11.5px}
+  .chk-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.16)}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18)}
+
+:root{--accent:#a78bfa;--glow1:rgba(167,139,250,0.18);--glow2:rgba(251,191,36,0.10);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🧬 كوكب دالتا — مختبر الابتكار الخارق (3010)</h1>
+      <span>EVOLUTIONARY PARETO • ARCHITECTURE SYNTHESIZER • CPU BENCHMARK • V16.2</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="planet_delta.html">↩ دالتا الأصلي (12 تبويبًا)</a>
+      <a class="btn" href="gamma_3010.html">🟢 غاما 3010</a>
+      <a class="btn" href="beta_3010.html">🛡 بيتا 3010</a>
+      <a class="btn" href="stellar_lab.html">ستيلار</a>
+      <a class="btn" href="index.html">الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="glass card">
+      <h2>التطور الجيني متعدد الأهداف (Pareto)</h2>
+      <canvas id="dCanvas" height="230"></canvas>
+      <div class="row">
+        <button class="btn btn-accent" id="btnEvolve" type="button">🧬 تشغيل 12 جيلًا تطوريًا</button>
+        <button class="btn" id="btnResetEvo" type="button">↺ إعادة ضبط</button>
+      </div>
+      <div class="mono" id="dEvoOut">GEN: 0 | PARETO_FRONT: —</div>
+    </section>
+
+    <section class="glass card">
+      <h2>مولّد المعمارية الفوري (Blueprint)</h2>
+      <div class="row">
+        <button class="btn btn-accent" data-bp="speed" type="button">⚡ سرعة قصوى</button>
+        <button class="btn" data-bp="security" type="button">🔐 أمان مطلق</button>
+        <button class="btn" data-bp="mobile" type="button">📱 خفيف للهاتف</button>
+        <button class="btn" data-bp="hybrid" type="button">🚀 هجين 3010</button>
+      </div>
+      <div class="mono" id="bpOut" style="min-height:175px;"></div>
+      <div class="row">
+        <button class="btn btn-gold" id="btnDlBp" type="button">⬇ تنزيل delta_blueprint.md</button>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <h2>مقياس أداء المعالج المباشر (Benchmark)</h2>
+      <canvas id="dBenchCanvas" height="145"></canvas>
+      <button class="btn btn-accent" id="btnBench" type="button" style="justify-content:center;padding:10px;">⚡ تشغيل اختبار Float64 (1M عملية)</button>
+      <div class="mono" id="dBenchOut">اضغط الزر لقياس سرعة متصفحك الفعلية...</div>
+    </section>
+  </main>
+
+  <p class="note">تنويه شفاف: جميع الحسابات التطورية واختبارات الأداء تجري فعليًا على معالج جهازك داخل المتصفح دون إرسال أي بيانات للخارج، ويبقى <code>planet_delta.html</code> الأصلي (12 تبويبًا) محفوظًا بالكامل.</p>
+</div>
+<script>
+(function(){
+  'use strict';
+  // Evolutionary Pareto Optimizer
+  const dc = document.getElementById('dCanvas'), dx = dc.getContext('2d');
+  let pop = [], gen = 0;
+  function resetPop(){
+    gen = 0;
+    pop = Array.from({length:55}, ()=>({
+      x: 0.08 + Math.random()*0.62,
+      y: 0.08 + Math.random()*0.62
+    }));
+    drawEvo();
+  }
+  function getFront(arr){
+    return arr.filter(p=>!arr.some(q=>q.x>=p.x && q.y>=p.y && (q.x>p.x || q.y>p.y))).sort((a,b)=>a.x-b.x);
+  }
+  function stepEvo(){
+    const front = getFront(pop);
+    const next = front.slice();
+    while(next.length < 55){
+      const p = front[Math.floor(Math.random()*front.length)] || pop[0];
+      next.push({
+        x: Math.max(0.05, Math.min(0.98, p.x + (Math.random()-0.32)*0.11)),
+        y: Math.max(0.05, Math.min(0.98, p.y + (Math.random()-0.32)*0.11))
+      });
+    }
+    pop = next; gen++;
+  }
+  function drawEvo(){
+    const w = dc.clientWidth || 320, h = 230;
+    if(dc.width !== w){ dc.width = w; dc.height = h; }
+    dx.clearRect(0,0,w,h);
+    dx.strokeStyle='rgba(148,163,184,0.18)';
+    for(let i=1;i<5;i++){ dx.beginPath(); dx.moveTo(0,h*i/5); dx.lineTo(w,h*i/5); dx.stroke(); dx.beginPath(); dx.moveTo(w*i/5,0); dx.lineTo(w*i/5,h); dx.stroke(); }
+    pop.forEach(p=>{
+      dx.fillStyle='rgba(148,163,184,0.45)';
+      dx.beginPath(); dx.arc(p.x*(w-24)+12, (1-p.y)*(h-24)+12, 3.2, 0, Math.PI*2); dx.fill();
+    });
+    const front = getFront(pop);
+    dx.strokeStyle='#a78bfa'; dx.lineWidth=2.2; dx.beginPath();
+    front.forEach((p,i)=>{
+      const px = p.x*(w-24)+12, py = (1-p.y)*(h-24)+12;
+      if(i===0) dx.moveTo(px,py); else dx.lineTo(px,py);
+    });
+    dx.stroke();
+    front.forEach(p=>{
+      dx.fillStyle='#fbbf24';
+      dx.beginPath(); dx.arc(p.x*(w-24)+12, (1-p.y)*(h-24)+12, 5, 0, Math.PI*2); dx.fill();
+    });
+    document.getElementById('dEvoOut').textContent = `GEN: ${gen} | POPULATION: ${pop.length} | PARETO_FRONT: ${front.length}`;
+  }
+  document.getElementById('btnEvolve').addEventListener('click', ()=>{
+    let left = 12;
+    const iv = setInterval(()=>{
+      stepEvo(); drawEvo(); left--;
+      if(left<=0) clearInterval(iv);
+    }, 85);
+  });
+  document.getElementById('btnResetEvo').addEventListener('click', resetPop);
+  resetPop();
+
+  // Architecture Synthesizer
+  const BPS = {
+    speed: `# مخطط دالتا 3010 — سرعة قصوى\n- الواجهة: Canvas / WebGL مباشر بدون مكتبات خارجية\n- المعالجة: TypedArrays + حلقات ثابتة (Zero-GC)\n- التخزين: Service Worker Cache-First للملفات الثابتة\n- القياس: عداد FPS وMRays/s حقيقي`,
+    security: `# مخطط دالتا 3010 — أمان مطلق\n- سياسة: CSP صارمة + no-referrer + eye_guard.js\n- التشفير: Web Crypto SHA-256 + CRC-16/CCITT-FALSE\n- السلامة: textContent فقط بدلاً من innerHTML غير الموثوق\n- التحقق: قواعد JPL/NASA Power of Ten (10/10)`,
+    mobile: `# مخطط دالتا 3010 — خفيف للهاتف\n- التصميم: أرشيف مسطّح (0 مجلدات) متوافق مع WinRAR\n- الاستجابة: أزرار سفلية مناسبة للإبهام وشاشات صغيرة\n- الأداء: تقييد DPR إلى 1.5–2 لحماية البطارية\n- العمل دون إنترنت: تحديث sw.js الكامل`,
+    hybrid: `# مخطط دالتا 3010 — هجين متكامل\n- القيادة: cosmos_command.html + neuro_voice_os.html\n- الحساب: quantum_neural_forge.html + hyper_engine_3d.html\n- الرسوميات: webgl_singularity.html + raytracer_studio.html\n- التوثيق: star_ledger.html (سلسلة تجزئة SHA-256)`
+  };
+  let curBp = 'speed';
+  function showBp(k){
+    curBp = k;
+    document.getElementById('bpOut').textContent = BPS[k];
+    document.querySelectorAll('[data-bp]').forEach(b=>b.classList.toggle('btn-accent', b.dataset.bp===k));
+  }
+  document.querySelectorAll('[data-bp]').forEach(b=>b.addEventListener('click', ()=>showBp(b.dataset.bp)));
+  document.getElementById('btnDlBp').addEventListener('click', ()=>{
+    const blob = new Blob([BPS[curBp]], {type:'text/markdown;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'delta_blueprint.md'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 500);
+  });
+  showBp('speed');
+
+  // Real JS Benchmark
+  const bc = document.getElementById('dBenchCanvas'), bx = bc.getContext('2d');
+  const hist = [];
+  function drawBench(){
+    const w = bc.clientWidth || 320, h = 145;
+    if(bc.width !== w){ bc.width = w; bc.height = h; }
+    bx.clearRect(0,0,w,h);
+    if(!hist.length) return;
+    const maxV = Math.max(...hist, 1);
+    const bw = Math.max(18, (w-24)/Math.max(hist.length,1)-6);
+    hist.forEach((v,i)=>{
+      const bh = (v/maxV)*(h-28);
+      bx.fillStyle = i===hist.length-1 ? '#fbbf24' : '#a78bfa';
+      bx.fillRect(12 + i*(bw+6), h - bh - 12, bw, bh);
+    });
+  }
+  document.getElementById('btnBench').addEventListener('click', ()=>{
+    const t0 = performance.now();
+    let acc = 0.1;
+    for(let i=0;i<1000000;i++) acc += Math.sin(i*0.001)*Math.cos(i*0.002);
+    const ms = Math.max(0.5, performance.now() - t0);
+    const mops = (1 / (ms / 1000));
+    hist.push(mops); if(hist.length>10) hist.shift();
+    drawBench();
+    document.getElementById('dBenchOut').textContent = `TIME: ${ms.toFixed(1)} ms | SPEED: ${mops.toFixed(2)} M-ops/s | CHK: ${acc.toFixed(2)}`;
+  });
+})();
+</script>
+</body>
+</html>

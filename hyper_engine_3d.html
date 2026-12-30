@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>المحرك الفيزيائي الفائق 3D — منظومة النجوم V15.7</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root {
+    --bg: #02040d;
+    --panel: rgba(8, 12, 30, 0.80);
+    --border: rgba(56, 189, 248, 0.30);
+    --cyan: #38bdf8;
+    --gold: #fbbf24;
+    --rose: #fb7185;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas#stage {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: crosshair;
+  }
+  .hud-top {
+    position: fixed; top: 10px; left: 10px; right: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 20;
+  }
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+    pointer-events: auto;
+  }
+  .brand { padding: 8px 13px; display: flex; align-items: center; gap: 9px; }
+  .brand-orb {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #fbbf24);
+    box-shadow: 0 0 16px #38bdf8, 0 0 28px rgba(251,191,36,0.5);
+  }
+  .brand h1 { font-size: 13.5px; font-weight: 800; }
+  .brand span { display: block; font-size: 9.5px; font-family: monospace; color: var(--cyan); }
+  .engine-tabs { display: flex; gap: 5px; flex-wrap: wrap; padding: 5px; }
+  .btn {
+    border: 1px solid rgba(148,163,184,0.28);
+    background: rgba(15,23,42,0.82);
+    color: var(--text); font-size: 11px; font-weight: 700;
+    padding: 6px 10px; border-radius: 9px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: 0.15s;
+  }
+  .btn:hover { background: rgba(56,189,248,0.2); border-color: var(--cyan); }
+  .btn.active {
+    background: linear-gradient(135deg, rgba(14,165,233,0.45), rgba(109,40,217,0.45));
+    border-color: var(--cyan); color: #fff;
+    box-shadow: 0 0 14px rgba(56,189,248,0.35);
+  }
+  .btn-gold { border-color: rgba(251,191,36,0.45); color: var(--gold); }
+
+  .hud-bottom {
+    position: fixed; bottom: 10px; left: 10px; right: 10px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 20;
+  }
+  .ctrl-bar {
+    padding: 8px 11px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .telemetry {
+    padding: 7px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; color: #7dd3fc; direction: ltr; text-align: left;
+  }
+  .sep { width: 1px; height: 20px; background: rgba(148,163,184,0.25); }
+  .mini-lbl { font-size: 10px; color: var(--muted); }
+  input[type="range"] { width: 82px; accent-color: var(--cyan); }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<header class="hud-top">
+  <div class="glass brand">
+    <div class="brand-orb"></div>
+    <div>
+      <h1>المحرك الفيزيائي الفائق 3D</h1>
+      <span>GRAVITY • FRACTAL • WAVE PDE • V15.7</span>
+    </div>
+  </div>
+  <nav class="glass engine-tabs">
+    <button class="btn active" data-eng="gravity" type="button">🕳 ثقب أسود ومجرات 3D</button>
+    <button class="btn" data-eng="fractal" type="button">🌀 فركتل ماندلبروت/جوليا</button>
+    <button class="btn" data-eng="wave" type="button">🌊 معادلة الموجة (شق مزدوج)</button>
+  </nav>
+  <div class="glass" style="padding:5px;display:flex;gap:5px;">
+    <a class="btn btn-gold" href="cosmos_command.html">🌌 القيادة 3D</a>
+    <a class="btn" href="quantum_neural_forge.html">⚛ الكمّي</a>
+    <a class="btn" href="index.html">↩ الرئيسية</a>
+  </div>
+</header>
+
+<footer class="hud-bottom">
+  <div class="glass ctrl-bar" id="ctrlBar"></div>
+  <div class="glass telemetry" id="teleBox">FPS: — | ENGINE: GRAVITY</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const ctrlBar = document.getElementById('ctrlBar');
+  const teleBox = document.getElementById('teleBox');
+  let W = 0, H = 0, DPR = 1;
+  let activeEng = 'gravity';
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (activeEng === 'fractal') drawFractal();
+    if (activeEng === 'wave') initWaveGrid();
+  }
+  window.addEventListener('resize', resize);
+
+  /* ==================== ENGINE 1: 3D GRAVITY / BLACK HOLE ==================== */
+  let gMode = 'accretion'; // accretion | collide | binary
+  let gYaw = 0.45, gPitch = 0.58, gZoom = 1.0, gPaused = false, gSpeed = 1.0;
+  let attractors = [];
+  let particles = [];
+
+  function initGravity(preset) {
+    gMode = preset || gMode;
+    attractors = [];
+    particles = [];
+    if (gMode === 'accretion') {
+      attractors.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, m: 4200, r: 16, col: '#020617', ring: '#fbbf24' });
+      for (let i = 0; i < 250; i++) {
+        const rad = 52 + Math.pow(Math.random(), 0.72) * 260;
+        const ang = Math.random() * Math.PI * 2;
+        const v = Math.sqrt(4200 / rad) * (0.94 + Math.random() * 0.12);
+        const tilt = (Math.random() - 0.5) * 14 * (rad / 260);
+        particles.push({
+          x: Math.cos(ang) * rad, y: tilt, z: Math.sin(ang) * rad,
+          vx: -Math.sin(ang) * v, vy: (Math.random() - 0.5) * 0.25, vz: Math.cos(ang) * v,
+          trail: [], heat: 1 - Math.min(1, (rad - 52) / 250)
+        });
+      }
+    } else if (gMode === 'collide') {
+      attractors.push({ x: -120, y: -15, z: -20, vx: 1.5, vy: 0.1, vz: 0.45, m: 2400, r: 11, col: '#38bdf8', ring: '#7dd3fc' });
+      attractors.push({ x: 120, y: 15, z: 20, vx: -1.5, vy: -0.1, vz: -0.45, m: 2400, r: 11, col: '#fb7185', ring: '#fda4af' });
+      attractors.forEach((a, gi) => {
+        for (let i = 0; i < 120; i++) {
+          const rad = 26 + Math.random() * 98;
+          const ang = Math.random() * Math.PI * 2;
+          const v = Math.sqrt(a.m / rad);
+          particles.push({
+            x: a.x + Math.cos(ang) * rad, y: a.y + (Math.random() - 0.5) * 8, z: a.z + Math.sin(ang) * rad,
+            vx: a.vx - Math.sin(ang) * v, vy: a.vy, vz: a.vz + Math.cos(ang) * v,
+            trail: [], heat: gi === 0 ? 0.15 : 0.85
+          });
+        }
+      });
+    } else {
+      attractors.push({ x: -75, y: 0, z: 0, vx: 0, vy: 0, vz: 3.1, m: 2100, r: 12, col: '#fbbf24', ring: '#fde047' });
+      attractors.push({ x: 75, y: 0, z: 0, vx: 0, vy: 0, vz: -3.1, m: 2100, r: 12, col: '#38bdf8', ring: '#bae6fd' });
+      for (let i = 0; i < 230; i++) {
+        const rad = 125 + Math.random() * 195;
+        const ang = Math.random() * Math.PI * 2;
+        const v = Math.sqrt(4200 / rad);
+        particles.push({
+          x: Math.cos(ang) * rad, y: (Math.random() - 0.5) * 20, z: Math.sin(ang) * rad,
+          vx: -Math.sin(ang) * v, vy: 0, vz: Math.cos(ang) * v,
+          trail: [], heat: Math.random()
+        });
+      }
+    }
+  }
+
+  function stepGravity(dt) {
+    const step = dt * gSpeed * 0.45;
+    // Update binary/colliding attractors
+    if (attractors.length > 1) {
+      for (let i = 0; i < attractors.length; i++) {
+        for (let j = i + 1; j < attractors.length; j++) {
+          const a = attractors[i], b = attractors[j];
+          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+          const d2 = dx * dx + dy * dy + dz * dz + 900;
+          const inv = 1 / Math.sqrt(d2);
+          const f = inv * inv * inv * 0.4;
+          a.vx += dx * f * b.m * step; a.vy += dy * f * b.m * step; a.vz += dz * f * b.m * step;
+          b.vx -= dx * f * a.m * step; b.vy -= dy * f * a.m * step; b.vz -= dz * f * a.m * step;
+        }
+      }
+      attractors.forEach((a) => { a.x += a.vx * step; a.y += a.vy * step; a.z += a.vz * step; });
+    }
+    // Symplectic Euler on particles
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      let ax = 0, ay = 0, az = 0;
+      for (let j = 0; j < attractors.length; j++) {
+        const a = attractors[j];
+        const dx = a.x - p.x, dy = a.y - p.y, dz = a.z - p.z;
+        const d2 = dx * dx + dy * dy + dz * dz + 140;
+        const inv = 1 / Math.sqrt(d2);
+        const f = a.m * inv * inv * inv;
+        ax += dx * f; ay += dy * f; az += dz * f;
+      }
+      p.vx += ax * step; p.vy += ay * step; p.vz += az * step;
+      p.x += p.vx * step; p.y += p.vy * step; p.z += p.vz * step;
+      p.trail.push([p.x, p.y, p.z]);
+      if (p.trail.length > 9) p.trail.shift();
+    }
+  }
+
+  function projG(x, y, z) {
+    const cy = Math.cos(gYaw), sy = Math.sin(gYaw);
+    const cp = Math.cos(gPitch), sp = Math.sin(gPitch);
+    const rx = x * cy - z * sy;
+    const rz1 = x * sy + z * cy;
+    const ry = y * cp - rz1 * sp;
+    const rz = y * sp + rz1 * cp;
+    const fov = 680;
+    const dist = fov + rz;
+    if (dist < 40) return null;
+    const s = (fov / dist) * gZoom * (Math.min(W, H) / 680);
+    return { x: W * 0.5 + rx * s, y: H * 0.5 + ry * s, s, depth: rz };
+  }
+
+  function drawGravity() {
+    ctx.fillStyle = 'rgba(2, 4, 13, 0.32)';
+    ctx.fillRect(0, 0, W, H);
+
+    // Draw particles with luminous trails
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const hCol = p.heat > 0.65 ? '#fbbf24' : (p.heat > 0.35 ? '#fb7185' : '#38bdf8');
+      if (p.trail.length > 1) {
+        ctx.strokeStyle = hCol + '66';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        let started = false;
+        for (let k = 0; k < p.trail.length; k++) {
+          const pt = projG(p.trail[k][0], p.trail[k][1], p.trail[k][2]);
+          if (!pt) continue;
+          if (!started) { ctx.moveTo(pt.x, pt.y); started = true; } else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+      }
+      const pt = projG(p.x, p.y, p.z);
+      if (!pt) continue;
+      ctx.fillStyle = hCol;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, Math.max(1.2, 2.2 * pt.s), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw attractors / event horizon
+    attractors.forEach((a) => {
+      const pt = projG(a.x, a.y, a.z);
+      if (!pt) return;
+      const r = Math.max(8, a.r * pt.s);
+      const g = ctx.createRadialGradient(pt.x, pt.y, r * 0.5, pt.x, pt.y, r * 2.9);
+      g.addColorStop(0, a.ring + 'cc');
+      g.addColorStop(0.42, a.ring + '44');
+      g.addColorStop(1, 'rgba(2,4,13,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, r * 2.9, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = a.col;
+      ctx.strokeStyle = a.ring;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  }
+
+  /* ==================== ENGINE 2: MANDELBROT & JULIA FRACTAL ==================== */
+  let fType = 'mandelbrot'; // mandelbrot | julia
+  let fPal = 0; // 0 cosmic, 1 solar, 2 emerald, 3 gold
+  let fCX = -0.55, fCY = 0, fZoom = 1.0, fMaxIter = 88, fJX = -0.72, fJY = 0.245;
+
+  function paletteColor(t, pal) {
+    if (pal === 0) return [Math.floor(255 * Math.pow(t, 0.7) * 0.65), Math.floor(255 * Math.sin(t * Math.PI) * 0.9), Math.floor(255 * Math.pow(t, 0.35))];
+    if (pal === 1) return [Math.floor(255 * Math.pow(t, 0.32)), Math.floor(255 * Math.pow(t, 0.9) * 0.85), Math.floor(255 * Math.pow(t, 2.2) * 0.4)];
+    if (pal === 2) return [Math.floor(255 * Math.pow(t, 1.8) * 0.35), Math.floor(255 * Math.pow(t, 0.45)), Math.floor(255 * Math.sin(t * 2.5) * 0.85)];
+    return [Math.floor(255 * Math.pow(t, 0.4)), Math.floor(255 * Math.pow(t, 0.65) * 0.85), Math.floor(255 * Math.pow(t, 1.6) * 0.38)];
+  }
+
+  function drawFractal() {
+    const scale = 0.52; // fast crisp interactive buffer
+    const fw = Math.max(200, Math.floor(W * scale));
+    const fh = Math.max(140, Math.floor(H * scale));
+    const off = document.createElement('canvas');
+    off.width = fw; off.height = fh;
+    const octx = off.getContext('2d');
+    const img = octx.createImageData(fw, fh);
+    const data = img.data;
+    const aspect = fw / fh;
+    const spanY = 2.6 / fZoom;
+    const spanX = spanY * aspect;
+
+    for (let py = 0; py < fh; py++) {
+      const cy0 = fCY + (py / fh - 0.5) * spanY;
+      for (let px = 0; px < fw; px++) {
+        const cx0 = fCX + (px / fw - 0.5) * spanX;
+        let zx = fType === 'julia' ? cx0 : 0;
+        let zy = fType === 'julia' ? cy0 : 0;
+        const cx = fType === 'julia' ? fJX : cx0;
+        const cy = fType === 'julia' ? fJY : cy0;
+        let iter = 0, zx2 = zx * zx, zy2 = zy * zy;
+        while (zx2 + zy2 <= 4 && iter < fMaxIter) {
+          zy = 2 * zx * zy + cy;
+          zx = zx2 - zy2 + cx;
+          zx2 = zx * zx; zy2 = zy * zy;
+          iter++;
+        }
+        const idx = (py * fw + px) * 4;
+        if (iter === fMaxIter) {
+          data[idx] = 2; data[idx + 1] = 4; data[idx + 2] = 13; data[idx + 3] = 255;
+        } else {
+          const smooth = iter + 1 - Math.log(Math.log(Math.sqrt(zx2 + zy2) + 1e-9)) / Math.LN2;
+          const t = (smooth % 28) / 28;
+          const rgb = paletteColor(Math.max(0, Math.min(1, t)), fPal);
+          data[idx] = rgb[0]; data[idx + 1] = rgb[1]; data[idx + 2] = rgb[2]; data[idx + 3] = 255;
+        }
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, W, H);
+    teleBox.textContent = `ENGINE: ${fType.toUpperCase()} | ZOOM: ${fZoom.toFixed(1)}× | ITER: ${fMaxIter} | C=(${fCX.toFixed(4)}, ${fCY.toFixed(4)})`;
+  }
+
+  /* ==================== ENGINE 3: 2D WAVE PDE (DOUBLE SLIT) ==================== */
+  let wCols = 140, wRows = 92, wPrev, wCurr, wWall, wDamp = 0.992, wPreset = 'doubleslit', wTime = 0;
+
+  function initWaveGrid() {
+    wCols = Math.max(90, Math.min(170, Math.floor(W / 7)));
+    wRows = Math.max(60, Math.min(110, Math.floor(H / 7)));
+    const len = wCols * wRows;
+    wPrev = new Float32Array(len);
+    wCurr = new Float32Array(len);
+    wWall = new Uint8Array(len);
+    if (wPreset === 'doubleslit') {
+      const wx = Math.floor(wCols * 0.42);
+      const mid = Math.floor(wRows * 0.5);
+      for (let y = 2; y < wRows - 2; y++) {
+        const gap1 = Math.abs(y - (mid - Math.floor(wRows * 0.16))) < 3;
+        const gap2 = Math.abs(y - (mid + Math.floor(wRows * 0.16))) < 3;
+        if (!gap1 && !gap2) wWall[y * wCols + wx] = 1;
+      }
+    }
+  }
+
+  function injectWave(gx, gy, amp) {
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        const x = gx + dx, y = gy + dy;
+        if (x > 1 && x < wCols - 1 && y > 1 && y < wRows - 1) {
+          const d = Math.hypot(dx, dy);
+          if (d <= 2.4 && !wWall[y * wCols + x]) wCurr[y * wCols + x] += amp * (1 - d / 2.6);
+        }
+      }
+    }
+  }
+
+  function stepWave() {
+    wTime += 0.24;
+    if (wPreset === 'doubleslit') {
+      const sx = Math.floor(wCols * 0.18);
+      for (let y = Math.floor(wRows * 0.2); y < Math.floor(wRows * 0.8); y += 2) {
+        wCurr[y * wCols + sx] = Math.sin(wTime * 1.9) * 1.15;
+      }
+    } else if (wPreset === 'dipole') {
+      wCurr[Math.floor(wRows * 0.5) * wCols + Math.floor(wCols * 0.36)] = Math.sin(wTime * 2.2) * 3.4;
+      wCurr[Math.floor(wRows * 0.5) * wCols + Math.floor(wCols * 0.64)] = Math.sin(wTime * 2.2) * 3.4;
+    }
+    for (let y = 1; y < wRows - 1; y++) {
+      for (let x = 1; x < wCols - 1; x++) {
+        const i = y * wCols + x;
+        if (wWall[i]) { wPrev[i] = 0; continue; }
+        const val = (wCurr[i - 1] + wCurr[i + 1] + wCurr[i - wCols] + wCurr[i + wCols]) * 0.5 - wPrev[i];
+        wPrev[i] = val * wDamp;
+      }
+    }
+    const tmp = wPrev; wPrev = wCurr; wCurr = tmp;
+  }
+
+  const wOff = document.createElement('canvas');
+  function drawWave() {
+    if (wOff.width !== wCols || wOff.height !== wRows) { wOff.width = wCols; wOff.height = wRows; }
+    const octx = wOff.getContext('2d');
+    const img = octx.createImageData(wCols, wRows);
+    const data = img.data;
+    for (let i = 0; i < wCols * wRows; i++) {
+      const p = i * 4;
+      if (wWall[i]) {
+        data[p] = 251; data[p + 1] = 191; data[p + 2] = 36; data[p + 3] = 255;
+      } else {
+        const v = wCurr[i];
+        const a = Math.min(1, Math.abs(v) * 0.9);
+        if (v >= 0) {
+          data[p] = Math.floor(14 + 42 * a + 190 * Math.pow(a, 2));
+          data[p + 1] = Math.floor(24 + 175 * a);
+          data[p + 2] = Math.floor(58 + 197 * a);
+        } else {
+          data[p] = Math.floor(12 + 120 * Math.pow(a, 2));
+          data[p + 1] = Math.floor(18 + 30 * a);
+          data[p + 2] = Math.floor(42 + 190 * a);
+        }
+        data[p + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(wOff, 0, 0, W, H);
+  }
+
+  /* ==================== CONTROLS BUILDER ==================== */
+  function buildControls() {
+    ctrlBar.textContent = '';
+    const mkBtn = (txt, active, fn) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn' + (active ? ' active' : '');
+      b.textContent = txt; b.addEventListener('click', fn);
+      ctrlBar.appendChild(b);
+      return b;
+    };
+    const mkSep = () => { const s = document.createElement('span'); s.className = 'sep'; ctrlBar.appendChild(s); };
+
+    if (activeEng === 'gravity') {
+      mkBtn('ثقب أسود', gMode === 'accretion', () => { initGravity('accretion'); buildControls(); });
+      mkBtn('تصادم مجرتين', gMode === 'collide', () => { initGravity('collide'); buildControls(); });
+      mkBtn('نجم ثنائي', gMode === 'binary', () => { initGravity('binary'); buildControls(); });
+      mkSep();
+      mkBtn(gPaused ? '▶ تشغيل' : '⏸ إيقاف', gPaused, () => { gPaused = !gPaused; buildControls(); });
+      mkBtn('💥 انفجار', false, () => {
+        particles.forEach((p) => { const d = Math.hypot(p.x, p.y, p.z) || 1; p.vx += (p.x / d) * 3.8; p.vz += (p.z / d) * 3.8; });
+      });
+    } else if (activeEng === 'fractal') {
+      mkBtn('Mandelbrot', fType === 'mandelbrot', () => { fType = 'mandelbrot'; fCX = -0.55; fCY = 0; fZoom = 1.0; buildControls(); drawFractal(); });
+      mkBtn('Julia', fType === 'julia', () => { fType = 'julia'; fCX = 0; fCY = 0; fZoom = 1.0; buildControls(); drawFractal(); });
+      mkSep();
+      ['نيون كوني', 'حمم شمسية', 'زمرد كمي', 'ذهب ملكي'].forEach((nm, idx) => {
+        mkBtn(nm, fPal === idx, () => { fPal = idx; buildControls(); drawFractal(); });
+      });
+      mkBtn('↺ إعادة ضبط', false, () => { fCX = fType === 'julia' ? 0 : -0.55; fCY = 0; fZoom = 1.0; drawFractal(); });
+    } else {
+      mkBtn('الشق المزدوج', wPreset === 'doubleslit', () => { wPreset = 'doubleslit'; initWaveGrid(); buildControls(); });
+      mkBtn('مصدران متناغمان', wPreset === 'dipole', () => { wPreset = 'dipole'; initWaveGrid(); buildControls(); });
+      mkBtn('حوض حر (اضغط)', wPreset === 'free', () => { wPreset = 'free'; initWaveGrid(); buildControls(); });
+      mkSep();
+      mkBtn('↺ مسح الموجات', false, () => { initWaveGrid(); });
+    }
+  }
+
+  // Switch engines
+  document.querySelectorAll('[data-eng]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeEng = btn.dataset.eng;
+      document.querySelectorAll('[data-eng]').forEach((b) => b.classList.toggle('active', b === btn));
+      ctx.fillStyle = '#02040d'; ctx.fillRect(0, 0, W, H);
+      buildControls();
+      if (activeEng === 'fractal') drawFractal();
+      if (activeEng === 'wave') initWaveGrid();
+    });
+  });
+
+  // Pointer interaction
+  let drag = false, moved = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = true; moved = false; lx = e.clientX; ly = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+    if (activeEng === 'wave') {
+      injectWave(Math.floor((e.clientX / W) * wCols), Math.floor((e.clientY / H) * wRows), 4.5);
+    }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    if (activeEng === 'gravity') {
+      gYaw += dx * 0.006;
+      gPitch = Math.max(-1.45, Math.min(1.45, gPitch + dy * 0.006));
+    } else if (activeEng === 'wave') {
+      injectWave(Math.floor((e.clientX / W) * wCols), Math.floor((e.clientY / H) * wRows), 2.8);
+    }
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    drag = false;
+    if (activeEng === 'fractal' && !moved) {
+      const spanY = 2.6 / fZoom;
+      const spanX = spanY * (W / H);
+      fCX += (e.clientX / W - 0.5) * spanX;
+      fCY += (e.clientY / H - 0.5) * spanY;
+      fZoom *= 2.2;
+      fMaxIter = Math.min(220, Math.floor(88 + Math.log2(fZoom) * 14));
+      drawFractal();
+    }
+  });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (activeEng === 'gravity') {
+      gZoom = Math.max(0.4, Math.min(2.6, gZoom * (e.deltaY > 0 ? 0.91 : 1.1)));
+    } else if (activeEng === 'fractal') {
+      fZoom = Math.max(0.5, fZoom * (e.deltaY > 0 ? 0.72 : 1.38));
+      drawFractal();
+    }
+  }, { passive: false });
+
+  // Main animation loop
+  let lastTs = performance.now(), frames = 0, fpsTimer = 0, fps = 60;
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    frames++; fpsTimer += dt;
+    if (fpsTimer >= 0.6) { fps = Math.round(frames / fpsTimer); frames = 0; fpsTimer = 0; }
+
+    if (activeEng === 'gravity') {
+      if (!gPaused) stepGravity(dt);
+      drawGravity();
+      teleBox.textContent = `FPS: ${fps} | ENGINE: N-BODY 3D | BODIES: ${particles.length} | PRESET: ${gMode.toUpperCase()}`;
+    } else if (activeEng === 'wave') {
+      stepWave();
+      drawWave();
+      teleBox.textContent = `FPS: ${fps} | ENGINE: WAVE PDE | GRID: ${wCols}×${wRows} | PRESET: ${wPreset.toUpperCase()}`;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  initGravity('accretion');
+  buildControls();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

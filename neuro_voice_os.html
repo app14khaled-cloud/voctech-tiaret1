@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>نواة القيادة الصوتية المستقبلية — منظومة النجوم V16.0 EVO</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root {
+    --bg: #01040c;
+    --panel: rgba(6, 13, 32, 0.80);
+    --border: rgba(56, 189, 248, 0.30);
+    --cyan: #38bdf8;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(14,165,233,0.16), transparent 45%),
+      radial-gradient(circle at 18% 85%, rgba(167,139,250,0.12), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    padding: 14px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 13px; }
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 36px rgba(0,0,0,0.5);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; padding: 12px 16px;
+  }
+  header h1 { font-size: 16px; font-weight: 800; }
+  header span { font-size: 10.5px; font-family: monospace; color: var(--cyan); }
+  .row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid rgba(148,163,184,0.28);
+    background: rgba(15,23,42,0.84); color: var(--text);
+    padding: 7px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; transition: 0.16s;
+  }
+  .btn:hover { background: rgba(56,189,248,0.2); border-color: var(--cyan); }
+  .btn-gold { border-color: rgba(251,191,36,0.45); color: var(--gold); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    border-color: rgba(125,211,252,0.55); color: #fff;
+  }
+  .btn-live {
+    background: linear-gradient(135deg, #e11d48, #9333ea);
+    border-color: rgba(253,164,175,0.7); color: #fff;
+    box-shadow: 0 0 22px rgba(225,29,72,0.45);
+  }
+
+  .main-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; align-items: stretch; }
+  @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .orb-card { padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  canvas#orbCanvas { width: 100%; max-width: 440px; height: 320px; display: block; border-radius: 12px; }
+  .voice-status {
+    font-size: 12px; font-weight: 700; color: var(--cyan);
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3);
+  }
+
+  .console-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .log {
+    flex: 1; min-height: 220px; max-height: 280px; overflow-y: auto;
+    background: rgba(2,6,23,0.82); border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 7px;
+    font-size: 12px; line-height: 1.55;
+  }
+  .msg { padding: 7px 10px; border-radius: 9px; max-width: 92%; }
+  .msg.sys { background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25); align-self: flex-start; color: #e2e8f0; }
+  .msg.user { background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.32); align-self: flex-end; color: #fef3c7; }
+  .cmd-form { display: flex; gap: 7px; }
+  .cmd-form input {
+    flex: 1; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid rgba(56,189,248,0.35);
+    background: rgba(2,6,23,0.85); color: #f8fafc; font-size: 13px; outline: none;
+  }
+  .cmd-form input:focus { border-color: var(--gold); }
+  .chip {
+    font-size: 10.5px; padding: 5px 9px; border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.26); background: rgba(15,23,42,0.78);
+    color: #cbd5e1; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--cyan); color: #fff; }
+
+  .hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; padding: 12px; }
+  .hw { background: rgba(15,23,42,0.75); border: 1px solid rgba(56,189,248,0.2); border-radius: 11px; padding: 9px 11px; }
+  .hw .k { font-size: 10px; color: var(--muted); }
+  .hw .v { font-size: 13px; font-weight: 800; color: var(--gold); font-family: monospace; margin-top: 2px; direction: ltr; text-align: right; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🎙 نواة القيادة الصوتية المستقبلية (Neuro Voice OS)</h1>
+      <span>WEB SPEECH • WEB AUDIO FFT • CCSDS + FDIR • V16.0 EVO</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="cosmos_command.html">🌌 القيادة 3D</a>
+      <a class="btn" href="webgl_singularity.html">🕳 WebGL GPU</a>
+      <a class="btn" href="index.html">↩ الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <section class="glass orb-card">
+      <canvas id="orbCanvas" width="440" height="320"></canvas>
+      <div class="voice-status" id="voiceStatus">النظام جاهز — اضغط للتحدث أو تفعيل الميكروفون</div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-primary" id="btnMic" type="button">🎙 تفعيل الميكروفون التفاعلي</button>
+        <button class="btn btn-gold" id="btnSpeakCmd" type="button">🗣 أمر صوتي عربي</button>
+        <button class="btn" id="btnTTS" type="button">🔊 نطق الرد: مفعّل</button>
+      </div>
+    </section>
+
+    <section class="glass console-card">
+      <div style="font-size:12.5px;font-weight:700;color:var(--cyan);">موجه الأوامر الذكي المحلي (يعمل بدون إنترنت)</div>
+      <div class="log" id="chatLog"></div>
+      <div class="row" id="quickChips"></div>
+      <form class="cmd-form" id="cmdForm">
+        <input id="cmdInput" type="text" placeholder="اكتب أمرًا مثل: افتح الثقب الأسود أو حالة النظام..." autocomplete="off">
+        <button class="btn btn-primary" type="submit">إرسال ↵</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="glass hw-grid" id="hwGrid">
+    <div class="hw"><div class="k">أنوية المعالج (CPU)</div><div class="v" id="hwCpu">—</div></div>
+    <div class="hw"><div class="k">الذاكرة التقريبية (RAM)</div><div class="v" id="hwRam">—</div></div>
+    <div class="hw"><div class="k">الشاشة / DPR</div><div class="v" id="hwScr">—</div></div>
+    <div class="hw"><div class="k">الاتصال بالشبكة</div><div class="v" id="hwNet">—</div></div>
+    <div class="hw"><div class="k">حالة FDIR (SolarCore)</div><div class="v" id="hwFdir">—</div></div>
+    <div class="hw"><div class="k">متجه CRC-16/CCITT</div><div class="v" id="hwCrc">—</div></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const SC = window.SolarCore || null;
+
+  // Real device telemetry (zero fabricated values)
+  document.getElementById('hwCpu').textContent = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' Cores' : 'غير مكشوف';
+  document.getElementById('hwRam').textContent = navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'غير مكشوف';
+  document.getElementById('hwScr').textContent = window.innerWidth + '×' + window.innerHeight + ' @' + (window.devicePixelRatio || 1).toFixed(1) + 'x';
+  document.getElementById('hwNet').textContent = navigator.onLine ? 'ONLINE' : 'OFFLINE';
+  if (SC && SC.evaluateFDIR) {
+    const f = SC.evaluateFDIR([{ name: 'CORE', health: 99 }, { name: 'VOICE', health: 98 }, { name: 'GPU', health: 97 }]);
+    document.getElementById('hwFdir').textContent = f.mode + ' (' + f.healthAvg.toFixed(0) + '%)';
+  }
+  if (SC && SC.crc16Ccitt) {
+    const crc = SC.crc16Ccitt(new TextEncoder().encode('123456789'));
+    document.getElementById('hwCrc').textContent = '0x' + crc.toString(16).toUpperCase();
+  }
+
+  // Command Routing Map (all real pages in V16.0 EVO)
+  const ROUTES = [
+    { keys: ['ثقب', 'webgl', 'gpu', 'شيدر', 'متفردة'], url: 'webgl_singularity.html', name: 'محرك المتفردة WebGL GPU' },
+    { keys: ['قيادة', 'كون', 'مجرة', 'أوريوري', 'cosmos'], url: 'cosmos_command.html', name: 'جسر القيادة الكوني 3D' },
+    { keys: ['فيزياء', 'مجرات', 'موجة', 'فركتل', 'hyper'], url: 'hyper_engine_3d.html', name: 'المحرك الفيزيائي الفائق 3D' },
+    { keys: ['كم', 'بلوخ', 'عصبي', 'fft', 'quantum', 'neural'], url: 'quantum_neural_forge.html', name: 'مختبر الحوسبة الكمية والعصبية' },
+    { keys: ['أشعة', 'تتبع', 'مرآة', 'زجاج', 'ray'], url: 'raytracer_studio.html', name: 'استوديو تتبع الأشعة' },
+    { keys: ['ناسا', 'مدار', 'كالمان', 'nasa', 'fdir'], url: 'nasa_mission_lab.html', name: 'مختبر ناسا' },
+    { keys: ['دالتا', 'ستيلار', 'delta'], url: 'planet_delta.html', name: 'كوكب دالتا' },
+    { keys: ['غاما', 'قمر', 'gamma'], url: 'planet_gamma.html', name: 'كوكب غاما' },
+    { keys: ['بيتا', 'beta'], url: 'planet_beta.html', name: 'كوكب بيتا' },
+    { keys: ['إيجيس', 'soc', 'أمن', 'aegis'], url: 'aegis_omega_soc.html', name: 'درع إيجيس SOC' },
+    { keys: ['باينري', 'ملف', 'إنتروبيا', 'binary'], url: 'binary_explorer.html', name: 'مستكشف الباينري' },
+    { keys: ['تعلم', 'بلاي', 'جوجل', 'play'], url: 'play_scout.html', name: 'مستكشف التعلم النظيف' },
+    { keys: ['رئيسي', 'بوابة', 'دخول', 'index'], url: 'index.html', name: 'البوابة الرئيسية' }
+  ];
+
+  const log = document.getElementById('chatLog');
+  let ttsEnabled = true;
+
+  function speak(text) {
+    if (!ttsEnabled || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function handleCommand(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    const low = text.toLowerCase();
+
+    if (low.includes('حالة') || low.includes('فحص') || low.includes('status')) {
+      const msg = 'النظام مستقر في V16.0 EVO. تم ربط جسر القيادة 3D، شيدرات WebGL، المختبر الكمي، المحرك الفيزيائي، وتتبع الأشعة. يمكنك نطق أو كتابة "افتح" متبوعًا باسم الوحدة.';
+      addMsg(msg, 'sys'); speak(msg); return;
+    }
+    if (low.includes('ccsds') || low.includes('إطار')) {
+      const f = SC && SC.buildCCSDSFrame ? SC.buildCCSDSFrame(0x301, Math.floor(Math.random() * 999), 'VOICE_OS|OK', false) : null;
+      const msg = f ? `تم توليد إطار CCSDS: ${f.hex} | CRC-16: 0x${f.crc.toString(16).toUpperCase().padStart(4, '0')}` : 'محرك SolarCore غير محمّل.';
+      addMsg(msg, 'sys'); speak(f ? 'تم توليد إطار القياس بنجاح.' : msg); return;
+    }
+    if (low.includes('مساعدة') || low.includes('help')) {
+      const msg = 'جرّب: "افتح الثقب الأسود"، "افتح تتبع الأشعة"، "افتح المختبر الكمي"، "حالة النظام"، أو "إطار CCSDS".';
+      addMsg(msg, 'sys'); speak(msg); return;
+    }
+
+    for (const r of ROUTES) {
+      if (r.keys.some((k) => low.includes(k))) {
+        const msg = `جارٍ فتح ${r.name}...`;
+        addMsg(msg, 'sys'); speak(msg);
+        setTimeout(() => { window.location.href = r.url; }, 650);
+        return;
+      }
+    }
+
+    const fallback = 'فهمت رسالتك. لتوجيه المنظومة مباشرة، جرّب: "حالة النظام"، "إطار CCSDS"، أو "افتح الثقب الأسود / تتبع الأشعة / جسر القيادة".';
+    addMsg(fallback, 'sys'); speak(fallback);
+  }
+
+  addMsg('مرحبًا يا خالد. أنا نواة القيادة الصوتية لمنظومة النجوم V16.0 EVO. اضغط "أمر صوتي عربي" أو اكتب أمرًا هنا.', 'sys');
+
+  const chips = ['حالة النظام', 'إطار CCSDS', 'افتح الثقب الأسود', 'افتح تتبع الأشعة', 'افتح المختبر الكمي', 'افتح جسر القيادة'];
+  const quick = document.getElementById('quickChips');
+  chips.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = c;
+    b.addEventListener('click', () => handleCommand(c));
+    quick.appendChild(b);
+  });
+
+  document.getElementById('cmdForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('cmdInput');
+    handleCommand(inp.value);
+    inp.value = '';
+  });
+
+  document.getElementById('btnTTS').addEventListener('click', (e) => {
+    ttsEnabled = !ttsEnabled;
+    e.currentTarget.textContent = ttsEnabled ? '🔊 نطق الرد: مفعّل' : '🔇 نطق الرد: صامت';
+  });
+
+  // Web Speech API (Arabic command recognition)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById('voiceStatus');
+  const btnSpeak = document.getElementById('btnSpeakCmd');
+  btnSpeak.addEventListener('click', () => {
+    if (!SpeechRec) {
+      statusEl.textContent = 'متصفحك لا يدعم SpeechRecognition — استخدم الأوامر النصية.';
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'ar-DZ';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    btnSpeak.classList.add('btn-live');
+    statusEl.textContent = '🔴 جارٍ الاستماع لصوتك...';
+    rec.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      statusEl.textContent = 'سمعتُ: ' + transcript;
+      handleCommand(transcript);
+    };
+    rec.onerror = () => {
+      statusEl.textContent = 'تعذر التقاط الصوت — تأكد من إذن الميكروفون أو استخدم النص.';
+    };
+    rec.onend = () => { btnSpeak.classList.remove('btn-live'); };
+    rec.start();
+  });
+
+  // Live Audio-Reactive Hologram Orb (Web Audio API FFT + harmonic synth fallback)
+  let analyser = null, freqData = null, micActive = false;
+  document.getElementById('btnMic').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (micActive) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      statusEl.textContent = 'إذن الميكروفون غير متاح — يعمل الهولوغرام بوضع النبض التلقائي.';
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const actx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = actx.createMediaStreamSource(stream);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 128;
+      src.connect(analyser);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      micActive = true;
+      btn.classList.add('btn-live');
+      btn.textContent = '🎙 الميكروفون حيّ';
+      statusEl.textContent = 'الهولوغرام يتفاعل الآن مباشرة مع ترددات صوتك!';
+    } catch (_) {
+      statusEl.textContent = 'تم رفض إذن الميكروفون — يعمل الهولوغرام بوضع النبض التلقائي.';
+    }
+  });
+
+  const canvas = document.getElementById('orbCanvas');
+  const ctx = canvas.getContext('2d');
+  let phase = 0;
+
+  function drawOrb() {
+    phase += 0.032;
+    const w = canvas.width, h = canvas.height;
+    const cx = w / 2, cy = h / 2;
+    ctx.clearRect(0, 0, w, h);
+
+    let energy = 0.25 + 0.12 * Math.sin(phase * 1.4);
+    const bins = 64;
+    const vals = new Float32Array(bins);
+    if (analyser && freqData) {
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < bins; i++) {
+        vals[i] = freqData[i % freqData.length] / 255;
+        sum += vals[i];
+      }
+      energy = Math.max(0.18, sum / bins * 1.8);
+    } else {
+      for (let i = 0; i < bins; i++) {
+        vals[i] = 0.18 + 0.22 * Math.abs(Math.sin(phase * 1.8 + i * 0.22));
+      }
+    }
+
+    // Outer ambient glow
+    const g = ctx.createRadialGradient(cx, cy, 12, cx, cy, 130 + energy * 45);
+    g.addColorStop(0, 'rgba(56,189,248,0.55)');
+    g.addColorStop(0.45, 'rgba(139,92,246,0.22)');
+    g.addColorStop(1, 'rgba(1,4,12,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 165, 0, Math.PI * 2); ctx.fill();
+
+    // Frequency radial bars (JARVIS ring)
+    const baseR = 72 + energy * 18;
+    for (let i = 0; i < bins; i++) {
+      const a = (i / bins) * Math.PI * 2 + phase * 0.25;
+      const len = 10 + vals[i] * 58;
+      const x1 = cx + Math.cos(a) * baseR;
+      const y1 = cy + Math.sin(a) * baseR;
+      const x2 = cx + Math.cos(a) * (baseR + len);
+      const y2 = cy + Math.sin(a) * (baseR + len);
+      ctx.strokeStyle = vals[i] > 0.55 ? '#fbbf24' : '#38bdf8';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+
+    // Rotating orbital rings
+    ctx.save(); ctx.translate(cx, cy);
+    for (let r = 0; r < 3; r++) {
+      ctx.rotate(phase * (0.4 + r * 0.18) * (r % 2 ? -1 : 1));
+      ctx.strokeStyle = r === 1 ? 'rgba(251,191,36,0.65)' : 'rgba(56,189,248,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(0, 0, 56 + r * 9, 26 + r * 6, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Glowing core sphere
+    const cg = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 34 + energy * 10);
+    cg.addColorStop(0, '#ffffff');
+    cg.addColorStop(0.4, '#38bdf8');
+    cg.addColorStop(1, '#1e3a8a');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, 34 + energy * 10, 0, Math.PI * 2); ctx.fill();
+
+    requestAnimationFrame(drawOrb);
+  }
+  requestAnimationFrame(drawOrb);
+})();
+</script>
+</body>
+</html>

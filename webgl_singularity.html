@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>محرك WebGL GLSL GPU — المتفردة الكونية V15.8</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #02040a; color: #f1f5f9;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas#glCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: grab;
+  }
+  canvas#glCanvas:active { cursor: grabbing; }
+  .hud-top {
+    position: fixed; top: 10px; left: 10px; right: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 20;
+  }
+  .glass {
+    background: rgba(6, 10, 26, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    border-radius: 13px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.55);
+    pointer-events: auto;
+  }
+  .brand { padding: 8px 13px; display: flex; align-items: center; gap: 9px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #38bdf8; box-shadow: 0 0 14px #38bdf8, 0 0 28px #a78bfa;
+  }
+  .brand h1 { font-size: 13.5px; font-weight: 800; }
+  .brand span { display: block; font-size: 9.5px; font-family: monospace; color: #7dd3fc; }
+  .bar { display: flex; gap: 5px; flex-wrap: wrap; padding: 5px; align-items: center; }
+  .btn {
+    border: 1px solid rgba(148,163,184,0.28);
+    background: rgba(15,23,42,0.82); color: #f1f5f9;
+    font-size: 11px; font-weight: 700; padding: 6px 10px;
+    border-radius: 9px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; transition: 0.15s;
+  }
+  .btn:hover { background: rgba(56,189,248,0.2); border-color: #38bdf8; }
+  .btn.active {
+    background: linear-gradient(135deg, rgba(14,165,233,0.48), rgba(168,85,247,0.48));
+    border-color: #38bdf8; color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.35);
+  }
+  .btn-gold { border-color: rgba(251,191,36,0.45); color: #fbbf24; }
+  .hud-bottom {
+    position: fixed; bottom: 10px; left: 10px; right: 10px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 20;
+  }
+  .mono {
+    padding: 7px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; color: #7dd3fc; direction: ltr; text-align: left;
+  }
+  label.sl { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #cbd5e1; padding: 0 4px; }
+  input[type="range"] { width: 78px; accent-color: #38bdf8; }
+  #fallbackMsg {
+    display: none; position: fixed; inset: 0; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; background: #020617; color: #e2e8f0; z-index: 50;
+  }
+</style>
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+<div id="fallbackMsg">
+  <div class="glass" style="padding:20px;max-width:440px;">
+    <h2 style="margin-bottom:8px;color:#fbbf24;">WebGL غير متاح على هذا المتصفح</h2>
+    <p style="font-size:13px;line-height:1.6;margin-bottom:12px;">لتشغيل شيدرات الـ GPU الفورية، افتح الصفحة عبر متصفح Chrome/Firefox حديث يدعم WebGL.</p>
+    <a class="btn btn-gold" href="hyper_engine_3d.html">↩ العودة إلى المحرك الفيزيائي 3D</a>
+  </div>
+</div>
+
+<header class="hud-top">
+  <div class="glass brand">
+    <div class="dot"></div>
+    <div>
+      <h1>محرك المتفردة الكونية (WebGL GPU)</h1>
+      <span>GLSL RAY MARCHING • REAL-TIME SHADERS • V15.8</span>
+    </div>
+  </div>
+  <nav class="glass bar" id="shaderTabs">
+    <button class="btn active" data-s="0" type="button">🕳 ثقب أسود نسبي</button>
+    <button class="btn" data-s="1" type="button">💎 SDF فراكتل 3D</button>
+    <button class="btn" data-s="2" type="button">🌌 سديم fBM حجمي</button>
+    <button class="btn" data-s="3" type="button">🚀 نفق ثقب دودي</button>
+  </nav>
+  <div class="glass bar">
+    <a class="btn btn-gold" href="cosmos_command.html">🌌 القيادة 3D</a>
+    <a class="btn" href="hyper_engine_3d.html">💥 الفيزياء</a>
+    <a class="btn" href="index.html">↩ الرئيسية</a>
+  </div>
+</header>
+
+<footer class="hud-bottom">
+  <div class="glass bar">
+    <label class="sl">السرعة <input id="spdSlider" type="range" min="0" max="2.5" step="0.1" value="1"></label>
+    <label class="sl">التكبير <input id="zmSlider" type="range" min="0.6" max="2.4" step="0.05" value="1"></label>
+    <label class="sl">التوهج <input id="glowSlider" type="range" min="0.5" max="2.0" step="0.05" value="1.1"></label>
+    <button class="btn" id="btnPause" type="button">⏸ إيقاف</button>
+    <button class="btn" id="btnReset" type="button">↺ ضبط</button>
+  </div>
+  <div class="glass mono" id="gpuTele">GPU: INITIALIZING...</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'high-performance' })
+          || canvas.getContext('experimental-webgl');
+
+  if (!gl) {
+    document.getElementById('fallbackMsg').style.display = 'flex';
+    return;
+  }
+
+  const VERT = `
+    attribute vec2 aPos;
+    void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+  `;
+
+  const FRAG = `
+    precision highp float;
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform vec2 uRot;
+    uniform float uZoom;
+    uniform float uGlow;
+    uniform int uMode;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      float a = hash(i);
+      float b = hash(i + vec2(1.0, 0.0));
+      float c = hash(i + vec2(0.0, 1.0));
+      float d = hash(i + vec2(1.0, 1.0));
+      return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+    }
+    float fbm(vec2 p) {
+      float v = 0.0, a = 0.5;
+      mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 5; i++) {
+        v += a * noise(p);
+        p = m * p * 2.02;
+        a *= 0.5;
+      }
+      return v;
+    }
+    mat2 rot(float a) {
+      float s = sin(a), c = cos(a);
+      return mat2(c, -s, s, c);
+    }
+
+    // Mode 0: Relativistic Black Hole + Accretion Disk + Photon Ring
+    vec3 renderBlackHole(vec2 uv) {
+      float r = length(uv);
+      float angle = atan(uv.y, uv.x);
+      // Gravitational lensing warp
+      float warp = 0.14 / max(r, 0.08);
+      vec2 luv = uv * (1.0 + warp * 0.55);
+      // Background starfield
+      float st = pow(hash(floor(luv * 160.0)), 28.0) * 1.4;
+      vec3 col = vec3(0.75, 0.86, 1.0) * st;
+
+      // Tilted accretion disk
+      vec2 duv = uv;
+      duv *= rot(uRot.x * 0.35);
+      duv.y *= 3.4 - clamp(abs(uRot.y), 0.0, 1.6);
+      float dr = length(duv);
+      float da = atan(duv.y, duv.x);
+      float swirl = fbm(vec2(dr * 8.0 - uTime * 0.9, da * 2.0 + dr * 6.0 - uTime * 1.4));
+      float diskMask = smoothstep(0.24, 0.36, dr) * smoothstep(1.18, 0.42, dr);
+      float doppler = 0.65 + 0.55 * sin(da + uRot.x);
+      vec3 diskCol = mix(vec3(0.95, 0.25, 0.08), vec3(1.0, 0.86, 0.45), swirl * doppler);
+      col += diskCol * diskMask * (0.85 + 0.9 * swirl) * uGlow;
+
+      // Photon ring
+      float ring = exp(-abs(r - 0.26) * 28.0);
+      col += vec3(0.45, 0.85, 1.0) * ring * 1.15 * uGlow;
+      float ringWarm = exp(-abs(r - 0.285) * 22.0);
+      col += vec3(1.0, 0.72, 0.22) * ringWarm * 0.85 * uGlow;
+
+      // Event horizon shadow
+      col *= smoothstep(0.23, 0.255, r);
+      return col;
+    }
+
+    // Mode 1: GPU Ray-Marched 3D Mandelbox / Crystal SDF
+    float sdCrystal(vec3 p) {
+      p.xz *= rot(uTime * 0.28 + uRot.x);
+      p.xy *= rot(uTime * 0.18 + uRot.y);
+      float s = 1.0;
+      for (int i = 0; i < 4; i++) {
+        p = abs(p) - vec3(0.42, 0.34, 0.42);
+        float k = 1.28 / clamp(dot(p, p), 0.25, 1.2);
+        p *= k;
+        s *= k;
+      }
+      return (length(p) - 0.36) / s;
+    }
+    vec3 renderSDF(vec2 uv) {
+      vec3 ro = vec3(0.0, 0.0, 2.35 / uZoom);
+      vec3 rd = normalize(vec3(uv, -1.45));
+      float t = 0.0;
+      float glowAcc = 0.0;
+      bool hit = false;
+      vec3 p;
+      for (int i = 0; i < 52; i++) {
+        p = ro + rd * t;
+        float d = sdCrystal(p);
+        glowAcc += 0.015 / (0.04 + abs(d));
+        if (d < 0.004) { hit = true; break; }
+        t += d * 0.78;
+        if (t > 6.5) break;
+      }
+      vec3 col = vec3(0.02, 0.05, 0.12);
+      if (hit) {
+        float eps = 0.005;
+        vec3 n = normalize(vec3(
+          sdCrystal(p + vec3(eps, 0.0, 0.0)) - sdCrystal(p - vec3(eps, 0.0, 0.0)),
+          sdCrystal(p + vec3(0.0, eps, 0.0)) - sdCrystal(p - vec3(0.0, eps, 0.0)),
+          sdCrystal(p + vec3(0.0, 0.0, eps)) - sdCrystal(p - vec3(0.0, 0.0, eps))
+        ));
+        vec3 light = normalize(vec3(0.7, 0.9, 0.8));
+        float diff = max(dot(n, light), 0.0);
+        float spec = pow(max(dot(reflect(-light, n), -rd), 0.0), 24.0);
+        vec3 base = mix(vec3(0.12, 0.65, 1.0), vec3(0.98, 0.74, 0.18), 0.5 + 0.5 * sin(t * 2.0 + uTime));
+        col = base * (0.25 + diff * 0.95) + vec3(1.0) * spec * 0.8;
+      }
+      col += vec3(0.18, 0.55, 1.0) * glowAcc * 0.032 * uGlow;
+      return col;
+    }
+
+    // Mode 2: Domain-Warped Volumetric Nebula
+    vec3 renderNebula(vec2 uv) {
+      vec2 p = uv * 2.2;
+      p *= rot(uRot.x * 0.25);
+      vec2 q = vec2(fbm(p + vec2(0.0, uTime * 0.15)), fbm(p + vec2(5.2, 1.3 - uTime * 0.12)));
+      vec2 r = vec2(fbm(p + 3.8 * q + vec2(1.7, 9.2) + 0.18 * uTime), fbm(p + 3.8 * q + vec2(8.3, 2.8) + 0.14 * uTime));
+      float f = fbm(p + 3.2 * r);
+      vec3 col = mix(vec3(0.02, 0.04, 0.14), vec3(0.08, 0.56, 0.92), clamp(f * 1.4, 0.0, 1.0));
+      col = mix(col, vec3(0.64, 0.32, 0.98), clamp(length(q) * 0.9, 0.0, 1.0));
+      col = mix(col, vec3(1.0, 0.76, 0.24), pow(clamp(f, 0.0, 1.0), 3.0) * 1.3);
+      float stars = pow(hash(floor(uv * 190.0)), 32.0);
+      return col * (0.75 + 0.5 * uGlow) + vec3(stars * 1.6);
+    }
+
+    // Mode 3: Hyper-Drive Wormhole Tunnel
+    vec3 renderWormhole(vec2 uv) {
+      uv *= rot(uTime * 0.22 + uRot.x * 0.4);
+      float r = max(length(uv), 0.03);
+      float a = atan(uv.y, uv.x);
+      vec2 tuv = vec2(0.5 / r + uTime * 1.6, a / 3.14159265 * 2.0);
+      float f1 = fbm(tuv * 3.0);
+      float f2 = fbm(tuv * 6.5 - vec2(uTime * 2.4, 0.0));
+      vec3 col = mix(vec3(0.02, 0.08, 0.25), vec3(0.15, 0.82, 1.0), f1);
+      col += vec3(0.75, 0.35, 1.0) * pow(f2, 2.0) * 1.2;
+      col += vec3(1.0, 0.82, 0.3) * exp(-abs(r - 0.18) * 16.0) * 0.9;
+      col *= smoothstep(0.01, 0.28, r) * uGlow;
+      return col;
+    }
+
+    void main() {
+      vec2 uv = (gl_FragCoord.xy - 0.5 * uRes.xy) / min(uRes.x, uRes.y);
+      uv /= uZoom;
+      vec3 col = vec3(0.0);
+      if (uMode == 0) col = renderBlackHole(uv);
+      else if (uMode == 1) col = renderSDF(uv);
+      else if (uMode == 2) col = renderNebula(uv);
+      else col = renderWormhole(uv);
+      // Soft ACES-like tone mapping + vignette
+      col = col / (1.0 + col);
+      col = pow(max(col, vec3(0.0)), vec3(0.88));
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(sh));
+      return null;
+    }
+    return sh;
+  }
+
+  const prog = gl.createProgram();
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, 'uRes');
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uRot = gl.getUniformLocation(prog, 'uRot');
+  const uZoom = gl.getUniformLocation(prog, 'uZoom');
+  const uGlow = gl.getUniformLocation(prog, 'uGlow');
+  const uMode = gl.getUniformLocation(prog, 'uMode');
+
+  let mode = 0, simT = 0, speed = 1.0, zoom = 1.0, glow = 1.1, paused = false;
+  let rotX = 0.25, rotY = 0.15, drag = false, lx = 0, ly = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    canvas.width = w; canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  document.querySelectorAll('#shaderTabs .btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      mode = parseInt(btn.dataset.s, 10);
+      document.querySelectorAll('#shaderTabs .btn').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.getElementById('spdSlider').addEventListener('input', (e) => { speed = parseFloat(e.target.value); });
+  document.getElementById('zmSlider').addEventListener('input', (e) => { zoom = parseFloat(e.target.value); });
+  document.getElementById('glowSlider').addEventListener('input', (e) => { glow = parseFloat(e.target.value); });
+  document.getElementById('btnPause').addEventListener('click', (e) => {
+    paused = !paused;
+    e.currentTarget.textContent = paused ? '▶ تشغيل' : '⏸ إيقاف';
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    rotX = 0.25; rotY = 0.15; zoom = 1.0; speed = 1.0; glow = 1.1;
+    document.getElementById('spdSlider').value = 1;
+    document.getElementById('zmSlider').value = 1;
+    document.getElementById('glowSlider').value = 1.1;
+  });
+
+  canvas.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    rotX += (e.clientX - lx) * 0.008;
+    rotY = Math.max(-1.6, Math.min(1.6, rotY + (e.clientY - ly) * 0.008));
+    lx = e.clientX; ly = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { drag = false; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoom = Math.max(0.6, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+    document.getElementById('zmSlider').value = zoom.toFixed(2);
+  }, { passive: false });
+
+  const NAMES = ['BLACK_HOLE', 'SDF_CRYSTAL', 'FBM_NEBULA', 'WORMHOLE'];
+  const tele = document.getElementById('gpuTele');
+  let last = performance.now(), frames = 0, ft = 0, fps = 60;
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    if (!paused) simT += dt * speed;
+    frames++; ft += dt;
+    if (ft >= 0.6) { fps = Math.round(frames / ft); frames = 0; ft = 0; }
+
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, simT);
+    gl.uniform2f(uRot, rotX, rotY);
+    gl.uniform1f(uZoom, zoom);
+    gl.uniform1f(uGlow, glow);
+    gl.uniform1i(uMode, mode);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    tele.textContent = `GPU FPS: ${fps} | SHADER: ${NAMES[mode]} | RES: ${canvas.width}×${canvas.height}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مختبر بيتا — تكنولوجيا سنة 3010</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+
+  :root {
+    --bg:#01040d; --panel:rgba(7,14,34,0.84); --border:rgba(56,189,248,0.28);
+    --text:#f1f5f9; --muted:#94a3b8; --gold:#fbbf24; --cyan:#38bdf8;
+    --emerald:#34d399; --violet:#a78bfa; --rose:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px;
+    background-image:radial-gradient(circle at 15% 12%,var(--glow1,rgba(52,211,153,0.14)),transparent 40%),
+                     radial-gradient(circle at 85% 88%,var(--glow2,rgba(56,189,248,0.12)),transparent 42%);
+  }
+  .wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+  .glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,0.48)}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  header h1{font-size:16px;font-weight:800}
+  header span{font-size:10px;font-family:monospace;color:var(--accent,var(--cyan))}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .btn{border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.84);color:var(--text);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+  .btn:hover{border-color:var(--accent,var(--cyan));background:rgba(56,189,248,0.18)}
+  .btn-accent{background:linear-gradient(135deg,var(--accent,#38bdf8),#0f172a);border-color:var(--accent,#38bdf8);color:#fff}
+  .btn-gold{border-color:rgba(251,191,36,0.45);color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:13px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{padding:14px;display:flex;flex-direction:column;gap:10px}
+  .card h2{font-size:13.5px;font-weight:800;color:var(--accent,var(--cyan))}
+  canvas{width:100%;border-radius:11px;background:rgba(2,6,23,0.78);border:1px solid rgba(148,163,184,0.2);display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;direction:ltr;text-align:left;background:rgba(2,6,23,0.85);border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:9px;color:#7dd3fc;word-break:break-all;white-space:pre-wrap}
+  .sl-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cbd5e1}
+  .sl-row input[type=range]{flex:1;accent-color:var(--accent,var(--cyan))}
+  .sl-row .v{font-family:monospace;color:var(--gold);min-width:34px;direction:ltr;text-align:left}
+  input.txt,textarea.txt{width:100%;padding:8px 10px;border-radius:9px;font-size:12px;border:1px solid rgba(56,189,248,0.3);background:rgba(2,6,23,0.86);color:#f8fafc;font-family:inherit}
+  .chk-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;font-size:11.5px}
+  .chk-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.16)}
+  .note{font-size:11px;color:var(--muted);line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18)}
+
+:root{--accent:#f472b6;--glow1:rgba(244,114,182,0.16);--glow2:rgba(56,189,248,0.12);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div>
+      <h1>🛡 مختبر بيتا — مختبر الغد (سنة 3010)</h1>
+      <span>RADAR 360° • WEB CRYPTO SHA-256 • ENTROPY • POWER OF TEN • V16.2</span>
+    </div>
+    <div class="row">
+      <a class="btn btn-gold" href="planet_beta.html">↩ بيتا الأصلي</a>
+      <a class="btn" href="gamma_3010.html">🟢 غاما 3010</a>
+      <a class="btn" href="delta_3010.html">🧬 دالتا 3010</a>
+      <a class="btn" href="aegis_omega_soc.html">إيجيس SOC</a>
+      <a class="btn" href="index.html">الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="glass card">
+      <h2>رادار الدفاع القطبي 360°</h2>
+      <canvas id="bRadar" height="240"></canvas>
+      <div class="row">
+        <button class="btn btn-accent" id="btnInject" type="button">⚡ محاكاة إشارة شاذة</button>
+        <button class="btn" id="btnClear" type="button">↺ تنظيف</button>
+      </div>
+      <div class="mono" id="bRadOut">RADAR_STATUS: CLEAN | TARGETS: 4</div>
+    </section>
+
+    <section class="glass card">
+      <h2>مختبر التشفير والإنتروبيا (Web Crypto)</h2>
+      <textarea class="txt" id="cryptoIn" rows="3" placeholder="أدخل أي نص لحساب بصمته SHA-256 وإنتروبيا شانون والترميز...">StarSystem-3010-BetaLab</textarea>
+      <div class="row">
+        <button class="btn btn-accent" id="btnHash" type="button">🔐 تحليل وحساب SHA-256</button>
+        <button class="btn" id="btnB64" type="button">⇄ Base64</button>
+      </div>
+      <div class="mono" id="cryptoOut">اضغط "تحليل" لعرض البصمة والإنتروبيا...</div>
+    </section>
+
+    <section class="glass card">
+      <h2>قائمة NASA/JPL Power of Ten التفاعلية</h2>
+      <div class="chk-list" id="p10List"></div>
+      <div class="mono" id="p10Out">COMPLIANCE: —</div>
+    </section>
+  </main>
+
+  <p class="note">تنويه أمانة علمية: مختبر بيتا 3010 محاكاة دفاعية وأدوات تشفير تعليمية محلية داخل المتصفح، ولا يتصل بشبكة حقيقية ولا يحلّ محل SIEM أو EDR إنتاجي.</p>
+</div>
+<script>
+(function(){
+  'use strict';
+  const SC = window.SolarCore || null;
+
+  // 360 Polar Radar
+  const rc = document.getElementById('bRadar'), rx = rc.getContext('2d');
+  let sweep = 0;
+  let blips = [
+    {a:0.6, d:0.45, anom:false}, {a:2.1, d:0.72, anom:false},
+    {a:3.8, d:0.55, anom:false}, {a:5.1, d:0.82, anom:false}
+  ];
+  function drawRadar(){
+    sweep += 0.032;
+    const w = rc.clientWidth || 320, h = 240;
+    if(rc.width !== w){ rc.width = w; rc.height = h; }
+    rx.fillStyle = 'rgba(2,6,23,0.22)'; rx.fillRect(0,0,w,h);
+    const cx = w/2, cy = h/2, R = Math.min(w,h)*0.42;
+    rx.strokeStyle = 'rgba(244,114,182,0.28)'; rx.lineWidth = 1;
+    [0.33,0.66,1].forEach(k=>{ rx.beginPath(); rx.arc(cx,cy,R*k,0,Math.PI*2); rx.stroke(); });
+    rx.beginPath(); rx.moveTo(cx-R,cy); rx.lineTo(cx+R,cy); rx.moveTo(cx,cy-R); rx.lineTo(cx,cy+R); rx.stroke();
+    // Sweep beam
+    rx.strokeStyle = '#34d399'; rx.lineWidth = 2.4;
+    rx.beginPath(); rx.moveTo(cx,cy); rx.lineTo(cx+Math.cos(sweep)*R, cy+Math.sin(sweep)*R); rx.stroke();
+    // Blips
+    blips.forEach(b=>{
+      const x = cx+Math.cos(b.a)*R*b.d, y = cy+Math.sin(b.a)*R*b.d;
+      rx.fillStyle = b.anom ? '#fbbf24' : '#38bdf8';
+      rx.beginPath(); rx.arc(x,y,b.anom?5.5:3.8,0,Math.PI*2); rx.fill();
+    });
+    requestAnimationFrame(drawRadar);
+  }
+  requestAnimationFrame(drawRadar);
+  document.getElementById('btnInject').addEventListener('click', ()=>{
+    blips.push({a:Math.random()*Math.PI*2, d:0.25+Math.random()*0.68, anom:true});
+    const anoms = blips.filter(b=>b.anom).length;
+    document.getElementById('bRadOut').textContent = `ALERT_SIM: ${anoms} ANOMALY | TARGETS: ${blips.length}`;
+  });
+  document.getElementById('btnClear').addEventListener('click', ()=>{
+    blips = blips.slice(0,4).map(b=>({...b, anom:false}));
+    document.getElementById('bRadOut').textContent = 'RADAR_STATUS: CLEAN | TARGETS: 4';
+  });
+
+  // Crypto Lab
+  async function runHash(){
+    const txt = document.getElementById('cryptoIn').value;
+    const bytes = new TextEncoder().encode(txt);
+    let hex = 'unavailable';
+    if(window.crypto && crypto.subtle){
+      const buf = await crypto.subtle.digest('SHA-256', bytes);
+      hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    } else if (SC && SC.sha256Hex) {
+      hex = SC.sha256Hex(txt);
+    }
+    const ent = SC && SC.calcEntropy ? SC.calcEntropy(bytes).toFixed(3) : '—';
+    document.getElementById('cryptoOut').textContent = `BYTES: ${bytes.length} | SHANNON_ENTROPY: ${ent} bits/byte\nSHA-256: ${hex}`;
+  }
+  document.getElementById('btnHash').addEventListener('click', runHash);
+  document.getElementById('btnB64').addEventListener('click', ()=>{
+    const txt = document.getElementById('cryptoIn').value;
+    const bytes = new TextEncoder().encode(txt);
+    let bin = ''; bytes.forEach(b=>bin += String.fromCharCode(b));
+    document.getElementById('cryptoOut').textContent = `BASE64:\n${btoa(bin)}`;
+  });
+  runHash();
+
+  // Power of Ten checklist
+  const p10 = (SC && SC.NASA_POWER_OF_10 && SC.NASA_POWER_OF_10.length)
+    ? SC.NASA_POWER_OF_10
+    : [
+      'تبسيط تدفق التحكم (بدون goto أو recursion)',
+      'وضع حد أعلى ثابت لكل حلقة تكرار',
+      'تجنّب تخصيص الذاكرة الديناميكي بعد التهيئة',
+      'تحديد طول الدالة لتكون قابلة للمراجعة',
+      'استخدام تأكيدات (Assertions) لكشف الأخطاء',
+      'تقييد نطاق المتغيرات إلى أضيق مدى ممكن',
+      'التحقق من القيمة المرجعة لكل دالة غير void',
+      'الحد من استخدام المعالج المسبق المعقّد',
+      'تقييد استخدام المؤشرات المتعددة',
+      'تفعيل أعلى مستويات تحذيرات المترجم والفحص'
+    ];
+  const box = document.getElementById('p10List');
+  function updateP10(){
+    const chks = box.querySelectorAll('input[type=checkbox]');
+    const done = Array.from(chks).filter(c=>c.checked).length;
+    document.getElementById('p10Out').textContent = `COMPLIANCE: ${done}/${chks.length} (${Math.round(done/chks.length*100)}%)`;
+  }
+  p10.forEach((rule, i)=>{
+    const lbl = document.createElement('label'); lbl.className='chk-item';
+    const cb = document.createElement('input'); cb.type='checkbox'; cb.checked = i < 8;
+    cb.addEventListener('change', updateP10);
+    const sp = document.createElement('span'); sp.textContent = (i+1) + '. ' + (typeof rule === 'string' ? rule : (rule.title || rule.rule || String(rule)));
+    lbl.appendChild(cb); lbl.appendChild(sp); box.appendChild(lbl);
+  });
+  updateP10();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>مختبر الحوسبة الكمية والشبكات العصبية — منظومة النجوم V15.6</title>
+<script src="eye_guard.js"></script>
+<script src="solar_3d_core.js"></script>
+<style>
+  :root {
+    --bg: #020617;
+    --panel: rgba(9, 16, 38, 0.84);
+    --border: rgba(56, 189, 248, 0.28);
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(56,189,248,0.14), transparent 38%),
+      radial-gradient(circle at 82% 85%, rgba(167,139,250,0.14), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    padding: 14px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 34px rgba(0,0,0,0.45);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; padding: 12px 16px;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; }
+  .brand span { font-size: 11px; color: var(--cyan); font-family: monospace; }
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: rgba(15,23,42,0.82);
+    color: var(--text);
+    padding: 7px 12px; border-radius: 10px;
+    font-size: 11.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: 0.16s;
+  }
+  .btn:hover { background: rgba(56,189,248,0.18); border-color: var(--cyan); }
+  .btn.active { background: rgba(56,189,248,0.28); border-color: var(--cyan); color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.28); }
+  .btn-gold { border-color: rgba(251,191,36,0.45); color: var(--gold); }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #6d28d9); border-color: rgba(167,139,250,0.55); color: #fff; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px; }
+  .tab-panel { display: none; padding: 16px; }
+  .tab-panel.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .canvas-card {
+    background: rgba(2,6,23,0.75);
+    border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 14px;
+    padding: 10px;
+    position: relative;
+  }
+  canvas { display: block; width: 100%; border-radius: 10px; }
+  .sub-title { font-size: 13px; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+  .lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: block; }
+  .gate-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .gate-btn {
+    min-width: 44px; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid rgba(167,139,250,0.45);
+    background: rgba(30,41,59,0.85); color: #f8fafc;
+    font-family: ui-monospace, monospace; font-weight: 800; font-size: 12px;
+    cursor: pointer; transition: 0.14s;
+  }
+  .gate-btn:hover { background: rgba(167,139,250,0.28); transform: translateY(-1px); }
+
+  .mono-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; line-height: 1.6;
+    background: rgba(2,6,23,0.82);
+    border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 10px; padding: 10px;
+    color: #bae6fd; direction: ltr; text-align: left;
+    word-break: break-word;
+  }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-family: monospace; font-size: 11.5px; direction: ltr; }
+  .bar-track { flex: 1; height: 12px; background: rgba(30,41,59,0.8); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  .slider-group { margin-bottom: 10px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #cbd5e1; margin-bottom: 3px; }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); }
+  .note {
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(15,23,42,0.55); border: 1px solid rgba(148,163,184,0.18);
+  }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .stat {
+    background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 10px; padding: 8px; text-align: center;
+  }
+  .stat .k { font-size: 10px; color: var(--muted); }
+  .stat .v { font-size: 13px; font-weight: 800; color: var(--gold); font-family: monospace; margin-top: 2px; direction: ltr; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass">
+    <div class="brand">
+      <h1>⚛ مختبر الحوسبة الكمية والشبكات العصبية 3D</h1>
+      <span>QUANTUM + NEURAL + FFT ENGINE • V15.6</span>
+    </div>
+    <div class="nav-btns">
+      <a class="btn btn-gold" href="cosmos_command.html">🌌 جسر القيادة 3D</a>
+      <a class="btn" href="nasa_mission_lab.html">🛰 مختبر ناسا</a>
+      <a class="btn" href="index.html">↩ البوابة الرئيسية</a>
+    </div>
+  </header>
+
+  <nav class="glass tabs">
+    <button class="btn active" data-tab="quantum" type="button">⚛ كرة بلوخ الكمية 3D</button>
+    <button class="btn" data-tab="neural" type="button">🧠 شبكة عصبية حية (MLP)</button>
+    <button class="btn" data-tab="fft" type="button">📡 محلل الطيف الترددي FFT</button>
+  </nav>
+
+  <!-- TAB 1: 3D Bloch Sphere -->
+  <section class="glass tab-panel active" id="tab-quantum">
+    <div class="grid-2">
+      <div class="canvas-card">
+        <div class="sub-title">كرة بلوخ ثلاثية الأبعاد (اسحب للتدوير)</div>
+        <canvas id="blochCanvas" height="390"></canvas>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <span class="lbl">بوابات كمية حقيقية (تضرب متجه الحالة المركّب |ψ⟩ مباشرة):</span>
+          <div class="gate-row">
+            <button class="gate-btn" data-gate="H" title="Hadamard">H</button>
+            <button class="gate-btn" data-gate="X" title="Pauli-X (NOT)">X</button>
+            <button class="gate-btn" data-gate="Y" title="Pauli-Y">Y</button>
+            <button class="gate-btn" data-gate="Z" title="Pauli-Z">Z</button>
+            <button class="gate-btn" data-gate="S" title="Phase S (π/2)">S</button>
+            <button class="gate-btn" data-gate="T" title="Gate T (π/4)">T</button>
+            <button class="btn" id="btnResetQubit" type="button">↺ |0⟩</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>دوران RX (راديان)</span><span id="rxVal">0.00</span></div>
+          <input type="range" id="rxSlider" min="0" max="6.283" step="0.05" value="0">
+          <div class="slider-head" style="margin-top:6px;"><span>دوران RY (راديان)</span><span id="ryVal">0.00</span></div>
+          <input type="range" id="rySlider" min="0" max="6.283" step="0.05" value="0">
+        </div>
+        <div class="mono-box" id="qubitStateBox">|ψ⟩ = 1.000|0⟩ + 0.000|1⟩</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="lbl" style="margin:0;">احتمالات القياس (قاعدة بورن |α|², |β|²)</span>
+            <button class="btn btn-primary" id="btnMeasure" type="button">🎲 قياس 1000 مرة</button>
+          </div>
+          <div class="bar-row"><span>|0⟩</span><div class="bar-track"><div class="bar-fill" id="bar0" style="width:100%;background:#38bdf8;"></div></div><span id="pct0">100.0%</span></div>
+          <div class="bar-row"><span>|1⟩</span><div class="bar-track"><div class="bar-fill" id="bar1" style="width:0%;background:#fbbf24;"></div></div><span id="pct1">0.0%</span></div>
+          <div class="mono-box" id="measureOut" style="margin-top:6px;min-height:36px;">اضغط "قياس 1000 مرة" لمحاكاة انهيار الحالة الكمية إحصائيًا.</div>
+        </div>
+        <div class="mono-box" id="gateLog" style="color:#c4b5fd;">HISTORY: |0⟩</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Live Neural Network MLP -->
+  <section class="glass tab-panel" id="tab-neural">
+    <div class="grid-2">
+      <div class="canvas-card">
+        <div class="sub-title">خريطة القرار الحيّة (Decision Boundary — تتشكل أثناء التدريب)</div>
+        <canvas id="nnBoundary" height="320"></canvas>
+        <div class="stats-row">
+          <div class="stat"><div class="k">الحقبة (Epoch)</div><div class="v" id="nnEpoch">0</div></div>
+          <div class="stat"><div class="k">الخسارة (MSE Loss)</div><div class="v" id="nnLoss">0.2500</div></div>
+          <div class="stat"><div class="k">الدقة (Accuracy)</div><div class="v" id="nnAcc">50.0%</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="canvas-card">
+          <div class="sub-title">بنية الشبكة العصبية (2 → 6 → 1 Backprop)</div>
+          <canvas id="nnGraph" height="195"></canvas>
+        </div>
+        <div class="gate-row">
+          <button class="btn btn-primary" id="nnPlay" type="button">▶ تدريب مستمر</button>
+          <button class="btn" id="nnStep" type="button">⏭ خطوة (+20)</button>
+          <button class="btn" id="nnReset" type="button">↺ إعادة ضبط</button>
+        </div>
+        <div class="gate-row">
+          <button class="btn active" data-ds="xor" type="button">XOR غير خطية</button>
+          <button class="btn" data-ds="circle" type="button">حلقة دائرية</button>
+          <button class="btn" data-ds="spiral" type="button">حلزون متشابك</button>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>معدل التعلم (Learning Rate)</span><span id="lrVal">0.12</span></div>
+          <input type="range" id="lrSlider" min="0.01" max="0.45" step="0.01" value="0.12">
+        </div>
+        <div class="canvas-card" style="padding:8px;">
+          <div class="lbl">منحنى انخفاض الخطأ (Loss Curve)</div>
+          <canvas id="nnLossCanvas" height="72"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Real-Time FFT Spectrum Analyzer -->
+  <section class="glass tab-panel" id="tab-fft">
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="canvas-card">
+          <div class="sub-title">المجال الزمني (Time-Domain Oscilloscope)</div>
+          <canvas id="fftTime" height="165"></canvas>
+        </div>
+        <div class="canvas-card">
+          <div class="sub-title">الطيف الترددي الحقيقي (Radix-2 Cooley-Tukey FFT • 256 عينة)</div>
+          <canvas id="fftFreq" height="190"></canvas>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="sub-title">مولّد الموجات التوافقي</div>
+        <div class="gate-row">
+          <button class="btn active" data-wave="dual" type="button">موجة مركّبة</button>
+          <button class="btn" data-wave="pure" type="button">نغمة صافية</button>
+          <button class="btn" data-wave="radar" type="button">نبضة رادار</button>
+          <button class="btn" data-wave="noisy" type="button">ضوضاء مشوشة</button>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>التردد الأساسي F1 (Hz نسبي)</span><span id="f1Val">8</span></div>
+          <input type="range" id="f1Slider" min="1" max="48" step="1" value="8">
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>التردد التوافقي F2</span><span id="f2Val">24</span></div>
+          <input type="range" id="f2Slider" min="0" max="60" step="1" value="24">
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>شدة الضوضاء البيضاء</span><span id="nzVal">0.15</span></div>
+          <input type="range" id="nzSlider" min="0" max="1" step="0.05" value="0.15">
+        </div>
+        <div class="mono-box" id="fftInfo">PEAK_BIN: — | SNR_EST: — | SAMPLES: 256</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note"><strong>تنويه شفاف:</strong> جميع المحاكيات في هذه الصفحة (كرة بلوخ الكمية، تدريب الشبكة العصبية MLP، وتحويل فورييه السريع FFT) تعمل بحسابات رياضية حقيقية 100% محليًا داخل متصفحك لأغراض التعلم والتطوير، ولا تتصل بحاسوب كمي فعلي أو بخوادم سحابية.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll('[data-tab]');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + target));
+      if (target === 'neural') drawNeuralAll();
+      if (target === 'fft') drawFFT();
+    });
+  });
+
+  /* ==================== 1. QUANTUM BLOCH SPHERE 3D ==================== */
+  const bCanvas = document.getElementById('blochCanvas');
+  const bCtx = bCanvas.getContext('2d');
+  let qAlpha = { re: 1, im: 0 };
+  let qBeta = { re: 0, im: 0 };
+  let gateHist = ['|0⟩'];
+  let bYaw = 0.65, bPitch = 0.42, bDrag = false, bLX = 0, bLY = 0;
+
+  const cAdd = (a, b) => ({ re: a.re + b.re, im: a.im + b.im });
+  const cMul = (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
+  const cConj = (a) => ({ re: a.re, im: -a.im });
+  const cAbs2 = (a) => a.re * a.re + a.im * a.im;
+
+  function normalizeQ() {
+    const n = Math.sqrt(cAbs2(qAlpha) + cAbs2(qBeta)) || 1;
+    qAlpha = { re: qAlpha.re / n, im: qAlpha.im / n };
+    qBeta = { re: qBeta.re / n, im: qBeta.im / n };
+  }
+
+  function applyMatrix(m00, m01, m10, m11, label) {
+    const na = cAdd(cMul(m00, qAlpha), cMul(m01, qBeta));
+    const nb = cAdd(cMul(m10, qAlpha), cMul(m11, qBeta));
+    qAlpha = na; qBeta = nb; normalizeQ();
+    if (label) {
+      gateHist.push(label);
+      if (gateHist.length > 14) gateHist = gateHist.slice(-14);
+    }
+    updateQubitUI();
+  }
+
+  const s2 = Math.SQRT1_2;
+  const GATES = {
+    H: [{ re: s2, im: 0 }, { re: s2, im: 0 }, { re: s2, im: 0 }, { re: -s2, im: 0 }],
+    X: [{ re: 0, im: 0 }, { re: 1, im: 0 }, { re: 1, im: 0 }, { re: 0, im: 0 }],
+    Y: [{ re: 0, im: 0 }, { re: 0, im: -1 }, { re: 0, im: 1 }, { re: 0, im: 0 }],
+    Z: [{ re: 1, im: 0 }, { re: 0, im: 0 }, { re: 0, im: 0 }, { re: -1, im: 0 }],
+    S: [{ re: 1, im: 0 }, { re: 0, im: 0 }, { re: 0, im: 0 }, { re: 0, im: 1 }],
+    T: [{ re: 1, im: 0 }, { re: 0, im: 0 }, { re: 0, im: 0 }, { re: s2, im: s2 }]
+  };
+
+  function getBlochVec() {
+    const ab = cMul(cConj(qAlpha), qBeta);
+    return {
+      x: 2 * ab.re,
+      y: 2 * ab.im,
+      z: cAbs2(qAlpha) - cAbs2(qBeta)
+    };
+  }
+
+  function updateQubitUI() {
+    const p0 = cAbs2(qAlpha) * 100;
+    const p1 = cAbs2(qBeta) * 100;
+    const v = getBlochVec();
+    document.getElementById('bar0').style.width = p0.toFixed(1) + '%';
+    document.getElementById('bar1').style.width = p1.toFixed(1) + '%';
+    document.getElementById('pct0').textContent = p0.toFixed(1) + '%';
+    document.getElementById('pct1').textContent = p1.toFixed(1) + '%';
+    const fmt = (c) => (c.re >= 0 ? '' : '-') + Math.abs(c.re).toFixed(3) + (c.im >= 0 ? '+' : '-') + Math.abs(c.im).toFixed(3) + 'i';
+    document.getElementById('qubitStateBox').textContent =
+      `|ψ⟩ = (${fmt(qAlpha)})|0⟩ + (${fmt(qBeta)})|1⟩\nBLOCH (x, y, z) = (${v.x.toFixed(3)}, ${v.y.toFixed(3)}, ${v.z.toFixed(3)})`;
+    document.getElementById('gateLog').textContent = 'HISTORY: ' + gateHist.join(' → ');
+  }
+
+  document.querySelectorAll('[data-gate]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const g = GATES[btn.dataset.gate];
+      applyMatrix(g[0], g[1], g[2], g[3], btn.dataset.gate);
+    });
+  });
+
+  document.getElementById('btnResetQubit').addEventListener('click', () => {
+    qAlpha = { re: 1, im: 0 }; qBeta = { re: 0, im: 0 };
+    gateHist = ['|0⟩'];
+    document.getElementById('rxSlider').value = 0; document.getElementById('rxVal').textContent = '0.00';
+    document.getElementById('rySlider').value = 0; document.getElementById('ryVal').textContent = '0.00';
+    updateQubitUI();
+  });
+
+  function setFromSliders() {
+    const rx = parseFloat(document.getElementById('rxSlider').value);
+    const ry = parseFloat(document.getElementById('rySlider').value);
+    document.getElementById('rxVal').textContent = rx.toFixed(2);
+    document.getElementById('ryVal').textContent = ry.toFixed(2);
+    qAlpha = { re: 1, im: 0 }; qBeta = { re: 0, im: 0 };
+    const cx = Math.cos(rx / 2), sx = Math.sin(rx / 2);
+    applyMatrix({ re: cx, im: 0 }, { re: 0, im: -sx }, { re: 0, im: -sx }, { re: cx, im: 0 }, null);
+    const cy = Math.cos(ry / 2), sy = Math.sin(ry / 2);
+    applyMatrix({ re: cy, im: 0 }, { re: -sy, im: 0 }, { re: sy, im: 0 }, { re: cy, im: 0 }, null);
+    gateHist = ['|0⟩', `RX(${rx.toFixed(1)})`, `RY(${ry.toFixed(1)})`];
+    updateQubitUI();
+  }
+  document.getElementById('rxSlider').addEventListener('input', setFromSliders);
+  document.getElementById('rySlider').addEventListener('input', setFromSliders);
+
+  document.getElementById('btnMeasure').addEventListener('click', () => {
+    const p0 = cAbs2(qAlpha);
+    let c0 = 0, c1 = 0;
+    for (let i = 0; i < 1000; i++) { if (Math.random() < p0) c0++; else c1++; }
+    document.getElementById('measureOut').textContent = `1000 SHOTS → |0⟩: ${c0} (${(c0/10).toFixed(1)}%) | |1⟩: ${c1} (${(c1/10).toFixed(1)}%)`;
+  });
+
+  bCanvas.addEventListener('pointerdown', (e) => { bDrag = true; bLX = e.clientX; bLY = e.clientY; bCanvas.setPointerCapture(e.pointerId); });
+  bCanvas.addEventListener('pointermove', (e) => {
+    if (!bDrag) return;
+    bYaw += (e.clientX - bLX) * 0.01;
+    bPitch = Math.max(-1.3, Math.min(1.3, bPitch + (e.clientY - bLY) * 0.01));
+    bLX = e.clientX; bLY = e.clientY;
+  });
+  bCanvas.addEventListener('pointerup', () => { bDrag = false; });
+
+  function proj3(x, y, z, w, h, R) {
+    // Physics Z is up -> canvas Y
+    const px = x, py = -z, pz = y;
+    const cy = Math.cos(bYaw), sy = Math.sin(bYaw);
+    const cp = Math.cos(bPitch), sp = Math.sin(bPitch);
+    const rx = px * cy - pz * sy;
+    const rz1 = px * sy + pz * cy;
+    const ry = py * cp - rz1 * sp;
+    return { x: w / 2 + rx * R, y: h / 2 + ry * R };
+  }
+
+  function renderBloch() {
+    const w = bCanvas.clientWidth || 480;
+    const h = 390;
+    if (bCanvas.width !== w) { bCanvas.width = w; bCanvas.height = h; }
+    bCtx.clearRect(0, 0, w, h);
+    const R = Math.min(w, h) * 0.36;
+
+    // Background glow
+    const bg = bCtx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, R * 1.45);
+    bg.addColorStop(0, 'rgba(56,189,248,0.14)');
+    bg.addColorStop(1, 'rgba(2,6,23,0)');
+    bCtx.fillStyle = bg; bCtx.fillRect(0, 0, w, h);
+
+    // Outer sphere
+    bCtx.strokeStyle = 'rgba(56,189,248,0.45)';
+    bCtx.lineWidth = 1.6;
+    bCtx.beginPath(); bCtx.arc(w / 2, h / 2, R, 0, Math.PI * 2); bCtx.stroke();
+
+    // Great circles (equator & meridians)
+    const drawCircle = (fn, col) => {
+      bCtx.strokeStyle = col; bCtx.lineWidth = 1; bCtx.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const a = (i / 64) * Math.PI * 2;
+        const pt = fn(a);
+        const p = proj3(pt[0], pt[1], pt[2], w, h, R);
+        if (i === 0) bCtx.moveTo(p.x, p.y); else bCtx.lineTo(p.x, p.y);
+      }
+      bCtx.stroke();
+    };
+    drawCircle((a) => [Math.cos(a), Math.sin(a), 0], 'rgba(56,189,248,0.28)');
+    drawCircle((a) => [Math.cos(a), 0, Math.sin(a)], 'rgba(148,163,184,0.18)');
+    drawCircle((a) => [0, Math.cos(a), Math.sin(a)], 'rgba(148,163,184,0.18)');
+
+    // Axes & basis labels
+    const drawAxis = (p1, p2, lbl1, lbl2, col) => {
+      const a = proj3(p1[0], p1[1], p1[2], w, h, R);
+      const b = proj3(p2[0], p2[1], p2[2], w, h, R);
+      bCtx.strokeStyle = col; bCtx.lineWidth = 1.2;
+      bCtx.beginPath(); bCtx.moveTo(a.x, a.y); bCtx.lineTo(b.x, b.y); bCtx.stroke();
+      bCtx.font = 'bold 12px monospace'; bCtx.fillStyle = '#e2e8f0'; bCtx.textAlign = 'center';
+      bCtx.fillText(lbl1, a.x, a.y - 6); bCtx.fillText(lbl2, b.x, b.y + 14);
+    };
+    drawAxis([0, 0, 1.18], [0, 0, -1.18], '|0⟩', '|1⟩', 'rgba(56,189,248,0.55)');
+    drawAxis([1.18, 0, 0], [-1.18, 0, 0], '|+⟩', '|-⟩', 'rgba(52,211,153,0.45)');
+    drawAxis([0, 1.18, 0], [0, -1.18, 0], '|+i⟩', '|-i⟩', 'rgba(167,139,250,0.45)');
+
+    // Qubit state vector
+    const v = getBlochVec();
+    const o = proj3(0, 0, 0, w, h, R);
+    const tip = proj3(v.x, v.y, v.z, w, h, R);
+    bCtx.strokeStyle = '#fbbf24'; bCtx.lineWidth = 3.2;
+    bCtx.beginPath(); bCtx.moveTo(o.x, o.y); bCtx.lineTo(tip.x, tip.y); bCtx.stroke();
+
+    bCtx.fillStyle = '#fbbf24';
+    bCtx.shadowColor = '#fbbf24'; bCtx.shadowBlur = 14;
+    bCtx.beginPath(); bCtx.arc(tip.x, tip.y, 7.5, 0, Math.PI * 2); bCtx.fill();
+    bCtx.shadowBlur = 0;
+
+    if (!bDrag) bYaw += 0.0025;
+    requestAnimationFrame(renderBloch);
+  }
+  updateQubitUI();
+  requestAnimationFrame(renderBloch);
+
+  /* ==================== 2. LIVE NEURAL NETWORK (2-6-1 MLP) ==================== */
+  const HID = 6;
+  let W1, b1, W2, b2, ds = [], dsName = 'xor', nnEpoch = 0, nnRunning = false, lossHist = [], lastActH = new Array(HID).fill(0), lastOut = 0.5;
+  const sigmoid = (x) => 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, x))));
+
+  function makeDataset(name) {
+    dsName = name; ds = [];
+    if (name === 'xor') {
+      for (let i = 0; i < 64; i++) {
+        const x = (Math.random() * 2 - 1);
+        const y = (Math.random() * 2 - 1);
+        ds.push({ x, y, t: (x * y > 0) ? 1 : 0 });
+      }
+    } else if (name === 'circle') {
+      for (let i = 0; i < 72; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const inner = i < 36;
+        const r = inner ? Math.random() * 0.45 : 0.62 + Math.random() * 0.35;
+        ds.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, t: inner ? 1 : 0 });
+      }
+    } else {
+      for (let i = 0; i < 72; i++) {
+        const c = i < 36 ? 0 : 1;
+        const k = (i % 36) / 36;
+        const r = k * 0.9;
+        const a = k * Math.PI * 3.1 + (c ? Math.PI : 0);
+        ds.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, t: c });
+      }
+    }
+  }
+
+  function initNet() {
+    W1 = Array.from({ length: HID }, () => [(Math.random() * 2 - 1) * 1.4, (Math.random() * 2 - 1) * 1.4]);
+    b1 = Array.from({ length: HID }, () => (Math.random() * 2 - 1) * 0.4);
+    W2 = Array.from({ length: HID }, () => (Math.random() * 2 - 1) * 1.2);
+    b2 = 0; nnEpoch = 0; lossHist = [];
+  }
+
+  function forward(x, y) {
+    const h = new Array(HID);
+    for (let i = 0; i < HID; i++) h[i] = Math.tanh(W1[i][0] * x + W1[i][1] * y + b1[i]);
+    let s = b2;
+    for (let i = 0; i < HID; i++) s += W2[i] * h[i];
+    return { h, o: sigmoid(s) };
+  }
+
+  function trainEpoch(lr) {
+    let mse = 0, correct = 0;
+    for (let k = 0; k < ds.length; k++) {
+      const p = ds[k];
+      const f = forward(p.x, p.y);
+      const err = f.o - p.t;
+      mse += err * err;
+      if ((f.o >= 0.5 ? 1 : 0) === p.t) correct++;
+      const dOut = err * f.o * (1 - f.o);
+      for (let i = 0; i < HID; i++) {
+        const dH = dOut * W2[i] * (1 - f.h[i] * f.h[i]);
+        W2[i] -= lr * dOut * f.h[i];
+        W1[i][0] -= lr * dH * p.x;
+        W1[i][1] -= lr * dH * p.y;
+        b1[i] -= lr * dH;
+      }
+      b2 -= lr * dOut;
+      lastActH = f.h; lastOut = f.o;
+    }
+    nnEpoch++;
+    const loss = mse / ds.length;
+    lossHist.push(loss);
+    if (lossHist.length > 120) lossHist.shift();
+    document.getElementById('nnEpoch').textContent = String(nnEpoch);
+    document.getElementById('nnLoss').textContent = loss.toFixed(4);
+    document.getElementById('nnAcc').textContent = ((correct / ds.length) * 100).toFixed(1) + '%';
+  }
+
+  function drawNeuralAll() {
+    // 1. Decision Boundary Heatmap
+    const bc = document.getElementById('nnBoundary');
+    const bct = bc.getContext('2d');
+    const bw = bc.clientWidth || 440, bh = 320;
+    if (bc.width !== bw) { bc.width = bw; bc.height = bh; }
+    const cell = 10;
+    for (let py = 0; py < bh; py += cell) {
+      const y = 1 - (py / bh) * 2;
+      for (let px = 0; px < bw; px += cell) {
+        const x = (px / bw) * 2 - 1;
+        const o = forward(x, y).o;
+        const r = Math.round(251 * o + 14 * (1 - o));
+        const g = Math.round(191 * o + 116 * (1 - o));
+        const b = Math.round(36 * o + 190 * (1 - o));
+        bct.fillStyle = `rgb(${r},${g},${b})`;
+        bct.fillRect(px, py, cell, cell);
+      }
+    }
+    ds.forEach((p) => {
+      const px = ((p.x + 1) / 2) * bw;
+      const py = ((1 - p.y) / 2) * bh;
+      bct.fillStyle = p.t ? '#fef08a' : '#7dd3fc';
+      bct.strokeStyle = '#020617'; bct.lineWidth = 2;
+      bct.beginPath(); bct.arc(px, py, 5.2, 0, Math.PI * 2); bct.fill(); bct.stroke();
+    });
+
+    // 2. Network Graph
+    const gc = document.getElementById('nnGraph');
+    const gct = gc.getContext('2d');
+    const gw = gc.clientWidth || 380, gh = 195;
+    if (gc.width !== gw) { gc.width = gw; gc.height = gh; }
+    gct.clearRect(0, 0, gw, gh);
+    const inPts = [{ x: gw * 0.14, y: gh * 0.34, l: 'X' }, { x: gw * 0.14, y: gh * 0.66, l: 'Y' }];
+    const hPts = Array.from({ length: HID }, (_, i) => ({ x: gw * 0.5, y: 20 + i * ((gh - 40) / (HID - 1)) }));
+    const outPt = { x: gw * 0.86, y: gh * 0.5, l: 'ŷ' };
+
+    for (let i = 0; i < HID; i++) {
+      for (let j = 0; j < 2; j++) {
+        const w = W1[i][j];
+        gct.strokeStyle = w >= 0 ? 'rgba(56,189,248,0.75)' : 'rgba(251,113,133,0.75)';
+        gct.lineWidth = Math.min(4.2, Math.max(0.6, Math.abs(w) * 1.4));
+        gct.beginPath(); gct.moveTo(inPts[j].x, inPts[j].y); gct.lineTo(hPts[i].x, hPts[i].y); gct.stroke();
+      }
+      const w2 = W2[i];
+      gct.strokeStyle = w2 >= 0 ? 'rgba(251,191,36,0.85)' : 'rgba(251,113,133,0.75)';
+      gct.lineWidth = Math.min(4.5, Math.max(0.7, Math.abs(w2) * 1.5));
+      gct.beginPath(); gct.moveTo(hPts[i].x, hPts[i].y); gct.lineTo(outPt.x, outPt.y); gct.stroke();
+    }
+    const drawNode = (pt, r, fill, lbl) => {
+      gct.fillStyle = fill; gct.strokeStyle = '#e2e8f0'; gct.lineWidth = 1.5;
+      gct.beginPath(); gct.arc(pt.x, pt.y, r, 0, Math.PI * 2); gct.fill(); gct.stroke();
+      if (lbl) { gct.fillStyle = '#020617'; gct.font = 'bold 11px monospace'; gct.textAlign = 'center'; gct.fillText(lbl, pt.x, pt.y + 4); }
+    };
+    inPts.forEach((p) => drawNode(p, 12, '#38bdf8', p.l));
+    hPts.forEach((p, i) => {
+      const a = lastActH[i];
+      drawNode(p, 9.5, a >= 0 ? `rgba(251,191,36,${0.45 + 0.55 * Math.abs(a)})` : `rgba(56,189,248,${0.45 + 0.55 * Math.abs(a)})`, '');
+    });
+    drawNode(outPt, 13, lastOut >= 0.5 ? '#fbbf24' : '#38bdf8', outPt.l);
+
+    // 3. Loss Curve
+    const lc = document.getElementById('nnLossCanvas');
+    const lct = lc.getContext('2d');
+    const lw = lc.clientWidth || 360, lh = 72;
+    if (lc.width !== lw) { lc.width = lw; lc.height = lh; }
+    lct.clearRect(0, 0, lw, lh);
+    if (lossHist.length > 1) {
+      lct.strokeStyle = '#34d399'; lct.lineWidth = 2; lct.beginPath();
+      lossHist.forEach((v, idx) => {
+        const x = (idx / Math.max(1, lossHist.length - 1)) * lw;
+        const y = lh - Math.min(1, v * 2.5) * (lh - 10) - 4;
+        if (idx === 0) lct.moveTo(x, y); else lct.lineTo(x, y);
+      });
+      lct.stroke();
+    }
+  }
+
+  function nnLoop() {
+    if (nnRunning) {
+      const lr = parseFloat(document.getElementById('lrSlider').value);
+      for (let i = 0; i < 6; i++) trainEpoch(lr);
+      drawNeuralAll();
+      requestAnimationFrame(nnLoop);
+    }
+  }
+
+  document.getElementById('nnPlay').addEventListener('click', (e) => {
+    nnRunning = !nnRunning;
+    e.currentTarget.textContent = nnRunning ? '⏸ إيقاف التدريب' : '▶ تدريب مستمر';
+    if (nnRunning) requestAnimationFrame(nnLoop);
+  });
+  document.getElementById('nnStep').addEventListener('click', () => {
+    const lr = parseFloat(document.getElementById('lrSlider').value);
+    for (let i = 0; i < 20; i++) trainEpoch(lr);
+    drawNeuralAll();
+  });
+  document.getElementById('nnReset').addEventListener('click', () => { initNet(); drawNeuralAll(); });
+  document.getElementById('lrSlider').addEventListener('input', (e) => { document.getElementById('lrVal').textContent = parseFloat(e.target.value).toFixed(2); });
+  document.querySelectorAll('[data-ds]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ds]').forEach((b) => b.classList.toggle('active', b === btn));
+      makeDataset(btn.dataset.ds); initNet(); drawNeuralAll();
+    });
+  });
+  makeDataset('xor'); initNet();
+
+  /* ==================== 3. REAL-TIME RADIX-2 FFT ==================== */
+  let waveMode = 'dual';
+  function fft256(real, imag) {
+    const n = 256;
+    let j = 0;
+    for (let i = 0; i < n; i++) {
+      if (i < j) {
+        [real[i], real[j]] = [real[j], real[i]];
+        [imag[i], imag[j]] = [imag[j], imag[i]];
+      }
+      let m = n >> 1;
+      while (m >= 1 && j >= m) { j -= m; m >>= 1; }
+      j += m;
+    }
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1;
+      const step = -2 * Math.PI / size;
+      for (let i = 0; i < n; i += size) {
+        for (let k = 0; k < half; k++) {
+          const ang = step * k;
+          const wr = Math.cos(ang), wi = Math.sin(ang);
+          const idx = i + k + half;
+          const tr = wr * real[idx] - wi * imag[idx];
+          const ti = wr * imag[idx] + wi * real[idx];
+          real[idx] = real[i + k] - tr;
+          imag[idx] = imag[i + k] - ti;
+          real[i + k] += tr;
+          imag[i + k] += ti;
+        }
+      }
+    }
+  }
+
+  function drawFFT() {
+    const f1 = parseInt(document.getElementById('f1Slider').value, 10);
+    const f2 = parseInt(document.getElementById('f2Slider').value, 10);
+    const nz = parseFloat(document.getElementById('nzSlider').value);
+    document.getElementById('f1Val').textContent = String(f1);
+    document.getElementById('f2Val').textContent = String(f2);
+    document.getElementById('nzVal').textContent = nz.toFixed(2);
+
+    const N = 256;
+    const re = new Float64Array(N);
+    const im = new Float64Array(N);
+    const raw = new Float64Array(N);
+
+    for (let n = 0; n < N; n++) {
+      const t = n / N;
+      let v = Math.sin(2 * Math.PI * f1 * t);
+      if (waveMode === 'dual' && f2 > 0) v += 0.65 * Math.sin(2 * Math.PI * f2 * t);
+      if (waveMode === 'radar') v = (Math.abs(t - 0.5) < 0.08 ? 1.4 : 0) * Math.sin(2 * Math.PI * f1 * t * 2);
+      if (waveMode === 'noisy') v = 0.7 * Math.sin(2 * Math.PI * f1 * t) + (Math.random() * 2 - 1) * (nz + 0.45);
+      else v += (Math.random() * 2 - 1) * nz;
+      raw[n] = v;
+      re[n] = v * (0.5 - 0.5 * Math.cos(2 * Math.PI * n / (N - 1))); // Hann window
+    }
+
+    // Time canvas
+    const tc = document.getElementById('fftTime');
+    const tct = tc.getContext('2d');
+    const tw = tc.clientWidth || 500, th = 165;
+    if (tc.width !== tw) { tc.width = tw; tc.height = th; }
+    tct.clearRect(0, 0, tw, th);
+    tct.strokeStyle = 'rgba(148,163,184,0.2)'; tct.beginPath(); tct.moveTo(0, th / 2); tct.lineTo(tw, th / 2); tct.stroke();
+    tct.strokeStyle = '#38bdf8'; tct.lineWidth = 2; tct.beginPath();
+    for (let n = 0; n < N; n++) {
+      const x = (n / (N - 1)) * tw;
+      const y = th / 2 - raw[n] * (th * 0.24);
+      if (n === 0) tct.moveTo(x, y); else tct.lineTo(x, y);
+    }
+    tct.stroke();
+
+    // FFT
+    fft256(re, im);
+    const mags = new Float64Array(N / 2);
+    let maxM = 0.001, peakBin = 0, sumM = 0;
+    for (let k = 1; k < N / 2; k++) {
+      const m = Math.hypot(re[k], im[k]);
+      mags[k] = m; sumM += m;
+      if (m > maxM) { maxM = m; peakBin = k; }
+    }
+    const fc = document.getElementById('fftFreq');
+    const fct = fc.getContext('2d');
+    const fw = fc.clientWidth || 500, fh = 190;
+    if (fc.width !== fw) { fc.width = fw; fc.height = fh; }
+    fct.clearRect(0, 0, fw, fh);
+    const barW = fw / 64;
+    for (let k = 1; k < 64; k++) {
+      const h = (mags[k] / maxM) * (fh - 22);
+      const grad = fct.createLinearGradient(0, fh, 0, fh - h);
+      grad.addColorStop(0, '#0284c7');
+      grad.addColorStop(0.65, '#a78bfa');
+      grad.addColorStop(1, '#fbbf24');
+      fct.fillStyle = grad;
+      fct.fillRect(k * barW, fh - h - 14, Math.max(2, barW - 2), h);
+    }
+    const avgNoise = Math.max(0.001, (sumM - maxM) / 126);
+    const snrDb = (20 * Math.log10(maxM / avgNoise)).toFixed(1);
+    document.getElementById('fftInfo').textContent = `PEAK_BIN: ${peakBin} | SNR_EST: ${snrDb} dB | WINDOW: HANN | SAMPLES: 256`;
+  }
+
+  ['f1Slider', 'f2Slider', 'nzSlider'].forEach((id) => document.getElementById(id).addEventListener('input', drawFFT));
+  document.querySelectorAll('[data-wave]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-wave]').forEach((b) => b.classList.toggle('active', b === btn));
+      waveMode = btn.dataset.wave;
+      drawFFT();
+    });
+  });
+})();
+</script>
+</body>
+</html>
