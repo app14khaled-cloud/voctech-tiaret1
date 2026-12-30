@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https://*.run.app https://*.onrender.com https://*.workers.dev https://*.supabase.co https://*.googleapis.com; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STELLAR V2 — محرك التطور المعماري (V16.0)</title>
+<script src="eye_guard.js?v=16.0"></script>
+<script src="solar_3d_core.js?v=16.0"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 15% 0%,rgba(251,191,36,.12),transparent 42%),radial-gradient(circle at 85% 100%,rgba(56,189,248,.12),transparent 42%),#04070d;color:#f1f5f9;font:13px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:rgba(6,10,18,.94);border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.hdr h1{font-size:14.5px;color:#fbbf24;font-weight:900}
+.hdr a{color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,.4);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700}
+main{max-width:960px;margin:0 auto;padding:12px}
+.card{background:#0e1624;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13.5px;color:#7dd3fc;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+label{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:700}
+textarea,input[type=text],input[type=number],select{width:100%;background:#020617;color:#f1f5f9;border:1px solid #2e445e;border-radius:9px;padding:9px;font:12.5px Tahoma,Arial,sans-serif}
+input[type=range]{width:100%;accent-color:#fbbf24}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19;border:none;border-radius:9px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;flex:1 1 130px}
+button.alt{background:transparent;color:#7dd3fc;border:1px solid rgba(56,189,248,.5)}
+button:hover{filter:brightness(1.08)}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flag{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid #334155;color:#94a3b8}
+.flag.on{border-color:#34d399;color:#6ee7b7;background:rgba(16,185,129,.15);font-weight:700}
+canvas{width:100%;height:200px;display:block;background:#020617;border-radius:10px;border:1px solid #1e293b}
+.arch{background:#09101c;border:1px solid #1e293b;border-radius:11px;padding:11px}
+.arch.best{border-color:#34d399;box-shadow:0 0 18px rgba(52,211,153,.14)}
+.arch h3{font-size:13.5px;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pareto{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(251,191,36,.5);margin-inline-start:5px}
+.kpi{display:flex;justify-content:space-between;font-size:11.5px;color:#cbd5e1;margin-top:4px}
+.bar{height:5px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#34d399,#fbbf24)}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.bbox{background:#020617;border:1px solid rgba(167,139,250,.35);border-radius:10px;padding:9px;text-align:center}
+.bbox b{display:block;font-size:18px;color:#e9d5ff;font-family:monospace}
+.bbox span{font-size:10.5px;color:#94a3b8}
+pre{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:11px;font:11.5px/1.65 Tahoma,monospace;white-space:pre-wrap;max-height:240px;overflow:auto;color:#e2e8f0}
+.muted{color:#94a3b8;font-size:11px;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <h1>🌠 STELLAR V2 — محرك التطور المعماري وجبهة باريتو</h1>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a href="planet_delta.html?v=16.0">← كوكب دالتا Δ</a>
+    <a href="index.html?v=16.0">🌌 المنظومة 3D</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h2>1) صف فكرتك وحدد القيود</h2>
+    <textarea id="st_idea" rows="2">منظومة إدارة مؤسسات ومراكز تكوين متعدد المراكز مع أرشيف وثائق وتقارير إحصائية وعمل مستقر دون اتصال.</textarea>
+    <div class="flags" id="st_flags"></div>
+    <div class="grid" style="margin-top:10px">
+      <div><label>حجم المستخدمين</label><select id="st_users"><option value="small">صغير</option><option value="medium" selected>متوسط</option><option value="large">كبير</option></select></div>
+      <div><label>العمل دون اتصال</label><select id="st_offline"><option value="no">لا يلزم</option><option value="sometimes" selected>أحياناً</option><option value="yes">ضروري دائماً</option></select></div>
+      <div><label>حساسية البيانات</label><select id="st_sens"><option value="normal">عادية</option><option value="high" selected>عالية</option><option value="critical">حرجة</option></select></div>
+      <div><label>الميزانية</label><select id="st_budget"><option value="tight">محدودة</option><option value="balanced" selected>متوازنة</option><option value="flexible">مرنة</option></select></div>
+      <div><label>البذرة (Seed)</label><input id="st_seed" type="number" min="1" max="9999" value="41"></div>
+    </div>
+    <div class="btns">
+      <button type="button" onclick="runStellar(true)">🚀 تشغيل البحث التطوري + القياس الحي</button>
+      <button type="button" class="alt" onclick="exportMd()">⬇️ تحميل المخطط (MD)</button>
+      <button type="button" class="alt" onclick="exportJson()">⬇️ تصدير (JSON)</button>
+    </div>
+    <div class="muted" id="st_status"></div>
+  </div>
+
+  <div class="card">
+    <h2>2) مسار التطور الجيني (6 أجيال × 12 فرداً) والقياس الحي</h2>
+    <canvas id="st_cv"></canvas>
+    <div class="bench" id="st_bench"></div>
+    <div class="muted" id="st_scope"></div>
+  </div>
+
+  <div class="card">
+    <h2>3) المعماريات الأربع وجبهة باريتو</h2>
+    <div class="grid" id="st_cards"></div>
+  </div>
+
+  <div class="card">
+    <h2>4) المخطط الهندسي الأولي (Blueprint)</h2>
+    <pre id="st_bp"></pre>
+    <div class="muted">الدرجات تقديرات تصميمية شفافة (Heuristic) داخل المتصفح وليست اختبارات حمل أو اختراق إنتاجية.</div>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => window.SolarCore ? window.SolarCore.escHtml(s) : String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARCHES = [
+  {id:'local', name:'محلي مستقل', deploy:'جهاز/شبكة داخلية', db:'SQLite', sync:'بلا مزامنة افتراضياً', cost:95, offline:98, scale:42, complexity:25, privacy:94},
+  {id:'cloud', name:'سحابي مركزي', deploy:'خادم مركزي مُدار', db:'PostgreSQL', sync:'اتصال API مباشر', cost:48, offline:25, scale:94, complexity:58, privacy:66},
+  {id:'hybrid', name:'هجين متزامن', deploy:'عميل محلي + خادم مركزي', db:'SQLite + PostgreSQL', sync:'مزامنة مؤجلة مع سجل تعارضات', cost:70, offline:91, scale:85, complexity:78, privacy:82},
+  {id:'edge', name:'Edge موزع', deploy:'عقد محلية متعددة', db:'PostgreSQL لكل عقدة', sync:'مزامنة بين العقد', cost:55, offline:88, scale:88, complexity:91, privacy:85}
+];
+const WEIGHTS = {performance:20, offline:20, security:25, cost:15, maintainability:20};
+const LABELS = {performance:'الأداء', offline:'دون اتصال', security:'الأمان', cost:'التكلفة', maintainability:'الصيانة'};
+const clamp = (x, lo=0, hi=100) => Math.max(lo, Math.min(hi, Math.round(x)));
+const mulberry32 = seed => { let a=seed>>>0; return ()=>{ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; };
+let lastRes = null;
+
+function scoreArch(a, c) {
+  const sn = ({small:35,medium:65,large:95})[c.users] || 65;
+  const cn = ({tight:95,balanced:65,flexible:35})[c.budget] || 65;
+  const on = ({no:15,sometimes:60,yes:95})[c.offline] || 60;
+  const pn = ({normal:45,high:75,critical:95})[c.sensitivity] || 75;
+  const metrics = {
+    performance: clamp(100 - Math.abs(a.scale - sn) * 0.45 - a.complexity * 0.08),
+    offline: clamp(100 - Math.abs(a.offline - on) * 0.65),
+    security: clamp(100 - Math.abs(a.privacy - pn) * 0.55 + ((a.id==='hybrid'||a.id==='edge') ? 7 : 0)),
+    cost: clamp(100 - Math.abs(a.cost - cn) * 0.65),
+    maintainability: clamp(100 - a.complexity * 0.62 + ((a.id==='local'||a.id==='cloud') ? 8 : 0))
+  };
+  const score = clamp(Object.keys(metrics).reduce((s,k)=>s+metrics[k]*WEIGHTS[k]/100, 0));
+  return {metrics, score};
+}
+
+function drawTrace(trace) {
+  const cv = $('st_cv'); if (!cv || !cv.getContext) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(280, cv.clientWidth || 600), h = 200;
+  cv.width = w*dpr; cv.height = h*dpr;
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const padL=38,padR=18,padT=20,padB=28, pw=w-padL-padR, ph=h-padT-padB;
+  const vals = trace.flatMap(t=>[t.best,t.avg]);
+  const mn = Math.max(0, Math.min(...vals)-8), mx = Math.min(100, Math.max(...vals)+6), sp = Math.max(10, mx-mn);
+  const xo = i => padL + (i / Math.max(1, trace.length-1)) * pw;
+  const yo = v => padT + (1 - (v-mn)/sp) * ph;
+  ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.font='11px monospace'; ctx.fillStyle='#94a3b8';
+  for (let s=0;s<=4;s++){ const v=mn+sp*s/4, y=yo(v); ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(w-padR,y); ctx.stroke(); ctx.fillText(Math.round(v),6,y+4); }
+  [['avg','#38bdf8',2],['best','#fbbf24',2.6]].forEach(([k,col,lw])=>{
+    ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath();
+    trace.forEach((t,i)=>{ const x=xo(i),y=yo(t[k]); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+    ctx.stroke();
+  });
+  trace.forEach((t,i)=>{
+    const x=xo(i);
+    ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(x,yo(t.best),4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fde68a'; ctx.fillText(String(t.best), x-7, yo(t.best)-8);
+    ctx.fillStyle='#cbd5e1'; ctx.fillText('G'+t.gen, x-7, h-9);
+  });
+}
+
+function runStellar(withBench) {
+  const idea = ($('st_idea').value || '').trim() || 'منظومة برمجية';
+  const low = idea.toLowerCase();
+  const flags = {
+    multi_org: ['مؤسسة','مؤسسات','مراكز','multi-tenant'].some(w=>low.includes(w)),
+    documents: ['وثائق','مراسلات','ملفات','pdf','archive'].some(w=>low.includes(w)),
+    analytics: ['تحليل','إحصاء','تقارير','analytics'].some(w=>low.includes(w)),
+    mobile: ['هاتف','android','mobile'].some(w=>low.includes(w))
+  };
+  const c = {users:$('st_users').value, offline:$('st_offline').value, sensitivity:$('st_sens').value, budget:$('st_budget').value};
+  const seed = Math.max(1, parseInt($('st_seed').value || '41', 10) || 41);
+  const rng = mulberry32(seed);
+  let pop = ARCHES.map(a=>({arch:{...a}, fitness:scoreArch(a,c).score}));
+  const trace = [];
+  for (let gen=1; gen<=6; gen++) {
+    pop.sort((x,y)=>y.fitness-x.fitness);
+    const elites = pop.slice(0,3);
+    const next = elites.slice();
+    while (next.length < 12) {
+      const p1 = elites[Math.floor(rng()*elites.length)];
+      const p2 = elites[(Math.floor(rng()*(elites.length-1))+1)%elites.length];
+      const ch = {...p1.arch, id:'explore', name:'G'+gen+'.'+(next.length+1)};
+      ['cost','offline','scale','complexity','privacy'].forEach(k=>{ if(rng()<0.55) ch[k]=clamp((p1.arch[k]+p2.arch[k])/2+(Math.floor(rng()*25)-12),10,100); });
+      next.push({arch:ch, fitness:scoreArch(ch,c).score});
+    }
+    pop = next;
+    trace.push({gen, best:Math.max(...pop.map(x=>x.fitness)), avg:Math.round(pop.reduce((s,x)=>s+x.fitness,0)/pop.length)});
+  }
+  const cands = ARCHES.map(a=>({id:a.id, name:a.name, architecture:{deploy:a.deploy,db:a.db,sync:a.sync}, ...scoreArch(a,c)})).sort((x,y)=>y.score-x.score);
+  const frontier = cands.filter(x=>!cands.some(y=>y!==x && Object.keys(x.metrics).every(k=>y.metrics[k]>=x.metrics[k]) && Object.keys(x.metrics).some(k=>y.metrics[k]>x.metrics[k]))).map(x=>x.id);
+
+  let bench = lastRes?.bench || {json_ms:0, arr_ms:0};
+  if (withBench) {
+    const p={id:1,name:'sample',values:Array.from({length:20},(_,i)=>i)};
+    const t0=performance.now(); for(let i=0;i<25000;i++) JSON.stringify(p); bench.json_ms=+(performance.now()-t0).toFixed(2);
+    const t1=performance.now(); const rows=Array.from({length:1500},(_,i)=>({id:i,v:String(i)})); rows.sort((a,b)=>b.id-a.id); rows.filter(r=>r.v.includes('7')); bench.arr_ms=+(performance.now()-t1).toFixed(2);
+  }
+
+  const best = cands[0];
+  const bp = `# مخطط هندسي أولي — ${best.name} (STELLAR V2 · V16.0)\n\n## الفكرة\n${idea}\n\n## المعمارية المتصدرة (${best.score}/100)\n- النشر: ${best.architecture.deploy}\n- قاعدة البيانات: ${best.architecture.db}\n- المزامنة: ${best.architecture.sync}\n- جبهة باريتو: ${frontier.join(', ')}\n- بذرة التطور: ${seed} (6 أجيال × 12 فرداً)`;
+  lastRes = {version:'STELLAR V2 · V16.0', idea, constraints:c, flags, seed, candidates:cands, trace, frontier, bench, blueprint:bp};
+
+  $('st_flags').innerHTML = Object.entries({multi_org:'متعدد المؤسسات',documents:'وثائق وأرشيف',analytics:'تحليلات وتقارير',mobile:'هاتف / Android'})
+    .map(([k,l])=>`<span class="flag ${flags[k]?'on':''}">${flags[k]?'✓':'○'} ${l}</span>`).join('');
+  $('st_status').textContent = `المتصدر: ${best.name} (${best.score}/100) · ضمن باريتو: ${frontier.length}/4`;
+  $('st_cards').innerHTML = cands.map((x,i)=>`<div class="arch ${i===0?'best':''}"><h3><span>${i===0?'🏆 ':''}${esc(x.name)}${frontier.includes(x.id)?'<span class="pareto">★ باريتو</span>':''}</span><b style="color:#fbbf24">${x.score}</b></h3><div class="muted" style="margin:0 0 6px">${esc(x.architecture.deploy)} · ${esc(x.architecture.db)}</div>${Object.keys(LABELS).map(k=>`<div class="kpi"><span>${LABELS[k]}</span><b>${x.metrics[k]}</b></div><div class="bar"><i style="width:${x.metrics[k]}%"></i></div>`).join('')}</div>`).join('');
+  $('st_bench').innerHTML = `<div class="bbox"><b>${bench.json_ms} ms</b><span>JSON.stringify × 25,000</span></div><div class="bbox"><b>${bench.arr_ms} ms</b><span>1,500 فرز وتصفية</span></div><div class="bbox"><b>${frontier.length}/4</b><span>جبهة باريتو</span></div><div class="bbox"><b>${trace[trace.length-1].best}</b><span>أعلى لياقة G6</span></div>`;
+  $('st_scope').textContent = 'القياس يعكس بيئة متصفحك الحالية فقط (JS Runtime) وليس إنتاجية الخادم.';
+  $('st_bp').textContent = bp;
+  drawTrace(trace);
+}
+
+function dl(name, txt, mime){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:mime})); a.download=name; a.click(); }
+function exportMd(){ if(lastRes) dl('stellar_blueprint.md', lastRes.blueprint, 'text/markdown;charset=utf-8'); }
+function exportJson(){ if(lastRes) dl('stellar_report.json', JSON.stringify(lastRes, null, 2), 'application/json;charset=utf-8'); }
+window.addEventListener('resize', ()=>{ if(lastRes) drawTrace(lastRes.trace); });
+runStellar(true);
+</script>
+</body>
+</html>

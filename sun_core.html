@@ -8,7 +8,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V15.1</title>
+<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V16.0</title>
 <style>
   :root { --bg:#06070d; --card:#0f1420; --bd:#332615; --gold:#f59e0b; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -46,13 +46,54 @@
   .kpi { background:#080d18; border:1px solid #1e293b; border-radius:10px; padding:10px; text-align:center; }
   .kpi b { display:block; font-size:19px; color:#fde68a; }
 </style>
-<script src="eye_guard.js?v=15.1"></script>
-<script src="solar_3d_core.js?v=15.1"></script>
+<script src="eye_guard.js?v=16.0"></script>
+<script src="solar_3d_core.js?v=16.0"></script>
 </head>
 <body>
+<section id="nasa-sun-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.42);font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <strong style="color:#fbbf24;font-size:13.5px">☀️ نواة القيادة الشمسية 3D — نظام FDIR وحزم CCSDS (مستوحى من NASA)</strong>
+    <span id="sunFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)">NOMINAL</span>
+  </div>
+  <canvas id="sun3dCanvas" style="width:100%;height:220px;border-radius:10px;border:1px solid rgba(251,191,36,.28);display:block;background:#020617"></canvas>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
+    <button type="button" id="btnGenCCSDS" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:11.5px;cursor:pointer">توليد ترويسة CCSDS 133.0-B-2</button>
+    <span id="sunCcsdsOut" style="font:11.5px monospace;color:#7dd3fc;direction:ltr"></span>
+  </div>
+</section>
+<script>
+(function(){
+  if (!window.SolarCore) return;
+  const nodes = [
+    { name: 'GAMMA Γ', health: 100 },
+    { name: 'BETA β', health: 100 },
+    { name: 'DELTA Δ', health: 100 },
+    { name: 'SHIELD', health: 100 }
+  ];
+  window.SolarCore.mountOrbital3D(document.getElementById('sun3dCanvas'), {
+    coreColor: '#fbbf24', ringColor: '#38bdf8', accentColor: '#34d399',
+    hexShield: false, label: 'SUN CORE · V16.0', nodes: nodes
+  });
+  const fdir = window.SolarCore.evaluateFDIR(nodes);
+  const badge = document.getElementById('sunFdirBadge');
+  if (badge) badge.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
+  let seq = 1;
+  const btn = document.getElementById('btnGenCCSDS');
+  const out = document.getElementById('sunCcsdsOut');
+  if (btn && out) {
+    const show = () => {
+      const pkt = window.SolarCore.buildCCSDSHeader(0x101, seq++, 32, false);
+      out.textContent = 'TM HEX: ' + pkt.hex + ' (APID=' + pkt.fields.apid + ', SEQ=' + pkt.fields.seqCount + ')';
+    };
+    btn.addEventListener('click', show);
+    show();
+  }
+})();
+</script>
+
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V15.1)</h1>
+    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V16.0)</h1>
     <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -251,7 +292,7 @@
   function openSunApp() {
     gate.classList.add('hidden');
     app.classList.remove('hidden');
-    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V15.1)');
+    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V16.0)');
     loadPolicyUI(); renderSoc(); renderLinks(); renderBans(); renderVault();
   }
 
@@ -433,46 +474,7 @@
 })();
 </script>
 
-<section id="nasa-sun-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.42);font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-    <strong style="color:#fbbf24;font-size:13.5px">☀️ نواة القيادة الشمسية 3D — نظام FDIR وحزم CCSDS (مستوحى من NASA)</strong>
-    <span id="sunFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)">NOMINAL</span>
-  </div>
-  <canvas id="sun3dCanvas" style="width:100%;height:220px;border-radius:10px;border:1px solid rgba(251,191,36,.28);display:block;background:#020617"></canvas>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
-    <button type="button" id="btnGenCCSDS" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:11.5px;cursor:pointer">توليد ترويسة CCSDS 133.0-B-2</button>
-    <span id="sunCcsdsOut" style="font:11.5px monospace;color:#7dd3fc;direction:ltr"></span>
-  </div>
-</section>
-<script>
-(function(){
-  if (!window.SolarCore) return;
-  const nodes = [
-    { name: 'GAMMA Γ', health: 100 },
-    { name: 'BETA β', health: 100 },
-    { name: 'DELTA Δ', health: 100 },
-    { name: 'SHIELD', health: 100 }
-  ];
-  window.SolarCore.mountOrbital3D(document.getElementById('sun3dCanvas'), {
-    coreColor: '#fbbf24', ringColor: '#38bdf8', accentColor: '#34d399',
-    hexShield: false, label: 'SUN CORE · V15.1', nodes: nodes
-  });
-  const fdir = window.SolarCore.evaluateFDIR(nodes);
-  const badge = document.getElementById('sunFdirBadge');
-  if (badge) badge.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
-  let seq = 1;
-  const btn = document.getElementById('btnGenCCSDS');
-  const out = document.getElementById('sunCcsdsOut');
-  if (btn && out) {
-    const show = () => {
-      const pkt = window.SolarCore.buildCCSDSHeader(0x101, seq++, 32, false);
-      out.textContent = 'TM HEX: ' + pkt.hex + ' (APID=' + pkt.fields.apid + ', SEQ=' + pkt.fields.seqCount + ')';
-    };
-    btn.addEventListener('click', show);
-    show();
-  }
-})();
-</script>
+
 
 </body>
 </html>
