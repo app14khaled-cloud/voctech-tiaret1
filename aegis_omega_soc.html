@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AEGIS-Ω والمرصد — محاكي SOC ثلاثي الأبعاد (V15.1)</title>
+<script src="eye_guard.js?v=15.1"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 20% 0%,rgba(56,189,248,.10),transparent 42%),radial-gradient(ellipse at 80% 100%,rgba(167,139,250,.09),transparent 42%),#04070d;color:#f1f5f9;font:13px/1.6 Tahoma,Arial,sans-serif;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #1c2a3f;background:rgba(6,10,18,.95);backdrop-filter:blur(14px);position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#a78bfa,#34d399);color:#041016;font-weight:900;font-size:17px;display:grid;place-items:center}
+.brand h1{font-size:14px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#a78bfa,#34d399);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand .sub{font-size:9.5px;color:#94a3b8;font-family:monospace;letter-spacing:.6px}
+.hdr-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill-live{font-size:10px;padding:4px 9px;border-radius:999px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700}
+.back{color:#fbbf24;text-decoration:none;border:1px solid rgba(251,191,36,.45);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#0b1220;border-bottom:1px solid #1c2a3f;max-width:1100px;margin:0 auto}
+.tab{flex:1 1 110px;background:rgba(15,23,42,.85);border:1px solid #1e293b;color:#cbd5e1;padding:8px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:rgba(56,189,248,.16);border-color:#38bdf8;color:#7dd3fc}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:#0e1624;border:1px solid #1c2a3f;border-radius:12px;padding:13px;margin-bottom:12px}
+.card h2{font-size:13.5px;color:#7dd3fc;font-weight:800;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid #1c2a3f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.tag{font-size:9.5px;padding:2px 8px;border-radius:999px;background:rgba(167,139,250,.15);color:#c4b5fd;border:1px solid rgba(167,139,250,.35);font-family:monospace}
+.canvas-wrap{position:relative;background:#000;border:1px solid #1c2a3f;border-radius:10px;overflow:hidden}
+#iso-canvas{display:block;width:100%;height:340px}
+@media(max-width:600px){#iso-canvas{height:270px}}
+.hud{position:absolute;background:rgba(4,7,13,.82);border:1px solid rgba(56,189,248,.3);border-radius:8px;padding:4px 9px;font:10px monospace;color:#cbd5e1}
+.hud b{color:#7dd3fc;font-size:12px}
+.hud.tl{top:8px;left:8px}.hud.tr{top:8px;right:8px}.hud.bl{bottom:8px;left:8px}.hud.br{bottom:8px;right:8px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:#121c2e;border:1px solid #1e293b;border-radius:10px;padding:10px;text-align:center}
+.metric b{display:block;font-size:21px;font-family:monospace;font-weight:900;color:#34d399}
+.metric.red b{color:#fb7185}.metric.amber b{color:#fbbf24}.metric.vi b{color:#c4b5fd}
+.metric span{font-size:10px;color:#94a3b8}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+button,a.btn{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:800;font-size:11.5px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+button.alt{background:transparent;color:#34d399;border:1px solid #34d399}
+button.vi{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff}
+button.red{background:linear-gradient(135deg,#fb7185,#be123c);color:#fff}
+button.green{background:linear-gradient(135deg,#34d399,#059669);color:#06120e}
+button:hover{filter:brightness(1.1)}
+.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.btns>*{flex:1 1 130px}
+.atk-btn{background:#131f33;border:1px solid #24344e;border-radius:10px;padding:10px;color:#f1f5f9;text-align:right;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%}
+.atk-btn:hover{border-color:#fb7185}
+.atk-btn .ico{font-size:22px}
+.atk-btn b{display:block;font-size:12px;color:#fde68a}
+.atk-btn small{color:#94a3b8;font-size:10.5px}
+.def-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#131f33;border:1px solid #24344e;border-radius:8px;cursor:pointer}
+.def-item.on{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.08)}
+.def-item span.badge-on{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(52,211,153,.2);color:#6ee7b7}
+.def-item span.badge-off{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(251,113,133,.2);color:#fda4af}
+.alerts{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto;margin-top:6px}
+.alert{padding:7px 10px;border-radius:6px;font-size:11px;display:flex;gap:8px;background:#131f33;border-right:3px solid #38bdf8}
+.alert.blocked{border-right-color:#34d399;color:#6ee7b7}
+.alert.success{border-right-color:#fb7185;color:#fda4af}
+.alert.omega{border-right-color:#a78bfa;color:#ddd6fe}
+.alert.detected{border-right-color:#fbbf24;color:#fde68a}
+.alert .tm{color:#94a3b8;font-family:monospace;font-size:10px;flex-shrink:0}
+textarea,input[type=text],select{width:100%;background:#020617;color:#f1f5f9;border:1px solid #2e445e;border-radius:8px;padding:9px;font:12px Consolas,monospace}
+.out{background:#020617;border:1px solid #2e445e;border-radius:8px;padding:10px;margin-top:8px;font:11.5px/1.65 Consolas,monospace;white-space:pre-wrap;color:#e2e8f0}
+.out.bad{border-color:#fb7185;color:#fda4af}.out.good{border-color:#34d399;color:#6ee7b7}.out.warn{border-color:#fbbf24;color:#fde68a}
+.chk{display:flex;gap:7px;align-items:center;padding:6px 9px;background:#131f33;border-radius:8px;font-size:11.5px;cursor:pointer}
+.note{font-size:11px;color:#94a3b8;line-height:1.6;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">
+    <div class="logo">Ω</div>
+    <div>
+      <h1>AEGIS-Ω والمرصد — محاكي SOC ثلاثي الأبعاد</h1>
+      <div class="sub">ISO-3D · ISOLATION FOREST · BAYESIAN · MARKOV · SIEM · URL · V15.1</div>
+    </div>
+  </div>
+  <div class="hdr-links">
+    <span class="pill-live">● محاكاة تعليمية حية</span>
+    <a class="back" href="binary_explorer.html?v=15.1">🔬 المستكشف الثنائي</a>
+    <a class="back" href="planet_delta.html?v=15.1">← كوكب دالتا Δ</a>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-v="cmd">🎯 القيادة 3D</button>
+  <button class="tab" data-v="attacks">⚔️ الهجمات والدفاع</button>
+  <button class="tab" data-v="brain">🧠 العقل الرياضي</button>
+  <button class="tab" data-v="siem">📊 السجلات والروابط</button>
+</nav>
+
+<main>
+  <section id="v-cmd" class="view on">
+    <div class="card">
+      <h2>🎯 شبكة AEGIS-Ω الإيزومترية الحية <span class="tag">SIMULATION</span></h2>
+      <div class="canvas-wrap">
+        <canvas id="iso-canvas"></canvas>
+        <div class="hud tl">مستوى التهديد: <b id="hud-threat">LOW</b></div>
+        <div class="hud tr">ثقة بايز: <b id="hud-conf">10%</b></div>
+        <div class="hud bl">العقد السليمة: <b id="hud-nodes">8 / 8</b></div>
+        <div class="hud br">FPS: <b id="hud-fps">60</b></div>
+      </div>
+      <div class="btns">
+        <button type="button" class="red" onclick="launchThreat()">⚔️ إطلاق هجوم عشوائي</button>
+        <button type="button" class="vi" onclick="launchThreat('ransomware')">🔐 محاكاة فدية</button>
+        <button type="button" class="green" onclick="healAllNodes()">🩺 استعادة كل العقد</button>
+        <button type="button" class="alt" id="autoBtn" onclick="toggleAuto()">🤖 الإصلاح التلقائي: مفعّل</button>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <p class="note">تنويه علمي: هذه الصفحة محاكاة دفاعية تعليمية داخل المتصفح لا تتصل بشبكة حقيقية ولا تحل محل SIEM أو EDR إنتاجي.</p>
+    </div>
+    <div class="card">
+      <h2>📋 سجل الأحداث الحي <span class="tag" id="alert-count">0</span></h2>
+      <div class="alerts" id="alert-list"></div>
+    </div>
+  </section>
+
+  <section id="v-attacks" class="view">
+    <div class="card">
+      <h2>⚔️ محاكي الهجمات الثمانية <span class="tag">8 SCENARIOS</span></h2>
+      <div class="grid2" id="attack-grid"></div>
+    </div>
+    <div class="card">
+      <h2>🛡️ طبقات الدفاع المستقلة (Defense in Depth) <span class="tag">8 LAYERS</span></h2>
+      <div class="grid2" id="defense-grid"></div>
+    </div>
+  </section>
+
+  <section id="v-brain" class="view">
+    <div class="card">
+      <h2>🌲 Isolation Forest — كشف الشذوذ الفعلي <span class="tag">ML ALGO</span></h2>
+      <p class="note" style="margin-top:0">يدرّب 40 شجرة عزل على 80 نقطة طبيعية ثم يحسب درجة الشذوذ (0 إلى 1) لنقطة اختبار (طبيعية أو شاذة).</p>
+      <div class="btns">
+        <button type="button" class="green" onclick="runIForestDemo(false)">اختبار نقطة طبيعية</button>
+        <button type="button" class="red" onclick="runIForestDemo(true)">اختبار نقطة شاذة</button>
+      </div>
+      <div class="out" id="iforest-out">اضغط أحد الزرين لتشغيل خوارزمية Isolation Forest محلياً.</div>
+    </div>
+    <div class="card">
+      <h2>🎲 Bayesian Threat Scoring — احتمالية بايز <span class="tag">LIKELIHOOD RATIOS</span></h2>
+      <div class="grid2" id="bayes-grid"></div>
+      <div class="out" id="bayes-out"></div>
+    </div>
+    <div class="card">
+      <h2>🔮 Markov Chain — توقع المرحلة التالية <span class="tag">KILL CHAIN</span></h2>
+      <div class="btns">
+        <select id="mk-state">
+          <option value="reconnaissance">استطلاع (Reconnaissance)</option>
+          <option value="delivery">توصيل (Delivery)</option>
+          <option value="exploitation" selected>استغلال (Exploitation)</option>
+          <option value="installation">تثبيت (Installation)</option>
+          <option value="c2">قناة تحكم (C2)</option>
+          <option value="exfiltration">تسريب بيانات (Exfiltration)</option>
+        </select>
+        <button type="button" class="vi" onclick="runMarkov()">توقع المرحلة التالية</button>
+      </div>
+      <div class="out" id="mk-out">اختر المرحلة الحالية لحساب توزيع الاحتمالات التالية.</div>
+    </div>
+  </section>
+
+  <section id="v-siem" class="view">
+    <div class="card">
+      <h2>📊 محلل السجلات (SIEM Log Parser) <span class="tag">STATIC RULES</span></h2>
+      <textarea id="log-in" rows="5">2026-12-30 03:14:22 Failed login from 192.168.1.100 user=admin
+2026-12-30 03:14:24 Failed login from 192.168.1.100 user=admin
+2026-12-30 03:14:25 Failed login from 192.168.1.100 user=admin
+2026-12-30 03:14:27 Failed login from 192.168.1.100 user=admin
+2026-12-30 03:14:29 Failed login from 192.168.1.100 user=admin
+2026-12-30 03:14:35 Successful login from 192.168.1.100 user=admin
+2026-12-30 03:15:01 Process created: powershell.exe -enc JAB</textarea>
+      <div class="btns">
+        <button type="button" onclick="analyzeLogs()">تحليل السجلات</button>
+        <button type="button" class="alt" onclick="$('log-in').value=''">مسح</button>
+      </div>
+      <div id="log-out"></div>
+    </div>
+    <div class="card">
+      <h2>🎣 محلل الروابط (Phishing URL Heuristic) <span class="tag">LOCAL CHECK</span></h2>
+      <input type="text" id="url-in" value="https://g00gle-login.xyz/verify-account">
+      <div class="btns">
+        <button type="button" onclick="analyzeURL()">فحص الرابط</button>
+      </div>
+      <div id="url-out"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hexA = (hex, a) => {
+  const h = hex.replace('#','');
+  return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`;
+};
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    btn.classList.add('on');
+    $('v-' + btn.dataset.v)?.classList.add('on');
+    if (btn.dataset.v === 'cmd') resizeCanvas();
+  });
+});
+
+const ATTACKS = [
+  { id:'phishing', name:'Phishing', icon:'🎣', target:'edr', def:'siem', severity:1, color:'#f59e0b', desc:'تصيّد إلكتروني يستهدف المستخدم' },
+  { id:'sql', name:'SQL Injection', icon:'💉', target:'db', def:'firewall', severity:2, color:'#fb7185', desc:'حقن SQL يستهدف قاعدة البيانات' },
+  { id:'ddos', name:'DDoS', icon:'🌊', target:'fw', def:'firewall', severity:1, color:'#38bdf8', desc:'إغراق يستهدف البوابة الأمامية' },
+  { id:'ransomware', name:'Ransomware', icon:'🔐', target:'db', def:'edr', severity:3, color:'#a78bfa', desc:'برمجية فدية تحاول التشفير' },
+  { id:'lateral', name:'Lateral Movement', icon:'↔️', target:'server', def:'ndr', severity:2, color:'#ec4899', desc:'حركة جانبية بين الخوادم' },
+  { id:'zeroday', name:'Zero-Day', icon:'💥', target:'core', def:'ai_shield', severity:4, color:'#ef4444', desc:'ثغرة غير معروفة — أصعب كشف' },
+  { id:'insider', name:'Insider Threat', icon:'🕵️', target:'db', def:'zero_trust', severity:2, color:'#f97316', desc:'تهديد داخلي لتسريب البيانات' },
+  { id:'c2', name:'C2 Beacon', icon:'📡', target:'server', def:'ndr', severity:3, color:'#06b6d4', desc:'قناة تحكم بخادم خارجي' }
+];
+
+const DEFENSES = {
+  firewall:{ name:'Firewall', icon:'🧱', on:true, strength:70 },
+  edr:{ name:'EDR', icon:'👁️', on:true, strength:85 },
+  ndr:{ name:'NDR', icon:'🌐', on:true, strength:75 },
+  siem:{ name:'SIEM', icon:'📊', on:true, strength:80 },
+  deception:{ name:'Deception', icon:'🪤', on:true, strength:90 },
+  ai_shield:{ name:'AI Shield', icon:'🧠', on:true, strength:92 },
+  backup:{ name:'Backup', icon:'💾', on:true, strength:96 },
+  zero_trust:{ name:'Zero Trust', icon:'🔐', on:true, strength:88 }
+};
+
+const STATE = {
+  entities: [], particles: [], alerts: [],
+  metrics: { threats:0, blocked:0, succeeded:0, autoRemediated:0 },
+  autoDefense: true, angle: 0, time: 0, last: performance.now()
+};
+
+function initEntities() {
+  STATE.entities = [
+    { id:'core', name:'CORE', icon:'⚡', x:0, y:0, z:0, color:'#a78bfa', size:34, health:100, type:'core' },
+    { id:'fw', name:'Firewall', icon:'🧱', x:-95, y:0, z:55, color:'#34d399', size:22, health:100, type:'def' },
+    { id:'edr', name:'EDR', icon:'👁️', x:95, y:0, z:55, color:'#34d399', size:22, health:100, type:'def' },
+    { id:'ndr', name:'NDR', icon:'🌐', x:0, y:0, z:-60, color:'#34d399', size:22, health:100, type:'def' },
+    { id:'db', name:'Database', icon:'🗄️', x:-60, y:34, z:-95, color:'#38bdf8', size:21, health:100, type:'asset' },
+    { id:'server', name:'Server', icon:'🖥️', x:60, y:34, z:-95, color:'#38bdf8', size:21, health:100, type:'asset' },
+    { id:'cloud', name:'Cloud', icon:'☁️', x:0, y:-26, z:105, color:'#f59e0b', size:20, health:100, type:'asset' },
+    { id:'backup', name:'Backup', icon:'💾', x:0, y:70, z:0, color:'#fbbf24', size:19, health:100, type:'asset' }
+  ];
+}
+
+const cv = $('iso-canvas');
+const ctx = cv.getContext('2d');
+let W = 600, H = 340;
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(280, cv.clientWidth || 600);
+  H = Math.max(240, cv.clientHeight || 340);
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function project(x, y, z) {
+  const scale = Math.min(W, H) / 310;
+  const c = Math.cos(STATE.angle), s = Math.sin(STATE.angle);
+  const rx = x * c - z * s, rz = x * s + z * c;
+  return { x: W / 2 + (rx - rz) * 0.866 * scale, y: H / 2 + ((rx + rz) * 0.5 + y) * scale, z: rz, scale };
+}
+
+function drawFrame(now) {
+  const dt = Math.min(50, Math.max(8, now - STATE.last));
+  STATE.last = now; STATE.time += dt / 1000; STATE.angle += dt * 0.00035;
+  $('hud-fps').textContent = String(Math.round(1000 / dt));
+
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.fillRect(0, 0, W, H);
+
+  const core = STATE.entities[0];
+  if (core) {
+    const cp = project(core.x, core.y, core.z);
+    STATE.entities.slice(1).forEach(e => {
+      const ep = project(e.x, e.y, e.z);
+      ctx.strokeStyle = e.type === 'def' ? 'rgba(52,211,153,0.28)' : 'rgba(56,189,248,0.22)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(cp.x, cp.y); ctx.lineTo(ep.x, ep.y); ctx.stroke();
+    });
+  }
+
+  [...STATE.entities].sort((a,b) => project(a.x,a.y,a.z).z - project(b.x,b.y,b.z).z).forEach(e => {
+    const p = project(e.x, e.y, e.z);
+    const col = e.health < 45 ? '#fb7185' : e.color;
+    const r = e.size * p.scale;
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.2);
+    g.addColorStop(0, hexA(col, 0.35)); g.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hexA(col, 0.16); ctx.strokeStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.font = `${Math.max(12, r * 0.8)}px Tahoma`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.fillText(e.icon, p.x, p.y);
+    ctx.font = 'bold 9px monospace'; ctx.fillStyle = col; ctx.fillText(e.name, p.x, p.y + r + 11);
+    if (e.health < 100) {
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(p.x - r, p.y + r + 15, r * 2, 3);
+      ctx.fillStyle = col; ctx.fillRect(p.x - r, p.y + r + 15, r * 2 * (e.health / 100), 3);
+    }
+  });
+
+  for (let i = STATE.particles.length - 1; i >= 0; i--) {
+    const pt = STATE.particles[i];
+    pt.p += pt.speed * dt / 1000;
+    if (pt.p >= 1) { resolveHit(pt); STATE.particles.splice(i, 1); continue; }
+    const x = pt.sx + (pt.ex - pt.sx) * pt.p;
+    const y = pt.sy + (pt.ey - pt.sy) * pt.p - Math.sin(pt.p * Math.PI) * 36;
+    const z = pt.sz + (pt.ez - pt.sz) * pt.p;
+    const pr = project(x, y, z);
+    ctx.fillStyle = pt.color;
+    ctx.beginPath(); ctx.arc(pr.x, pr.y, pt.size * pr.scale, 0, Math.PI * 2); ctx.fill();
+  }
+  requestAnimationFrame(drawFrame);
+}
+
+function addAlert(type, msg) {
+  STATE.alerts.unshift({ type, msg, tm: new Date().toLocaleTimeString('ar-DZ') });
+  if (STATE.alerts.length > 25) STATE.alerts.pop();
+  $('alert-count').textContent = String(STATE.alerts.length);
+  $('alert-list').innerHTML = STATE.alerts.map(a =>
+    `<div class="alert ${a.type}"><span class="tm">${esc(a.tm)}</span><span>${esc(a.msg)}</span></div>`
+  ).join('');
+}
+
+function updateMetrics() {
+  const m = STATE.metrics;
+  const totalRes = m.blocked + m.succeeded;
+  const rate = totalRes > 0 ? Math.round(m.blocked / totalRes * 100) : 100;
+  const healthy = STATE.entities.filter(e => e.health > 50).length;
+  $('hud-nodes').textContent = `${healthy} / ${STATE.entities.length}`;
+  const lvl = totalRes === 0 ? 'LOW' : rate < 50 ? 'CRITICAL' : rate < 75 ? 'HIGH' : 'LOW';
+  const lvlEl = $('hud-threat'); lvlEl.textContent = lvl;
+  lvlEl.style.color = lvl === 'CRITICAL' ? '#fb7185' : lvl === 'HIGH' ? '#fbbf24' : '#34d399';
+  $('metrics').innerHTML =
+    `<div class="metric red"><b>${m.threats}</b><span>هجمات</span></div>` +
+    `<div class="metric"><b>${m.blocked}</b><span>محجوبة</span></div>` +
+    `<div class="metric amber"><b>${rate}%</b><span>نسبة الحجب</span></div>` +
+    `<div class="metric vi"><b>${m.autoRemediated}</b><span>إصلاح تلقائي</span></div>`;
+}
+
+function launchThreat(id) {
+  const atk = ATTACKS.find(a => a.id === id) || ATTACKS[Math.floor(Math.random() * ATTACKS.length)];
+  const target = STATE.entities.find(e => e.id === atk.target) || STATE.entities[0];
+  STATE.metrics.threats++;
+  const n = atk.id === 'ddos' ? 14 : 5;
+  for (let i = 0; i < n; i++) {
+    STATE.particles.push({
+      sx: target.x * 2.5 + (Math.random() - 0.5) * 160,
+      sy: -90 + Math.random() * 40,
+      sz: target.z * 2.5 + (Math.random() - 0.5) * 160,
+      ex: target.x, ey: target.y, ez: target.z,
+      p: -i * 0.06, speed: 0.45 + Math.random() * 0.25,
+      color: atk.color, size: 4 + Math.random() * 2, atk, target
+    });
+  }
+  addAlert('detected', `${atk.icon} بدأ هجوم ${atk.name} نحو ${target.name}`);
+  updateMetrics();
+}
+
+function resolveHit(pt) {
+  const primary = DEFENSES[pt.atk.def];
+  let best = primary && primary.on ? primary.strength : 0;
+  Object.values(DEFENSES).forEach(d => { if (d.on) best = Math.max(best, d.strength * 0.72); });
+  if (Math.random() * 100 < best) {
+    STATE.metrics.blocked++;
+    addAlert('blocked', `🛡️ صُدَّت حزمة ${pt.atk.name} (${Math.round(best)}%)`);
+  } else {
+    STATE.metrics.succeeded++;
+    pt.target.health = Math.max(0, pt.target.health - (pt.atk.severity * 10 + 5));
+    addAlert('success', `🚨 تضررت ${pt.target.name} (${Math.round(pt.target.health)}%)`);
+    if (STATE.autoDefense && pt.target.health < 65) {
+      STATE.metrics.autoRemediated++;
+      pt.target.health = Math.min(100, pt.target.health + 25);
+      addAlert('omega', `🤖 إصلاح تلقائي: رُفِعت صحة ${pt.target.name}`);
+    }
+  }
+  updateMetrics();
+}
+
+function healAllNodes() {
+  STATE.entities.forEach(e => { e.health = 100; });
+  addAlert('omega', '🩺 تم استعادة صحة جميع العقد إلى 100%');
+  updateMetrics();
+}
+function toggleAuto() {
+  STATE.autoDefense = !STATE.autoDefense;
+  $('autoBtn').textContent = '🤖 الإصلاح التلقائي: ' + (STATE.autoDefense ? 'مفعّل' : 'متوقف');
+}
+
+function renderAttacksAndDefenses() {
+  $('attack-grid').innerHTML = ATTACKS.map(a =>
+    `<button type="button" class="atk-btn" onclick="launchThreat('${a.id}');document.querySelector('.tab[data-v=cmd]').click()">` +
+    `<span class="ico">${a.icon}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)} — شدة ${a.severity}/4</small></span></button>`
+  ).join('');
+  $('defense-grid').innerHTML = Object.entries(DEFENSES).map(([k, d]) =>
+    `<div class="def-item ${d.on ? 'on' : ''}" onclick="toggleDef('${k}')">` +
+    `<span>${d.icon} <b>${esc(d.name)}</b> <small style="color:#94a3b8">(${d.strength})</small></span>` +
+    `<span class="${d.on ? 'badge-on' : 'badge-off'}">${d.on ? 'مفعّل' : 'معطّل'}</span></div>`
+  ).join('');
+}
+function toggleDef(k) {
+  DEFENSES[k].on = !DEFENSES[k].on;
+  renderAttacksAndDefenses();
+  addAlert('detected', `${DEFENSES[k].on ? '✓ تفعيل' : '✗ تعطيل'} طبقة ${DEFENSES[k].name}`);
+}
+
+/* ═══ Isolation Forest ═══ */
+class ITree {
+  constructor(data, h, maxH) {
+    this.h = h; this.leaf = false;
+    if (h >= maxH || data.length <= 1) { this.leaf = true; return; }
+    this.attr = Math.floor(Math.random() * data[0].length);
+    let mn = Infinity, mx = -Infinity;
+    for (const r of data) { if (r[this.attr] < mn) mn = r[this.attr]; if (r[this.attr] > mx) mx = r[this.attr]; }
+    if (mn === mx) { this.leaf = true; return; }
+    this.val = mn + Math.random() * (mx - mn);
+    const L = [], R = [];
+    for (const r of data) (r[this.attr] < this.val ? L : R).push(r);
+    this.left = new ITree(L, h + 1, maxH);
+    this.right = new ITree(R, h + 1, maxH);
+  }
+  path(x) { return this.leaf ? this.h : (x[this.attr] < this.val ? this.left.path(x) : this.right.path(x)); }
+}
+function runIForestDemo(isAnomaly) {
+  const baseline = Array.from({ length: 80 }, () => [10 + Math.random() * 8, 5 + Math.random() * 4]);
+  const n = 64, maxH = Math.ceil(Math.log2(n));
+  const trees = Array.from({ length: 40 }, () => {
+    const sample = Array.from({ length: n }, () => baseline[Math.floor(Math.random() * baseline.length)]);
+    return new ITree(sample, 0, maxH);
+  });
+  const point = isAnomaly ? [42, 26] : [13.5, 6.8];
+  const avg = trees.reduce((s, t) => s + t.path(point), 0) / trees.length;
+  const c = 2 * (Math.log(n - 1) + 0.5772156649) - 2 * (n - 1) / n;
+  const score = Math.max(0, Math.min(1, Math.pow(2, -avg / c)));
+  const el = $('iforest-out');
+  el.className = 'out ' + (score > 0.62 ? 'bad' : 'good');
+  el.textContent = `النقطة المختبرة: [${point.join(', ')}]\nمتوسط طول المسار: ${avg.toFixed(2)}\nدرجة الشذوذ: ${score.toFixed(3)} / 1.000\nالتصنيف: ${score > 0.62 ? 'شاذة (Anomaly)' : 'طبيعية (Normal)'}`;
+}
+
+/* ═══ Bayesian Scoring ═══ */
+const BAYES_LRS = [
+  ['unusual_time', 'وقت غير معتاد (×3.0)', 3.0],
+  ['failed_logins', 'محاولات دخول فاشلة متكررة (×4.0)', 4.0],
+  ['suspicious_process', 'عملية مشبوهة مثل PowerShell (×5.0)', 5.0],
+  ['privilege_escalation', 'تصعيد صلاحيات (×6.0)', 6.0],
+  ['data_exfil', 'خروج بيانات غير معتاد (×8.0)', 8.0],
+  ['c2_communication', 'اتصال بخادم تحكم C2 (×10.0)', 10.0]
+];
+function renderBayes() {
+  $('bayes-grid').innerHTML = BAYES_LRS.map(([k, lbl]) =>
+    `<label class="chk"><input type="checkbox" id="by_${k}" onchange="updateBayes()"> ${esc(lbl)}</label>`
+  ).join('');
+  updateBayes();
+}
+function updateBayes() {
+  let p = 0.1;
+  BAYES_LRS.forEach(([k, , lr]) => {
+    if ($('by_' + k)?.checked) p = (p * lr) / (p * lr + (1 - p));
+  });
+  const pct = Math.round(p * 100);
+  $('hud-conf').textContent = pct + '%';
+  const el = $('bayes-out');
+  el.className = 'out ' + (pct >= 75 ? 'bad' : pct >= 40 ? 'warn' : 'good');
+  el.textContent = `الاحتمال الأولي (Prior): 10%\nالاحتمال البعدي لتهديد فعلي: ${pct}%`;
+}
+
+/* ═══ Markov Chain ═══ */
+const MARKOV = {
+  reconnaissance: { delivery: 0.70, exploitation: 0.30 },
+  delivery: { exploitation: 0.85, reconnaissance: 0.15 },
+  exploitation: { installation: 0.75, impact: 0.25 },
+  installation: { c2: 0.80, impact: 0.20 },
+  c2: { exfiltration: 0.65, impact: 0.35 },
+  exfiltration: { impact: 0.90, c2: 0.10 }
+};
+function runMarkov() {
+  const cur = $('mk-state').value;
+  const dist = MARKOV[cur] || {};
+  $('mk-out').textContent = `من المرحلة: ${cur}\n` +
+    Object.entries(dist).map(([k, v]) => `→ ${k}: ${Math.round(v * 100)}%`).join('\n');
+}
+
+/* ═══ SIEM & URL Analyzers ═══ */
+function analyzeLogs() {
+  const lines = ($('log-in').value || '').split('\n').filter(l => l.trim());
+  const failed = lines.filter(l => /failed login/i.test(l));
+  const ok = lines.filter(l => /successful login/i.test(l));
+  const proc = lines.filter(l => /powershell|cmd\.exe|wscript|mshta/i.test(l));
+  const sqli = lines.filter(l => /union select|or 1=1|sql injection/i.test(l));
+  const findings = [];
+  if (failed.length >= 5) findings.push(`• Brute Force محتمل: ${failed.length} محاولة فاشلة`);
+  if (failed.length >= 5 && ok.length) findings.push(`• خطر حرج: دخول ناجح بعد ${failed.length} محاولة فاشلة`);
+  if (proc.length) findings.push(`• عملية مشبوهة (${proc.length}): ${proc[0].slice(0, 80)}`);
+  if (sqli.length) findings.push(`• مؤشر SQL Injection (${sqli.length})`);
+  const cls = findings.length >= 2 ? 'bad' : findings.length ? 'warn' : 'good';
+  $('log-out').innerHTML = `<div class="out ${cls}">تم تحليل ${lines.length} سطراً\n` +
+    (findings.length ? findings.map(esc).join('\n') : '✓ لم تُرصد مؤشرات خطرة.') + `</div>`;
+}
+
+function analyzeURL() {
+  const raw = ($('url-in').value || '').trim();
+  if (!raw) return;
+  let u;
+  try { u = new URL(raw.includes('://') ? raw : 'https://' + raw); }
+  catch (_) { $('url-out').innerHTML = '<div class="out bad">رابط غير صالح</div>'; return; }
+  const host = u.hostname.toLowerCase();
+  const tld = host.split('.').pop();
+  const issues = [];
+  let score = 0;
+  if (u.protocol === 'http:') { issues.push('HTTP غير مشفّر'); score += 15; }
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) { issues.push('استخدام عنوان IP بدل نطاق'); score += 30; }
+  if (['tk','ml','ga','cf','xyz','top','click'].includes(tld)) { issues.push(`نطاق علوي مشبوه (.${tld})`); score += 25; }
+  if (/g00gle|faceb00k|paypa1|micr0soft/i.test(host)) { issues.push('احتمال تقليد علامة تجارية (Typosquatting)'); score += 40; }
+  if (raw.includes('@')) { issues.push('وجود الرمز @ قد يُخفي النطاق الحقيقي'); score += 40; }
+  if (host.includes('xn--')) { issues.push('نطاق Punycode (احتمال Homograph)'); score += 45; }
+  if (/bit\.ly|tinyurl|t\.co/i.test(host)) { issues.push('رابط مختصر يخفي الوجهة'); score += 15; }
+  score = Math.min(100, score);
+  const cls = score >= 50 ? 'bad' : score >= 25 ? 'warn' : 'good';
+  $('url-out').innerHTML = `<div class="out ${cls}">النطاق: ${esc(host)}\nمؤشر المخاطرة التقديري: ${score} / 100\n` +
+    (issues.length ? issues.map(i => '• ' + esc(i)).join('\n') : '✓ لا مؤشرات تصيّد ظاهرية في الفحص المحلي.') + `</div>`;
+}
+
+initEntities();
+resizeCanvas();
+renderAttacksAndDefenses();
+renderBayes();
+updateMetrics();
+addAlert('omega', '⚡ AEGIS-Ω جاهز — جميع طبقات المحاكاة الثماني مفعّلة.');
+window.addEventListener('resize', resizeCanvas);
+requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>

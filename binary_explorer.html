@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستكشف الثنائي — Binary Analyzer · كوكب دالتا Δ (V15.1)</title>
+<script src="eye_guard.js?v=15.1"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at 20% 0%,rgba(56,189,248,.10),transparent 42%),radial-gradient(circle at 80% 100%,rgba(52,211,153,.07),transparent 42%),#04070d;color:#f1f5f9;font:13px/1.6 Tahoma,Arial,sans-serif;min-height:100vh}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid #1c2a3f;background:rgba(6,10,18,.95);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center}
+.brand h1{font-size:14px;font-weight:800;color:#38bdf8}
+.brand .sub{font-size:9.5px;color:#94a3b8;letter-spacing:.7px;font-family:monospace}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.badge{background:rgba(52,211,153,.14);color:#34d399;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid rgba(52,211,153,.35)}
+.back-link{color:#fbbf24;text-decoration:none;border:1px solid rgba(251,191,36,.45);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+main{padding:14px;max-width:980px;margin:0 auto}
+.card{background:#0e1624;border:1px solid #1c2a3f;border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;color:#38bdf8;font-weight:800;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #1c2a3f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.tag{font-size:9.5px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.12);color:#38bdf8;border:1px solid rgba(56,189,248,.32);font-family:monospace;font-weight:700}
+.tag.ok{color:#34d399;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12)}
+.tag.warn{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.12)}
+input[type=file]{width:100%;background:#04070d;color:#f1f5f9;border:2px dashed #2e445e;border-radius:12px;padding:18px;font:13px Tahoma,sans-serif;cursor:pointer}
+input[type=file]:hover{border-color:#38bdf8;background:rgba(56,189,248,.04)}
+input[type=file]::file-selector-button{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;margin-left:10px}
+button,a.btn{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.alt,a.btn.alt{background:transparent;color:#38bdf8;border:1px solid #38bdf8}
+button.green{background:linear-gradient(135deg,#34d399,#059669);color:#06120e}
+button:hover,a.btn:hover{filter:brightness(1.1)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns>*{flex:1;min-width:120px}
+.info,.warn,.good,.danger{border-radius:8px;padding:10px 12px;font-size:11.5px;line-height:1.75;margin-top:8px}
+.info{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.3);color:#bae6fd}
+.warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);color:#fde68a}
+.good{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);color:#6ee7b7}
+.danger{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.35);color:#fda4af}
+.kv{display:grid;grid-template-columns:145px 1fr;gap:8px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #1c2a3f}
+.kv:last-child{border-bottom:none}
+.kv .k{color:#94a3b8;font-weight:700}
+.kv .v{color:#e2e8f0;font-family:monospace;word-break:break-all}
+.kv .v.ok{color:#34d399}.kv .v.warn{color:#fbbf24}.kv .v.bad{color:#fb7185}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-family:monospace}
+.pill.bad{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.4);color:#fda4af}
+.pill.gold{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.4);color:#fde68a}
+.box{background:#020617;border:1px solid #2e445e;border-radius:8px;padding:10px;font:11px/1.65 Consolas,monospace;color:#cbd5e1;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:8px;direction:ltr;text-align:left}
+.score-big{text-align:center;padding:10px 0}
+.score-big b{font-size:42px;font-weight:900;font-family:monospace;line-height:1}
+.ent-bar{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin:6px 0}
+.ent-bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#fbbf24,#fb7185)}
+.item-row{padding:7px 10px;border-radius:6px;margin:4px 0;background:#141f33;border-right:3px solid #38bdf8;font-size:11.5px}
+.item-row.high{border-right-color:#fb7185;background:rgba(251,113,133,.08)}
+.item-row.med{border-right-color:#fbbf24;background:rgba(245,158,11,.08)}
+.muted{color:#94a3b8;font-size:11px}
+@media(max-width:600px){main{padding:10px}.kv{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="brand">
+    <div class="logo">🔬</div>
+    <div>
+      <h1>المستكشف الثنائي — Binary Analyzer</h1>
+      <div class="sub">DELTA LAB · MAGIC · ENTROPY · APK/DEX · YARA · MITRE MOBILE · V15.1</div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <span class="badge">🔒 محلي 100% — لا يُرفع أي ملف</span>
+    <a class="back-link" href="planet_delta.html?v=15.1">← كوكب دالتا Δ</a>
+  </div>
+</div>
+
+<main>
+  <div class="card">
+    <h2>📁 حمّل ملفاً للتحليل الثابت الآمن <span class="tag ok">STATIC ONLY</span></h2>
+    <input type="file" id="fileInput">
+    <div class="info">
+      <b>يدعم الفحص الأولي لـ:</b> EXE/DLL · ELF · Mach-O · WASM · JAR/CLASS · APK/DEX · ZIP · PDF · JS/PY/PHP/PS1<br>
+      <b>آمن تماماً:</b> لا يُشغّل الملف ولا يرفعه إلى أي خادم — يقرأ البايتات داخل ذاكرة متصفحك فقط (الحد الموصى به للمعاينة السريعة: حتى 40MB).
+    </div>
+    <div id="statusMsg" class="muted" style="margin-top:8px"></div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="card">
+    <h2>🧠 ملاحظات هندسية مصحّحة من المراجعة <span class="tag warn">LESSONS</span></h2>
+    <div class="good">
+      <b>ما تم إصلاحه في هذه النسخة مقارنةً بالمسودة الأولية:</b><br>
+      1. إغلاق دالة كشف اللغات <code>detectLanguage()</code> وإكمال <code>analyze()</code> و<code>renderResult()</code> و<code>escapeHtml()</code> و<code>formatBytes()</code> دون أي أخطاء.<br>
+      2. فصل <code>0xCAFEBABE</code> (Java Class / Mach-O Fat) عن ملفات Python <code>.pyc</code> (التي لا تحمل هذا البصمة).<br>
+      3. تصحيح ربط <b>MITRE Mobile ATT&amp;CK</b>: جهات الاتصال (<code>T1636.003</code>) والحسابات (<code>T1636 / T1426</code>) بدل خلطها مع الموقع الجغرافي (<code>T1430</code>)، وفصل الكاميرا (<code>T1512</code>) عن الصوت (<code>T1429</code>).<br>
+      4. توضيح أن استخراج <code>classes.dex</code> من APK داخل المتصفح ينجح مباشرةً فقط إذا كان غير مضغوط (<code>stored</code>)؛ للملفات المضغوطة بـ Deflate استخدم <code>jadx-gui</code> أو <code>apktool</code>.<br>
+      5. حماية الروابط الخارجية بـ <code>noopener noreferrer</code> وتطبيق سياسة CSP صارمة (<code>connect-src 'self'</code>).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ الحدود القانونية والأخلاقية <span class="tag">LAW 03-05</span></h2>
+    <div class="warn">
+      ✅ تحليل ملفات للتعلّم، فحص الخصوصية، أو البحث الأمني المصرّح به — مسموح.<br>
+      ❌ نسخ برنامج تجاري، كسر DRM/License، إزالة حقوق النشر، أو إعادة نشر نسخة معدّلة دون إذن — مخالف للقانون (في الجزائر: الأمر 03-05 لحقوق المؤلف والحقوق المجاورة).
+    </div>
+  </div>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+window._lastAnalysis = null;
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatBytes(n) {
+  if (!Number.isFinite(n) || n < 0) return '0 B';
+  const u = ['B','KB','MB','GB'];
+  let i = 0, v = n;
+  while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+  return (i === 0 ? v : v.toFixed(2)) + ' ' + u[i];
+}
+
+const MAGIC = [
+  { hex:[0x4D,0x5A], name:'Windows PE (EXE/DLL)', icon:'🪟', category:'exe' },
+  { hex:[0x7F,0x45,0x4C,0x46], name:'Linux ELF', icon:'🐧', category:'elf' },
+  { hex:[0xCF,0xFA,0xED,0xFE], name:'macOS Mach-O (64-bit)', icon:'🍎', category:'macho' },
+  { hex:[0xFE,0xED,0xFA,0xCE], name:'macOS Mach-O (32-bit)', icon:'🍎', category:'macho' },
+  { hex:[0xCA,0xFE,0xBA,0xBE], name:'Java Class / Mach-O Fat', icon:'☕', category:'java' },
+  { hex:[0x50,0x4B,0x03,0x04], name:'ZIP Archive (APK/JAR/DOCX)', icon:'📦', category:'zip' },
+  { hex:[0x52,0x61,0x72,0x21], name:'RAR Archive', icon:'📦', category:'rar' },
+  { hex:[0x37,0x7A,0xBC,0xAF], name:'7Z Archive', icon:'📦', category:'7z' },
+  { hex:[0x25,0x50,0x44,0x46], name:'PDF Document', icon:'📄', category:'pdf' },
+  { hex:[0x00,0x61,0x73,0x6D], name:'WebAssembly (WASM)', icon:'⚙️', category:'wasm' },
+  { hex:[0x64,0x65,0x78,0x0A], name:'Android DEX', icon:'🤖', category:'dex' },
+  { hex:[0x89,0x50,0x4E,0x47], name:'PNG Image', icon:'🖼️', category:'image' },
+  { hex:[0xFF,0xD8,0xFF], name:'JPEG Image', icon:'🖼️', category:'image' },
+  { hex:[0x1F,0x8B], name:'Gzip Compressed', icon:'📦', category:'gz' }
+];
+
+const TRACKERS = [
+  { name:'Google Analytics', patterns:['com.google.android.gms.analytics','com.google.firebase.analytics'] },
+  { name:'Firebase Crashlytics', patterns:['com.google.firebase.crashlytics','com.crashlytics.'] },
+  { name:'Google AdMob', patterns:['com.google.android.gms.ads','com.google.ads'] },
+  { name:'Facebook Analytics', patterns:['com.facebook.appevents','com.facebook.analytics'] },
+  { name:'Facebook Ads', patterns:['com.facebook.ads'] },
+  { name:'Adjust', patterns:['com.adjust.sdk'] },
+  { name:'AppsFlyer', patterns:['com.appsflyer'] },
+  { name:'Mixpanel', patterns:['com.mixpanel.android'] },
+  { name:'Segment', patterns:['com.segment.analytics'] },
+  { name:'Amplitude', patterns:['com.amplitude.api'] },
+  { name:'Sentry', patterns:['io.sentry'] },
+  { name:'OneSignal', patterns:['com.onesignal'] },
+  { name:'Branch', patterns:['io.branch.referral'] },
+  { name:'Unity Ads', patterns:['com.unity3d.ads','com.unity3d.services'] },
+  { name:'AppLovin', patterns:['com.applovin'] },
+  { name:'IronSource', patterns:['com.ironsource'] },
+  { name:'Yandex Metrica', patterns:['com.yandex.metrica'] },
+  { name:'Huawei Analytics', patterns:['com.huawei.hms.analytics'] },
+  { name:'TikTok SDK', patterns:['com.tiktok','com.bytedance'] }
+];
+
+const DANGEROUS_PERMISSIONS = [
+  { perm:'READ_SMS', risk:'high', desc:'قراءة الرسائل النصية — صلاحية حساسة جداً' },
+  { perm:'RECEIVE_SMS', risk:'high', desc:'اعتراض الرسائل الواردة' },
+  { perm:'SEND_SMS', risk:'high', desc:'إرسال SMS (قد يسبب رسوماً)' },
+  { perm:'READ_CALL_LOG', risk:'high', desc:'قراءة سجل المكالمات' },
+  { perm:'ACCESS_FINE_LOCATION', risk:'high', desc:'الموقع الجغرافي الدقيق' },
+  { perm:'ACCESS_BACKGROUND_LOCATION', risk:'high', desc:'الموقع في الخلفية' },
+  { perm:'SYSTEM_ALERT_WINDOW', risk:'high', desc:'النوافذ العائمة (overlay / احتمال تزييف واجهة)' },
+  { perm:'BIND_ACCESSIBILITY_SERVICE', risk:'high', desc:'خدمة إمكانية الوصول — خطير جداً عند إساءة الاستخدام' },
+  { perm:'REQUEST_INSTALL_PACKAGES', risk:'high', desc:'طلب تثبيت تطبيقات أخرى' },
+  { perm:'BIND_DEVICE_ADMIN', risk:'high', desc:'مدير الجهاز — صلاحية عالية الحساسية' },
+  { perm:'READ_CONTACTS', risk:'med', desc:'قراءة جهات الاتصال' },
+  { perm:'CAMERA', risk:'med', desc:'الوصول إلى الكاميرا' },
+  { perm:'RECORD_AUDIO', risk:'med', desc:'تسجيل الصوت' },
+  { perm:'READ_PHONE_STATE', risk:'med', desc:'قراءة حالة الجهاز' },
+  { perm:'QUERY_ALL_PACKAGES', risk:'med', desc:'استعراض التطبيقات المثبتة' },
+  { perm:'GET_ACCOUNTS', risk:'med', desc:'قراءة قائمة الحسابات' }
+];
+
+const ANTI_ANALYSIS = [
+  { pattern:/goldfish|ranchu|qemu|generic_x86|sdk_gphone/i, label:'Emulator Detection', desc:'مؤشر لكشف المحاكي' },
+  { pattern:/isDebuggerConnected|android\.os\.Debug/i, label:'Debug Detection', desc:'مؤشر لكشف المصحح' },
+  { pattern:/\bsu\b.*\/system\/xbin|busybox|magisk|superuser/i, label:'Root Detection', desc:'مؤشر لكشف صلاحية الجذر (Root)' },
+  { pattern:/frida|gum-js-loop/i, label:'Frida Detection', desc:'مؤشر لكشف Frida' },
+  { pattern:/de\.robv\.android\.xposed|XposedBridge/i, label:'Xposed Detection', desc:'مؤشر لكشف Xposed' }
+];
+
+function detectMagic(bytes) {
+  for (const m of MAGIC) {
+    let ok = true;
+    for (let i = 0; i < m.hex.length; i++) {
+      if (bytes[i] !== m.hex[i]) { ok = false; break; }
+    }
+    if (ok) return m;
+  }
+  return null;
+}
+
+function calcEntropy(bytes) {
+  if (!bytes.length) return 0;
+  const freq = new Uint32Array(256);
+  const step = bytes.length > 4_000_000 ? Math.ceil(bytes.length / 4_000_000) : 1;
+  let total = 0;
+  for (let i = 0; i < bytes.length; i += step) { freq[bytes[i]]++; total++; }
+  let e = 0;
+  for (let i = 0; i < 256; i++) {
+    if (freq[i]) { const p = freq[i] / total; e -= p * Math.log2(p); }
+  }
+  return e;
+}
+
+function extractStrings(bytes, minLen = 5, maxCount = 3000) {
+  const out = [];
+  let cur = '';
+  const limit = Math.min(bytes.length, 6_000_000);
+  for (let i = 0; i < limit; i++) {
+    const b = bytes[i];
+    if (b >= 32 && b < 127) {
+      cur += String.fromCharCode(b);
+    } else {
+      if (cur.length >= minLen) {
+        out.push(cur);
+        if (out.length >= maxCount) return out;
+      }
+      cur = '';
+    }
+  }
+  if (cur.length >= minLen && out.length < maxCount) out.push(cur);
+  return out;
+}
+
+function detectLanguages(bytes, strings, magic, fileName) {
+  const text = strings.join('\n').toLowerCase();
+  const sample = new TextDecoder('utf-8', { fatal: false }).decode(bytes.slice(0, 8000)).toLowerCase();
+  const ext = (fileName.split('.').pop() || '').toLowerCase();
+  const scores = {};
+  const add = (k, p) => { scores[k] = (scores[k] || 0) + p; };
+
+  if (text.includes('mscoree.dll') || text.includes('mscorlib') || text.includes('system.runtime')) add('.NET (C#/VB/F#)', 45);
+  if (text.includes('kernel32.dll') || text.includes('msvcrt') || text.includes('ucrtbase')) add('C/C++ (Windows PE)', 35);
+  if (text.includes('go1.') || text.includes('runtime.gopanic') || text.includes('runtime.morestack')) add('Go', 60);
+  if (text.includes('rustc') || text.includes('rust_begin_unwind') || text.includes('core::')) add('Rust', 55);
+  if (magic?.category === 'java' || text.includes('java/lang/') || text.includes('manifest.mf')) add('Java', 55);
+  if (magic?.category === 'dex' || text.includes('classes.dex') || text.includes('androidmanifest') || ext === 'apk') add('Android (Java/Kotlin)', 65);
+  if (text.includes('kotlin.')) add('Kotlin', 25);
+  if (text.includes('pyinstaller') || text.includes('cpython') || text.includes('py_initialize') || sample.includes('#!/usr/bin/env python') || ext === 'py' || ext === 'pyc') add('Python', 50);
+  if (text.includes('node_modules') || text.includes('package.json') || ext === 'js' || ext === 'mjs') add('JavaScript / Node.js', 45);
+  if (magic?.category === 'elf' && text.includes('libc.so')) add('C/C++ (Linux ELF)', 45);
+  if (magic?.category === 'macho') add('C/C++/ObjC/Swift (macOS)', 45);
+  if (magic?.category === 'wasm') add('WebAssembly', 75);
+  if (sample.includes('<?php') || ext === 'php') add('PHP', 55);
+  if (sample.includes('@echo off') || ext === 'bat') add('Batch Script', 45);
+  if (sample.includes('invoke-webrequest') || ext === 'ps1') add('PowerShell', 45);
+  if (text.includes('borland') || text.includes('tapplication')) add('Delphi / Pascal', 40);
+
+  return Object.entries(scores)
+    .map(([lang, score]) => ({ lang, score: Math.min(100, score) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+}
+
+function extractIOCs(strings) {
+  const joined = strings.join('\n');
+  const uniq = arr => Array.from(new Set(arr || [])).slice(0, 40);
+  return {
+    urls: uniq(joined.match(/https?:\/\/[^\s"'<>)]{5,160}/gi)),
+    ips: uniq(joined.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)?.filter(ip => ip.split('.').every(n => +n <= 255))),
+    domains: uniq(joined.match(/\b[a-z0-9-]{2,40}\.(?:com|net|org|dz|io|dev|app|ru|cn|info)\b/gi)),
+    emails: uniq(joined.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,12}/gi))
+  };
+}
+
+function parseZipEntries(bytes) {
+  const entries = [];
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  // Scan from End of Central Directory when possible, fallback to bounded scan
+  let start = 0;
+  for (let i = Math.max(0, bytes.length - 65557); i <= bytes.length - 22; i++) {
+    if (bytes[i] === 0x50 && bytes[i+1] === 0x4B && bytes[i+2] === 0x05 && bytes[i+3] === 0x06) {
+      start = view.getUint32(i + 16, true);
+      break;
+    }
+  }
+  const end = bytes.length - 46;
+  let i = start < end ? start : 0;
+  let scanned = 0;
+  while (i <= end && entries.length < 3000 && scanned < 2_500_000) {
+    if (bytes[i] === 0x50 && bytes[i+1] === 0x4B && bytes[i+2] === 0x01 && bytes[i+3] === 0x02) {
+      const size = view.getUint32(i + 24, true);
+      const nameLen = view.getUint16(i + 28, true);
+      const extraLen = view.getUint16(i + 30, true);
+      const commentLen = view.getUint16(i + 32, true);
+      if (nameLen > 0 && nameLen < 400 && i + 46 + nameLen <= bytes.length) {
+        const name = new TextDecoder('utf-8', { fatal: false }).decode(bytes.slice(i + 46, i + 46 + nameLen));
+        entries.push({ name, size });
+        i += 46 + nameLen + extraLen + commentLen;
+        continue;
+      }
+    }
+    i++; scanned++;
+  }
+  return entries;
+}
+
+function mapToMITREMobile(perms, antiAnalysis, trackers) {
+  const s = new Set(perms.map(p => p.name));
+  const out = [];
+  if (s.has('READ_SMS') || s.has('RECEIVE_SMS')) out.push({ id:'T1412', name:'Capture SMS Messages', tactic:'Collection' });
+  if (s.has('READ_CONTACTS')) out.push({ id:'T1636.003', name:'Protected User Data: Contact List', tactic:'Collection' });
+  if (s.has('GET_ACCOUNTS')) out.push({ id:'T1426', name:'System / Account Discovery', tactic:'Discovery' });
+  if (s.has('ACCESS_FINE_LOCATION') || s.has('ACCESS_BACKGROUND_LOCATION')) out.push({ id:'T1430', name:'Location Tracking', tactic:'Collection' });
+  if (s.has('CAMERA')) out.push({ id:'T1512', name:'Capture Camera', tactic:'Collection' });
+  if (s.has('RECORD_AUDIO')) out.push({ id:'T1429', name:'Audio Capture', tactic:'Collection' });
+  if (s.has('SYSTEM_ALERT_WINDOW')) out.push({ id:'T1411', name:'Input Prompt / Overlay Spoofing', tactic:'Credential Access' });
+  if (s.has('BIND_ACCESSIBILITY_SERVICE')) out.push({ id:'T1453', name:'Abuse Accessibility Features', tactic:'Defense Evasion' });
+  if (s.has('BIND_DEVICE_ADMIN')) out.push({ id:'T1626', name:'Abuse Elevation Control Mechanism', tactic:'Privilege Escalation' });
+  if (antiAnalysis.some(a => /Emulator/i.test(a.label))) out.push({ id:'T1497', name:'Virtualization/Sandbox Evasion', tactic:'Defense Evasion' });
+  if (antiAnalysis.some(a => /Debug/i.test(a.label))) out.push({ id:'T1622', name:'Debugger Evasion', tactic:'Defense Evasion' });
+  if (antiAnalysis.some(a => /Root/i.test(a.label))) out.push({ id:'T1631', name:'Detect Rooted Device (Heuristic)', tactic:'Defense Evasion' });
+  if (trackers.length) out.push({ id:'SDK-TRK', name:'Third-Party Analytics/Ad SDKs (' + trackers.length + ')', tactic:'Privacy Observation' });
+  return out;
+}
+
+function analyzeAPK(bytes, strings, fileName) {
+  const entries = parseZipEntries(bytes);
+  const hasManifest = entries.some(e => e.name === 'AndroidManifest.xml');
+  const dexFiles = entries.filter(e => e.name.endsWith('.dex'));
+  if (!hasManifest && !dexFiles.length && !/\.apk$/i.test(fileName)) return null;
+
+  const text = strings.join('\n');
+  const certs = entries.filter(e => /^META-INF\/.+\.(rsa|dsa|ec)$/i.test(e.name));
+  const nativeLibs = entries.filter(e => e.name.startsWith('lib/') && e.name.endsWith('.so'));
+  const foundPerms = new Set();
+  const re = /android\.permission\.([A-Z_]+)/g;
+  let m;
+  while ((m = re.exec(text)) !== null) foundPerms.add(m[1]);
+  const perms = Array.from(foundPerms).map(p => {
+    const d = DANGEROUS_PERMISSIONS.find(x => x.perm === p);
+    return { name: p, risk: d ? d.risk : 'low', desc: d ? d.desc : 'صلاحية عادية' };
+  }).sort((a, b) => ({high:0,med:1,low:2}[a.risk] - {high:0,med:1,low:2}[b.risk]));
+
+  const trackers = TRACKERS.filter(t => t.patterns.some(pat => text.includes(pat))).map(t => t.name);
+  const antiAnalysis = ANTI_ANALYSIS.filter(a => a.pattern.test(text)).map(a => ({ label: a.label, desc: a.desc }));
+  const mitre = mapToMITREMobile(perms, antiAnalysis, trackers);
+
+  let privacyScore = 100;
+  privacyScore -= perms.filter(p => p.risk === 'high').length * 10;
+  privacyScore -= perms.filter(p => p.risk === 'med').length * 4;
+  privacyScore -= trackers.length * 6;
+  privacyScore -= antiAnalysis.length * 7;
+  privacyScore = Math.max(0, privacyScore);
+
+  return {
+    entriesCount: entries.length,
+    dexCount: dexFiles.length,
+    nativeLibsCount: nativeLibs.length,
+    certs: certs.map(c => c.name),
+    perms, trackers, antiAnalysis, mitre, privacyScore
+  };
+}
+
+function generateYARA(r) {
+  const safeName = ('Auto_' + (r.name || 'sample').replace(/[^a-zA-Z0-9_]/g, '_')).slice(0, 42);
+  const lines = [];
+  let i = 0;
+  r.iocs.urls.slice(0, 4).forEach(u => lines.push('        $u' + (++i) + ' = "' + u.replace(/"/g, '\\"') + '"'));
+  r.iocs.domains.slice(0, 4).forEach(d => lines.push('        $d' + (++i) + ' = "' + d.replace(/"/g, '\\"') + '"'));
+  const cond = lines.length ? 'any of them' : 'filesize > 0';
+  return 'rule ' + safeName + '\n{\n    meta:\n        date = "' + new Date().toISOString().slice(0,10) + '"\n        sha256 = "' + r.sha256 + '"\n        file_type = "' + (r.magic?.name || 'unknown') + '"\n        note = "Auto-generated heuristic rule — review manually before use"\n    strings:\n' + (lines.join('\n') || '        // No IOC strings extracted') + '\n    condition:\n        ' + cond + '\n}';
+}
+
+async function sha256Hex(bytes) {
+  const buf = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function dl(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function exportJSON() {
+  if (!window._lastAnalysis) return;
+  dl(JSON.stringify(window._lastAnalysis, null, 2), window._lastAnalysis.name + '-analysis.json', 'application/json;charset=utf-8');
+}
+
+function exportCSV() {
+  const r = window._lastAnalysis;
+  if (!r) return;
+  const rows = [['Type','Value']];
+  Object.entries(r.iocs).forEach(([k, arr]) => arr.forEach(v => rows.push([k, v])));
+  const csv = '\ufeff' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  dl(csv, r.name + '-iocs.csv', 'text/csv;charset=utf-8');
+}
+
+function exportYARA() {
+  if (!window._lastAnalysis) return;
+  dl(generateYARA(window._lastAnalysis), 'Auto_' + window._lastAnalysis.name.replace(/[^a-zA-Z0-9_]/g, '_') + '.yar', 'text/plain;charset=utf-8');
+}
+
+function renderResult(r) {
+  const entPct = Math.min(100, Math.round((r.entropy / 8) * 100));
+  const entHint = r.entropy > 7.2 ? 'مرتفعة (احتمال ضغط أو تشفير/تعبئة)' : r.entropy > 5.5 ? 'متوسطة' : 'منخفضة (نص أو كود غير مضغوط)';
+  let html = '' +
+    '<div class="card">' +
+      '<h2>' + (r.magic?.icon || '📄') + ' ' + escapeHtml(r.name) + ' <span class="tag ok">' + escapeHtml(r.magic?.name || 'غير معروف') + '</span></h2>' +
+      '<div class="kv"><div class="k">الحجم</div><div class="v">' + escapeHtml(r.sizeHuman) + '</div></div>' +
+      '<div class="kv"><div class="k">SHA-256</div><div class="v ok">' + escapeHtml(r.sha256) + '</div></div>' +
+      '<div class="kv"><div class="k">الإنتروبي (Shannon)</div><div class="v ' + (r.entropy > 7.2 ? 'bad' : r.entropy > 5.5 ? 'warn' : 'ok') + '">' + r.entropy.toFixed(2) + ' / 8.00 — ' + entHint + '</div></div>' +
+      '<div class="ent-bar"><i style="width:' + entPct + '%"></i></div>' +
+      '<div class="kv"><div class="k">السلاسل النصية المستخرجة</div><div class="v">' + r.stringsCount.toLocaleString() + '</div></div>' +
+      '<div style="margin-top:8px"><span class="muted">اللغات/البيئات المرجّحة:</span><div class="pill-row">' +
+        (r.languages.length ? r.languages.map(l => '<span class="pill gold">' + escapeHtml(l.lang) + ' (' + l.score + '%)</span>').join('') : '<span class="pill">غير محددة</span>') +
+      '</div></div>' +
+    '</div>';
+
+  if (r.apkData) {
+    const a = r.apkData;
+    const sc = a.privacyScore;
+    const scCol = sc >= 80 ? '#34d399' : sc >= 50 ? '#fbbf24' : '#fb7185';
+    html += '<div class="card"><h2>📱 تحليل APK (تقدير ثابت أولي) <span class="tag">' + a.dexCount + ' DEX</span></h2>' +
+      '<div class="score-big"><div class="muted">درجة الخصوصية التقديرية</div><b style="color:' + scCol + '">' + sc + '</b><div class="muted">/ 100</div></div>' +
+      '<div class="kv"><div class="k">عدد ملفات الأرشيف</div><div class="v">' + a.entriesCount.toLocaleString() + '</div></div>' +
+      '<div class="kv"><div class="k">مكتبات أصلية (.so)</div><div class="v">' + a.nativeLibsCount + '</div></div>' +
+      '<div class="kv"><div class="k">ملفات الشهادة</div><div class="v">' + (a.certs.length ? escapeHtml(a.certs.join(', ')) : 'لم تُكتشف في الفهرس') + '</div></div>' +
+      (a.perms.length ? '<div style="margin-top:10px"><b style="color:#7dd3fc">الأذونات المرصودة (' + a.perms.length + '):</b>' +
+        a.perms.slice(0, 20).map(p => '<div class="item-row ' + p.risk + '"><code>' + escapeHtml(p.name) + '</code> — ' + escapeHtml(p.desc) + '</div>').join('') + '</div>' : '') +
+      (a.trackers.length ? '<div style="margin-top:10px"><b style="color:#fda4af">المتتبعات المحتملة (' + a.trackers.length + '):</b><div class="pill-row">' +
+        a.trackers.map(t => '<span class="pill bad">' + escapeHtml(t) + '</span>').join('') + '</div></div>' : '') +
+      (a.mitre.length ? '<div style="margin-top:10px"><b style="color:#fbbf24">خريطة MITRE Mobile ATT&amp;CK المصحّحة:</b>' +
+        a.mitre.map(t => '<div class="item-row"><code>' + escapeHtml(t.id) + '</code> — ' + escapeHtml(t.name) + ' <span class="muted">(' + escapeHtml(t.tactic) + ')</span></div>').join('') + '</div>' : '') +
+    '</div>';
+  }
+
+  html += '<div class="card"><h2>🔎 مؤشرات الاختراق الأولية (IOCs) <span class="tag">EXTRACTED</span></h2>' +
+    '<div class="kv"><div class="k">روابط URL</div><div class="v">' + (r.iocs.urls.length ? escapeHtml(r.iocs.urls.slice(0,10).join(' | ')) : '—') + '</div></div>' +
+    '<div class="kv"><div class="k">عناوين IP</div><div class="v">' + (r.iocs.ips.length ? escapeHtml(r.iocs.ips.slice(0,10).join(', ')) : '—') + '</div></div>' +
+    '<div class="kv"><div class="k">نطاقات Domains</div><div class="v">' + (r.iocs.domains.length ? escapeHtml(r.iocs.domains.slice(0,10).join(', ')) : '—') + '</div></div>' +
+    '<div class="kv"><div class="k">إيميلات</div><div class="v">' + (r.iocs.emails.length ? escapeHtml(r.iocs.emails.slice(0,10).join(', ')) : '—') + '</div></div>' +
+  '</div>';
+
+  html += '<div class="card"><h2>🎯 قاعدة YARA التوليدية وروابط الفحص الخارجي <span class="tag">EXPORT</span></h2>' +
+    '<div class="box">' + escapeHtml(generateYARA(r)) + '</div>' +
+    '<div class="btns">' +
+      '<button type="button" class="green" onclick="exportYARA()">💾 تحميل YARA (.yar)</button>' +
+      '<button type="button" class="green" onclick="exportJSON()">📋 تصدير JSON</button>' +
+      '<button type="button" class="green" onclick="exportCSV()">📊 تصدير IOCs CSV</button>' +
+    '</div>' +
+    '<div class="btns">' +
+      '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.virustotal.com/gui/file/' + encodeURIComponent(r.sha256) + '">🌐 VirusTotal</a>' +
+      '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://bazaar.abuse.ch/sample/' + encodeURIComponent(r.sha256) + '/">🦠 MalwareBazaar</a>' +
+      '<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.hybrid-analysis.com/search?query=' + encodeURIComponent(r.sha256) + '">🧪 Hybrid Analysis</a>' +
+    '</div>' +
+  '</div>';
+
+  $('result').innerHTML = html;
+}
+
+async function analyze() {
+  const file = $('fileInput').files?.[0];
+  if (!file) return;
+  $('statusMsg').textContent = 'جارٍ قراءة بايتات الملف محلياً...';
+  try {
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    const magic = detectMagic(bytes);
+    const entropy = calcEntropy(bytes);
+    const strings = extractStrings(bytes);
+    const languages = detectLanguages(bytes, strings, magic, file.name);
+    const iocs = extractIOCs(strings);
+    const sha256 = await sha256Hex(bytes);
+    const apkData = (magic?.category === 'zip' || magic?.category === 'dex' || /\.apk$/i.test(file.name)) ? analyzeAPK(bytes, strings, file.name) : null;
+    const result = {
+      name: file.name, size: bytes.length, sizeHuman: formatBytes(bytes.length),
+      magic, entropy, stringsCount: strings.length, languages, iocs, sha256, apkData
+    };
+    window._lastAnalysis = result;
+    renderResult(result);
+    $('statusMsg').textContent = 'اكتمل التحليل الثابت محلياً ✓ — لم يغادر الملف جهازك.';
+  } catch (e) {
+    $('statusMsg').textContent = 'تعذر تحليل الملف: ' + (e.message || e);
+  }
+}
+
+$('fileInput').addEventListener('change', analyze);
+</script>
+</body>
+</html>

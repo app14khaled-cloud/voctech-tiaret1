@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كوكب دالتا Δ — مختبر تحليل التطبيقات والخوارزميات</title>
-<script src="eye_guard.js?v=14.3"></script>
-<script src="solar_registry.js?v=14.3"></script>
+<script src="eye_guard.js?v=15.1"></script>
+<script src="solar_registry.js?v=15.1"></script>
 <style>
 :root{
   --bg:#04070d;--card:#0e1624;--card2:#141f33;--line:#1c2a3f;--line2:#2e445e;
@@ -116,7 +116,7 @@ button.btn.sm{padding:5px 10px;font-size:11px}
 .univ-card .ms{font-size:24px;font-weight:900;margin:6px 0}
 
 
-/* ═══ V14.3 DREAMSCAPE COMMAND DECK ═══ */
+/* ═══ V15.1 DREAMSCAPE COMMAND DECK ═══ */
 @keyframes deltaAurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 body{
   background:radial-gradient(circle at 12% 8%,rgba(245,158,11,.14),transparent 38%),
@@ -170,7 +170,7 @@ body{
 @media(max-width:600px){.dream-hero{padding:0 10px}.dream-banner{padding:12px}}
 
 
-/* ═══ V14.3 STELLAR V2 EVOLUTIONARY ENGINE ═══ */
+/* ═══ V15.1 STELLAR V2 EVOLUTIONARY ENGINE ═══ */
 .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .st-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .st-flag{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.75);color:#bae6fd}
@@ -198,6 +198,16 @@ body{
 .st-table th,.st-table td{padding:7px 8px;border-bottom:1px solid rgba(148,163,184,.16);text-align:right;white-space:nowrap}
 .st-table th{color:#7dd3fc;font-weight:700;background:rgba(15,23,42,.65)}
 .st-out{white-space:pre-wrap;direction:rtl;font-size:12px;line-height:1.6;background:rgba(2,6,23,.82);border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:12px;max-height:260px;overflow:auto;color:#e2e8f0}
+
+/* ═══ V15.1 MOBILE & TAB BAR FIX ═══ */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:visible!important;white-space:normal!important;padding:8px 0!important}
+.tabs .tab{flex:1 1 auto;min-width:105px;text-align:center;font-size:11.5px;padding:7px 9px;white-space:nowrap}
+@media(max-width:640px){
+  .dream-launch{grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+  .dream-stats{grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+  .tabs .tab{flex:1 1 calc(50% - 6px);min-width:0;font-size:11px;padding:7px 6px}
+  .dream-hero{padding:10px!important}
+}
 </style>
 </head>
 <body>
@@ -207,12 +217,12 @@ body{
     <div class="logo">Δ</div>
     <div>
       <h1>كوكب دالتا Δ — تحليل التطبيقات والخوارزميات</h1>
-      <div class="sub">PLANET DELTA · V14.3 DREAMSCAPE · 11 LABS · TITAN · GENESIS · QUANTUM</div>
+      <div class="sub">PLANET DELTA · V15.1 DREAMSCAPE · 12 LABS · TITAN · GENESIS · QUANTUM</div>
     </div>
   </div>
   <div class="hdr-actions">
-    <button class="pill-btn em" type="button" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V14.3</button>
-    <a class="pill-btn" href="index.html?v=14.3">🌌 المنظومة</a>
+    <button class="pill-btn em" type="button" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V15.1</button>
+    <a class="pill-btn" href="index.html?v=15.1">🌌 المنظومة</a>
   </div>
 </div>
 
@@ -221,7 +231,7 @@ body{
   <div class="dream-banner">
     <div class="dream-top">
       <div>
-        <div class="dream-title">✨ دالتا — حلم الغد · DELTA DREAMSCAPE V14.3</div>
+        <div class="dream-title">✨ دالتا — حلم الغد · DELTA DREAMSCAPE V15.1</div>
         <div class="dream-sub">منصة واحدة تجمع تشريح التطبيقات، المحاكيات الحية، التحليل الثابت، توليد التطبيقات، والمقارنة الهندسية</div>
       </div>
       <div style="min-width:210px;flex:0 1 250px">
@@ -238,6 +248,8 @@ body{
       <button type="button" class="dream-tile" onclick="deltaGo('apps')">📱 تشريح التطبيقات<small>6 معماريات + محلل مخصص</small></button>
       <button type="button" class="dream-tile" onclick="deltaGo('titan')">🌌 مجرة TITAN 4.0<small>رسم حي + DNA + DOT</small></button>
       <button type="button" class="dream-tile" onclick="deltaGo('genesis')">⚡ مصنع GENESIS 5.0<small>JSON → تطبيق عربي فوري</small></button>
+      <a class="dream-tile" style="text-decoration:none;display:block" href="aegis_omega_soc.html?v=15.1">🛡️ AEGIS-Ω SOC<small>3D · Isolation Forest · بايز</small></a>
+      <a class="dream-tile" style="text-decoration:none;display:block" href="binary_explorer.html?v=15.1">🔬 المستكشف الثنائي<small>Magic · Entropy · APK · YARA</small></a>
       <button type="button" class="dream-tile" onclick="deltaGo('stellar')">🌠 STELLAR V2<small>تطور جيني + باريتو + قياس حي</small></button>
       <button type="button" class="dream-tile" onclick="deltaGo('idealab')">🧪 مختبر الأفكار<small>نماذج متعددة → الأفضل قياسياً</small></button>
     </div>
@@ -809,13 +821,7 @@ function renderAudit() {
 }
 function toggleAudit(i, v) {
   const s = JSON.parse(localStorage.getItem('delta_audit') || '{}');
-  s[i] = !!v; localStorage.setItem('delta_audit', JSON.stringify(s)); renderAlgoScope();
-renderTitanPortal();
-renderGenesis();
-renderQuantum();
-renderIdeaLab();
-renderAudit();
-renderStellar();
+  s[i] = !!v; localStorage.setItem('delta_audit', JSON.stringify(s)); renderAudit();
 }
 function setAllAudit(val) {
   const s = {}; if (val) AUDIT_ITEMS.forEach((_, i) => s[i] = true);
@@ -1588,7 +1594,7 @@ function renderQuantum() {
         أو افتح <b>المصمم البصري التفاعلي</b> لتصميم أقسام وحقول تطبيقك بسهولة.
       </p>
       <div class="btns">
-        <a class="btn cyan" style="text-align:center;text-decoration:none" href="quantum_designer.html?v=14.3">🎨 فتح المصمم البصري (quantum_designer.html)</a>
+        <a class="btn cyan" style="text-align:center;text-decoration:none" href="quantum_designer.html?v=15.1">🎨 فتح المصمم البصري (quantum_designer.html)</a>
       </div>
     </div>
 
@@ -1718,7 +1724,7 @@ function renderIdeaLab() {
       <div class="btns">
         <button class="btn em" onclick="downloadIdeaADR()">⬇ تنزيل قرار التصميم (ADR.md)</button>
         <button class="btn cyan" onclick="sendIdeaToGenesis()">🚀 توليد نموذج أولي في GENESIS 5.0</button>
-        <a class="btn alt" style="text-align:center;text-decoration:none" href="evolution_lab.html?v=14.3">🧬 فتح Evolution Lab المستقل</a>
+        <a class="btn alt" style="text-align:center;text-decoration:none" href="evolution_lab.html?v=15.1">🧬 فتح Evolution Lab المستقل</a>
       </div>
     </div>
 
@@ -1851,7 +1857,7 @@ function sendIdeaToGenesis() {
 }
 
 
-/* ══════════ V14.3 DREAMSCAPE NAVIGATION HELPERS ══════════ */
+/* ══════════ V15.1 DREAMSCAPE NAVIGATION HELPERS ══════════ */
 function deltaGo(tabKey) {
   const btn = document.querySelector('.tab[data-v="' + tabKey + '"]');
   if (!btn) return;
@@ -1877,7 +1883,7 @@ function dreamQuickFilter(q) {
 }
 
 
-/* ══════════ EVOLUTION LAB V1 KEYWORD INFERENCE (V14.3) ══════════ */
+/* ══════════ EVOLUTION LAB V1 KEYWORD INFERENCE (V15.1) ══════════ */
 function inferIdeaHints(text) {
   const t = (text || '').toLowerCase();
   const hints = [];
@@ -2435,13 +2441,13 @@ function renderStellar() {
   if (!el) return;
   el.innerHTML =
     '<div class="card">' +
-      '<h2>🌠 STELLAR V2 — محرك البحث التطوري وفحص باريتو <span class="tag ok">V14.3</span></h2>' +
+      '<h2>🌠 STELLAR V2 — محرك البحث التطوري وفحص باريتو <span class="tag ok">V15.1</span></h2>' +
       '<p style="color:#cbd5e1;font-size:12.5px;line-height:1.65;margin:0 0 10px">تطوير مباشر لمحرك <code>evolution_lab_stellar_app.py</code> داخل المتصفح: يستنتج القيود من نص فكرتك، يقيّم 4 معماريات حقيقية، يشغّل <b>بحثاً تطورياً حتمياً لـ 6 أجيال</b> مع نخبوية (Top 3) وتزاوج وطفرة، يفحص <b>جبهة باريتو</b>، ويقيس بيئة التشغيل الحية.</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' +
         '<button type="button" class="btn alt" onclick="stLoadPreset(\'takwin\')">مثال: تكوين متعدد المراكز</button>' +
         '<button type="button" class="btn alt" onclick="stLoadPreset(\'archive\')">مثال: أرشيف وثائق آمن</button>' +
         '<button type="button" class="btn alt" onclick="stLoadPreset(\'analytics\')">مثال: منصة تحليلات وتقارير</button>' +
-        '<a class="btn alt" style="text-decoration:none" href="evolution_lab.html?v=14.3">🧬 فتح Evolution Lab المستقل</a>' +
+        '<a class="btn alt" style="text-decoration:none" href="evolution_lab.html?v=15.1">🧬 فتح Evolution Lab المستقل</a>' +
       '</div>' +
       '<label>وصف الفكرة الهندسية</label>' +
       '<textarea id="st_idea" rows="2" style="width:100%;margin-top:4px">منظومة إدارة مؤسسات ومراكز تكوين مع أرشيف وثائق وتقارير إحصائية وعمل مستقر عند انقطاع الشبكة.</textarea>' +
@@ -2455,7 +2461,7 @@ function renderStellar() {
       '</div>' +
     '</div>' +
 
-    '<div class="card">' +'<h2>☁️ بوابة السحابة الحقيقية (Cloud Run / Render / Cloudflare Worker) <span class="tag ok">V14.3</span></h2>' +'<div class="st-grid">' +'<div><label>رابط الخادم السحابي (HTTPS فقط)</label><input id="st_cloud_url" placeholder="https://your-stellar-api.run.app"></div>' +'<div><label>رمز Bearer (للجلسة الحالية فقط — لا يُحفظ)</label><input id="st_cloud_token" type="password" autocomplete="off" placeholder="اختياري"></div>' +'</div>' +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +'<button type="button" class="btn" onclick="stRunCloudOrLocal()">☁️ تشغيل سحابي (مع تراجع محلي)</button>' +'<button type="button" class="btn alt" onclick="stCheckCloudHealth()">فحص الاتصال</button>' +'<button type="button" class="btn alt" onclick="stSaveCloudUrl()">حفظ الرابط محلياً</button>' +'</div>' +'<div id="st_cloud_status" style="font-size:11.5px;color:#7dd3fc;margin-top:6px">الوضع الحالي: محلي داخل المتصفح — يمكنك ربط ملفات <code>stellar_cloud_api.py</code> أو <code>stellar_cloud_worker.mjs</code> بعد نشرها.</div>' +'</div>' +
+    '<div class="card">' +'<h2>☁️ بوابة السحابة الحقيقية (Cloud Run / Render / Cloudflare Worker) <span class="tag ok">V15.1</span></h2>' +'<div class="st-grid">' +'<div><label>رابط الخادم السحابي (HTTPS فقط)</label><input id="st_cloud_url" placeholder="https://your-stellar-api.run.app"></div>' +'<div><label>رمز Bearer (للجلسة الحالية فقط — لا يُحفظ)</label><input id="st_cloud_token" type="password" autocomplete="off" placeholder="اختياري"></div>' +'</div>' +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +'<button type="button" class="btn" onclick="stRunCloudOrLocal()">☁️ تشغيل سحابي (مع تراجع محلي)</button>' +'<button type="button" class="btn alt" onclick="stCheckCloudHealth()">فحص الاتصال</button>' +'<button type="button" class="btn alt" onclick="stSaveCloudUrl()">حفظ الرابط محلياً</button>' +'</div>' +'<div id="st_cloud_status" style="font-size:11.5px;color:#7dd3fc;margin-top:6px">الوضع الحالي: محلي داخل المتصفح — يمكنك ربط ملفات <code>stellar_cloud_api.py</code> أو <code>stellar_cloud_worker.mjs</code> بعد نشرها.</div>' +'</div>' +
     '<div class="card st-weights">' +
       '<h2>⚖️ أوزان التقييم القياسي <span id="st_w_sum" style="font-size:12px;margin-inline-start:8px;color:#6ee7b7">المجموع: 100 / 100</span></h2>' +
       '<div class="st-grid">' +
@@ -2501,13 +2507,38 @@ function renderStellar() {
   stRunAll(true);
 }
 
-/* INIT */
-renderApps();
-renderAlgos();
-renderFlow(true);
-renderLaws();
-renderJournal();
-renderAudit();
+/* INIT — All 12 labs safely initialized */
+function safeInitTab(name, fn) {
+  try { fn(); }
+  catch (e) { console.error('[Delta Init Error] ' + name + ':', e); }
+}
+safeInitTab('apps', renderApps);
+safeInitTab('algos', renderAlgos);
+safeInitTab('flow', () => renderFlow(true));
+safeInitTab('laws', renderLaws);
+safeInitTab('journal', renderJournal);
+safeInitTab('audit', renderAudit);
+safeInitTab('algoscope', renderAlgoScope);
+safeInitTab('titan', renderTitanPortal);
+safeInitTab('genesis', renderGenesis);
+safeInitTab('quantum', renderQuantum);
+safeInitTab('idealab', renderIdeaLab);
+safeInitTab('stellar', renderStellar);
+
+// Ensure canvas charts redraw cleanly when a hidden tab becomes visible
+function deltaRefreshVisibleCanvas(tabKey) {
+  try {
+    if (tabKey === 'stellar' && typeof stellarLastResult !== 'undefined' && stellarLastResult && typeof stDrawTrace === 'function') {
+      requestAnimationFrame(() => stDrawTrace(stellarLastResult.evolution_trace));
+    }
+    if (tabKey === 'titan' && typeof drawTitanDna === 'function' && typeof titanLastDna !== 'undefined') {
+      requestAnimationFrame(() => { try { startTitanGalaxy(); } catch (_) {} });
+    }
+  } catch (_) {}
+}
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => deltaRefreshVisibleCanvas(btn.dataset.v));
+});
 </script>
 </body>
 </html>

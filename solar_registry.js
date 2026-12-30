@@ -1,5 +1,5 @@
-/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب والأقمار V14.3 (Zero-Trust) */
-window.SOLAR_REGISTRY_VERSION = '14.3.0';
+/* منظومة النجوم ثلاثية الأبعاد — سجل الكواكب والأقمار V15.1 (Zero-Trust) */
+window.SOLAR_REGISTRY_VERSION = '15.1.0';
 window.SOLAR_CONFIG = {
   ownerEmailHint: '',
   shortDomain: '24.khaled.dz',
@@ -7,14 +7,14 @@ window.SOLAR_CONFIG = {
   blackHoleSeconds: 120,
   maxFailedAttempts: 3,
   privacyMode: 'STRICT_ZERO_LEAK',
-  defenseShieldVersion: '14.3.0',
+  defenseShieldVersion: '15.1.0',
   cspCoverage: '8/8'
 };
 window.SOLAR_BODIES = [
   {
     id: 'sun',
-    nameAr: 'الشمس — النواة السيادية V14.3',
-    file: 'sun_core.html?v=14.3',
+    nameAr: 'الشمس — النواة السيادية V15.1',
+    file: 'sun_core.html?v=15.1',
     ownerOnly: true,
     delegable: false,
     lockMode: 'TRIPLE_AND',
@@ -29,8 +29,8 @@ window.SOLAR_BODIES = [
   },
   {
     id: 'gamma',
-    nameAr: 'كوكب غاما الماسي V14.3 Γ',
-    file: 'planet_gamma.html?v=14.3',
+    nameAr: 'كوكب غاما الماسي V15.1 Γ',
+    file: 'planet_gamma.html?v=15.1',
     ownerOnly: false,
     delegable: true,
     lockMode: 'FLEX_OR',
@@ -40,13 +40,13 @@ window.SOLAR_BODIES = [
     orbit: 150,
     speed: 0.0042,
     angle: 0.7,
-    moons: [{ id: 'gamma_ai', nameAr: 'قمر Γ-1', file: 'gamma_moon_ai.html?v=14.3' }],
+    moons: [{ id: 'gamma_ai', nameAr: 'قمر Γ-1', file: 'gamma_moon_ai.html?v=15.1' }],
     voiceAliases: ['غاما', 'كوكب غاما', 'جاما', 'قمة']
   },
   {
     id: 'beta',
-    nameAr: 'كوكب بيطا الدفاعي V14.3 β',
-    file: 'planet_beta.html?v=14.3',
+    nameAr: 'كوكب بيطا الدفاعي V15.1 β',
+    file: 'planet_beta.html?v=15.1',
     ownerOnly: false,
     delegable: true,
     lockMode: 'FLEX_OR',
@@ -56,13 +56,13 @@ window.SOLAR_BODIES = [
     orbit: 195,
     speed: 0.0034,
     angle: 4.9,
-    moons: [{ id: 'beta_fortress', nameAr: 'قمر β-1 القلعة', file: 'planet_beta.html?v=14.3' }],
+    moons: [{ id: 'beta_fortress', nameAr: 'قمر β-1 القلعة', file: 'planet_beta.html?v=15.1' }],
     voiceAliases: ['بيطا', 'كوكب بيطا', 'بيتا', 'بؤبؤ', 'القلعة']
   },
   {
     id: 'shield',
-    nameAr: 'كوكب الدرع V14.3',
-    file: 'planet_shield.html?v=14.3',
+    nameAr: 'كوكب الدرع V15.1',
+    file: 'planet_shield.html?v=15.1',
     ownerOnly: true,
     delegable: false,
     lockMode: 'OWNER_OR',
@@ -72,13 +72,13 @@ window.SOLAR_BODIES = [
     orbit: 238,
     speed: 0.0029,
     angle: 3.1,
-    moons: [{ id: 'shield_sentinel', nameAr: 'قمر D-1 الحارس', file: 'star_ledger.html?v=14.3' }],
+    moons: [{ id: 'shield_sentinel', nameAr: 'قمر D-1 الحارس', file: 'star_ledger.html?v=15.1' }],
     voiceAliases: ['الدرع', 'درع', 'كوكب الدرع', 'الحماية', 'حماية']
   },
   {
     id: 'delta',
     nameAr: 'كوكب دالتا Δ (تحليل التطبيقات)',
-    file: 'planet_delta.html?v=14.3',
+    file: 'planet_delta.html?v=15.1',
     ownerOnly: false,
     delegable: true,
     lockMode: 'OPEN_LOCAL',
@@ -88,7 +88,7 @@ window.SOLAR_BODIES = [
     orbit: 278,
     speed: 0.0024,
     angle: 1.9,
-    moons: [{ id: 'delta_algo', nameAr: 'قمر Δ-1 الخوارزميات', file: 'planet_delta.html?v=14.3' }],
+    moons: [{ id: 'delta_algo', nameAr: 'قمر Δ-1 الخوارزميات', file: 'planet_delta.html?v=15.1' }],
     voiceAliases: ['دالتا', 'دلتا', 'كوكب دالتا', 'كوكب دلتا', 'خوارزميات', 'تحليل التطبيقات']
   }
 ];

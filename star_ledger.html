@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0e1a">
-  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V14.3</title>
+  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V15.1</title>
   <style>
     :root { --bg:#070b14; --card:#0f172a; --bd:rgba(251,191,36,0.28); --gold:#fbbf24; --teal:#2dd4bf; --ok:#22c55e; --bad:#ef4444; --tx:#f8fafc; --mut:#94a3b8; }
     * { box-sizing:border-box; }
@@ -32,17 +32,18 @@
     .kpi b { font-size:18px; color:var(--gold); display:block; }
     .kpi small { font-size:10.5px; color:var(--mut); }
   </style>
-<script src="eye_guard.js?v=14.3"></script>
+<script src="eye_guard.js?v=15.1"></script>
+<script src="solar_3d_core.js?v=15.1"></script>
 </head>
 <body>
   <header>
     <div class="brand">
       <b>⛓ سجل التحقق وسلسلة الهاش (SHA-256 · ECDSA P-256)</b>
-      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V14.3</small>
+      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V15.1</small>
     </div>
     <div class="row">
       <a class="btn alt" href="index.html">🌌 منظومة النجوم</a>
-      <a class="btn alt" href="planet_gamma.html?v=14.3">🪐 كوكب غاما</a>
+      <a class="btn alt" href="planet_gamma.html?v=15.1">🪐 كوكب غاما</a>
     </div>
   </header>
 
@@ -108,7 +109,7 @@
       }
 
       async function initGenesis() {
-        const g = { index: 0, prevHash: '0'.repeat(64), ts: '2026-12-28T00:00:00Z', payload: 'GENESIS — منظومة النجوم ثلاثية الأبعاد V14.3', sig: 'GENESIS', pub: '', nonce: 0, hash: '' };
+        const g = { index: 0, prevHash: '0'.repeat(64), ts: '2026-12-28T00:00:00Z', payload: 'GENESIS — منظومة النجوم ثلاثية الأبعاد V15.1', sig: 'GENESIS', pub: '', nonce: 0, hash: '' };
         await mineBlock(g);
         chain = [g];
         render();
@@ -199,5 +200,37 @@
       (async () => { await generateKeys(); await initGenesis(); })();
     })();
   </script>
+
+<section id="nasa-ledger-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.85);border:1px solid #fbbf2466;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <strong style="color:#22d3ee;font-size:13.5px">⛓ حلقة سجل التحقق ثلاثية الأبعاد — القمر D-1 (CCSDS + CRC-16)</strong>
+    <span id="ledgerFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">NOMINAL</span>
+  </div>
+  <canvas id="ledger3dCanvas" style="width:100%;height:200px;border-radius:10px;border:1px solid #34d39944;display:block;background:#020617"></canvas>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center"><button type="button" id="btnLedgerFrame" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800;font-size:11px;cursor:pointer">فحص إطار CCSDS + CRC-16</button><span id="ledgerCrcOut" style="font:11px monospace;color:#6ee7b7;direction:ltr"></span></div>
+</section>
+<script>
+(function(){
+  if (!window.SolarCore) return;
+  const nodes = [{name:'GENESIS',health:100},{name:'SHA-256',health:100},{name:'APPEND',health:100},{name:'CRC-16',health:100}];
+  window.SolarCore.mountOrbital3D(document.getElementById('ledger3dCanvas'), {
+    coreColor: '#22d3ee', ringColor: '#34d399', accentColor: '#fbbf24',
+    hexShield: true, label: 'LEDGER D-1 · V15.1', nodes: nodes
+  });
+  const fdir = window.SolarCore.evaluateFDIR(nodes);
+  const b = document.getElementById('ledgerFdirBadge');
+  if (b) b.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
+  const bf = document.getElementById('btnLedgerFrame'), bo = document.getElementById('ledgerCrcOut');
+  if (bf && bo && window.SolarCore.buildCCSDSFrame) {
+    let lseq = 1;
+    const run = () => {
+      const fr = window.SolarCore.buildCCSDSFrame(0x204, lseq++, 'LEDGER_OK', false);
+      bo.textContent = 'HDR: ' + fr.headerHex + ' | CRC-16: 0x' + fr.crcHex + ' | ' + fr.totalBytes + 'B';
+    };
+    bf.addEventListener('click', run); run();
+  }
+})();
+</script>
+
 </body>
 </html>

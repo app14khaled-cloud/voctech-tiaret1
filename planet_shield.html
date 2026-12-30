@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (للمالك فقط) V14.3</title>
+<title>كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (للمالك فقط) V15.1</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -33,12 +33,13 @@
   .chk { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12px; }
   .chk input { width:auto; }
 </style>
-<script src="eye_guard.js?v=14.3"></script>
+<script src="eye_guard.js?v=15.1"></script>
+<script src="solar_3d_core.js?v=15.1"></script>
 </head>
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (V14.3)</h1>
+    <h1>🛡 كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (V15.1)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -73,7 +74,7 @@
 
 <!-- Main Shield Console -->
 <div id="shieldApp" class="grid hidden">
-  <!-- V14.3 NOTE #30: Panic Lockdown + Real Security Score -->
+  <!-- V15.1 NOTE #30: Panic Lockdown + Real Security Score -->
   <div class="card" style="border-color:#ef4444;">
     <h2>🚨 زر الإغلاق الطارئ (Panic Lockdown)</h2>
     <p class="muted">بضغطة واحدة يُبطل جميع مفاتيح الضيوف والروابط النشطة، ويمسح الجلسة فوراً، ويسجّل حادثة <code>CRITICAL</code>.</p>
@@ -148,10 +149,10 @@
     <button class="btn ok" id="pSaveBtn" style="margin-top:8px;width:100%;">حفظ وتطبيق سياسة الخصوصية</button>
   </div>
 
-  <!-- 5. Live Security Self-Audit (V14.3) -->
+  <!-- 5. Live Security Self-Audit (V15.1) -->
   <div class="card" style="grid-column:1/-1;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V14.3)</h2>
+      <h2>🩺 فحص الحماية الشامل الحي (Self-Audit V15.1)</h2>
       <button class="btn ok" id="runSelfAuditBtn">تشغيل الفحص الآن</button>
     </div>
     <div id="selfAuditOut" class="muted" style="margin-top:8px;line-height:1.8;">اضغط تشغيل الفحص للتحقق من سياسات الأمان النشطة وسلامة السجل.</div>
@@ -194,7 +195,7 @@
     renderGuestKeys(); renderAudit(); loadPrivacy();
   }
 
-  // V14.3: Follow centralized security policy configured INSIDE Sun!
+  // V15.1: Follow centralized security policy configured INSIDE Sun!
   if (!S.hasOwnerSession()) {
     document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً من بوابة النظام الشمسي (index.html).';
   } else {
@@ -345,7 +346,7 @@
   }
 
   
-  // V14.3 Note #30 handlers
+  // V15.1 Note #30 handlers
   const _pBtn = document.getElementById('panicBtn');
   if (_pBtn) _pBtn.addEventListener('click', async () => {
     if (!confirm('تحذير: سيُبطل هذا الإجراء كل مفاتيح الضيوف والروابط النشطة ويقفل الجلسة فوراً. هل أنت متأكد؟')) return;
@@ -406,5 +407,33 @@
   S.initSilentVoiceNav();
 })();
 </script>
+
+<section id="nasa-shield-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.82);border:1px solid rgba(52,211,153,.42);font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <strong style="color:#6ee7b7;font-size:13.5px">🛡️ القبة السداسية ثلاثية الأبعاد لكوكب الدرع — نمط FDIR (مستوحى من NASA)</strong>
+    <span id="shieldFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)">NOMINAL</span>
+  </div>
+  <canvas id="shield3dCanvas" style="width:100%;height:220px;border-radius:10px;border:1px solid rgba(52,211,153,.28);display:block;background:#020617"></canvas>
+  <div style="font-size:11px;color:#94a3b8;margin-top:6px">ملاحظة أمانة تقنية: القبة تعرض نمط مراقبة FDIR وترويسات CCSDS مستوحاة من هندسة الفضاء المفتوحة وليست اعتماداً رسمياً من NASA.</div>
+</section>
+<script>
+(function(){
+  if (!window.SolarCore) return;
+  const nodes = [
+    { name: 'CSP', health: 100 },
+    { name: 'EYE_GUARD', health: 100 },
+    { name: 'LEDGER', health: 100 },
+    { name: 'RLS_SYNC', health: 100 }
+  ];
+  window.SolarCore.mountOrbital3D(document.getElementById('shield3dCanvas'), {
+    coreColor: '#34d399', ringColor: '#38bdf8', accentColor: '#6ee7b7',
+    hexShield: true, label: 'HEX SHIELD · V15.1', nodes: nodes
+  });
+  const fdir = window.SolarCore.evaluateFDIR(nodes);
+  const badge = document.getElementById('shieldFdirBadge');
+  if (badge) badge.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
+})();
+</script>
+
 </body>
 </html>
