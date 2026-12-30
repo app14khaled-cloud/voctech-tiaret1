@@ -1,0 +1,45 @@
+name: Star System 3D — STELLAR V2 Cloud CI (V14.3)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python API deps
+        run: pip install --no-cache-dir -r requirements_stellar.txt
+
+      - name: Verify Python syntax & STELLAR V2 engine
+        run: |
+          python -m py_compile evolution_lab_stellar_app.py stellar_cloud_api.py
+          python - << 'EOF'
+          from evolution_lab_stellar_app import infer_constraints, evolve
+          c = infer_constraints("مؤسسات تكوين مع وثائق", "medium", "yes", "critical", "balanced")
+          w = {"performance": 20, "offline": 20, "security": 25, "cost": 15, "maintainability": 20}
+          cands, trace, frontier = evolve(c, w, seed=41)
+          assert len(cands) == 4 and len(trace) == 6 and len(frontier) >= 1
+          print("STELLAR V2 ENGINE OK — top:", cands[0]["id"], cands[0]["score"])
+          EOF
+
+      - name: Verify JS syntax
+        run: |
+          for f in *.js; do
+            node --check "$f"
+          done

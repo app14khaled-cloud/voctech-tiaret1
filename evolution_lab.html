@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolution Lab V1 — V14.3</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<script src="eye_guard.js?v=14.3"></script>
+<style>:root{--bg:#0b1119;--panel:#111c28;--line:#263747;--muted:#91a3b5;--text:#eaf1f7;--mint:#6de0b3;--gold:#e8b96b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#183044 0,transparent 34%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}.brand{display:flex;align-items:center;gap:12px;letter-spacing:1.5px}.brand b{font-size:14px}.brand small{display:block;color:var(--muted);letter-spacing:0;font-size:11px}.mark{width:38px;height:38px;border:1px solid var(--mint);color:var(--mint);display:grid;place-items:center;font-size:24px;font-weight:bold;transform:rotate(45deg);border-radius:9px}.mark:first-letter{transform:rotate(-45deg)}.local{font-size:12px;color:var(--mint)}.local i{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-left:7px}main{max-width:1120px;margin:auto;padding:30px 22px}.hero{padding:35px 4px 28px}.eyebrow,.num{color:var(--mint);font-size:11px;letter-spacing:1.8px}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.35;margin:12px 0}.hero em{color:var(--mint);font-style:normal}.hero p{color:var(--muted);max-width:700px;margin:0}.panel{background:linear-gradient(145deg,#142130,#101923);border:1px solid var(--line);border-radius:15px;padding:25px;margin:18px 0;box-shadow:0 18px 55px #0002}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.section-head>div{display:flex;align-items:center;gap:13px}.section-head h2{font-size:19px;margin:0}.hint{font-size:11px;color:var(--muted)}label{display:block;font-size:12px;color:#b8c7d4;margin:10px 0}textarea,select{width:100%;background:#0b141e;border:1px solid #314557;border-radius:8px;color:var(--text);padding:13px;font:inherit;outline:none}textarea:focus,select:focus{border-color:var(--mint)}textarea{resize:vertical}.controls{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;align-items:end;margin-top:13px}.field label{margin-top:0}button{border:0;border-radius:8px;background:var(--mint);color:#092018;padding:13px 18px;font: bold 13px Tahoma;cursor:pointer;min-height:46px}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.candidate{border:1px solid var(--line);border-radius:11px;padding:17px;background:#0c1620}.candidate.best{border-color:#5ac89d;box-shadow:inset 0 0 0 1px #5ac89d22}.tag{font-size:10px;color:var(--mint);border:1px solid #326b59;border-radius:20px;padding:3px 8px;display:inline-block}.candidate h3{margin:10px 0 4px;font-size:17px}.candidate .sub{color:var(--muted);font-size:11px}.candidate p{font-size:12px;color:#c0ccd6}.candidate ul{padding-right:18px;font-size:12px;color:#c0ccd6}.candidate li{margin:5px 0}.score{font-size:30px;color:var(--mint);font-weight:bold;margin:12px 0 0}.score small{font-size:11px;color:var(--muted);font-weight:normal}.score-head{margin-top:30px}.weights{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.weight{background:#0b141e;border:1px solid var(--line);padding:10px;border-radius:8px}.weight label{margin:0 0 5px}.weight input{width:100%;accent-color:var(--mint)}.weight strong{font-size:12px;color:var(--mint)}.rank{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}.rankrow{display:grid;grid-template-columns:150px 1fr 45px;gap:12px;align-items:center;margin:10px 0;font-size:12px}.bar{height:8px;background:#263746;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#398d76,var(--mint));border-radius:10px}.actions{display:flex;gap:10px;margin-top:22px}.secondary{background:#1a2a39;color:var(--text);border:1px solid #385064}.disclaimer{font-size:11px;color:var(--gold);margin:18px 0 0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.steps>div{border-right:2px solid #397e68;padding:4px 12px}.steps b{font-size:12px;color:var(--mint)}.steps p{font-size:12px;color:var(--muted);margin-bottom:0}footer{padding:22px 5px;color:var(--muted);font-size:10px;letter-spacing:1px}footer span{float:left;letter-spacing:0}@media(max-width:750px){.controls,.cards{grid-template-columns:1fr}.weights{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;gap:10px;flex-direction:column}.panel{padding:17px}.rankrow{grid-template-columns:100px 1fr 35px}}
+.ev-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.ev-nav a,.ev-nav button{background:rgba(56,189,248,.14);color:#bae6fd;border:1px solid rgba(56,189,248,.4);padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">E</div><div><b>EVOLUTION LAB</b><small>مختبر الابتكار والتطور الهندسي · V1</small></div></div>
+  <div class="ev-nav"><a href="planet_delta.html?v=14.3">← كوكب دالتا Δ</a><a href="index.html?v=14.3">🌌 المنظومة</a><button type="button" onclick="window.StarDefense&&window.StarDefense.openHudModal()">🛡️ درع V14.3</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">ENGINEERING · GENERATION · EVALUATION</div>
+  <h1>حوّل الفكرة إلى <em>نماذج قابلة للمقارنة.</em></h1>
+  <p>صف المشكلة، أنشئ معماريات متعددة، ثم قارنها وفق معايير واضحة بدلاً من اختيار التصميم بالانطباع.</p>
+</section>
+<section class="panel">
+  <div class="section-head"><div><span class="num">01</span><h2>مختبر الأفكار</h2></div><span class="hint">ابدأ بوصف واضح للمشكلة</span></div>
+  <label for="idea">الفكرة أو النظام المراد تصميمه</label>
+  <textarea id="idea" rows="5">نظام لإدارة مؤسسات التكوين المهني، يتضمن المستخدمين والمؤسسات والتخصصات والأساتذة والجداول والتقارير، ويعمل على هاتف محلي مع إمكانية التوسع لاحقاً.</textarea>
+  <div class="controls">
+    <div class="field"><label for="budget">أولوية التكلفة</label><select id="budget"><option value="high">تقليل التكلفة</option><option value="balanced" selected>توازن</option><option value="performance">الأداء أولاً</option></select></div>
+    <div class="field"><label for="scale">حجم الاستخدام المتوقع</label><select id="scale"><option value="small">صغير — مستخدمون محدودون</option><option value="medium" selected>متوسط — عدة مؤسسات</option><option value="large">كبير — مؤسسات متعددة</option></select></div>
+    <button id="generate">إنشاء النماذج الثلاثة <span>↗</span></button>
+  </div>
+</section>
+<section class="panel" id="results" hidden>
+  <div class="section-head"><div><span class="num">02</span><h2>النماذج المرشحة</h2></div><span class="hint" id="stamp"></span></div>
+  <div class="cards" id="cards"></div>
+  <div class="section-head score-head"><div><span class="num">03</span><h2>معايير التقييم</h2></div><span class="hint">الأوزان مجموعها 100%</span></div>
+  <div class="weights" id="weights"></div>
+  <div class="rank" id="rank"></div>
+  <div class="actions"><button class="secondary" id="export">تصدير تقرير JSON</button><button class="secondary" id="copy">نسخ ملخص المقارنة</button></div>
+  <p class="disclaimer">التقييم الحالي تقديري وقواعدي. لا يمثل اختبار أداء أو تدقيقاً أمنياً حقيقياً. افحص النماذج عملياً قبل اعتمادها.</p>
+</section>
+<section class="panel how">
+  <div class="section-head"><div><span class="num">04</span><h2>كيف تعمل النسخة؟</h2></div></div>
+  <div class="steps"><div><b>01 / تحليل</b><p>استخراج نوع النظام والقيود من وصف الفكرة.</p></div><div><b>02 / توليد</b><p>إنشاء ثلاثة اتجاهات معمارية مستقلة.</p></div><div><b>03 / تقييم</b><p>احتساب درجات قابلة للتفسير وتعديل الأوزان.</p></div><div><b>04 / قرار</b><p>ترتيب الخيارات وإظهار أسباب المفاضلة.</p></div></div>
+</section>
+<footer>EVOLUTION LAB V1 <span>Prototype · Local-first · Explainable scoring</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let report=null;
+const templates=[
+ {id:"local",name:"المعمارية المحلية",sub:"Local-first · هاتف أو حاسوب واحد",tag:"خصوصية وتحكم",desc:"قاعدة بيانات محلية وخادم داخل الجهاز. مناسب كبداية منخفضة التكلفة، مع مزامنة مؤجلة عند الحاجة.",stack:["واجهة ويب تقدم كتطبيق PWA","Python + FastAPI محلياً","SQLite مع نسخ احتياطي مشفر","صلاحيات وأدوار داخلية"],pros:["لا يحتاج استضافة شهرية","البيانات تبقى تحت سيطرة المؤسسة","يعمل دون اتصال"],cons:["الوصول المتزامن من مواقع متعددة أصعب","الجهاز المحلي نقطة اعتماد رئيسية","النسخ الاحتياطي مسؤولية المشغل"],base:{performance:65,security:76,reliability:62,cost:96,maintainability:78}},
+ {id:"cloud",name:"المعمارية السحابية",sub:"Cloud-native · عدة مؤسسات",tag:"توسع مركزي",desc:"خادم مركزي وقاعدة بيانات مشتركة مع واجهات API. مناسب لعدد كبير من المؤسسات والمستخدمين المتزامنين.",stack:["واجهة PWA / Web","FastAPI أو Node API","PostgreSQL","استضافة مُدارة + نسخ احتياطي ومراقبة"],pros:["توسع أسهل عند زيادة المستخدمين","إدارة مركزية وتحديث موحد","مناسب للربط بين المؤسسات"],cons:["تكلفة تشغيل واتصال مستمرة","يتطلب ضبطاً أمنياً ومراقبة","الاعتماد على مزود الاستضافة"],base:{performance:88,security:72,reliability:86,cost:52,maintainability:84}},
+ {id:"hybrid",name:"المعمارية الهجينة",sub:"Hybrid · محلي مع مزامنة",tag:"توازن عملي",desc:"تطبيق محلي يعمل دون اتصال، مع خادم مركزي للمزامنة والتقارير. يجمع الاستمرارية المحلية والإدارة المشتركة.",stack:["PWA مع تخزين محلي","API للمزامنة وتعارض البيانات","PostgreSQL مركزية + SQLite محلية","تشفير أثناء النقل والنسخ الاحتياطي"],pros:["استمرار العمل عند انقطاع الإنترنت","تجميع مركزي للتقارير","تقليل الاعتماد على اتصال دائم"],cons:["تصميم المزامنة أكثر تعقيداً","يجب حل تعارض التعديلات","تحتاج مراقبة للنسخ المحلية والمركزية"],base:{performance:80,security:81,reliability:91,cost:72,maintainability:68}}
+];
+const criteria=[["performance","الأداء"],["security","الأمان"],["reliability","الموثوقية"],["cost","التكلفة"],["maintainability","الصيانة"]];
+let weights={performance:20,security:25,reliability:20,cost:20,maintainability:15};
+function infer(idea,scale,budget){
+ const t=idea.toLowerCase(); let hints=[];
+ if(/هاتف|محلي|دون اتصال|خصوص|phone|offline/.test(t))hints.push("توجد إشارة إلى التشغيل المحلي أو العمل دون اتصال.");
+ if(/مؤسس|مستخدم|مزامن|عدة|مدير|teacher|institution/.test(t))hints.push("توجد حاجة محتملة إلى تعدد المستخدمين أو المؤسسات.");
+ if(/مالي|ميزاني|تكلف|مجاني|budget/.test(t))hints.push("ينبغي ضبط كلفة التشغيل والاستضافة.");
+ if(!hints.length)hints.push("الوصف عام؛ يجب استكمال المتطلبات الوظيفية قبل اعتماد التصميم.");
+ return hints;
+}
+function score(m){
+ let b=m.base;
+ if($("#scale").value==="large"){if(m.id==="cloud")b={...b,performance:b.performance+5,reliability:b.reliability+3};if(m.id==="local")b={...b,performance:b.performance-8,reliability:b.reliability-8};}
+ if($("#scale").value==="small"&&m.id==="local")b={...b,cost:b.cost+3};
+ if($("#budget").value==="high"&&m.id==="local")b={...b,cost:b.cost+4};
+ if($("#budget").value==="performance"&&m.id==="cloud")b={...b,performance:b.performance+5};
+ return Math.round(criteria.reduce((s,[k])=>s+b[k]*weights[k]/100,0));
+}
+function render(){
+ let idea=$("#idea").value.trim(); if(!idea){alert("اكتب وصف الفكرة أولاً.");return;}
+ let models=templates.map(m=>({...m,score:score(m)})).sort((a,b)=>b.score-a.score);
+ report={product:"Evolution Lab V1",created:new Date().toISOString(),idea,scale:$("#scale").value,budget:$("#budget").value,weights:{...weights},assumptions:infer(idea,$("#scale").value,$("#budget").value),models};
+ $("#cards").innerHTML=models.map((m,i)=>`<article class="candidate ${i===0?"best":""}"><span class="tag">${i===0?"الأعلى وفق الأوزان":m.tag}</span><h3>${m.name}</h3><div class="sub">${m.sub}</div><p>${m.desc}</p><b>مكونات مقترحة</b><ul>${m.stack.map(x=>`<li>${x}</li>`).join("")}</ul><b>نقاط القوة</b><ul>${m.pros.map(x=>`<li>${x}</li>`).join("")}</ul><b>المخاطر</b><ul>${m.cons.map(x=>`<li>${x}</li>`).join("")}</ul><div class="score">${m.score}<small> / 100</small></div></article>`).join("");
+ $("#weights").innerHTML=criteria.map(([k,n])=>`<div class="weight"><label>${n}</label><input type="range" min="0" max="50" step="5" value="${weights[k]}" data-key="${k}"><strong>${weights[k]}%</strong></div>`).join("");
+ $("#weights").querySelectorAll("input").forEach(el=>el.addEventListener("input",e=>{let k=e.target.dataset.key;weights[k]=+e.target.value;let sum=Object.values(weights).reduce((a,b)=>a+b,0);$("#weights").querySelectorAll(".weight").forEach(x=>{let key=x.querySelector("input").dataset.key;x.querySelector("strong").textContent=weights[key]+"%"});if(sum!==100){$("#rank").innerHTML=`<p style="color:#e8b96b">مجموع الأوزان حالياً ${sum}%. عدّلها ليصبح المجموع 100% حتى تكون المقارنة عادلة.</p>`;return;}renderScores();}));
+ renderScores(); $("#stamp").textContent=new Date().toLocaleString("ar-DZ");$("#results").hidden=false;$("#results").scrollIntoView({behavior:"smooth"});
+}
+function renderScores(){if(!report)return;let sum=Object.values(weights).reduce((a,b)=>a+b,0);if(sum!==100){$("#rank").innerHTML=`<p style="color:#e8b96b">مجموع الأوزان ${sum}% — يجب أن يساوي 100%.</p>`;return;}
+ let models=templates.map(m=>({...m,score:score(m)})).sort((a,b)=>b.score-a.score);report.weights={...weights};report.models=models;
+ $("#rank").innerHTML=`<h3>الترتيب الحالي</h3>`+models.map((m,i)=>`<div class="rankrow"><span>${i+1}. ${m.name}</span><div class="bar"><i style="width:${m.score}%"></i></div><b>${m.score}</b></div>`).join("")+`<p class="hint">الأفضل حالياً: ${models[0].name}. النتيجة تعتمد على الأوزان والافتراضات الموضحة أعلاه.</p>`;
+}
+$("#generate").addEventListener("click",()=>{let b=$("#generate");b.disabled=true;b.textContent="جارٍ بناء النماذج...";setTimeout(()=>{render();b.disabled=false;b.innerHTML='إنشاء النماذج الثلاثة <span>↗</span>'},250)});
+$("#export").addEventListener("click",()=>{if(!report)return;let blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="evolution-lab-report.json";a.click();URL.revokeObjectURL(a.href)});
+$("#copy").addEventListener("click",async()=>{if(!report)return;let sum=Object.values(weights).reduce((a,b)=>a+b,0);if(sum!==100){alert("يجب أن يكون مجموع الأوزان 100%.");return;}let s="Evolution Lab V1\\nالفكرة: "+report.idea+"\\n"+report.models.map((m,i)=>(i+1)+". "+m.name+": "+m.score+"/100").join("\\n");await navigator.clipboard.writeText(s);alert("تم نسخ ملخص المقارنة.")});
+
+</script>
+</body></html>

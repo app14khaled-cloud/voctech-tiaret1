@@ -1,0 +1,7 @@
+{
+  "title": "نظام إدارة المشاريع الذكي",
+  "collections": [
+    {"id":"projects","label":"المشاريع","fields":[{"id":"name","label":"اسم المشروع","type":"text","required":true},{"id":"owner","label":"المسؤول","type":"text"},{"id":"budget","label":"الميزانية","type":"number"},{"id":"deadline","label":"الموعد النهائي","type":"date"},{"id":"done","label":"مكتمل","type":"checkbox"},{"id":"notes","label":"ملاحظات","type":"textarea"}]},
+    {"id":"tasks","label":"المهام","fields":[{"id":"title","label":"المهمة","type":"text","required":true},{"id":"priority","label":"الأولوية","type":"number"},{"id":"due","label":"الاستحقاق","type":"date"},{"id":"completed","label":"منجزة","type":"checkbox"}]}
+  ]
+}
