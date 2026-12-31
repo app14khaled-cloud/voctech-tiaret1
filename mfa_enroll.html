@@ -138,7 +138,34 @@
         email, password: pass, returnSecureToken: true
       });
       if (d.mfaPendingCredential && !d.idToken) {
-        return showMsg('مبروك! هذا الحساب مربوط بالفعل بـ Firebase MFA!', 'ok');
+        const fac = Array.isArray(d.mfaInfo) ? (d.mfaInfo.find(x => x.totpInfo !== undefined) || d.mfaInfo[0]) : null;
+        if (fac && fac.mfaEnrollmentId) {
+          const code = (prompt('🔐 الحساب مربوط بـ Firebase MFA!\nأدخل الرمز المكوّن من 6 أرقام من Google Authenticator لفتح الصفحات المحمية:') || '').trim();
+          if (/^\d{6}$/.test(code)) {
+            const md = await postJson('https://identitytoolkit.googleapis.com/v2/accounts/mfaSignIn:finalize?key=' + encodeURIComponent(API_KEY), {
+              mfaPendingCredential: d.mfaPendingCredential,
+              totpVerificationInfo: { verificationCode: code },
+              mfaEnrollmentId: fac.mfaEnrollmentId
+            });
+            if (md && md.idToken) {
+              const flag = JSON.stringify({
+                ok: true, role: 'owner', uid: d.localId || 'owner',
+                email: d.email || email, mfaVerified: true,
+                exp: Date.now() + 8 * 60 * 60 * 1000
+              });
+              try { sessionStorage.setItem('solar_active_session_v5', flag); sessionStorage.setItem('solar_owner_session_v1', flag); } catch {}
+              try { localStorage.setItem('solar_active_session_v5', flag); localStorage.setItem('solar_owner_session_v1', flag); } catch {}
+              const ret = new URLSearchParams(location.search).get('return') || 'planet_delta.html';
+              const safeRet = /^[a-z0-9_\-]+\.html$/i.test(ret) ? ret : 'planet_delta.html';
+              showMsg('✅ تم التحقق من MFA وحفظ الجلسة! جارٍ العودة إلى ' + safeRet + ' ...', 'ok');
+              setTimeout(() => { location.href = safeRet; }, 700);
+              return;
+            }
+          } else if (code) {
+            return showMsg('أدخل رمزاً صحيحاً مكوّناً من 6 أرقام.', 'err');
+          }
+        }
+        return showMsg('مبروك! هذا الحساب مربوط بالفعل بـ Firebase MFA! أعد المحاولة وأدخل رمز Google Authenticator لفتح الجلسة.', 'ok');
       }
       idToken = d.idToken;
       userEmail = d.email || email;

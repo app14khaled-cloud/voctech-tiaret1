@@ -1,21 +1,46 @@
-/* solar_route_guard.js — بوابة السيادة الموحّدة V19.0 SOVEREIGN */
+/* solar_route_guard.js — بوابة السيادة الموحّدة V34.0 MFA_SYNC_FIX */
 (function(){
   'use strict';
-  const VERSION = 'V29.0 FINAL_MASTER';
+  const VERSION = 'V34.0 MFA_SYNC_FIX';
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const PUBLIC_PAGES = new Set(['index.html', 'mfa_enroll.html', 'cloud_nexus.html']);
+  const PUBLIC_PAGES = new Set(['index.html', 'mfa_enroll.html', 'cloud_nexus.html', 'trinity_os_v31.html', 'delta_play_studio_v33_max.html']);
   if (PUBLIC_PAGES.has(page)) return;
+
+  const KEYS = ['solar_active_session_v5', 'solar_owner_session_v1'];
+
+  function readObj(storage, key) {
+    try {
+      const raw = storage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+
+  function isValidObj(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (obj.mfaVerified !== true) return false;
+    if (obj.exp && Number(obj.exp) <= Date.now()) return false;
+    return obj.ok === true || (obj.role === 'owner' && !!obj.uid);
+  }
 
   function hasValidMfaSession() {
     try {
+      if (window.SolarSec && typeof window.SolarSec.hasMfaOwnerSession === 'function') {
+        if (window.SolarSec.hasMfaOwnerSession()) return true;
+      }
       if (window.SolarSecurity && typeof window.SolarSecurity.hasMfaOwnerSession === 'function') {
         if (window.SolarSecurity.hasMfaOwnerSession()) return true;
       }
-      // Fallback check mirroring SolarSecurity.hasMfaOwnerSession()
-      const raw = sessionStorage.getItem('solar_owner_session_v1') || localStorage.getItem('solar_owner_session_v1');
-      if (!raw) return false;
-      const obj = JSON.parse(raw);
-      return !!(obj && obj.ok === true && obj.mfaVerified === true && (!obj.exp || obj.exp > Date.now()));
+      for (const k of KEYS) {
+        const ss = readObj(sessionStorage, k);
+        if (isValidObj(ss)) return true;
+        const ls = readObj(localStorage, k);
+        if (isValidObj(ls)) {
+          // Hydrate sessionStorage for current tab so SolarSec.hasMfaOwnerSession() matches too
+          try { sessionStorage.setItem('solar_active_session_v5', JSON.stringify(ls)); } catch {}
+          return true;
+        }
+      }
+      return false;
     } catch { return false; }
   }
 
@@ -49,6 +74,7 @@
   function mountLockOverlay() {
     if (document.getElementById('sovereign-route-lock')) return;
     const label = pageLabel(page);
+    const ret = encodeURIComponent(page);
     const wrap = document.createElement('div');
     wrap.id = 'sovereign-route-lock';
     wrap.setAttribute('dir', 'rtl');
@@ -69,12 +95,12 @@
           هذه الصفحة مغلقة ببوابة السيادة الموحّدة ولا تفتح دون جلسة مالك موثّقة بالمصادقة الثنائية الخادمية (<strong>Firebase TOTP MFA</strong>).
         </p>
         <div style="display:grid;gap:9px;margin-bottom:14px;">
-          <a href="index.html" style="display:block;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;text-decoration:none;font-weight:700;font-size:14px;">← تسجيل الدخول عبر البوابة الرئيسية</a>
-          <a href="cloud_nexus.html" style="display:block;padding:11px 14px;border-radius:12px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;text-decoration:none;font-weight:600;font-size:13.5px;">☁️ الدخول السحابي الموثّق (Cloud Nexus)</a>
-          <a href="mfa_enroll.html" style="display:block;padding:10px 14px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.38);color:#fcd34d;text-decoration:none;font-weight:600;font-size:13px;">🔑 ربط / تفعيل Google Authenticator</a>
+          <a href="cloud_nexus.html?return=${ret}" style="display:block;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;text-decoration:none;font-weight:700;font-size:14px;">☁️ الدخول السحابي بـ MFA والعودة تلقائياً</a>
+          <a href="mfa_enroll.html?return=${ret}" style="display:block;padding:11px 14px;border-radius:12px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;text-decoration:none;font-weight:700;font-size:13.5px;">🔑 تحقق Google Authenticator والعودة</a>
+          <a href="index.html" style="display:block;padding:10px 14px;border-radius:12px;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.38);color:#bae6fd;text-decoration:none;font-weight:600;font-size:13px;">← البوابة الرئيسية</a>
         </div>
         <div style="font-size:11.5px;line-height:1.55;color:#94a3b8;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:9px 11px;">
-          <strong>ملاحظة شفافية أمنية:</strong> قفل الواجهة يمنع الدخول غير المصرّح به داخل المتصفح، لكن الحماية الحديدية للبيانات تُفرض فعلياً على خوادم Google عبر <code>firestore.rules</code> (MFA إلزامي). ولحجب ملفات HTML نفسها على السيرفر، يُوصى بوضع الموقع خلف <strong>Cloudflare Access</strong>.
+          <strong>ملاحظة شفافية أمنية:</strong> قفل الواجهة يمنع الدخول غير المصرّح به داخل المتصفح، لكن الحماية الحديدية للبيانات تُفرض فعلياً على خوادم Google عبر <code>firestore.rules</code> (MFA إلزامي).
         </div>
       </div>`;
     document.body.appendChild(wrap);
@@ -86,7 +112,7 @@
     dock.id = 'sovereign-status-dock';
     dock.setAttribute('dir', 'rtl');
     dock.style.cssText = [
-      'position:fixed', 'bottom:10px', 'left:10px', 'z-index:2147483000',
+      'position:fixed', 'bottom:10px', 'right:10px', 'z-index:2147483000',
       'display:flex', 'align-items:center', 'gap:6px', 'flex-wrap:wrap',
       'padding:6px 10px', 'border-radius:999px',
       'background:rgba(7,15,28,0.86)', 'border:1px solid rgba(56,189,248,0.35)',
@@ -115,10 +141,9 @@
     }
   }
 
-  if (document.body) {
-    enforce();
-  } else {
-    document.addEventListener('DOMContentLoaded', enforce, { once: true });
-  }
+  if (document.body) enforce();
+  else document.addEventListener('DOMContentLoaded', enforce, { once: true });
+
+  window.addEventListener('storage', enforce);
   window.SovereignGuard = { version: VERSION, hasValidMfaSession, enforce, hasLegacyPlainTotp };
 })();

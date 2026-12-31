@@ -188,6 +188,20 @@
       }
       if (!r.ok || !d.idToken) return msg('فشل الدخول: ' + ((d.error && d.error.message) || r.status), 'err');
       session = { idToken: d.idToken, uid: d.localId, email: d.email || email, mfa: mfaOk };
+      // V34 FIX: Persist NON-SECRET MFA session flag (NO idToken!) so solar_route_guard.js unlocks across pages
+      if (mfaOk) {
+        const flag = JSON.stringify({
+          ok: true, role: 'owner', uid: d.localId || 'owner',
+          email: d.email || email, mfaVerified: true,
+          exp: Date.now() + 8 * 60 * 60 * 1000
+        });
+        try { sessionStorage.setItem('solar_active_session_v5', flag); sessionStorage.setItem('solar_owner_session_v1', flag); } catch {}
+        try { localStorage.setItem('solar_active_session_v5', flag); localStorage.setItem('solar_owner_session_v1', flag); } catch {}
+        const ret = new URLSearchParams(location.search).get('return');
+        if (ret && /^[a-z0-9_\-]+\.html$/i.test(ret)) {
+          setTimeout(() => { location.href = ret; }, 450);
+        }
+      }
       $('kState').textContent = 'متصل ✓';
       $('kMfa').textContent = mfaOk ? 'موثّق ✓' : 'غير مفعّل';
       msg('✓ متصل بسحابة Firestore بنجاح (' + session.email + ').', 'ok');
@@ -199,6 +213,8 @@
 
   $('btnOut').onclick = () => {
     session = { idToken:'', uid:'', email:'', mfa:false };
+    try { sessionStorage.removeItem('solar_active_session_v5'); sessionStorage.removeItem('solar_owner_session_v1'); } catch {}
+    try { localStorage.removeItem('solar_active_session_v5'); localStorage.removeItem('solar_owner_session_v1'); } catch {}
     $('kState').textContent = 'غير متصل'; $('kMfa').textContent = '--'; $('kCount').textContent = '0';
     $('notesList').textContent = 'تم تسجيل الخروج من الجلسة السحابية.';
     msg('تم تسجيل الخروج.');

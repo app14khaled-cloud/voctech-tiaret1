@@ -1,5 +1,5 @@
-/* sw.js — V28.0 OMEGA_UNIFIED */
-const CACHE_NAME = 'star-system-v33.0-final';
+/* sw.js — V36.0 SINGULARITY_MASTER */
+const CACHE_NAME = 'star-system-v36.0-singularity-master';
 const ASSETS = [
   "index.html",
   "nexus_core.html",
@@ -29,6 +29,11 @@ const ASSETS = [
   "nexus_p2p_sync.js",
   "nexus_ai_worker.js",
   "eye_guard.js",
+  "STAR_SYSTEM_V36_SINGULARITY_COMMAND.html",
+  "TRINITY_OS_V_INFINITY_SINGULARITY.html",
+  "trinity_orb.html",
+  "trinity_universe.html",
+  "devourer.html",
   "manifest.json"
 ];
 

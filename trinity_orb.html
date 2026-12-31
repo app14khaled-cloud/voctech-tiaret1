@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRINITY الكائن</title>
+<meta name="claude:search" content="واجهة سوداء بلا أيقونات فيها كرة ضوئية حية. تكتب طلبك فيتشكّل أمامك مؤقت أو قائمة أو تطبيق صغير، ثم تسحبه جانباً ليذوب.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%;background:#000;color:#eef;font-family:system-ui,sans-serif}
+body{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:flex;flex-direction:column;max-width:560px;margin:auto;padding:0 16px 14px}
+#space{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:38vh 0 14px}
+.m{flex:none;background:#0b0d1acc;border-radius:26px;padding:18px;box-shadow:0 0 40px #5b5bff40;animation:born .7s cubic-bezier(.2,1,.3,1);touch-action:pan-y;transition:transform .35s,opacity .35s,filter .35s}
+.m.gone{transform:translateX(120%) scale(.6);opacity:0;filter:blur(20px)}
+@keyframes born{from{opacity:0;transform:scale(.3);filter:blur(24px)}}
+h2{font-size:16px;margin-bottom:10px}
+li{list-style:none;padding:7px 0;cursor:pointer}
+li.d{opacity:.35;text-decoration:line-through}
+.big{font-size:56px;font-weight:200;text-align:center;font-variant-numeric:tabular-nums}
+iframe{width:100%;height:380px;border:0;border-radius:18px;background:#000}
+#say{text-align:center;min-height:1.6em;padding:8px;color:#aab}
+input{width:100%;font:inherit;font-size:17px;text-align:center;color:#fff;background:#ffffff0d;border:0;border-radius:99px;padding:16px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <div id="space"></div>
+  <p id="say" role="status">أنا هنا. ماذا تحتاج؟</p>
+  <form id="f"><input id="q" placeholder="قل ما تريد…" aria-label="طلبك" autocomplete="off"></form>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+let W,H,mood=0,busy=false,t=0;
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let items=load('orb_items'),mem=load('orb_mem');
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+function draw(){
+  mood+=((busy?1:0)-mood)*.04;t+=.008+mood*.035;
+  x.globalCompositeOperation='source-over';x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  const r=Math.min(W,H)*.19*(1+Math.sin(t*2)*.04),cx=W/2,cy=H*.24;
+  for(let k=0;k<7;k++){
+    x.beginPath();
+    for(let i=0;i<=90;i++){
+      const a=i/90*Math.PI*2,n=Math.sin(a*3+t*2+k)*.09+Math.sin(a*5-t*3+k*2)*(.05+mood*.14),q=r*(1+n-k*.04);
+      const px=cx+Math.cos(a+t*.3*(k%2?1:-1))*q,py=cy+Math.sin(a+t*.3*(k%2?1:-1))*q;
+      i?x.lineTo(px,py):x.moveTo(px,py);
+    }
+    x.strokeStyle=`hsla(${200+k*22+mood*100},95%,62%,.5)`;x.lineWidth=1.6;x.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+function el(tag,text,parent){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function show(it){
+  const m=el('section');m.className='m';el('h2',it.title,m);
+  if(it.kind==='list'){const u=el('ul',null,m);it.list.forEach(row=>{const li=el('li',row.s,u);li.className=row.d?'d':'';li.onclick=()=>{row.d=!row.d;li.className=row.d?'d':'';save('orb_items',items)}})}
+  if(it.kind==='text')el('p',it.text,m).style.whiteSpace='pre-wrap';
+  if(it.kind==='timer'){
+    const b=el('div','',m);b.className='big';
+    const tick=()=>{const s=Math.max(0,Math.ceil((it.end-Date.now())/1000));b.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s&&!it.dead)setTimeout(tick,500);else if(!s){b.textContent='انتهى الوقت';if(navigator.vibrate)navigator.vibrate([300,100,300])}};tick();
+  }
+  if(it.kind==='app'){const f=el('iframe',null,m);f.title=it.title;f.sandbox='allow-scripts';f.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">`+it.html}
+  let sx=null;
+  m.onpointerdown=e=>sx=e.clientX;
+  m.onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>90){it.dead=true;items=items.filter(i=>i!==it);save('orb_items',items);m.classList.add('gone');setTimeout(()=>m.remove(),350)}sx=null};
+  $('space').appendChild(m);
+  return m;
+}
+function make(it){items=[...items,it].slice(-12);save('orb_items',items);show(it).scrollIntoView({behavior:'smooth'});return'shown'}
+const S={type:'string'};
+const tool=(name,description,properties,execute)=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties)},execute});
+function speak(s){try{const u=new SpeechSynthesisUtterance(s);u.lang='ar';speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+const tools=[
+  tool('make_list','Show a checklist, plan or tasks',{title:S,items:{type:'array',items:S}},async i=>make({kind:'list',title:String(i.title),list:[].concat(i.items).map(s=>({s:String(s)}))})),
+  tool('make_timer','Show a countdown timer',{title:S,minutes:{type:'number'}},async i=>make({kind:'timer',title:String(i.title),end:Date.now()+Math.min(600,Math.max(.1,+i.minutes||1))*60000})),
+  tool('make_text','Show a written answer or note',{title:S,text:S},async i=>make({kind:'text',title:String(i.title),text:String(i.text)})),
+  tool('make_app','Show an interactive mini app or game. html is a small self-contained Arabic RTL dark touch-friendly document with inline CSS and JS, no external resources, storage or dialogs',{title:S,html:S},async i=>make({kind:'app',title:String(i.title),html:String(i.html)})),
+  tool('remember','Remember a lasting fact or goal the user stated',{fact:S},async i=>{mem=[...mem,String(i.fact)].slice(-30);save('orb_mem',mem);return'saved'})
+];
+items.forEach(show);
+(async()=>{
+  const sample=window.claude&&await window.claude.use('sample');
+  if(!sample){
+    $('say').textContent='وضع محلي: «مؤقت 5» أو «مهام: قراءة، رياضة» أو أي ملاحظة';
+    $('f').onsubmit=e=>{
+      e.preventDefault();const w=$('q').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!w)return;
+      $('q').value='';
+      let m;
+      if(m=w.match(/^مؤقت\s*(\d+)/))make({kind:'timer',title:'مؤقت',end:Date.now()+Math.min(600,+m[1]||1)*60000});
+      else if(m=w.match(/^مهام\s*:?\s*(.+)/))make({kind:'list',title:'مهامك',list:m[1].split(/[،,]/).map(s=>({s:s.trim()}))});
+      else make({kind:'text',title:'ملاحظة',text:w});
+      speak('تم');
+    };
+    return;
+  }
+  $('f').onsubmit=async e=>{
+    e.preventDefault();const want=$('q').value.trim();if(!want||busy)return;
+    busy=true;$('q').value='';$('q').blur();$('say').textContent='أتشكّل…';
+    try{
+      const r=await sample('You are a living interface with no menus: you give the user what they need by materialising it with the tools. Act, do not ask. Then reply with one short Arabic sentence.\nRemembered about the user: '+JSON.stringify(mem)+'\nOn screen now: '+JSON.stringify(items.map(i=>i.title))+'\nNow: '+new Date()+'\nRequest: '+want,{tools,modelTier:'default',cache:false});
+      $('say').textContent=r.text;speak(r.text);
+    }catch(err){$('say').textContent=err&&err.code==='rate_limited'?'طلبات كثيرة، انتظر قليلاً':'لم أتمكن، حاول مرة أخرى'}
+    busy=false;
+  };
+})();
+</script>
+</body>
+</html>

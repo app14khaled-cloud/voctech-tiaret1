@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كون TRINITY</title>
+<meta name="claude:search" content="تجربة تفاعلية من آلاف الجسيمات ثلاثية الأبعاد. اكتب كلمة فتتشكل من النجوم، أو اختر مجرة أو كرة أو حلزوناً، واسحب لتدويرها والمس لتفجيرها مع أصوات.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#03040d;--ink:#eef2ff;--line:#ffffff30;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.ui{position:fixed;left:12px;right:12px;bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:520px;margin:auto}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+input,button{font:inherit;color:var(--ink);background:#10142acc;border:1px solid var(--line);border-radius:99px;padding:9px 15px}
+input{flex:1;min-width:0;text-align:center}
+button{cursor:pointer}
+button:active,button.on{background:#4f46e5}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <form class="row" id="f" style="flex-wrap:nowrap"><input id="t" maxlength="18" placeholder="اكتب اسمك أو أي كلمة" aria-label="الكلمة"><button>شكّلها</button></form>
+  <form class="row" id="af" style="flex-wrap:nowrap" hidden><input id="ai" maxlength="120" placeholder="صف أي شيء: صاروخ، نخلة، قلب…" aria-label="الوصف"><button id="ab">تخيّل</button></form>
+  <div class="row" id="msg" role="status"></div>
+  <div class="row">
+    <button data-s="galaxy">مجرة</button><button data-s="sphere">كرة</button><button data-s="helix">حلزون</button><button data-s="torus">حلقة</button><button id="snd">الصوت</button>
+  </div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const N=innerWidth<700?2600:5000,R=Math.random,TAU=Math.PI*2;
+let W,H,S,ry=0,rx=0,vy=0,px=-999,py=-999,down=false,moved=0,word=false,ac=null,sound=false,last='';
+const P=Array.from({length:N},()=>({x:(R()-.5)*4,y:(R()-.5)*4,z:(R()-.5)*4,vx:0,vy:0,vz:0,tx:0,ty:0,tz:0,h:0}));
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W,H*.8)*.42;if(last)text(last)}
+function set(fn){P.forEach((p,i)=>{[p.tx,p.ty,p.tz,p.h]=fn(i/N,i)})}
+const shapes={
+  galaxy:(u,i)=>{const r=Math.sqrt(R())*1.3,a=(i%4)*TAU/4+r*4+(R()-.5)*.5;return[Math.cos(a)*r,(R()-.5)*.18*(1.4-r),Math.sin(a)*r,30+r*220]},
+  sphere:(u,i)=>{const y=1-2*u,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r,180+y*80]},
+  helix:(u,i)=>{const y=u*2.6-1.3,a=y*4.5+(i%2)*Math.PI,k=i%9?1:R()*2-1;return[Math.cos(a)*.55*k,y,Math.sin(a)*.55*k,i%2?190:320]},
+  torus:u=>{const a=R()*TAU,b=R()*TAU,r=.9+.33*Math.cos(b);return[Math.cos(a)*r,.33*Math.sin(b),Math.sin(a)*r,a*57]}
+};
+function shape(n){word=false;last='';rx=-.45;set(shapes[n]);chord()}
+function text(s){
+  const o=document.createElement('canvas'),g=o.getContext('2d');o.width=700;o.height=200;
+  g.font='900 130px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillStyle='#fff';
+  g.fillText(s,350,100,660);
+  const d=g.getImageData(0,0,700,200).data,pts=[];
+  for(let j=0;j<200;j+=3)for(let i=0;i<700;i+=3)if(d[(j*700+i)*4+3]>128)pts.push([i,j]);
+  if(!pts.length)return;
+  let a=700,b=0;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0])});
+  const k=W*.9/Math.max(b-a,260)/S;
+  word=true;last=s;
+  set((u,i)=>{const p=pts[(i*7919)%pts.length];return[(p[0]-(a+b)/2+R()*2)*k,(p[1]-100+R()*2)*k,(R()-.5)*.1,190+(p[0]-a)/(b-a+1)*150]});
+}
+function beep(f,len,v){if(!sound)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+len)}
+function chord(){[220,277,330,440].forEach((f,i)=>setTimeout(()=>beep(f,1.4,.05),i*90))}
+function boom(){P.forEach(p=>{p.vx+=(R()-.5)*.22;p.vy+=(R()-.5)*.22;p.vz+=(R()-.5)*.22});beep(70,.8,.25)}
+function frame(){
+  x.globalCompositeOperation='source-over';x.fillStyle='rgba(3,4,13,.3)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';
+  if(word){ry+=(Math.round(ry/TAU)*TAU-ry)*.08;rx*=.9}else{ry+=.004+vy;vy*=.94}
+  const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),oy=H*.42;
+  for(const p of P){
+    p.vx=(p.vx+(p.tx-p.x)*.012)*.9;p.vy=(p.vy+(p.ty-p.y)*.012)*.9;p.vz=(p.vz+(p.tz-p.z)*.012)*.9;
+    p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;
+    const X=p.x*cy+p.z*sy,Z=p.z*cy-p.x*sy,Y=p.y*cx-Z*sx,D=p.y*sx+Z*cx,f=3/Math.max(3+D,.5),qx=W/2+X*S*f,qy=oy+Y*S*f;
+    if(down){const dx=qx-px,dy=qy-py,q=dx*dx+dy*dy;if(q<6400){const m=(1-q/6400)*.0007;p.vx+=dx*m*cy;p.vz+=dx*m*sy;p.vy+=dy*m}}
+    x.fillStyle=`hsl(${p.h} 95% ${45+f*18}%)`;x.fillRect(qx,qy,f*1.7,f*1.7);
+  }
+  requestAnimationFrame(frame);
+}
+c.onpointerdown=e=>{down=true;moved=0;px=e.clientX;py=e.clientY};
+c.onpointermove=e=>{if(!down)return;const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);if(!word){vy+=dx*.0006;rx=Math.max(-1.4,Math.min(1.4,rx+dy*.005))}px=e.clientX;py=e.clientY};
+c.onpointerup=()=>{if(down&&moved<8)boom();down=false};
+c.onpointercancel=()=>down=false;
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=document.getElementById('t');const v=t.value.trim();if(v){boom();text(v);chord();t.blur()}};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>shape(b.dataset.s));
+document.getElementById('snd').onclick=e=>{sound=!sound;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();e.target.classList.toggle('on',sound);chord()};
+function build(parts){
+  const num=(v,d)=>Number.isFinite(+v)?Math.max(-1.3,Math.min(1.3,+v)):d;
+  const vec=v=>[0,1,2].map(i=>num(v&&v[i],0));
+  const L=(Array.isArray(parts)?parts:[]).slice(0,40).map(o=>{
+    const q={t:o.t,h:+o.h||200,a:vec(o.a||o.c),b:vec(o.b),r:vec(o.r),w:Math.abs(num(o.w,.04))};
+    q.n=q.t==='line'?Math.hypot(...q.a.map((v,i)=>v-q.b[i]))*(q.w*4+.1):Math.abs(q.r[0]*q.r[q.t==='ring'?0:1])+.03;
+    return q});
+  const sum=L.reduce((s,q)=>s+q.n,0);
+  if(!sum)throw 0;
+  word=false;last='';rx=0;ry=0;
+  set(u=>{
+    let k=u*sum,q=L[0];for(q of L){if(k<q.n)break;k-=q.n}
+    const a=R()*TAU,z=R()*2-1,s=Math.sqrt(1-z*z);let v;
+    if(q.t==='line'){const t=R();v=q.a.map((n,i)=>n+(q.b[i]-n)*t+(R()-.5)*q.w*2)}
+    else if(q.t==='ring')v=[q.a[0]+Math.cos(a)*q.r[0],q.a[1]+(R()-.5)*q.w,q.a[2]+Math.sin(a)*q.r[0]];
+    else v=[q.a[0]+Math.cos(a)*s*q.r[0],q.a[1]+z*q.r[1],q.a[2]+Math.sin(a)*s*q.r[2]];
+    return[v[0],-v[1],v[2],q.h];
+  });
+}
+(async()=>{
+  const sample=window.claude&&await window.claude.use('sample');
+  if(!sample)return;
+  const af=document.getElementById('af'),msg=document.getElementById('msg'),ab=document.getElementById('ab');
+  af.hidden=false;
+  af.onsubmit=async e=>{
+    e.preventDefault();const want=document.getElementById('ai').value.trim();if(!want||ab.disabled)return;
+    ab.disabled=true;msg.textContent='الذكاء الاصطناعي يصمّم…';document.getElementById('ai').blur();
+    try{
+      const d=await sample.json('Design a recognisable 3D particle sculpture of: '+want+'\nReply with JSON only: {"parts":[...]}, 4 to 30 parts. Coordinates from -1 to 1, y is UP, front faces +z. Part types: {"t":"ball","c":[x,y,z],"r":[rx,ry,rz],"h":hue} (hollow ellipsoid), {"t":"line","a":[x,y,z],"b":[x,y,z],"w":thickness,"h":hue}, {"t":"ring","c":[x,y,z],"r":[radius,0,0],"h":hue} (horizontal). hue is 0-360.',{modelTier:'default'});
+      boom();build(d.parts);chord();msg.textContent='';
+    }catch(err){msg.textContent=err&&err.code==='rate_limited'?'طلبات كثيرة، انتظر قليلاً':'تعذّر التصميم، جرّب مرة أخرى'}
+    ab.disabled=false;
+  };
+})();
+addEventListener('resize',size);
+size();text('TRINITY');frame();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
-  "name": "منظومة النجوم 3D V33.0 DELTA PLAY MAX",
-  "short_name": "TRINITY V33",
+  "name": "منظومة النجوم 3D V35.0 HYPER CLOUD",
+  "short_name": "HYPER V35",
   "description": "مقر العمليات السيادية وكوكب غاما الكمي الماسي ودرع الدفاع السيبراني",
   "id": "./index.html",
   "start_url": "./index.html",
@@ -33,6 +33,12 @@
   ],
   "shortcuts": [
     {
+      "name": "HYPER V35 CLOUD",
+      "short_name": "HYPER V35",
+      "description": "واجهة iOS × Android × HarmonyOS مع أوامر صوتية والبطارية وملء الشاشة",
+      "url": "./TRINITY_OS_V35_HYPER_CLOUD.html"
+    },
+    {
       "name": "TRINITY OS V31 HYPER",
       "short_name": "TRINITY V31",
       "description": "الواجهة الموحدة V31 مع مساحات العمل والمتجر والمؤقت والمهام",
@@ -47,10 +53,6 @@
     {
       "name": "NEXUS 5-in-1 + السحابة",
       "url": "./nexus_core.html"
-    },
-    {
-      "name": "KhaledOS",
-      "url": "./khaled_os_kernel.html"
     }
   ]
 }
