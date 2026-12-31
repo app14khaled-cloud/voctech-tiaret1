@@ -677,11 +677,12 @@
   <div id="gateOverlay" class="hidden">
     <div class="gate-card">
       <div class="brand-orb" style="margin:0 auto;width:48px;height:48px;font-size:22px;">Γ</div>
-      <h2>قفل كوكب غاما الكمي الماسي V15.4</h2>
-      <p id="gateHint">سجّل الدخول بالطريقة المفعّلة من غرفة عمليات الشمس، أو برمز ضيف محدود الصلاحية (عرض فقط).</p>
+      <h2>قفل كوكب غاما الكمي الماسي V18.3</h2>
+      <p id="gateHint">الحماية المعتمدة هي <strong>Firebase TOTP MFA</strong> من بوابة الدخول (<code>index.html</code>) وليس بصمة الهاتف المحلية.</p>
       <div class="gate-stack" id="gateControls">
-        <a class="btn btn-primary" href="index.html">← دخول المالك عبر البوابة</a>
-        <button id="btnGateBio" class="hidden">🔑 الدخول بالبصمة (WebAuthn)</button>
+        <a class="btn btn-primary" href="index.html?v=18.3">← دخول المالك (Firebase + MFA)</a>
+        <a class="btn" href="mfa_enroll.html?v=18.3" style="text-decoration:none;border:1px solid rgba(56,189,248,.5);color:#bae6fd;padding:8px 12px;border-radius:10px;text-align:center;">🔐 ربط Google Authenticator</a>
+        <button id="btnGateBio" class="hidden">بصمة محلية قديمة (غير كافية وحدها)</button>
         <div id="totpBox" class="hidden" style="gap:6px;">
           <input id="gateTotp" type="text" inputmode="numeric" maxlength="6" placeholder="رمز 2FA (6 أرقام)" />
           <button id="btnGateTotp" class="btn-primary">تأكيد</button>

@@ -55,7 +55,7 @@
 <div id="shieldGate" class="gate">
   <h2 style="color:#bfdbfe;margin-bottom:6px;">قفل كوكب الدرع (البصمة أو 2FA فقط)</h2>
   <p class="muted">لا تُقبل كلمات المرور العادية ولا روابط الضيوف للدخول إلى كوكب الدرع.</p>
-  <p class="muted" style="margin-top:6px;padding:8px;border:1px solid #f59e0b66;border-radius:10px;background:rgba(245,158,11,0.08);color:#fde68a;font-size:12px;">تنبيه أمني صادق: التحقق في الملفات الثابتة داخل المتصفح محلي فقط ولا يعوّض الخادم الخلفي. لمنع دخول أي جهاز غريب فعلياً، اربط الموقع بـ Cloudflare Access أو Firebase Auth + MFA أو <code>star_auth_server.py</code>.</p>
+  <p class="muted" style="margin-top:6px;padding:8px;border:1px solid #f59e0b66;border-radius:10px;background:rgba(245,158,11,0.08);color:#fde68a;font-size:12px;">تنبيه أمني صادق: التحقق في الملفات الثابتة داخل المتصفح محلي فقط ولا يعوّض الخادم الخلفي. لمنع دخول أي جهاز غريب فعلياً، اربط الموقع بـ Cloudflare Access أو Firebase Auth + MFA أو <code>star_auth_server.py</code> · <a href="mfa_enroll.html?v=18.3" style="color:#7dd3fc;">ربط Google Authenticator</a>.</p>
   <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
     <b>الخيار 1: البصمة (WebAuthn / Passkey)</b>
     <div style="display:flex;gap:6px;margin-top:6px;">
@@ -199,8 +199,10 @@
   }
 
   // V15.4: Follow centralized security policy configured INSIDE Sun!
-  if (!S.hasOwnerSession()) {
-    document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً من بوابة النظام الشمسي (index.html).';
+  if (S.hasMfaOwnerSession && S.hasMfaOwnerSession()) {
+    unlock();
+  } else if (!S.hasOwnerSession()) {
+    document.getElementById('sGateMsg').textContent = 'يلزم تسجيل الدخول أولاً بـ Firebase + MFA من بوابة النظام الشمسي (index.html).';
   } else {
     const _sp = S.getSecPolicy().shield;
     if (!_sp.bio && !(_sp.totp && S.getTotpSecret())) {

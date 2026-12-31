@@ -1,13 +1,13 @@
-/* منظومة النجوم 3D — درع بؤبؤ العين الموحّد V18.2 (eye_guard.js)
+/* منظومة النجوم 3D — درع بؤبؤ العين الموحّد V18.4 (eye_guard.js)
  * حماية محلية حقيقية على مستوى المتصفح لجميع الكواكب والأقمار (8/8 صفحات).
  * ملاحظة صادقة: لا تغني هذه الطبقة عن خادم خلفي أو Cloudflare Worker
  * لفرض ترويسات HttpOnly أو قيود الشبكة.
  */
 (function () {
   'use strict';
-  if (window.StarDefense && window.StarDefense.version === '18.2.0') return;
+  if (window.StarDefense && window.StarDefense.version === '18.4.0') return;
 
-  const VERSION = '18.2.0';
+  const VERSION = '18.4.0';
   const LOG = [];
   let blockedCount = 0;
   let cspViolations = 0;

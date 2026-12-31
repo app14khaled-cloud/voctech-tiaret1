@@ -57,7 +57,8 @@
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a class="btn" href="nova_os.html?v=18.0">🚀 NOVA OS</a>
-    <a class="btn" href="index.html">← النظام الشمسي</a>
+    <a class="btn" href="cloud_nexus.html?v=18.4">☁️ السحابة</a>
+    <a class="btn" href="index.html?v=18.4">← النظام الشمسي</a>
     <a class="btn" href="planet_shield.html">🛡 الدرع</a>
     <a class="btn" href="planet_gamma.html?v=17.1">🪐 غاما</a>
     <a class="btn" href="cosmos_command.html?v=17.1">🌌 القيادة 3D</a>
@@ -71,7 +72,7 @@
 <div id="sunGate" class="gate hidden">
   <span class="badge">تحقق المالك فقط</span>
   <h2 style="margin-top:8px;color:#fde68a;" id="sunGateTitle">تحقق المالك للدخول إلى غرفة العمليات</h2>
-  <p class="muted" id="sunGateDesc">أكمل عوامل الحماية التي فعّلتها من داخل الشمس.</p>
+  <p class="muted" id="sunGateDesc">عند الدخول من البوابة بـ <strong>Firebase + TOTP MFA</strong> تُفتح الشمس مباشرةً دون الحاجة لبصمة الهاتف المحلية.</p>
   <div class="step hidden" id="stNoSession">
     <b>يلزم الدخول أولاً بنفس بريدك وكلمة مرورك من البوابة.</b>
     <a href="index.html" class="btn gold" style="margin-top:8px;">← الذهاب إلى البوابة</a>
@@ -259,7 +260,9 @@
     loadPolicyUI(); renderSoc(); renderLinks(); renderBans(); renderVault();
   }
 
-  if (!S.hasOwnerSession()) {
+  if (S.hasMfaOwnerSession && S.hasMfaOwnerSession()) {
+    openSunApp();
+  } else if (!S.hasOwnerSession()) {
     gate.classList.remove('hidden');
     document.getElementById('stNoSession').classList.remove('hidden');
   } else {

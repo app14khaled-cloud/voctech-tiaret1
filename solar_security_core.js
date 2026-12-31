@@ -794,6 +794,12 @@
     localStorage.setItem(SEC_POL_KEY, JSON.stringify(pol));
     logAudit('SEC_POLICY_UPDATE', 'INFO', 'تحديث سياسة البصمة و2FA المركزية من داخل الشمس');
   }
+  function hasMfaOwnerSession() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      return !!(s && s.role === 'owner' && s.uid && s.mfaVerified === true);
+    } catch { return false; }
+  }
   function hasOwnerSession() {
     try {
       const ss = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
@@ -811,7 +817,7 @@
     setOwnerPassword, hasOwnerPassword, verifyOwnerPassword,
     getGuestKeys, createGuestKey, verifyGuestKey, revokeGuestKey,
     inspectUploadedFile,
-    getSecPolicy, saveSecPolicy, hasOwnerSession,
+    getSecPolicy, saveSecPolicy, hasOwnerSession, hasMfaOwnerSession,
     getPrivacyPolicy, savePrivacyPolicy, lockSessionNow,
     initSilentVoiceNav,
     KEYS: { BANNED_KEY, GUEST_KEYS, LINKS_KEY, OWNER_PASS_KEY, TOTP_SECRET_KEY, WEBAUTHN_CRED_KEY, SESSION_KEY, PRIVACY_KEY }

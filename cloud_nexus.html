@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://firestore.googleapis.com; frame-ancestors 'none';">
+<title>CLOUD NEXUS V18.4 — مركز المزامنة السحابية المشفّرة</title>
+<link rel="manifest" href="manifest.json?v=18.4">
+<script src="eye_guard.js?v=18.4"></script>
+<script src="solar_3d_core.js?v=18.4"></script>
+<style>
+  :root{--bg:#030712;--glass:rgba(13,22,48,.78);--b:rgba(56,189,248,.28);--txt:#e2e8f0;--dim:#94a3b8;--cyan:#22d3ee;--em:#34d399;--gold:#fbbf24;--rose:#fb7185}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 550px at 85% -10%,rgba(34,211,238,.14),transparent 60%),radial-gradient(700px 500px at 10% 110%,rgba(16,185,129,.12),transparent 60%),var(--bg);color:var(--txt);min-height:100vh}
+  header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;background:rgba(3,7,18,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+  .brand h1{font-size:16px}.brand small{color:var(--cyan);font-size:11px;display:block}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--b);background:#0f172a;color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn.pri{background:linear-gradient(135deg,#0891b2,#2563eb);border-color:transparent;color:#fff}
+  .btn.em{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#fff}
+  .btn.rose{border-color:rgba(251,113,133,.5);color:#fecdd3}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--glass);border:1px solid var(--b);border-radius:14px;padding:12px}
+  .kpi b{font-size:19px;color:var(--cyan);display:block}.kpi span{font-size:11px;color:var(--dim)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--glass);border:1px solid var(--b);border-radius:16px;padding:16px}
+  .card h2{font-size:15px;margin-bottom:8px}
+  .muted{font-size:12px;color:var(--dim);line-height:1.6}
+  label{display:block;font-size:12px;color:#cbd5e1;margin:9px 0 4px}
+  input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#020617;color:#f8fafc;font-size:13px;outline:none}
+  input:focus,textarea:focus{border-color:var(--cyan)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .note-item{background:rgba(2,6,23,.72);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;margin-top:8px;display:grid;gap:6px}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;background:#020617;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.2);color:#93c5fd}
+  .msg{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.85)}
+  .msg.ok{border-color:var(--em);color:#a7f3d0}.msg.err{border-color:var(--rose);color:#fecdd3}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(16,185,129,.18);color:#6ee7b7}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>☁️ CLOUD NEXUS V18.4 — السحابة المشفّرة (Firestore + E2EE)</h1>
+    <small>voctech-tiaret · Firebase REST + AES-256-GCM قبل الإرسال</small>
+  </div>
+  <div class="nav">
+    <a class="btn pri" href="nova_os.html?v=18.4">🚀 NOVA OS</a>
+    <a class="btn" href="mfa_enroll.html?v=18.4">🔐 ربط MFA</a>
+    <a class="btn" href="index.html?v=18.4">← البوابة</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis">
+    <div class="kpi"><b id="kState">غير متصل</b><span>حالة الجلسة السحابية</span></div>
+    <div class="kpi"><b id="kMfa">--</b><span>تحقق MFA الخادمي</span></div>
+    <div class="kpi"><b id="kCount">0</b><span>ملاحظات مخزّنة سحابياً</span></div>
+    <div class="kpi"><b id="kPing">-- ms</b><span>زمن الاستجابة الحقيقي</span></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>1) المصادقة السحابية (Firebase Auth + TOTP MFA)</h2>
+      <p class="muted">تسجيل الدخول يمرّ مباشرةً عبر خوادم Google ويدعم رمز <code>Google Authenticator</code>. تُحفظ جلسة <code>idToken</code> في الذاكرة المؤقتة فقط ولا تُكتب في <code>localStorage</code>.</p>
+      <label>البريد الإلكتروني</label>
+      <input id="email" type="email" dir="ltr" placeholder="app14khaled@gmail.com">
+      <label>كلمة المرور</label>
+      <input id="pass" type="password" dir="ltr" placeholder="••••••••">
+      <div class="row">
+        <button class="btn pri" id="btnSignIn" type="button">دخول سحابي موثّق</button>
+        <button class="btn" id="btnPing" type="button">قياس زمن الاتصال</button>
+        <button class="btn rose" id="btnOut" type="button">تسجيل خروج</button>
+      </div>
+      <div id="authMsg" class="msg">في انتظار تسجيل الدخول السحابي.</div>
+    </div>
+
+    <div class="card">
+      <h2>2) حفظ ملاحظة مشفّرة (طرف لطرف · E2EE)</h2>
+      <p class="muted">يُشفَّر النص داخل هاتفك بـ <strong>AES-256-GCM</strong> (<code>PBKDF2-SHA256 · 310,000</code>) <em>قبل</em> رفعه إلى Firestore — فلا يرى الخادم إلا نصاً مشفّراً.</p>
+      <label>عبارة التشفير السرية (خاصة بك — لا تُرسل لأي خادم)</label>
+      <input id="e2eePass" type="password" placeholder="أدخل عبارة مرور للتشفير (8 أحرف فأكثر)">
+      <label>عنوان الملاحظة</label>
+      <input id="noteTitle" placeholder="مثال: خطة كوكب غاما">
+      <label>محتوى الملاحظة</label>
+      <textarea id="noteBody" rows="3" placeholder="اكتب ما تريد مزامنته بأمان بين كل أجهزتك..."></textarea>
+      <div class="row">
+        <button class="btn em" id="btnSave" type="button">🔒 تشفير ورفع إلى السحابة</button>
+        <button class="btn" id="btnLoad" type="button">🔄 تحديث من السحابة</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3) السجلات السحابية (Firestore · متزامنة بين هاتفك وحاسوبك)</h2>
+    <div id="notesList" class="muted">سجّل دخولك أولاً لعرض ملاحظاتك السحابية.</div>
+  </section>
+
+  <section class="card">
+    <h2>4) قواعد الحماية الصارمة (<code>firestore.rules</code>) — انسخها إلى Firebase</h2>
+    <p class="muted">تسمح هذه القواعد بالقراءة والكتابة <strong>حصرياً</strong> لبريدك <code>app14khaled@gmail.com</code> بشرط أن يكون مؤكّداً وموثّقاً بعامل ثانٍ (<strong><code>MFA</code></strong>)، وترفض كل شيء آخر افتراضياً.</p>
+    <pre id="rulesBox" class="mono" dir="ltr"></pre>
+    <div class="row">
+      <button class="btn pri" id="btnCopyRules" type="button">نسخ قواعد Firestore</button>
+      <span id="rulesMsg" class="muted"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const DEFAULT_CFG = {"apiKey": "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ", "authDomain": "voctech-tiaret.firebaseapp.com", "projectId": "voctech-tiaret", "storageBucket": "voctech-tiaret.firebasestorage.app", "messagingSenderId": "385803274204", "appId": "1:385803274204:web:aceb8f38799cbb1696f119", "measurementId": "G-MSDTTNVPQT"};
+  let cfg = DEFAULT_CFG;
+  try { const r = localStorage.getItem('solar_firebase_config_v5'); if (r) cfg = JSON.parse(r); } catch {}
+  const API_KEY = cfg.apiKey;
+  const PROJECT_ID = cfg.projectId || 'voctech-tiaret';
+  const RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isVerifiedOwner() {\n      return request.auth != null\n        && request.auth.token.email == 'app14khaled@gmail.com'\n        && request.auth.token.email_verified == true\n        && request.auth.token.firebase.sign_in_second_factor != null;\n    }\n\n    // خزنة المالك السحابية المشفّرة (لا قراءة ولا كتابة بدون MFA خادمي!)\n    match /users/{uid}/vault_notes/{docId} {\n      allow read, write: if isVerifiedOwner() && request.auth.uid == uid;\n    }\n\n    // منع كل شيء آخر افتراضياً (Default Deny)\n    match /{document=**} {\n      allow read, write: if false;\n    }\n  }\n}\n";
+  document.getElementById('rulesBox').textContent = RULES_TEXT;
+
+  let session = { idToken: '', uid: '', email: '', mfa: false };
+  const $ = id => document.getElementById(id);
+  const b64 = u8 => btoa(String.fromCharCode(...u8));
+  const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  function msg(txt, cls='') { $('authMsg').className = 'msg ' + cls; $('authMsg').textContent = txt; }
+
+  async function deriveKey(pass, salt) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:310000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  }
+
+  async function encryptText(plain, pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pass, salt);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(plain)));
+    return JSON.stringify({ alg:'AES-256-GCM', iter:310000, salt:b64(salt), iv:b64(iv), ct:b64(ct) });
+  }
+
+  async function decryptText(pkgStr, pass) {
+    const pkg = JSON.parse(pkgStr);
+    const key = await deriveKey(pass, ub64(pkg.salt));
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:ub64(pkg.iv)}, key, ub64(pkg.ct));
+    return new TextDecoder().decode(pt);
+  }
+
+  function colUrl(docId='') {
+    const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PROJECT_ID)}/databases/(default)/documents/users/${encodeURIComponent(session.uid)}/vault_notes`;
+    return docId ? `${base}/${encodeURIComponent(docId)}` : base;
+  }
+
+  async function measurePing() {
+    const t0 = performance.now();
+    try {
+      await fetch(`https://identitytoolkit.googleapis.com/v1/projects?key=${encodeURIComponent(API_KEY)}`, { method:'GET' });
+      $('kPing').textContent = Math.round(performance.now() - t0) + ' ms';
+    } catch { $('kPing').textContent = 'خطأ'; }
+  }
+  $('btnPing').onclick = measurePing;
+  measurePing();
+
+  $('btnSignIn').onclick = async () => {
+    try {
+      const email = $('email').value.trim(), pass = $('pass').value;
+      if (!email || !pass) return msg('أدخل البريد الإلكتروني وكلمة المرور.', 'err');
+      msg('جارٍ التحقق من خادم Firebase...');
+      const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(API_KEY), {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+      });
+      let d = await r.json();
+      let mfaOk = false;
+      if (r.ok && !d.idToken && d.mfaPendingCredential && Array.isArray(d.mfaInfo)) {
+        const fac = d.mfaInfo.find(x => x.totpInfo !== undefined) || d.mfaInfo[0];
+        const code = (prompt('🔐 أدخل رمز Google Authenticator (6 أرقام):') || '').trim();
+        if (!/^[0-9]{6}$/.test(code)) return msg('أُلغي الدخول: يلزم 6 أرقام.', 'err');
+        const mr = await fetch('https://identitytoolkit.googleapis.com/v2/accounts/mfaSignIn:finalize?key=' + encodeURIComponent(API_KEY), {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ mfaPendingCredential: d.mfaPendingCredential, mfaEnrollmentId: fac.mfaEnrollmentId, totpVerificationInfo: { verificationCode: code } })
+        });
+        const md = await mr.json();
+        if (!mr.ok || !md.idToken) return msg('رمز MFA غير صحيح: ' + ((md.error && md.error.message) || mr.status), 'err');
+        d = { idToken: md.idToken, localId: d.localId || '', email: d.email || email };
+        mfaOk = true;
+      }
+      if (!r.ok || !d.idToken) return msg('فشل الدخول: ' + ((d.error && d.error.message) || r.status), 'err');
+      session = { idToken: d.idToken, uid: d.localId, email: d.email || email, mfa: mfaOk };
+      $('kState').textContent = 'متصل ✓';
+      $('kMfa').textContent = mfaOk ? 'موثّق ✓' : 'غير مفعّل';
+      msg('✓ متصل بسحابة Firestore بنجاح (' + session.email + ').', 'ok');
+      await loadNotes();
+    } catch (e) {
+      msg('خطأ: ' + e.message, 'err');
+    }
+  };
+
+  $('btnOut').onclick = () => {
+    session = { idToken:'', uid:'', email:'', mfa:false };
+    $('kState').textContent = 'غير متصل'; $('kMfa').textContent = '--'; $('kCount').textContent = '0';
+    $('notesList').textContent = 'تم تسجيل الخروج من الجلسة السحابية.';
+    msg('تم تسجيل الخروج.');
+  };
+
+  async function loadNotes() {
+    if (!session.idToken) return msg('سجّل دخولك أولاً.', 'err');
+    try {
+      const r = await fetch(colUrl(), { headers:{ 'Authorization':'Bearer ' + session.idToken } });
+      const d = await r.json();
+      if (!r.ok) return msg('رفض Firestore القراءة: ' + ((d.error && d.error.message) || r.status) + ' (تأكد من تفعيل Firestore ونشر القواعد)', 'err');
+      const docs = d.documents || [];
+      $('kCount').textContent = String(docs.length);
+      if (!docs.length) { $('notesList').textContent = 'لا توجد ملاحظات مشفّرة بعد — أنشئ أول ملاحظة من الأعلى.'; return; }
+      $('notesList').innerHTML = '';
+      docs.forEach(doc => {
+        const id = doc.name.split('/').pop();
+        const title = (doc.fields && doc.fields.title && doc.fields.title.stringValue) || 'بدون عنوان';
+        const cipher = (doc.fields && doc.fields.cipher && doc.fields.cipher.stringValue) || '';
+        const ts = (doc.fields && doc.fields.updatedAt && doc.fields.updatedAt.stringValue) || '';
+        const box = document.createElement('div'); box.className = 'note-item';
+        const head = document.createElement('div'); head.innerHTML = `<strong>${title.replace(/</g,'&lt;')}</strong> <span class="tag">AES-256-GCM</span>`;
+        const meta = document.createElement('div'); meta.className = 'muted'; meta.textContent = ts;
+        const out = document.createElement('div'); out.className = 'mono'; out.textContent = cipher.slice(0, 120) + (cipher.length > 120 ? '...' : '');
+        const bar = document.createElement('div'); bar.className = 'row';
+        const bDec = document.createElement('button'); bDec.className = 'btn em'; bDec.textContent = '🔓 فك التشفير محلياً';
+        bDec.onclick = async () => {
+          try {
+            const pw = $('e2eePass').value;
+            if (!pw) return msg('أدخل عبارة التشفير السرية أولاً.', 'err');
+            out.textContent = await decryptText(cipher, pw);
+            msg('✓ فُكّ التشفير محلياً بنجاح.', 'ok');
+          } catch { msg('✗ عبارة التشفير غير صحيحة.', 'err'); }
+        };
+        const bDel = document.createElement('button'); bDel.className = 'btn rose'; bDel.textContent = 'حذف';
+        bDel.onclick = async () => {
+          await fetch(colUrl(id), { method:'DELETE', headers:{ 'Authorization':'Bearer ' + session.idToken } });
+          loadNotes();
+        };
+        bar.append(bDec, bDel); box.append(head, meta, out, bar); $('notesList').appendChild(box);
+      });
+    } catch (e) { msg('خطأ قراءة: ' + e.message, 'err'); }
+  }
+  $('btnLoad').onclick = loadNotes;
+
+  $('btnSave').onclick = async () => {
+    if (!session.idToken) return msg('سجّل دخولك السحابي أولاً.', 'err');
+    const pw = $('e2eePass').value, title = $('noteTitle').value.trim(), body = $('noteBody').value;
+    if (pw.length < 8) return msg('أدخل عبارة تشفير من 8 أحرف على الأقل.', 'err');
+    if (!title || !body) return msg('أدخل العنوان والمحتوى.', 'err');
+    try {
+      const cipher = await encryptText(body, pw);
+      const r = await fetch(colUrl(), {
+        method:'POST',
+        headers:{ 'Authorization':'Bearer ' + session.idToken, 'Content-Type':'application/json' },
+        body: JSON.stringify({ fields:{
+          title:{ stringValue: title },
+          cipher:{ stringValue: cipher },
+          updatedAt:{ stringValue: new Date().toISOString() }
+        } })
+      });
+      const d = await r.json();
+      if (!r.ok) return msg('رفض Firestore الحفظ: ' + ((d.error && d.error.message) || r.status), 'err');
+      $('noteTitle').value = ''; $('noteBody').value = '';
+      msg('✓ تم التشفير في هاتفك والرفع إلى سحابة Firestore بنجاح!', 'ok');
+      await loadNotes();
+    } catch (e) { msg('خطأ رفع: ' + e.message, 'err'); }
+  };
+
+  $('btnCopyRules').onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(RULES_TEXT);
+    $('rulesMsg').textContent = '✓ تم نسخ القواعد — الصقها في Firebase → Firestore → Rules → Publish.';
+  };
+})();
+</script>
+</body>
+</html>
