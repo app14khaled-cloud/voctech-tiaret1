@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#02040a">
+<title>STAR SYSTEM V37.0 — WebGL GLSL × ECDH Crypto × Live GPU Lab</title>
+<style>
+:root{
+  --c1:#22d3ee;--c2:#6366f1;--c3:#a855f7;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+  --glass:rgba(6,12,26,0.72);--glass-hi:rgba(7,13,28,0.92);
+  --border:rgba(56,189,248,0.28);--border-hi:rgba(34,211,238,0.62);
+  --text:#f1f7ff;--muted:#94abc9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#02040a;color:var(--text);font-family:"SF Pro Display","Segoe UI","Cairo","Noto Sans Arabic",Tahoma,sans-serif;}
+#glcanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;}
+
+/* Top Minimal Glass Command Bar */
+#hud-top{
+  position:fixed;top:10px;left:10px;right:10px;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;border-radius:14px;background:var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,0.55);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;white-space:nowrap;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex-shrink:0;}
+.ver{font-family:monospace;font-size:10.5px;padding:2px 7px;border-radius:99px;background:rgba(34,211,238,0.14);border:1px solid var(--border-hi);color:var(--c1);}
+.stats{display:flex;align-items:center;gap:6px;font-family:monospace;font-size:11px;color:var(--c1);}
+.chip{padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);white-space:nowrap;}
+@media(max-width:680px){.hide-m{display:none;}}
+
+/* Shader Presets Strip */
+#shader-bar{
+  position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:25;
+  display:flex;gap:6px;padding:6px;border-radius:99px;
+  background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--border);
+  max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;
+}
+#shader-bar::-webkit-scrollbar{display:none;}
+
+/* Bottom Dock */
+#dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;
+  display:flex;gap:7px;padding:7px 10px;border-radius:99px;
+  background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border-hi);
+  box-shadow:0 12px 34px rgba(0,0,0,0.65);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;
+}
+#dock::-webkit-scrollbar{display:none;}
+.btn{
+  border:1px solid var(--border);background:rgba(255,255,255,0.07);color:var(--text);
+  padding:7px 12px;border-radius:99px;font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:all .16s;display:inline-flex;align-items:center;gap:5px;
+}
+.btn:hover,.btn.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#020612;border-color:transparent;box-shadow:0 0 14px rgba(34,211,238,0.45);}
+.btn-rect{border-radius:10px;}
+
+/* Modal Drawer */
+#modal-bg{
+  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:60px 12px 76px;background:rgba(2,4,10,0.6);backdrop-filter:blur(8px);
+}
+#modal-bg.open{display:flex;}
+#modal{
+  width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;
+  background:var(--glass-hi);border:1px solid var(--border-hi);border-radius:18px;
+  box-shadow:0 24px 70px rgba(0,0,0,0.8);overflow:hidden;
+}
+.m-head{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.m-body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:11px;font-size:13px;}
+.card{padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.04);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;}
+.kv{padding:9px 10px;border-radius:10px;background:rgba(0,0,0,0.34);border:1px solid rgba(255,255,255,0.08);}
+.kv small{display:block;color:var(--muted);font-size:10.5px;margin-bottom:3px;}
+.kv b{font-family:monospace;font-size:12.5px;color:var(--c1);word-break:break-word;}
+.ta,.inp{
+  width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(0,0,0,0.48);color:var(--text);font-family:ui-monospace,Consolas,monospace;
+  font-size:11.5px;direction:ltr;text-align:left;outline:none;line-height:1.5;
+}
+.ta:focus,.inp:focus{border-color:var(--c1);}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.log{padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.55);font-family:monospace;font-size:11.5px;direction:ltr;text-align:left;white-space:pre-wrap;color:#86efac;border:1px solid rgba(255,255,255,0.1);}
+.log.err{color:#fca5a5;border-color:rgba(239,68,68,0.4);}
+.bar-bg{height:8px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:5px;}
+.bar-fg{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c3));width:0%;transition:width .4s ease;}
+#toast{
+  position:fixed;top:114px;left:50%;transform:translateX(-50%);z-index:90;
+  padding:7px 14px;border-radius:99px;background:var(--glass-hi);border:1px solid var(--border-hi);
+  font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#toast.show{opacity:1;}
+.hint{
+  position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:20;
+  font-size:11px;color:var(--muted);background:rgba(2,6,14,0.55);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.08);white-space:nowrap;
+}
+a.link-card{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--text);padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,0.04);}
+a.link-card:hover{border-color:var(--c1);background:rgba(34,211,238,0.09);}
+</style>
+</head>
+<body>
+<canvas id="glcanvas"></canvas>
+
+<header id="hud-top">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>منظومة النجوم — محرّك GPU حيّ</span>
+    <span class="ver">V37.0</span>
+  </div>
+  <div class="stats">
+    <span class="chip" id="fps-chip">-- FPS</span>
+    <span class="chip hide-m" id="gpu-chip">WebGL</span>
+    <span class="chip hide-m" id="res-chip">--</span>
+  </div>
+</header>
+
+<div id="shader-bar">
+  <button class="btn on" data-sh="0">🕳️ ثقب أسود</button>
+  <button class="btn" data-sh="1">🌌 سديم كمومي</button>
+  <button class="btn" data-sh="2">⚡ بلازما دوّامة</button>
+  <button class="btn" data-sh="3">🧬 شبكة أفق</button>
+</div>
+
+<div class="hint">حرّك بإصبعك لتوجيه العدسة والضوء على بطاقة الرسوميات (GLSL)</div>
+
+<nav id="dock">
+  <button class="btn" data-tab="shader">🧪 محرر GLSL</button>
+  <button class="btn" data-tab="ecdh">🔐 ECDH P-256</button>
+  <button class="btn" data-tab="hw">📡 عتاد الجهاز</button>
+  <button class="btn" data-tab="bench">⚡ اختبار أداء</button>
+  <button class="btn" data-tab="hub">🚀 وحدات V37</button>
+</nav>
+
+<div id="modal-bg">
+  <section id="modal">
+    <div class="m-head">
+      <strong id="m-title">وحدة</strong>
+      <button class="btn btn-rect" id="m-close">✕ إغلاق</button>
+    </div>
+    <div class="m-body" id="m-body"></div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+const toast = (m) => {
+  const el = document.getElementById('toast');
+  el.textContent = m; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2300);
+};
+
+/* ===== 4 Genuine GPU GLSL Fragment Shaders ===== */
+const VERT_SRC = `
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`;
+
+const SHADERS = [
+// 0: Gravitational Lensing Black Hole & Accretion Disk
+`precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_ptr;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123); }
+float noise(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+}
+float fbm(vec2 p){
+  float v=0.0, a=0.5;
+  for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.05; a*=0.5; }
+  return v;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / min(u_res.x,u_res.y);
+  vec2 center = (u_ptr - 0.5) * 0.55;
+  vec2 p = uv - center;
+  float r = length(p);
+  float ang = atan(p.y, p.x);
+  // Gravitational lensing warp
+  float lens = 0.09 / max(r, 0.06);
+  vec2 lp = p * (1.0 - lens * 0.38);
+  float d = length(lp);
+  // Background stars
+  vec2 suv = floor((lp + vec2(u_time*0.008, 0.0)) * 90.0);
+  float star = pow(hash(suv), 24.0) * smoothstep(0.18, 0.45, r);
+  // Swirling accretion disk
+  float swirl = fbm(vec2(ang*2.5 - u_time*0.9 + 2.2/max(d,0.12), d*8.0 - u_time*0.4));
+  float ring = exp(-pow((r - 0.27)*8.5, 2.0)) * (0.65 + 0.9*swirl);
+  float photon = exp(-pow((r - 0.165)*36.0, 2.0));
+  vec3 diskCol = mix(vec3(0.08,0.65,1.0), vec3(0.75,0.28,1.0), swirl) * ring * 1.45;
+  vec3 glow = vec3(0.25,0.9,1.0) * photon * 1.5;
+  vec3 col = vec3(0.008,0.015,0.035) + star*vec3(0.85,0.95,1.0) + diskCol + glow;
+  // Event horizon shadow
+  col *= smoothstep(0.135, 0.175, r);
+  gl_FragColor = vec4(col, 1.0);
+}`,
+
+// 1: Quantum Volumetric FBM Nebula
+`precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_ptr;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+}
+float fbm(vec2 p){
+  float v=0.0, a=0.5;
+  mat2 m=mat2(0.8,-0.6,0.6,0.8);
+  for(int i=0;i<6;i++){ v+=a*noise(p); p=m*p*2.02; a*=0.5; }
+  return v;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / min(u_res.x,u_res.y);
+  uv += (u_ptr - 0.5) * 0.45;
+  float t = u_time * 0.18;
+  vec2 q = vec2(fbm(uv*2.2 + vec2(t, 0.0)), fbm(uv*2.2 + vec2(5.2, -t)));
+  float f = fbm(uv*2.4 + 2.6*q + vec2(t*0.6));
+  vec3 c1 = vec3(0.02,0.04,0.12);
+  vec3 c2 = vec3(0.05,0.75,0.95);
+  vec3 c3 = vec3(0.68,0.25,0.98);
+  vec3 col = mix(c1, c2, smoothstep(0.2, 0.72, f));
+  col = mix(col, c3, smoothstep(0.45, 0.9, length(q)));
+  col += pow(f, 4.0) * vec3(0.9,0.98,1.0) * 0.65;
+  gl_FragColor = vec4(col, 1.0);
+}`,
+
+// 2: Hyper Plasma Vortex
+`precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_ptr;
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / min(u_res.x,u_res.y);
+  uv -= (u_ptr - 0.5) * 0.4;
+  float r = length(uv);
+  float a = atan(uv.y, uv.x);
+  float t = u_time * 1.1;
+  float v = sin(12.0*r - t*2.6 + sin(a*5.0 + t)*1.4);
+  float v2 = cos(a*7.0 - r*18.0 + t*1.8);
+  float m = 0.5 + 0.5*(v*0.6 + v2*0.4);
+  vec3 col = mix(vec3(0.03,0.06,0.18), vec3(0.08,0.85,1.0), smoothstep(0.25,0.85,m));
+  col += vec3(0.95,0.25,0.85) * pow(m, 5.0) * 0.9;
+  col += vec3(1.0) * exp(-r*6.5) * 0.85;
+  gl_FragColor = vec4(col, 1.0);
+}`,
+
+// 3: Cyber Horizon Perspective Grid
+`precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec2 u_ptr;
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / min(u_res.x,u_res.y);
+  float hor = (u_ptr.y - 0.5) * 0.22 + 0.04;
+  vec3 col = mix(vec3(0.01,0.02,0.06), vec3(0.18,0.06,0.34), smoothstep(0.45, hor, uv.y));
+  if(uv.y < hor){
+    float z = 0.42 / max(hor - uv.y, 0.002);
+    vec2 g = vec2(uv.x * z * 1.8, z + u_time * 2.2);
+    vec2 grid = abs(fract(g - 0.5) - 0.5) / fwidth(g + 0.0001);
+    float line = 1.0 - min(min(grid.x, grid.y), 1.0);
+    float fade = exp(-z * 0.09);
+    col += vec3(0.1, 0.92, 1.0) * line * fade * 1.25;
+  } else {
+    float sun = smoothstep(0.18, 0.165, length(uv - vec2(0.0, hor + 0.14)));
+    float stripe = step(0.15, fract((uv.y - hor) * 28.0));
+    col += mix(vec3(1.0,0.25,0.65), vec3(0.2,0.92,1.0), clamp((uv.y-hor)*4.0,0.0,1.0)) * sun * stripe;
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`
+];
+
+/* ===== Initialize Real WebGL Context ===== */
+const cv = document.getElementById('glcanvas');
+const gl = cv.getContext('webgl', { antialias: false, powerPreference: 'high-performance' }) || cv.getContext('experimental-webgl');
+let program = null, buf = null, currentShader = 0, currentFragSrc = SHADERS[0];
+let ptrX = 0.5, ptrY = 0.5, startTime = performance.now();
+let gpuRenderer = 'Software / Unknown';
+
+if (gl) {
+  gl.getExtension('OES_standard_derivatives');
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  if (dbg) gpuRenderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || gl.getParameter(gl.RENDERER);
+  else gpuRenderer = gl.getParameter(gl.RENDERER);
+  document.getElementById('gpu-chip').textContent = 'WebGL GPU ✓';
+
+  buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+} else {
+  document.getElementById('gpu-chip').textContent = 'WebGL غير متاح';
+}
+
+function compileShader(fragSrc) {
+  if (!gl) return { ok: false, log: 'WebGL not available in this browser.' };
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vs, VERT_SRC); gl.compileShader(vs);
+  if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) return { ok: false, log: gl.getShaderInfoLog(vs) };
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fs, fragSrc); gl.compileShader(fs);
+  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) {
+    const err = gl.getShaderInfoLog(fs); gl.deleteShader(vs); gl.deleteShader(fs);
+    return { ok: false, log: err };
+  }
+  const pr = gl.createProgram();
+  gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return { ok: false, log: gl.getProgramInfoLog(pr) };
+  if (program) gl.deleteProgram(program);
+  program = pr; currentFragSrc = fragSrc;
+  gl.useProgram(program);
+  const loc = gl.getAttribLocation(program, 'a_pos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  return { ok: true, log: 'Compiled & linked on GPU successfully.' };
+}
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  cv.width = Math.floor(window.innerWidth * dpr);
+  cv.height = Math.floor(window.innerHeight * dpr);
+  if (gl) gl.viewport(0, 0, cv.width, cv.height);
+  document.getElementById('res-chip').textContent = `${cv.width}×${cv.height}`;
+}
+window.addEventListener('resize', resize); resize();
+if (gl) compileShader(SHADERS[0]);
+
+const updatePtr = (x, y) => {
+  ptrX = x / Math.max(1, window.innerWidth);
+  ptrY = 1.0 - (y / Math.max(1, window.innerHeight));
+};
+cv.addEventListener('pointermove', e => updatePtr(e.clientX, e.clientY));
+cv.addEventListener('pointerdown', e => updatePtr(e.clientX, e.clientY));
+
+let fCount = 0, fTime = performance.now(), lastFrameMs = 16;
+function frame(now) {
+  fCount++;
+  if (now - fTime >= 1000) {
+    lastFrameMs = (now - fTime) / Math.max(1, fCount);
+    document.getElementById('fps-chip').textContent = `${fCount} FPS`;
+    fCount = 0; fTime = now;
+  }
+  if (gl && program) {
+    gl.useProgram(program);
+    gl.uniform2f(gl.getUniformLocation(program, 'u_res'), cv.width, cv.height);
+    gl.uniform1f(gl.getUniformLocation(program, 'u_time'), (now - startTime) * 0.001);
+    gl.uniform2f(gl.getUniformLocation(program, 'u_ptr'), ptrX, ptrY);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+document.querySelectorAll('[data-sh]').forEach(btn => {
+  btn.onclick = () => {
+    const i = Number(btn.dataset.sh);
+    currentShader = i;
+    document.querySelectorAll('[data-sh]').forEach(b => b.classList.toggle('on', b === btn));
+    const r = compileShader(SHADERS[i]);
+    toast(r.ok ? 'تم تجميع وتفعيل الـ Shader على GPU' : 'خطأ في الـ Shader');
+  };
+});
+
+/* ===== Modal Engine ===== */
+const mBg = document.getElementById('modal-bg'), mTitle = document.getElementById('m-title'), mBody = document.getElementById('m-body');
+document.getElementById('m-close').onclick = () => mBg.classList.remove('open');
+mBg.onclick = e => { if (e.target === mBg) mBg.classList.remove('open'); };
+const openModal = (title, html) => { mTitle.textContent = title; mBody.innerHTML = html; mBg.classList.add('open'); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Tab 1: Live GLSL Shader Lab ===== */
+function tabShader() {
+  openModal('🧪 محرر GLSL Fragment Shader الحي (على GPU)', `
+    <div class="muted">عدّل كود الـ Shader المكتوب بلغة GLSL ثم اضغط تشغيل على بطاقة الرسوميات. أي خطأ برمجي يظهر مباشرةً من مترجم GPU.</div>
+    <textarea class="ta" id="sh-code" rows="12"></textarea>
+    <div class="row">
+      <button class="btn on btn-rect" id="sh-compile">⚡ تجميع وتشغيل على GPU</button>
+      <button class="btn btn-rect" id="sh-reset">↺ إعادة النموذج الحالي</button>
+    </div>
+    <div class="log" id="sh-log">جاهز للتجميع...</div>
+  `);
+  const code = document.getElementById('sh-code'), log = document.getElementById('sh-log');
+  code.value = currentFragSrc;
+  document.getElementById('sh-compile').onclick = () => {
+    const r = compileShader(code.value);
+    log.textContent = r.log;
+    log.classList.toggle('err', !r.ok);
+    toast(r.ok ? 'تم تحديث المشهد على GPU' : 'فشل التجميع — راجع السجل');
+  };
+  document.getElementById('sh-reset').onclick = () => {
+    code.value = SHADERS[currentShader];
+    const r = compileShader(code.value);
+    log.textContent = r.log; log.classList.toggle('err', !r.ok);
+  };
+}
+
+/* ===== Tab 2: Real ECDH P-256 + AES-256-GCM Asymmetric Key Exchange ===== */
+const te = new TextEncoder(), td = new TextDecoder();
+const b64e = b => { let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s); };
+const b64d = s => { const r=atob(s.trim()), a=new Uint8Array(r.length); for(let i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; };
+let myPair = null, sharedKey = null;
+
+function tabECDH() {
+  openModal('🔐 تشفير غير متماثل حقيقي (ECDH P-256 + AES-256-GCM)', `
+    <div class="muted">يولّد هذا المختبر زوج مفاتيح منحنى إهليلجي حقيقي (ECDH P-256) عبر Web Crypto API ويشتق مفتاحاً مشتركاً (AES-256-GCM) للتراسل الآمن بين طرفين دون إرسال المفتاح السري.</div>
+    <div class="row">
+      <button class="btn on btn-rect" id="ec-gen">1) توليد زوج مفاتيح P-256</button>
+      <button class="btn btn-rect" id="ec-demo">اختبار تلقائي (طرفان A ↔ B)</button>
+    </div>
+    <textarea class="ta" id="ec-pub" rows="3" readonly placeholder="مفتاحك العام (JWK) سيظهر هنا بعد التوليد..."></textarea>
+    <textarea class="ta" id="ec-peer" rows="3" placeholder="الصق المفتاح العام للطرف الآخر (JWK) لاشتقاق المفتاح المشترك..."></textarea>
+    <button class="btn btn-rect" id="ec-derive">2) اشتقاق المفتاح المشترك AES-256</button>
+    <input class="inp" id="ec-msg" value="رسالة سرية مشفرة بمفاتيح ECDH P-256!" placeholder="نص الرسالة">
+    <div class="row">
+      <button class="btn on btn-rect" id="ec-enc">🔒 تشفير بالمفتاح المشترك</button>
+      <button class="btn btn-rect" id="ec-dec">🔓 فك التشفير</button>
+    </div>
+    <textarea class="ta" id="ec-out" rows="3" readonly placeholder="الناتج المشفر أو المفكوك..."></textarea>
+    <div class="log" id="ec-log">الحالة: بانتظار توليد المفاتيح.</div>
+  `);
+  const log = document.getElementById('ec-log'), pubEl = document.getElementById('ec-pub'), peerEl = document.getElementById('ec-peer'), outEl = document.getElementById('ec-out');
+  const setLog = (m, err=false) => { log.textContent = m; log.classList.toggle('err', err); };
+  document.getElementById('ec-gen').onclick = async () => {
+    try {
+      myPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+      const jwk = await crypto.subtle.exportKey('jwk', myPair.publicKey);
+      pubEl.value = JSON.stringify(jwk);
+      setLog('تم توليد زوج مفاتيح ECDH P-256 بنجاح.');
+    } catch (e) { setLog('خطأ: ' + e.message, true); }
+  };
+  document.getElementById('ec-demo').onclick = async () => {
+    try {
+      const A = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+      const B = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+      myPair = A;
+      pubEl.value = JSON.stringify(await crypto.subtle.exportKey('jwk', A.publicKey));
+      peerEl.value = JSON.stringify(await crypto.subtle.exportKey('jwk', B.publicKey));
+      sharedKey = await crypto.subtle.deriveKey({ name: 'ECDH', public: B.publicKey }, A.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      setLog('نجاح الاختبار: تم توليد طرفين (A ↔ B) واشتقاق مفتاح AES-256-GCM مشترك.');
+    } catch (e) { setLog('خطأ: ' + e.message, true); }
+  };
+  document.getElementById('ec-derive').onclick = async () => {
+    if (!myPair) return setLog('ولّد مفتاحك أولاً.', true);
+    try {
+      const pjwk = JSON.parse(peerEl.value);
+      const pk = await crypto.subtle.importKey('jwk', pjwk, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      sharedKey = await crypto.subtle.deriveKey({ name: 'ECDH', public: pk }, myPair.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      setLog('تم اشتقاق المفتاح المشترك AES-256-GCM بنجاح.');
+    } catch (e) { setLog('خطأ في المفتاح العام: ' + e.message, true); }
+  };
+  document.getElementById('ec-enc').onclick = async () => {
+    if (!sharedKey) return setLog('اشتق المفتاح المشترك أولاً.', true);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, sharedKey, te.encode(document.getElementById('ec-msg').value));
+    outEl.value = JSON.stringify({ iv: b64e(iv), c: b64e(ct) });
+    setLog('تم التشفير بالمفتاح المشترك AES-256-GCM.');
+  };
+  document.getElementById('ec-dec').onclick = async () => {
+    if (!sharedKey) return setLog('اشتق المفتاح المشترك أولاً.', true);
+    try {
+      const o = JSON.parse(outEl.value);
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, sharedKey, b64d(o.c));
+      setLog('النص المفكوك: ' + td.decode(pt));
+    } catch { setLog('فشل فك التشفير — تحقق من المفتاح المشترك أو النص.', true); }
+  };
+}
+
+/* ===== Tab 3: Real Hardware & Capabilities Inspector ===== */
+async function tabHW() {
+  let quota = 'غير متاح';
+  if (navigator.storage?.estimate) {
+    try {
+      const est = await navigator.storage.estimate();
+      quota = `${(est.usage/1048576).toFixed(2)} MB / ${(est.quota/1073741824).toFixed(2)} GB`;
+    } catch {}
+  }
+  const conn = navigator.connection || {};
+  const maxTex = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 'N/A';
+  const items = [
+    ['معالج الرسوميات (GPU)', gpuRenderer],
+    ['أنوية المعالج (CPU)', (navigator.hardwareConcurrency || '?') + ' أنوية'],
+    ['الذاكرة التقديرية', navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'غير مكشوف'],
+    ['أقصى دقة نسيج WebGL', maxTex + ' px'],
+    ['دقة اللوحة الحالية', `${cv.width} × ${cv.height}`],
+    ['متوسط زمن الإطار', lastFrameMs.toFixed(1) + ' ms'],
+    ['حصة التخزين المحلي', quota],
+    ['نوع الاتصال', conn.effectiveType ? `${conn.effectiveType} (${conn.rtt || '?'}ms)` : (navigator.onLine ? 'متصل' : 'أوفلاين')],
+    ['WebCrypto API', window.crypto?.subtle ? 'مدعوم ✓' : 'غير مدعوم'],
+    ['IndexedDB', window.indexedDB ? 'مدعوم ✓' : 'غير مدعوم'],
+    ['WebAssembly', typeof WebAssembly === 'object' ? 'مدعوم ✓' : 'غير مدعوم'],
+    ['Service Worker', 'serviceWorker' in navigator ? 'مدعوم ✓' : 'غير مدعوم']
+  ];
+  openModal('📡 فحص عتاد الجهاز والقدرات الحقيقية', `
+    <div class="grid">${items.map(([k,v])=>`<div class="kv"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="muted">جميع القيم أعلاه مقروءة مباشرةً من متصفح جهازك الآن دون أي أرقام وهمية.</div>
+  `);
+}
+
+/* ===== Tab 4: Real Multi-Engine Benchmark ===== */
+function tabBench() {
+  openModal('⚡ اختبار الأداء الحقيقي للجهاز (CPU × Crypto × GPU)', `
+    <button class="btn on btn-rect" id="bn-run">▶ تشغيل الاختبار الآن</button>
+    <div class="card"><div><b>1) سرعة الحساب الرياضي (1,000,000 Float64 ops)</b></div><div class="muted" id="bn-cpu">—</div><div class="bar-bg"><div class="bar-fg" id="bn-cpu-b"></div></div></div>
+    <div class="card"><div><b>2) سرعة التشفير SHA-256 (100 دورة × 4KB)</b></div><div class="muted" id="bn-cry">—</div><div class="bar-bg"><div class="bar-fg" id="bn-cry-b"></div></div></div>
+    <div class="card"><div><b>3) أداء إطار بطاقة الرسوميات (WebGL)</b></div><div class="muted" id="bn-gpu">—</div><div class="bar-bg"><div class="bar-fg" id="bn-gpu-b"></div></div></div>
+  `);
+  document.getElementById('bn-run').onclick = async () => {
+    const t0 = performance.now();
+    let acc = 0; for (let i = 1; i <= 1000000; i++) acc += Math.sqrt(i) * 0.5;
+    const cpuMs = performance.now() - t0;
+    document.getElementById('bn-cpu').textContent = `${cpuMs.toFixed(1)} ms (checksum=${Math.round(acc)})`;
+    document.getElementById('bn-cpu-b').style.width = Math.min(100, Math.max(12, 100 - cpuMs * 0.8)) + '%';
+
+    const payload = new Uint8Array(4096); crypto.getRandomValues(payload);
+    const t1 = performance.now();
+    for (let i = 0; i < 100; i++) await crypto.subtle.digest('SHA-256', payload);
+    const cryMs = performance.now() - t1;
+    document.getElementById('bn-cry').textContent = `${cryMs.toFixed(1)} ms (${(400 / (cryMs/1000)).toFixed(0)} KB/s)`;
+    document.getElementById('bn-cry-b').style.width = Math.min(100, Math.max(12, 100 - cryMs * 0.5)) + '%';
+
+    const fpsEst = Math.round(1000 / Math.max(1, lastFrameMs));
+    document.getElementById('bn-gpu').textContent = `${fpsEst} FPS (${lastFrameMs.toFixed(1)} ms/frame)`;
+    document.getElementById('bn-gpu-b').style.width = Math.min(100, Math.max(15, (fpsEst / 60) * 100)) + '%';
+  };
+}
+
+/* ===== Tab 5: V37 Master Hub & Honest 404 Explanation ===== */
+function tabHub() {
+  const links = [
+    ['STAR_SYSTEM_V36_SINGULARITY_COMMAND.html', 'مركز القيادة ثلاثي الأبعاد V36'],
+    ['TRINITY_OS_V_INFINITY_SINGULARITY.html', 'TRINITY OS V∞ (APP FORGE + IndexedDB + Camera)'],
+    ['TRINITY_OS_V35_HYPER_CLOUD.html', 'TRINITY OS V35 (iOS × Android × HarmonyOS)'],
+    ['DELTA_PLAY_STUDIO_V33_MAX.html', 'Delta Play Studio V33 MAX (APK / Play Kit)'],
+    ['cloud_nexus.html', 'بوابة Cloud Nexus (Firebase MFA)'],
+    ['index.html', 'البوابة الرئيسية لمنظومة النجوم V37.0']
+  ];
+  openModal('🚀 وحدات حزمة V37.0 الشاملة (113 ملف مسطّح)', `
+    <div class="card" style="border-color:rgba(245,158,11,0.5);">
+      <strong style="color:#fbbf24;">سبب خطأ 404 الذي ظهر في لقطة الشاشة</strong>
+      <p class="muted" style="margin-top:5px;">لأن مستودعك على GitHub Pages كان لا يزال يحتوي على النسخة القديمة (V29.0) التي لم يكن بداخلها ملف <code>TRINITY_OS_V35_HYPER_CLOUD.html</code>. عند رفع الحزمة الجديدة <b>V37.0 WEBGL MASTER</b> إلى جذر المستودع ستعمل كل الروابط أدناه دون أي 404، كما أُزيل إشعار V29.0 القديم من جميع الملفات.</p>
+    </div>
+    ${links.map(([u,t])=>`<a class="link-card" href="./${u}"><span><b>${esc(t)}</b><br><small style="color:var(--muted);font-family:monospace;">${esc(u)}</small></span><span class="ver">فتح ↗</span></a>`).join('')}
+  `);
+}
+
+document.querySelectorAll('[data-tab]').forEach(b => {
+  b.onclick = () => {
+    const t = b.dataset.tab;
+    if (t === 'shader') tabShader();
+    else if (t === 'ecdh') tabECDH();
+    else if (t === 'hw') tabHW();
+    else if (t === 'bench') tabBench();
+    else if (t === 'hub') tabHub();
+  };
+});
+})();
+</script>
+</body>
+</html>

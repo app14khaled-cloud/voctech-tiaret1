@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050914">
+<title>TRINITY OS V∞ — SINGULARITY EDITION</title>
+<style>
+:root{
+  --bg-0:#040814;
+  --bg-1:#09142a;
+  --accent:#38bdf8;
+  --accent-2:#818cf8;
+  --accent-3:#c084fc;
+  --glass:rgba(12,24,48,0.52);
+  --glass-hi:rgba(14,28,58,0.78);
+  --line:rgba(125,211,252,0.34);
+  --line-hi:rgba(192,132,252,0.55);
+  --text:#f0f7ff;
+  --muted:#94b3d6;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --bad:#f87171;
+  --glow:0 0 24px rgba(56,189,248,0.28), 0 0 48px rgba(129,140,248,0.14);
+}
+body[data-theme="aurora"]{--accent:#67e8f9;--accent-2:#a78bfa;--accent-3:#34d399;--line:rgba(103,232,249,0.38);}
+body[data-theme="cyber"]{--accent:#00e5ff;--accent-2:#8b5cf6;--accent-3:#00ffa3;--line:rgba(0,229,255,0.42);}
+body[data-theme="neon"]{--accent:#f472b6;--accent-2:#38bdf8;--accent-3:#facc15;--line:rgba(244,114,182,0.42);}
+body[data-theme="matrix"]{--accent:#00ff6a;--accent-2:#10b981;--accent-3:#4ade80;--line:rgba(0,255,106,0.36);}
+body[data-theme="emerald"]{--accent:#10b981;--accent-2:#06b6d4;--accent-3:#34d399;--line:rgba(16,185,129,0.38);}
+body[data-theme="sunset"]{--accent:#fb923c;--accent-2:#ec4899;--accent-3:#fbbf24;--line:rgba(251,146,60,0.4);}
+body[data-theme="light"]{
+  --bg-0:#e8f1ff;--bg-1:#d4e4ff;--glass:rgba(255,255,255,0.72);--glass-hi:rgba(255,255,255,0.92);
+  --line:rgba(30,64,175,0.2);--line-hi:rgba(124,58,237,0.35);--text:#0f172a;--muted:#475569;
+  --glow:0 12px 32px rgba(15,23,42,0.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{
+  width:100%;height:100%;overflow:hidden;background:var(--bg-0);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Noto Sans Arabic","Cairo",Tahoma,sans-serif;
+  user-select:none;
+}
+#star-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;}
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(22px) saturate(1.45);
+  -webkit-backdrop-filter:blur(22px) saturate(1.45);
+  border:1px solid var(--line);
+  box-shadow:var(--glow), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.glass-hi{
+  background:var(--glass-hi);
+  backdrop-filter:blur(28px) saturate(1.55);
+  -webkit-backdrop-filter:blur(28px) saturate(1.55);
+  border:1px solid var(--line-hi);
+  box-shadow:var(--glow), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+
+/* ===== Boot Sequence ===== */
+#boot{
+  position:fixed;inset:0;z-index:9999;background:#030610;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;transition:opacity .55s ease;
+}
+#boot.done{opacity:0;pointer-events:none;}
+.boot-mark{
+  font-size:clamp(34px,8vw,58px);font-weight:900;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--accent-3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(56,189,248,0.5));
+}
+.boot-bar{width:min(300px,74vw);height:3px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;}
+.boot-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-3));transition:width .25s ease;}
+.boot-log{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#6ea8d9;direction:ltr;text-align:center;min-height:18px;}
+
+/* ===== Selen-UI Inspired Top Glowing Command Bar ===== */
+#hud-bar{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:300;
+  width:min(1180px,calc(100vw - 20px));height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 16px;border-radius:18px;
+  background:linear-gradient(90deg,rgba(8,20,44,0.78),rgba(20,16,48,0.78));
+  border:1px solid transparent;
+  background-clip:padding-box;
+  box-shadow:0 0 0 1px var(--line), 0 10px 36px rgba(0,0,0,0.48), 0 0 28px rgba(56,189,248,0.2);
+}
+body[data-theme="light"] #hud-bar{background:rgba(255,255,255,0.82);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14.5px;white-space:nowrap;}
+.brand-orb{
+  width:28px;height:28px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent));
+  box-shadow:0 0 16px var(--accent);animation:spinSlow 8s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+.hud-mid{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);overflow:hidden;white-space:nowrap;}
+.hud-actions{display:flex;align-items:center;gap:6px;}
+.hud-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,0.06);color:var(--text);
+  padding:6px 10px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.hud-btn:hover{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+.hud-clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--text);}
+
+/* ===== Main Spatial Stage ===== */
+#stage{
+  position:fixed;inset:74px 0 92px 0;z-index:20;overflow:auto;padding:12px 16px 32px;
+  scrollbar-width:none;
+}
+#stage::-webkit-scrollbar{display:none;}
+.stage-grid{
+  max-width:1180px;margin:0 auto;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px;
+}
+.hud-card{
+  border-radius:20px;padding:15px;position:relative;overflow:hidden;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.hud-card:hover{transform:translateY(-2px);border-color:var(--line-hi);}
+.hud-card h3{font-size:13.5px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.tag{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:800;border:1px solid var(--line);color:var(--accent);background:rgba(56,189,248,0.12);}
+.tag.real{color:var(--ok);border-color:rgba(52,211,153,0.4);background:rgba(16,185,129,0.14);}
+.tag.ext{color:var(--warn);border-color:rgba(251,191,36,0.4);background:rgba(245,158,11,0.14);}
+.muted{color:var(--muted);font-size:12px;line-height:1.5;}
+#eq-canvas{width:100%;height:78px;border-radius:12px;background:rgba(0,0,0,0.28);display:block;margin:8px 0;}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.btn{
+  border:1px solid var(--line);background:rgba(255,255,255,0.08);color:var(--text);
+  padding:8px 12px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .16s;display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+}
+.btn:hover{border-color:var(--accent);background:rgba(56,189,248,0.18);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+.btn-danger{background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.45);color:#fecaca;}
+.input,.textarea,.select{
+  width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(0,0,0,0.28);color:var(--text);font-family:inherit;font-size:12.5px;outline:none;
+}
+body[data-theme="light"] .input,body[data-theme="light"] .textarea{background:rgba(255,255,255,0.9);}
+.input:focus,.textarea:focus{border-color:var(--accent);}
+.chip-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.module-pill{
+  padding:7px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,0.05);
+  color:var(--text);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.module-pill:hover{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+
+/* ===== Radial Circular App Launcher Ring (selen UI DNA) ===== */
+#radial-backdrop{
+  position:fixed;inset:0;z-index:480;display:none;align-items:center;justify-content:center;
+  background:rgba(2,6,18,0.68);backdrop-filter:blur(12px);
+}
+#radial-backdrop.open{display:flex;}
+.radial-hub{
+  position:relative;width:min(360px,90vw);height:min(360px,90vw);border-radius:50%;
+  border:2px solid var(--line);
+  box-shadow:0 0 60px rgba(56,189,248,0.28), inset 0 0 40px rgba(129,140,248,0.18);
+  display:flex;align-items:center;justify-content:center;
+}
+.radial-center{
+  width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px;
+  background:radial-gradient(circle,rgba(56,189,248,0.28),rgba(8,16,38,0.92));
+  border:1.5px solid var(--accent);cursor:pointer;
+}
+.radial-item{
+  position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  border:1.5px solid var(--line);background:rgba(10,20,44,0.92);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;
+  cursor:pointer;transition:all .2s;box-shadow:0 8px 22px rgba(0,0,0,0.45);
+}
+.radial-item:hover{transform:translate(-50%,-50%) scale(1.18);border-color:var(--accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+.radial-item span{font-size:8.5px;font-weight:700;margin-top:1px;line-height:1;}
+
+/* ===== Bottom Floating Dock ===== */
+#dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:260;
+  display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;
+  max-width:96vw;overflow-x:auto;scrollbar-width:none;
+}
+#dock::-webkit-scrollbar{display:none;}
+.dock-orb{
+  width:46px;height:46px;min-width:46px;border-radius:15px;border:1px solid var(--line);
+  background:rgba(14,26,54,0.85);color:#fff;font-size:20px;cursor:pointer;
+  display:grid;place-items:center;transition:all .2s;
+}
+.dock-orb:hover{transform:translateY(-6px) scale(1.1);background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;}
+.dock-main{
+  border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-3));
+  box-shadow:0 0 22px rgba(56,189,248,0.55);border:none;
+}
+
+/* ===== Window System ===== */
+#win-layer{position:fixed;inset:72px 0 80px 0;z-index:200;pointer-events:none;}
+.win{
+  position:absolute;pointer-events:auto;width:min(820px,calc(100vw - 20px));height:min(560px,calc(100vh - 165px));
+  border-radius:22px;display:flex;flex-direction:column;overflow:hidden;
+  animation:popIn .22s cubic-bezier(.22,1,.36,1);
+}
+.win.max{inset:6px !important;width:auto !important;height:auto !important;}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.win-bar{
+  height:42px;min-height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);cursor:grab;background:rgba(255,255,255,0.04);font-size:13px;font-weight:800;
+}
+.win-body{flex:1;overflow:auto;padding:14px;user-select:text;}
+.dot{width:12px;height:12px;border-radius:50%;border:none;cursor:pointer;}
+.d-close{background:#f87171;} .d-max{background:#34d399;}
+@media (max-width:720px){
+  .win{inset:4px !important;width:auto !important;height:auto !important;}
+  .hud-mid{display:none;}
+}
+
+/* ===== Toast ===== */
+#toast{
+  position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(12px);z-index:900;
+  padding:9px 16px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:all .24s;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:680px){.split2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="aurora">
+<canvas id="star-canvas"></canvas>
+
+<!-- Boot -->
+<div id="boot">
+  <div class="boot-mark">TRINITY OS V∞</div>
+  <div style="font-size:12px;letter-spacing:2px;color:#94b3d6;">SINGULARITY EDITION</div>
+  <div class="boot-bar"><i id="boot-fill"></i></div>
+  <div class="boot-log" id="boot-log">Initializing IndexedDB kernel...</div>
+</div>
+
+<!-- Top Glowing HUD Bar (selen UI inspired) -->
+<header id="hud-bar">
+  <div class="brand"><div class="brand-orb"></div><span>TRINITY V∞</span></div>
+  <div class="hud-mid">
+    <span class="tag real">IndexedDB حقيقي</span>
+    <span class="tag real">Web Crypto AES-256</span>
+    <span class="tag ext">AI خارجي اختياري</span>
+    <span id="hud-batt">🔋 --</span>
+  </div>
+  <div class="hud-actions">
+    <span class="hud-clock" id="hud-clock">20:48</span>
+    <button class="hud-btn" id="btn-radial" title="الحلقة الدائرية للتطبيقات">◎ التطبيقات</button>
+    <button class="hud-btn" id="btn-theme" title="تبديل الثيم">🎨</button>
+    <button class="hud-btn" id="btn-fs" title="ملء الشاشة">⛶</button>
+  </div>
+</header>
+
+<!-- Main Stage Cards -->
+<main id="stage">
+  <div class="stage-grid">
+    <!-- Now Playing / Audio Visualizer Card -->
+    <section class="hud-card glass">
+      <h3><span>🎵 المشغّل الطيفي (Web Audio)</span><span class="tag real">منفّذ محلياً</span></h3>
+      <canvas id="eq-canvas" width="420" height="78"></canvas>
+      <div class="row">
+        <button class="btn btn-primary" id="btn-synth-play">▶ تشغيل نبض طيفي</button>
+        <button class="btn" id="btn-synth-stop">⏹ إيقاف</button>
+        <button class="btn" data-open="recorder">🎙️ مسجل الصوت</button>
+      </div>
+    </section>
+
+    <!-- APP FORGE Core Card -->
+    <section class="hud-card glass">
+      <h3><span>🛠️ APP FORGE — مصنع الوحدات</span><span class="tag real">IndexedDB</span></h3>
+      <p class="muted">أنشئ وحدات وتطبيقات HTML/JS حقيقية، عاينها فوراً، ثبّتها على سطح المكتب وداخل الحلقة الدائرية، أو صدّرها كملف مستقل.</p>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary" data-open="forge">⚡ افتح APP FORGE</button>
+        <button class="btn" data-open="eng">💻 محرك الهندسة</button>
+      </div>
+      <div class="chip-list" id="custom-apps-bar"></div>
+    </section>
+
+    <!-- Honest AI Connector Card -->
+    <section class="hud-card glass">
+      <h3><span>🧠 المساعد والربط بنماذج AI</span><span class="tag ext">شفافية كاملة</span></h3>
+      <p class="muted">موجّه الأوامر المحلي ينفّذ أوامر النظام فقط (ليس نموذج LLM). لذكاء اصطناعي حقيقي، اربطه بنقطة API خارجية من داخل النافذة.</p>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary" data-open="ai">🔌 فتح موجّه AI</button>
+        <button class="btn" id="btn-voice">🎤 أمر صوتي</button>
+      </div>
+    </section>
+
+    <!-- Crypto & Keys Card -->
+    <section class="hud-card glass">
+      <h3><span>🔐 خزنة التشفير ومفاتيح Web Crypto</span><span class="tag real">AES-256-GCM</span></h3>
+      <p class="muted">تشفير محلي فعلي (PBKDF2 180k دورة + AES-256-GCM) وتوليد كلمات مرور مشفّرة. ملاحظة: يحمي البيانات المشفّرة لا ملفات HTML العامة.</p>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary" data-open="vault">🔒 فتح الخزنة</button>
+        <button class="btn" data-open="pwgen">🔑 مولّد المفاتيح</button>
+      </div>
+    </section>
+
+    <!-- Hardware Media & Files Card -->
+    <section class="hud-card glass">
+      <h3><span>📁 النظام والوسائط المحلية</span><span class="tag real" id="db-count-tag">DB جاهز</span></h3>
+      <div class="chip-list">
+        <button class="module-pill" data-open="files">📂 الملفات VFS</button>
+        <button class="module-pill" data-open="camera">📷 الكاميرا والمعرض</button>
+        <button class="module-pill" data-open="recorder">🎙️ مسجل الصوت</button>
+        <button class="module-pill" data-open="draw">✏️ لوح الرسم</button>
+        <button class="module-pill" data-open="games">🎮 الألعاب (Snake)</button>
+        <button class="module-pill" data-open="clock">🌍 ساعة عالمية</button>
+        <button class="module-pill" data-open="calc">🧮 حاسبة آمنة</button>
+      </div>
+    </section>
+
+    <!-- Star Universe Companion Links -->
+    <section class="hud-card glass">
+      <h3><span>🌌 وحدات المنظومة المترابطة</span><span class="tag">3D + P2P</span></h3>
+      <p class="muted">وصول مباشر للوحدات المستقلة داخل نفس الحزمة عند التشغيل من GitHub Pages أو خادم محلي:</p>
+      <div class="chip-list">
+        <a class="module-pill" href="./trinity_orb.html" style="text-decoration:none;">🔮 الكائن الحي</a>
+        <a class="module-pill" href="./trinity_universe.html" style="text-decoration:none;">🌌 كون النجوم 3D</a>
+        <a class="module-pill" href="./devourer.html" style="text-decoration:none;">🧬 الملتهم</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Radial Circular Launcher (selen UI DNA) -->
+<div id="radial-backdrop">
+  <div class="radial-hub glass" id="radial-hub">
+    <div class="radial-center" id="radial-close">
+      <strong style="font-size:15px;">Applications</strong>
+      <span class="muted" style="font-size:10px;">اضغط للإغلاق</span>
+    </div>
+  </div>
+</div>
+
+<!-- Windows Layer -->
+<div id="win-layer"></div>
+
+<!-- Bottom Dock -->
+<nav id="dock" class="glass" aria-label="شريط التطبيقات">
+  <button class="dock-orb" data-open="forge" title="APP FORGE">🛠️</button>
+  <button class="dock-orb" data-open="eng" title="محرك الهندسة">💻</button>
+  <button class="dock-orb" data-open="vault" title="خزنة التشفير">🔐</button>
+  <button class="dock-orb dock-main" id="dock-radial" title="الحلقة الدائرية">◎</button>
+  <button class="dock-orb" data-open="ai" title="المساعد والربط AI">🧠</button>
+  <button class="dock-orb" data-open="files" title="الملفات IndexedDB">📂</button>
+  <button class="dock-orb" data-open="games" title="الألعاب">🎮</button>
+</nav>
+
+<div id="toast" class="glass-hi"></div>
+
+<script>
+(() => {
+  'use strict';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toastEl = document.getElementById('toast');
+  let toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+
+  /* ===== Boot Animation ===== */
+  const logs = ['Mounting TrinityDB (IndexedDB v2)...', 'Initializing Web Crypto AES-256-GCM...', 'Starting starfield renderer...', 'Loading APP FORGE kernel...', 'SINGULARITY EDITION ready.'];
+  let bi = 0;
+  const biv = setInterval(() => {
+    bi++;
+    document.getElementById('boot-fill').style.width = Math.min(100, bi * 20) + '%';
+    document.getElementById('boot-log').textContent = logs[Math.min(bi - 1, logs.length - 1)];
+    if (bi >= logs.length) {
+      clearInterval(biv);
+      setTimeout(() => document.getElementById('boot').classList.add('done'), 260);
+    }
+  }, 240);
+
+  /* ===== Clock, Theme, Fullscreen, Battery ===== */
+  const themes = ['aurora','cyber','neon','matrix','emerald','sunset','light'];
+  let ti = 0;
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    ti = (ti + 1) % themes.length;
+    document.body.dataset.theme = themes[ti];
+    try { localStorage.setItem('trinity_inf_theme', themes[ti]); } catch {}
+    toast('الثيم: ' + themes[ti]);
+  });
+  try {
+    const st = localStorage.getItem('trinity_inf_theme');
+    if (st && themes.includes(st)) { document.body.dataset.theme = st; ti = themes.indexOf(st); }
+  } catch {}
+
+  const tickClock = () => {
+    document.getElementById('hud-clock').textContent = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  };
+  tickClock(); setInterval(tickClock, 15000);
+  document.getElementById('btn-fs').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+  if (navigator.getBattery) {
+    navigator.getBattery().then(b => {
+      const draw = () => { document.getElementById('hud-batt').textContent = (b.charging ? '⚡ ' : '🔋 ') + Math.round(b.level * 100) + '%'; };
+      draw(); b.addEventListener('levelchange', draw); b.addEventListener('chargingchange', draw);
+    }).catch(() => {});
+  }
+
+  /* ===== Real IndexedDB Layer (files, apps, photos, recordings) ===== */
+  const DB_NAME = 'TrinitySingularityDB';
+  let dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const d = e.target.result;
+        ['files','apps','photos','recordings'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath:'id' }); });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+  async function dbAll(store) {
+    const d = await openDB();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, 'readonly').objectStore(store).getAll();
+      tx.onsuccess = () => res(tx.result || []); tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function dbPut(store, item) {
+    const d = await openDB();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, 'readwrite').objectStore(store).put(item);
+      tx.onsuccess = () => res(item); tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function dbDel(store, id) {
+    const d = await openDB();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, 'readwrite').objectStore(store).delete(id);
+      tx.onsuccess = () => res(); tx.onerror = () => rej(tx.error);
+    });
+  }
+
+  async function refreshCustomAppsBar() {
+    try {
+      const [apps, files, photos, recs] = await Promise.all([dbAll('apps'), dbAll('files'), dbAll('photos'), dbAll('recordings')]);
+      document.getElementById('db-count-tag').textContent = `${files.length} ملف · ${photos.length} صورة · ${recs.length} صوت`;
+      const bar = document.getElementById('custom-apps-bar');
+      bar.innerHTML = apps.map(a => `<button class="module-pill" data-run-custom="${esc(a.id)}">${esc(a.icon || '🧩')} ${esc(a.name)}</button>`).join('');
+      bar.querySelectorAll('[data-run-custom]').forEach(b => b.addEventListener('click', () => {
+        const app = apps.find(x => x.id === b.dataset.runCustom);
+        if (app) openCustomApp(app);
+      }));
+    } catch {}
+  }
+  refreshCustomAppsBar();
+
+  /* ===== Starfield Background Canvas ===== */
+  const sc = document.getElementById('star-canvas'), sctx = sc.getContext('2d');
+  let SW = 0, SH = 0, stars = [];
+  function resizeStars() {
+    SW = sc.width = window.innerWidth; SH = sc.height = window.innerHeight;
+    stars = Array.from({ length: 110 }, () => ({ x: Math.random() * SW, y: Math.random() * SH, r: Math.random() * 1.6 + 0.3, s: Math.random() * 0.35 + 0.08 }));
+  }
+  window.addEventListener('resize', resizeStars); resizeStars();
+  function starLoop() {
+    const light = document.body.dataset.theme === 'light';
+    sctx.fillStyle = light ? '#e8f1ff' : '#040814';
+    sctx.fillRect(0, 0, SW, SH);
+    const g = sctx.createRadialGradient(SW * 0.2, SH * 0.2, 0, SW * 0.2, SH * 0.2, Math.max(SW, SH) * 0.55);
+    g.addColorStop(0, light ? 'rgba(56,189,248,0.2)' : 'rgba(56,189,248,0.16)');
+    g.addColorStop(1, 'transparent');
+    sctx.fillStyle = g; sctx.fillRect(0, 0, SW, SH);
+    const g2 = sctx.createRadialGradient(SW * 0.82, SH * 0.78, 0, SW * 0.82, SH * 0.78, Math.max(SW, SH) * 0.5);
+    g2.addColorStop(0, light ? 'rgba(168,85,247,0.14)' : 'rgba(139,92,246,0.18)');
+    g2.addColorStop(1, 'transparent');
+    sctx.fillStyle = g2; sctx.fillRect(0, 0, SW, SH);
+    sctx.fillStyle = light ? 'rgba(30,64,175,0.28)' : 'rgba(220,240,255,0.72)';
+    stars.forEach(st => {
+      st.y += st.s; if (st.y > SH) { st.y = 0; st.x = Math.random() * SW; }
+      sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); sctx.fill();
+    });
+    requestAnimationFrame(starLoop);
+  }
+  requestAnimationFrame(starLoop);
+
+  /* ===== Web Audio Analyser Visualizer ===== */
+  let actx = null, osc = null, analyser = null, eqRun = false;
+  const eqCv = document.getElementById('eq-canvas'), eqCtx = eqCv.getContext('2d');
+  function drawEq() {
+    eqCtx.clearRect(0, 0, eqCv.width, eqCv.height);
+    const bars = 32;
+    const data = new Uint8Array(bars);
+    if (analyser && eqRun) analyser.getByteFrequencyData(data);
+    for (let i = 0; i < bars; i++) {
+      const val = eqRun ? (data[i] / 255) : (0.14 + 0.08 * Math.sin(Date.now() * 0.004 + i * 0.5));
+      const h = Math.max(5, val * (eqCv.height - 8));
+      const grad = eqCtx.createLinearGradient(0, eqCv.height, 0, eqCv.height - h);
+      grad.addColorStop(0, '#38bdf8'); grad.addColorStop(1, '#c084fc');
+      eqCtx.fillStyle = grad;
+      eqCtx.fillRect(i * (eqCv.width / bars) + 2, eqCv.height - h, (eqCv.width / bars) - 5, h);
+    }
+    requestAnimationFrame(drawEq);
+  }
+  drawEq();
+  document.getElementById('btn-synth-play').addEventListener('click', () => {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (osc) { osc.stop(); osc = null; }
+      osc = actx.createOscillator();
+      const gain = actx.createGain();
+      analyser = actx.createAnalyser(); analyser.fftSize = 64;
+      osc.type = 'sawtooth'; osc.frequency.value = 110; gain.gain.value = 0.05;
+      osc.connect(gain); gain.connect(analyser); analyser.connect(actx.destination);
+      osc.start(); eqRun = true; toast('تم تشغيل النبض الطيفي');
+    } catch { toast('تعذر تشغيل الصوت'); }
+  });
+  document.getElementById('btn-synth-stop').addEventListener('click', () => {
+    try { if (osc) { osc.stop(); osc = null; } } catch {}
+    eqRun = false;
+  });
+
+  /* ===== Web Crypto Helpers ===== */
+  const te = new TextEncoder(), td = new TextDecoder();
+  const b64e = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const b64d = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+  async function aesKey(pass, salt) {
+    const k = await crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations:180000, hash:'SHA-256' }, k, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+  }
+  async function encAES(text, pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await aesKey(pass, salt), te.encode(text));
+    return JSON.stringify({ alg:'AES-256-GCM', iter:180000, s:b64e(salt), iv:b64e(iv), c:b64e(ct) });
+  }
+  async function decAES(payload, pass) {
+    const o = JSON.parse(payload);
+    const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64d(o.iv) }, await aesKey(pass, b64d(o.s)), b64d(o.c));
+    return td.decode(pt);
+  }
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', te.encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ===== Safe Math Evaluator ===== */
+  function safeEvalMath(expr) {
+    const s = String(expr || '').replace(/×/g,'*').replace(/÷/g,'/').replace(/\s+/g,'');
+    if (!s || !/^[0-9+\-*/().%]+$/.test(s)) throw new Error('تعبير غير صالح');
+    const tk = s.match(/(\d+(?:\.\d+)?|\.\d+|[+\-*/()%])/g); let i = 0;
+    const pk = () => tk[i], nx = () => tk[i++];
+    const E = () => { let l = T(); while (pk()==='+'||pk()==='-') { const o=nx(),r=T(); l=o==='+'?l+r:l-r; } return l; };
+    const T = () => { let l = F(); while (pk()==='*'||pk()==='/'||pk()==='%') { const o=nx(),r=F(); if(o==='/'&&r===0)throw new Error('÷0'); l=o==='*'?l*r:o==='/'?l/r:l%r; } return l; };
+    const F = () => { if(pk()==='+' ){nx();return F();} if(pk()==='-'){nx();return -F();} if(pk()==='('){nx();const v=E();nx();return v;} return parseFloat(nx()); };
+    return E();
+  }
+
+  /* ===== Window Manager ===== */
+  const winLayer = document.getElementById('win-layer');
+  let zIdx = 220;
+  function createWin(title, buildFn) {
+    const w = document.createElement('section');
+    w.className = 'win glass-hi';
+    w.style.zIndex = ++zIdx;
+    w.style.left = (24 + (zIdx % 4) * 20) + 'px';
+    w.style.top = (16 + (zIdx % 4) * 18) + 'px';
+    w.innerHTML = `<div class="win-bar"><span>${esc(title)}</span><div class="row"><button class="dot d-max" title="تكبير"></button><button class="dot d-close" title="إغلاق"></button></div></div><div class="win-body"></div>`;
+    const body = w.querySelector('.win-body'), bar = w.querySelector('.win-bar');
+    w.addEventListener('pointerdown', () => w.style.zIndex = ++zIdx);
+    w.querySelector('.d-close').addEventListener('click', () => w.remove());
+    w.querySelector('.d-max').addEventListener('click', () => w.classList.toggle('max'));
+    let drag=false,sx=0,sy=0,lx=0,ly=0;
+    bar.addEventListener('pointerdown', e => { if (e.target.closest('.dot') || window.innerWidth<=720 || w.classList.contains('max')) return; drag=true; sx=e.clientX; sy=e.clientY; lx=w.offsetLeft; ly=w.offsetTop; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e => { if (!drag) return; w.style.left=(lx+e.clientX-sx)+'px'; w.style.top=Math.max(0,ly+e.clientY-sy)+'px'; });
+    bar.addEventListener('pointerup', () => drag=false);
+    winLayer.appendChild(w);
+    buildFn(body, w);
+  }
+
+  function openCustomApp(app) {
+    createWin(`${app.icon || '🧩'} ${app.name}`, body => {
+      const f = document.createElement('iframe');
+      f.sandbox = 'allow-scripts allow-modals';
+      f.style.cssText = 'width:100%;height:100%;min-height:420px;border:1px solid var(--line);border-radius:14px;background:#070b14;';
+      f.srcdoc = app.code;
+      body.appendChild(f);
+    });
+  }
+
+  /* ===== Radial Launcher ===== */
+  const radialItems = [
+    { id:'forge', icon:'🛠️', label:'Forge' },
+    { id:'eng', icon:'💻', label:'Code' },
+    { id:'ai', icon:'🧠', label:'AI' },
+    { id:'vault', icon:'🔐', label:'Vault' },
+    { id:'files', icon:'📂', label:'Files' },
+    { id:'camera', icon:'📷', label:'Cam' },
+    { id:'recorder', icon:'🎙️', label:'Rec' },
+    { id:'games', icon:'🎮', label:'Games' }
+  ];
+  const rBack = document.getElementById('radial-backdrop'), rHub = document.getElementById('radial-hub');
+  function buildRadial() {
+    rHub.querySelectorAll('.radial-item').forEach(x => x.remove());
+    const n = radialItems.length;
+    radialItems.forEach((it, idx) => {
+      const ang = (idx / n) * Math.PI * 2 - Math.PI / 2;
+      const x = 50 + Math.cos(ang) * 40, y = 50 + Math.sin(ang) * 40;
+      const b = document.createElement('button');
+      b.className = 'radial-item'; b.style.left = x + '%'; b.style.top = y + '%';
+      b.innerHTML = `${it.icon}<span>${it.label}</span>`;
+      b.addEventListener('click', () => { rBack.classList.remove('open'); openModule(it.id); });
+      rHub.appendChild(b);
+    });
+  }
+  buildRadial();
+  const toggleRadial = () => rBack.classList.toggle('open');
+  document.getElementById('btn-radial').addEventListener('click', toggleRadial);
+  document.getElementById('dock-radial').addEventListener('click', toggleRadial);
+  document.getElementById('radial-close').addEventListener('click', () => rBack.classList.remove('open'));
+  rBack.addEventListener('click', e => { if (e.target === rBack) rBack.classList.remove('open'); });
+
+  /* ===== Modules Router ===== */
+  function openModule(id) {
+    if (id === 'forge') return createWin('🛠️ APP FORGE — مصنع الوحدات (IndexedDB)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="split2">
+          <input class="input" id="fg-name" placeholder="اسم التطبيق" value="عدّاد طاقة">
+          <input class="input" id="fg-icon" placeholder="أيقونة" value="⚡">
+        </div>
+        <textarea class="textarea" id="fg-code" rows="9" dir="ltr" style="font-family:monospace;">&lt;!DOCTYPE html&gt;&lt;html lang="ar" dir="rtl"&gt;&lt;body style="background:#081022;color:#fff;font-family:sans-serif;text-align:center;padding:30px"&gt;&lt;h2&gt;⚡ عدّاد طاقة&lt;/h2&gt;&lt;h1 id="n" style="font-size:56px"&gt;0&lt;/h1&gt;&lt;button onclick="n.textContent=++c" style="padding:12px 24px;border:none;border-radius:12px;background:#38bdf8;color:#000;font-weight:800;font-size:18px;cursor:pointer"&gt;+1&lt;/button&gt;&lt;script&gt;let c=0;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
+        <div class="row">
+          <button class="btn btn-primary" id="fg-save">💾 تثبيت في النظام (IndexedDB)</button>
+          <button class="btn" id="fg-prev">▶ معاينة</button>
+          <button class="btn" id="fg-dl">⬇️ تصدير HTML</button>
+        </div>
+        <iframe id="fg-frame" sandbox="allow-scripts allow-modals" style="width:100%;height:190px;border:1px solid var(--line);border-radius:12px;background:#070b14;"></iframe>
+        <div id="fg-list" class="chip-list"></div>
+      </div>`;
+      const drawList = async () => {
+        const apps = await dbAll('apps');
+        const box = body.querySelector('#fg-list');
+        box.innerHTML = apps.map(a => `<span class="module-pill">${esc(a.icon)} ${esc(a.name)} <button data-del="${esc(a.id)}" style="background:none;border:none;color:#f87171;cursor:pointer;font-weight:900;">✕</button></span>`).join('');
+        box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+          await dbDel('apps', b.dataset.del); drawList(); refreshCustomAppsBar(); toast('تمت الإزالة');
+        }));
+      };
+      body.querySelector('#fg-prev').addEventListener('click', () => { body.querySelector('#fg-frame').srcdoc = body.querySelector('#fg-code').value; });
+      body.querySelector('#fg-save').addEventListener('click', async () => {
+        const name = body.querySelector('#fg-name').value.trim() || 'وحدة';
+        const icon = body.querySelector('#fg-icon').value.trim() || '🧩';
+        const code = body.querySelector('#fg-code').value;
+        await dbPut('apps', { id:'app_'+Date.now(), name, icon, code, ts:Date.now() });
+        await refreshCustomAppsBar(); await drawList(); toast('تم تثبيت ' + name + ' في IndexedDB');
+      });
+      body.querySelector('#fg-dl').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([body.querySelector('#fg-code').value], { type:'text/html;charset=utf-8' }));
+        a.download = (body.querySelector('#fg-name').value.trim() || 'module') + '.html'; a.click();
+      });
+      drawList();
+    });
+
+    if (id === 'eng') return createWin('💻 محرك الهندسة البرمجية (Live Sandbox)', body => {
+      body.innerHTML = `<div class="split2" style="height:100%;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <textarea class="textarea" id="eng-c" rows="15" dir="ltr" style="font-family:monospace;flex:1;">&lt;style&gt;body{margin:0;display:grid;place-items:center;height:100vh;background:#071126;color:#7dd3fc;font-family:sans-serif}&lt;/style&gt;&lt;div style="text-align:center"&gt;&lt;h1&gt;Hello Singularity&lt;/h1&gt;&lt;button onclick="document.querySelector('h1').textContent='Updated '+new Date().toLocaleTimeString()"&gt;Run JS&lt;/button&gt;&lt;/div&gt;</textarea>
+          <div class="row"><button class="btn btn-primary" id="eng-run">▶ تشغيل فوري</button></div>
+        </div>
+        <iframe id="eng-f" sandbox="allow-scripts allow-modals" style="width:100%;height:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:#050811;"></iframe>
+      </div>`;
+      const run = () => { body.querySelector('#eng-f').srcdoc = body.querySelector('#eng-c').value; };
+      body.querySelector('#eng-run').addEventListener('click', run); run();
+    });
+
+    if (id === 'ai') return createWin('🧠 موجّه الأوامر المحلي + موصّل نماذج AI الخارجية', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="muted"><strong>شفافية تقنية:</strong> الوضع المحلي يطابق أوامر النظام فقط (ليس ذكاءً اصطناعياً توليدياً). لذكاء حقيقي، أدخل نقطة OpenAI-compatible API ومفتاحك (يُحفظ في <code>sessionStorage</code> للجلسة الحالية فقط).</div>
+        <div class="split2">
+          <input class="input" id="ai-url" dir="ltr" placeholder="Endpoint (اختياري): https://api.openai.com/v1/chat/completions">
+          <input class="input" id="ai-key" type="password" dir="ltr" placeholder="API Key (اختياري — يُحفظ مؤقتاً)">
+        </div>
+        <input class="input" id="ai-model" dir="ltr" value="gpt-4o-mini" placeholder="اسم النموذج">
+        <div id="ai-log" style="background:rgba(0,0,0,0.32);border:1px solid var(--line);border-radius:12px;padding:10px;height:190px;overflow:auto;font-size:12.5px;white-space:pre-wrap;">— جاهز: اكتب أمراً محلياً مثل "افتح الخزنة" أو اربط API خارجي.</div>
+        <div class="row">
+          <input class="input" id="ai-in" style="flex:1;" placeholder="اكتب رسالتك أو أمرك...">
+          <button class="btn btn-primary" id="ai-send">إرسال</button>
+        </div>
+      </div>`;
+      const log = body.querySelector('#ai-log');
+      const add = t => { log.textContent += '\n' + t; log.scrollTop = log.scrollHeight; };
+      body.querySelector('#ai-send').addEventListener('click', async () => {
+        const q = body.querySelector('#ai-in').value.trim(); if (!q) return;
+        body.querySelector('#ai-in').value = ''; add('أنت: ' + q);
+        const url = body.querySelector('#ai-url').value.trim();
+        const key = body.querySelector('#ai-key').value.trim();
+        if (url && key) {
+          add('⏳ جارٍ الاتصال بالنموذج الخارجي...');
+          try {
+            const r = await fetch(url, {
+              method:'POST',
+              headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + key },
+              body: JSON.stringify({ model: body.querySelector('#ai-model').value.trim() || 'gpt-4o-mini', messages:[{ role:'user', content:q }] })
+            });
+            const d = await r.json();
+            add('AI: ' + (d.choices?.[0]?.message?.content || JSON.stringify(d).slice(0, 300)));
+          } catch (e) { add('خطأ اتصال: ' + e.message); }
+          return;
+        }
+        // Honest local command router
+        if (q.includes('خزن') || q.includes('تشفير')) { openModule('vault'); add('الموجّه المحلي: فتحت خزنة التشفير.'); }
+        else if (q.includes('ملف')) { openModule('files'); add('الموجّه المحلي: فتحت مدير الملفات.'); }
+        else if (q.includes('مصنع') || q.includes('forge')) { openModule('forge'); add('الموجّه المحلي: فتحت APP FORGE.'); }
+        else if (q.includes('لعب') || q.includes('snake')) { openModule('games'); add('الموجّه المحلي: فتحت الألعاب.'); }
+        else add('الموجّه المحلي (بدون نموذج LLM): لتنفيذ محادثة AI حقيقية، أضف Endpoint + API Key بالأعلى.');
+      });
+    });
+
+    if (id === 'vault') return createWin('🔐 خزنة التشفير المحلية (Web Crypto AES-256-GCM)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <textarea class="textarea" id="vl-in" rows="4" placeholder="النص المراد تشفيره أو فك تشفيره..."></textarea>
+        <div class="row">
+          <input class="input" id="vl-pw" type="password" placeholder="كلمة المرور" style="flex:1;">
+          <button class="btn btn-primary" id="vl-enc">🔒 تشفير</button>
+          <button class="btn" id="vl-dec">🔓 فك</button>
+          <button class="btn" id="vl-sha">SHA-256</button>
+        </div>
+        <textarea class="textarea" id="vl-out" rows="4" readonly placeholder="الناتج..."></textarea>
+      </div>`;
+      body.querySelector('#vl-enc').addEventListener('click', async () => {
+        if (!body.querySelector('#vl-pw').value) return toast('أدخل كلمة المرور');
+        body.querySelector('#vl-out').value = await encAES(body.querySelector('#vl-in').value, body.querySelector('#vl-pw').value);
+      });
+      body.querySelector('#vl-dec').addEventListener('click', async () => {
+        try { body.querySelector('#vl-out').value = await decAES(body.querySelector('#vl-in').value, body.querySelector('#vl-pw').value); }
+        catch { toast('فشل فك التشفير'); }
+      });
+      body.querySelector('#vl-sha').addEventListener('click', async () => {
+        body.querySelector('#vl-out').value = await sha256(body.querySelector('#vl-in').value);
+      });
+    });
+
+    if (id === 'pwgen') return createWin('🔑 مولّد كلمات المرور والمفاتيح (CSPRNG)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <input class="input" id="pw-len" type="number" min="8" max="64" value="20">
+        <button class="btn btn-primary" id="pw-go">توليد مفتاح عشوائي آمن</button>
+        <input class="input" id="pw-out" dir="ltr" readonly style="font-family:monospace;font-size:16px;">
+        <div class="muted" id="pw-info">يستخدم <code>crypto.getRandomValues()</code></div>
+      </div>`;
+      const gen = () => {
+        const len = Math.max(8, Math.min(64, Number(body.querySelector('#pw-len').value) || 20));
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*()-_=+';
+        const arr = crypto.getRandomValues(new Uint32Array(len));
+        const out = Array.from(arr, x => chars[x % chars.length]).join('');
+        body.querySelector('#pw-out').value = out;
+        body.querySelector('#pw-info').textContent = `الإنتروبيا التقريبية: ${Math.round(len * Math.log2(chars.length))} بت`;
+      };
+      body.querySelector('#pw-go').addEventListener('click', gen); gen();
+    });
+
+    if (id === 'files') return createWin('📂 الملفات المحلية (IndexedDB VFS)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row"><input class="input" id="fs-name" placeholder="اسم الملف" style="flex:1;"><button class="btn btn-primary" id="fs-add">+ حفظ</button></div>
+        <textarea class="textarea" id="fs-body" rows="4" placeholder="المحتوى..."></textarea>
+        <div id="fs-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>`;
+      const draw = async () => {
+        const arr = await dbAll('files');
+        const box = body.querySelector('#fs-list');
+        box.innerHTML = arr.map(f => `<div class="row" style="justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:10px;"><span>📄 ${esc(f.name)} (${f.body.length}B)</span><div class="row"><button class="btn" data-dl="${esc(f.id)}">⬇️</button><button class="btn btn-danger" data-del="${esc(f.id)}">✕</button></div></div>`).join('') || '<div class="muted">لا توجد ملفات محفوظة بعد.</div>';
+        box.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => {
+          const f = arr.find(x => x.id === b.dataset.dl);
+          if (f) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.body], { type:'text/plain;charset=utf-8' })); a.download = f.name; a.click(); }
+        }));
+        box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => { await dbDel('files', b.dataset.del); draw(); refreshCustomAppsBar(); }));
+      };
+      body.querySelector('#fs-add').addEventListener('click', async () => {
+        const name = body.querySelector('#fs-name').value.trim(); if (!name) return;
+        await dbPut('files', { id:'f_'+Date.now(), name, body:body.querySelector('#fs-body').value, ts:Date.now() });
+        body.querySelector('#fs-name').value = ''; body.querySelector('#fs-body').value = ''; draw(); refreshCustomAppsBar(); toast('حُفظ في IndexedDB');
+      });
+      draw();
+    });
+
+    if (id === 'camera') return createWin('📷 الكاميرا والمعرض (getUserMedia + IndexedDB)', (body, w) => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <video id="cam-v" autoplay playsinline style="width:100%;max-height:240px;border-radius:12px;background:#000;"></video>
+        <div class="row">
+          <button class="btn btn-primary" id="cam-start">تشغيل الكاميرا</button>
+          <button class="btn" id="cam-snap">📸 التقاط وحفظ</button>
+        </div>
+        <div id="cam-gal" class="row"></div>
+      </div>`;
+      let stream = null;
+      const drawGal = async () => {
+        const ps = await dbAll('photos');
+        body.querySelector('#cam-gal').innerHTML = ps.slice(-6).map(p => `<img src="${p.data}" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);">`).join('');
+      };
+      body.querySelector('#cam-start').addEventListener('click', async () => {
+        try { stream = await navigator.mediaDevices.getUserMedia({ video:true }); body.querySelector('#cam-v').srcObject = stream; }
+        catch { toast('لم يُمنح إذن الكاميرا'); }
+      });
+      body.querySelector('#cam-snap').addEventListener('click', async () => {
+        const v = body.querySelector('#cam-v'); if (!v.videoWidth) return toast('شغّل الكاميرا أولاً');
+        const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+        c.getContext('2d').drawImage(v, 0, 0);
+        await dbPut('photos', { id:'p_'+Date.now(), data:c.toDataURL('image/jpeg', 0.75) });
+        drawGal(); refreshCustomAppsBar(); toast('تم حفظ الصورة في IndexedDB');
+      });
+      w.querySelector('.d-close').addEventListener('click', () => { stream?.getTracks().forEach(t => t.stop()); });
+      drawGal();
+    });
+
+    if (id === 'recorder') return createWin('🎙️ مسجل الصوت (MediaRecorder + IndexedDB)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row"><button class="btn btn-primary" id="rc-go">⏺ بدء التسجيل</button><button class="btn btn-danger" id="rc-stop">⏹ إيقاف وحفظ</button></div>
+        <div id="rc-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>`;
+      let mr = null, chunks = [];
+      const draw = async () => {
+        const recs = await dbAll('recordings');
+        body.querySelector('#rc-list').innerHTML = recs.map(r => `<div class="card"><div class="muted">${new Date(r.ts).toLocaleString('ar-DZ')}</div><audio controls src="${r.data}" style="width:100%;margin-top:4px;"></audio></div>`).join('') || '<div class="muted">لا توجد تسجيلات بعد.</div>';
+      };
+      body.querySelector('#rc-go').addEventListener('click', async () => {
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ audio:true });
+          mr = new MediaRecorder(s); chunks = [];
+          mr.ondataavailable = e => chunks.push(e.data);
+          mr.onstop = () => {
+            const reader = new FileReader();
+            reader.onload = async () => { await dbPut('recordings', { id:'r_'+Date.now(), data:reader.result, ts:Date.now() }); draw(); refreshCustomAppsBar(); toast('تم حفظ التسجيل'); };
+            reader.readAsDataURL(new Blob(chunks, { type:'audio/webm' }));
+            s.getTracks().forEach(t => t.stop());
+          };
+          mr.start(); toast('جارٍ التسجيل...');
+        } catch { toast('لم يُمنح إذن الميكروفون'); }
+      });
+      body.querySelector('#rc-stop').addEventListener('click', () => { if (mr && mr.state === 'recording') mr.stop(); });
+      draw();
+    });
+
+    if (id === 'draw') return createWin('✏️ لوح الرسم الحر (Canvas → PNG)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row"><input type="color" id="dr-col" value="#38bdf8"><button class="btn" id="dr-clr">مسح</button><button class="btn btn-primary" id="dr-dl">⬇️ PNG</button></div>
+        <canvas id="dr-cv" width="700" height="360" style="width:100%;border-radius:12px;border:1px solid var(--line);background:#050811;touch-action:none;"></canvas>
+      </div>`;
+      const cv = body.querySelector('#dr-cv'), ctx = cv.getContext('2d');
+      let on = false;
+      const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+      cv.addEventListener('pointerdown', e => { on = true; const [x,y] = pt(e); ctx.beginPath(); ctx.moveTo(x,y); ctx.strokeStyle = body.querySelector('#dr-col').value; ctx.lineWidth = 4; ctx.lineCap = 'round'; });
+      cv.addEventListener('pointermove', e => { if (!on) return; const [x,y] = pt(e); ctx.lineTo(x,y); ctx.stroke(); });
+      window.addEventListener('pointerup', () => on = false);
+      body.querySelector('#dr-clr').addEventListener('click', () => ctx.clearRect(0,0,cv.width,cv.height));
+      body.querySelector('#dr-dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'trinity_sketch.png'; a.click(); });
+    });
+
+    if (id === 'games') return createWin('🎮 مركز الألعاب — Snake (لمس + لوحة مفاتيح)', (body, w) => {
+      body.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="muted" id="sn-score">النقاط: 0</div>
+        <canvas id="sn-cv" width="300" height="300" style="border:1px solid var(--line);border-radius:12px;background:#040814;"></canvas>
+        <div class="row">
+          <button class="btn" data-d="0,-1">▲</button>
+          <button class="btn" data-d="-1,0">◀</button>
+          <button class="btn" data-d="1,0">▶</button>
+          <button class="btn" data-d="0,1">▼</button>
+        </div>
+      </div>`;
+      const cv = body.querySelector('#sn-cv'), ctx = cv.getContext('2d');
+      let snake = [{x:7,y:7}], dir = {x:1,y:0}, food = {x:10,y:7}, score = 0;
+      const setD = (x,y) => { if (x !== -dir.x || y !== -dir.y) dir = {x,y}; };
+      body.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const [x,y] = b.dataset.d.split(',').map(Number); setD(x,y); }));
+      const kd = e => { if(e.key==='ArrowUp')setD(0,-1); if(e.key==='ArrowDown')setD(0,1); if(e.key==='ArrowLeft')setD(-1,0); if(e.key==='ArrowRight')setD(1,0); };
+      window.addEventListener('keydown', kd);
+      const iv = setInterval(() => {
+        if (!document.body.contains(cv)) { clearInterval(iv); window.removeEventListener('keydown', kd); return; }
+        const h = { x:(snake[0].x + dir.x + 15) % 15, y:(snake[0].y + dir.y + 15) % 15 };
+        if (snake.some(s => s.x === h.x && s.y === h.y)) { snake = [{x:7,y:7}]; score = 0; }
+        else snake.unshift(h);
+        if (h.x === food.x && h.y === food.y) { score++; food = { x:Math.floor(Math.random()*15), y:Math.floor(Math.random()*15) }; }
+        else snake.pop();
+        body.querySelector('#sn-score').textContent = 'النقاط: ' + score;
+        ctx.fillStyle = '#040814'; ctx.fillRect(0,0,300,300);
+        ctx.fillStyle = '#f472b6'; ctx.fillRect(food.x*20+2, food.y*20+2, 16, 16);
+        snake.forEach((s,i) => { ctx.fillStyle = i===0 ? '#38bdf8' : '#818cf8'; ctx.fillRect(s.x*20+2, s.y*20+2, 16, 16); });
+      }, 150);
+    });
+
+    if (id === 'clock') return createWin('🌍 الساعة العالمية (Intl.DateTimeFormat)', body => {
+      const zones = [['الجزائر / وهران','Africa/Algiers'],['مكة المكرمة','Asia/Riyadh'],['لندن','Europe/London'],['باريس','Europe/Paris'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
+      body.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">` +
+        zones.map(([label, tz]) => `<div class="card"><strong>${label}</strong><div style="font-size:24px;font-weight:800;margin-top:4px;color:var(--accent);">${new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}</div><div class="muted">${tz}</div></div>`).join('') + `</div>`;
+    });
+
+    if (id === 'calc') return createWin('🧮 الحاسبة الآمنة (بدون eval)', body => {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto;">
+        <input class="input" id="cl-in" dir="ltr" value="(25+15)*3" style="font-size:20px;font-weight:800;">
+        <button class="btn btn-primary" id="cl-go">احسب</button>
+        <div id="cl-out" style="font-size:24px;font-weight:900;text-align:center;color:var(--accent);">—</div>
+      </div>`;
+      body.querySelector('#cl-go').addEventListener('click', () => {
+        try { body.querySelector('#cl-out').textContent = '= ' + safeEvalMath(body.querySelector('#cl-in').value); }
+        catch (e) { toast(e.message); }
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openModule(el.dataset.open)));
+  document.getElementById('btn-voice').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return toast('الأمر الصوتي غير مدعوم هنا');
+    const r = new SR(); r.lang = 'ar-DZ';
+    r.onresult = e => {
+      const t = e.results?.[0]?.[0]?.transcript || '';
+      if (t.includes('خزن')) openModule('vault');
+      else if (t.includes('ملف')) openModule('files');
+      else if (t.includes('مصنع')) openModule('forge');
+      else toast('سمعت: ' + t);
+    };
+    try { r.start(); toast('أستمع...'); } catch {}
+  });
+})();
+</script>
+</body>
+</html>

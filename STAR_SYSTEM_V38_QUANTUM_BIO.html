@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#02050c">
+<title>STAR SYSTEM V38.0 — QUANTUM × BIO ENGINE</title>
+<style>
+:root{--c1:#22d3ee;--c2:#34d399;--c3:#a855f7;--bg:#02050c;--glass:rgba(4,10,22,0.74);--glass-hi:rgba(5,12,26,0.94);--bd:rgba(52,211,153,0.28);--bd-hi:rgba(34,211,238,0.62);--tx:#effffa;--mu:#8db3b8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"SF Pro Display","Segoe UI","Cairo","Noto Sans Arabic",Tahoma,sans-serif;}
+#sim{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;image-rendering:auto;}
+#top{position:fixed;top:10px;left:10px;right:10px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-radius:14px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--bd);}
+.br{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px;white-space:nowrap;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c2);box-shadow:0 0 10px var(--c2);}
+.ver{font-family:monospace;font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid var(--bd-hi);color:var(--c1);background:rgba(34,211,238,0.1);}
+#mode-bar{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:25;display:flex;gap:5px;padding:5px;border-radius:99px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--bd);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;}
+#mode-bar::-webkit-scrollbar{display:none;}
+#dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:6px;padding:6px 9px;border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--bd-hi);max-width:calc(100vw - 14px);overflow-x:auto;scrollbar-width:none;}
+#dock::-webkit-scrollbar{display:none;}
+.btn{border:1px solid var(--bd);background:rgba(255,255,255,0.06);color:var(--tx);padding:6px 11px;border-radius:99px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.btn:hover,.btn.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#021014;border-color:transparent;box-shadow:0 0 12px rgba(52,211,153,0.4);}
+.btn-r{border-radius:9px;}
+#hint{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:20;font-size:10.5px;color:var(--mu);background:rgba(2,6,14,0.62);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.09);white-space:nowrap;}
+#mbg{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:58px 10px 72px;background:rgba(2,5,12,0.62);backdrop-filter:blur(8px);}
+#mbg.open{display:flex;}
+#mod{width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--glass-hi);border:1px solid var(--bd-hi);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,0.85);}
+.mh{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);font-size:13.5px;font-weight:800;}
+.mb{padding:13px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:12.5px;}
+.card{padding:10px 12px;border-radius:11px;border:1px solid var(--bd);background:rgba(255,255,255,0.035);}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.inp,.ta,.sel{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--bd);background:rgba(0,0,0,0.5);color:var(--tx);font-family:ui-monospace,Consolas,monospace;font-size:11.5px;direction:ltr;text-align:left;outline:none;}
+.sel{direction:rtl;text-align:right;font-family:inherit;}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;}
+.qbar{padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.08);font-family:monospace;font-size:11px;direction:ltr;}
+.qfill{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c3));margin-top:4px;transition:width .2s;}
+.osc{width:100%;height:180px;border-radius:10px;border:1px solid var(--bd);background:#02060f;display:block;}
+.mu{color:var(--mu);font-size:11.5px;line-height:1.5;}
+.note{padding:8px 10px;border-radius:9px;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.08);color:#fde68a;font-size:11px;line-height:1.45;}
+.mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all;}
+</style>
+</head>
+<body>
+<canvas id="sim"></canvas>
+
+<header id="top">
+  <div class="br"><span class="dot"></span><span>منظومة النجوم — نواة كمّية × بيولوجية</span><span class="ver">V38.0</span></div>
+  <div class="row" style="font-family:monospace;font-size:11px;color:var(--c1);">
+    <span id="fps">-- FPS</span>
+    <button class="btn btn-r" id="btn-seed">🌱 بذرة جديدة</button>
+  </div>
+</header>
+
+<div id="mode-bar">
+  <button class="btn on" data-mode="physarum">🧫 عفن غروي (Physarum)</button>
+  <button class="btn" data-mode="gs">🧬 تشكّل حيوي (Gray-Scott)</button>
+  <button class="btn" data-mode="wave">⚛️ تداخل كمّي (ψ²)</button>
+</div>
+
+<div id="hint">المس أو اسحب على الشاشة لتغذية الكائنات أو تحريك الشقوق الكمّية</div>
+
+<nav id="dock">
+  <button class="btn" data-tab="quantum">⚛️ معالج 4-Qubit</button>
+  <button class="btn" data-tab="neuron">🧠 عصبون Izhikevich</button>
+  <button class="btn" data-tab="dna">🧬 ترميز DNA/RNA</button>
+  <button class="btn" data-tab="hub">🚀 منظومة V38</button>
+</nav>
+
+<div id="mbg">
+  <section id="mod">
+    <div class="mh"><span id="mt">وحدة</span><button class="btn btn-r" id="mc">✕ إغلاق</button></div>
+    <div class="mb" id="mb"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================================================================
+   1) LIVE BIO / QUANTUM CANVAS ENGINE (3 Real Mathematical Simulations)
+   ============================================================================ */
+const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
+let mode = 'physarum', W = 220, H = 150, img = null;
+let ptrX = 0.5, ptrY = 0.5, ptrDown = false;
+
+// --- A: Physarum Polycephalum (Chemotactic Slime Mold Network) ---
+let trail, trail2, agents = [];
+const NUM_AGENTS = 2800;
+function initPhysarum() {
+  W = 240; H = Math.max(150, Math.min(260, Math.floor(240 * (window.innerHeight / Math.max(1, window.innerWidth)))));
+  cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
+  trail = new Float32Array(W * H);
+  trail2 = new Float32Array(W * H);
+  agents = Array.from({ length: NUM_AGENTS }, () => {
+    const a = Math.random() * Math.PI * 2;
+    const r = Math.random() * Math.min(W, H) * 0.34;
+    return { x: W * 0.5 + Math.cos(a) * r, y: H * 0.5 + Math.sin(a) * r, ang: a + Math.PI };
+  });
+}
+function stepPhysarum() {
+  const senseAng = 0.52, senseDist = 5.5, turn = 0.42, spd = 1.25;
+  const s = (x, y) => {
+    const ix = ((x | 0) + W) % W, iy = ((y | 0) + H) % H;
+    return trail[iy * W + ix];
+  };
+  for (let i = 0; i < agents.length; i++) {
+    const g = agents[i];
+    const f = s(g.x + Math.cos(g.ang) * senseDist, g.y + Math.sin(g.ang) * senseDist);
+    const l = s(g.x + Math.cos(g.ang - senseAng) * senseDist, g.y + Math.sin(g.ang - senseAng) * senseDist);
+    const r = s(g.x + Math.cos(g.ang + senseAng) * senseDist, g.y + Math.sin(g.ang + senseAng) * senseDist);
+    if (f > l && f > r) {}
+    else if (f < l && f < r) g.ang += (Math.random() - 0.5) * 2 * turn;
+    else if (l > r) g.ang -= turn;
+    else if (r > l) g.ang += turn;
+    g.x = (g.x + Math.cos(g.ang) * spd + W) % W;
+    g.y = (g.y + Math.sin(g.ang) * spd + H) % H;
+    trail[(g.y | 0) * W + (g.x | 0)] = 1.0;
+  }
+  if (ptrDown) {
+    const px = (ptrX * W) | 0, py = (ptrY * H) | 0;
+    for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
+      if (dx*dx + dy*dy <= 25) trail[(((py + dy + H) % H) * W) + ((px + dx + W) % W)] = 1.0;
+    }
+  }
+  // Diffuse + evaporate
+  const d = img.data;
+  for (let y = 0; y < H; y++) {
+    const ym = ((y - 1 + H) % H) * W, yc = y * W, yp = ((y + 1) % H) * W;
+    for (let x = 0; x < W; x++) {
+      const xm = (x - 1 + W) % W, xp = (x + 1) % W;
+      const sum = (
+        trail[ym + xm] + trail[ym + x] + trail[ym + xp] +
+        trail[yc + xm] + trail[yc + x] + trail[yc + xp] +
+        trail[yp + xm] + trail[yp + x] + trail[yp + xp]
+      ) / 9;
+      const v = Math.min(1, sum * 0.93);
+      trail2[yc + x] = v;
+      const o = (yc + x) * 4;
+      d[o] = (v * v * 90) | 0;
+      d[o + 1] = Math.min(255, (v * 235) | 0);
+      d[o + 2] = Math.min(255, (18 + v * 210 + v * v * 65) | 0);
+      d[o + 3] = 255;
+    }
+  }
+  const tmp = trail; trail = trail2; trail2 = tmp;
+  ctx.putImageData(img, 0, 0);
+}
+
+// --- B: Gray-Scott Reaction-Diffusion PDE (Biological Morphogenesis) ---
+let U, V, U2, V2, gsF = 0.037, gsK = 0.060;
+function initGS(preset = 0) {
+  W = 140; H = Math.max(96, Math.min(160, Math.floor(140 * (window.innerHeight / Math.max(1, window.innerWidth)))));
+  cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
+  U = new Float32Array(W * H).fill(1);
+  V = new Float32Array(W * H).fill(0);
+  U2 = new Float32Array(W * H);
+  V2 = new Float32Array(W * H);
+  const presets = [[0.037,0.060],[0.055,0.062],[0.029,0.057],[0.042,0.060]];
+  [gsF, gsK] = presets[preset % presets.length];
+  for (let s = 0; s < 5; s++) {
+    const cx = (W * (0.25 + Math.random() * 0.5)) | 0, cy = (H * (0.25 + Math.random() * 0.5)) | 0;
+    for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
+      const i = ((cy + dy + H) % H) * W + ((cx + dx + W) % W);
+      U[i] = 0.5; V[i] = 0.25 + Math.random() * 0.1;
+    }
+  }
+}
+function stepGS() {
+  if (ptrDown) {
+    const px = (ptrX * W) | 0, py = (ptrY * H) | 0;
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const i = ((py + dy + H) % H) * W + ((px + dx + W) % W);
+      V[i] = 0.8; U[i] = 0.2;
+    }
+  }
+  const Du = 0.16, Dv = 0.08, f = gsF, k = gsK;
+  for (let iter = 0; iter < 5; iter++) {
+    for (let y = 0; y < H; y++) {
+      const ym = ((y - 1 + H) % H) * W, yc = y * W, yp = ((y + 1) % H) * W;
+      for (let x = 0; x < W; x++) {
+        const xm = (x - 1 + W) % W, xp = (x + 1) % W;
+        const i = yc + x, u = U[i], v = V[i];
+        const lu = 0.2*(U[yc+xm]+U[yc+xp]+U[ym+x]+U[yp+x]) + 0.05*(U[ym+xm]+U[ym+xp]+U[yp+xm]+U[yp+xp]) - u;
+        const lv = 0.2*(V[yc+xm]+V[yc+xp]+V[ym+x]+V[yp+x]) + 0.05*(V[ym+xm]+V[ym+xp]+V[yp+xm]+V[yp+xp]) - v;
+        const uvv = u * v * v;
+        U2[i] = Math.max(0, Math.min(1, u + (Du * lu - uvv + f * (1 - u))));
+        V2[i] = Math.max(0, Math.min(1, v + (Dv * lv + uvv - (f + k) * v)));
+      }
+    }
+    let t = U; U = U2; U2 = t; t = V; V = V2; V2 = t;
+  }
+  const d = img.data;
+  for (let i = 0; i < W * H; i++) {
+    const v = V[i], o = i * 4;
+    d[o] = Math.min(255, (v * 260) | 0);
+    d[o + 1] = Math.min(255, (v * 520 * (1 - v) + v * 150) | 0);
+    d[o + 2] = Math.min(255, (28 + (1 - U[i]) * 280) | 0);
+    d[o + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// --- C: 2D Quantum Double/Triple-Slit Interference |ψ₁ + ψ₂ + ψ₃|² ---
+let qT = 0;
+function initWave() {
+  W = 200; H = Math.max(120, Math.min(200, Math.floor(200 * (window.innerHeight / Math.max(1, window.innerWidth)))));
+  cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
+}
+function stepWave() {
+  qT += 0.14;
+  const src = [
+    [W * (0.36 + (ptrX - 0.5) * 0.25), H * (0.32 + (ptrY - 0.5) * 0.2)],
+    [W * (0.64 - (ptrX - 0.5) * 0.25), H * (0.32 + (ptrY - 0.5) * 0.2)],
+    [W * 0.5, H * (0.68 - (ptrY - 0.5) * 0.25)]
+  ];
+  const d = img.data;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let re = 0, im = 0;
+      for (let s = 0; s < 3; s++) {
+        const dx = x - src[s][0], dy = y - src[s][1];
+        const r = Math.hypot(dx, dy) + 1.5;
+        const amp = 1.0 / Math.pow(r, 0.28);
+        const ph = r * 0.52 - qT;
+        re += Math.cos(ph) * amp; im += Math.sin(ph) * amp;
+      }
+      const prob = Math.min(1, (re * re + im * im) * 0.34);
+      const o = (y * W + x) * 4;
+      d[o] = (prob * prob * 180) | 0;
+      d[o + 1] = (prob * 235) | 0;
+      d[o + 2] = Math.min(255, (24 + Math.sqrt(prob) * 235) | 0);
+      d[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+let gsPreset = 0;
+const setMode = (m) => {
+  mode = m;
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  if (m === 'physarum') initPhysarum();
+  else if (m === 'gs') initGS(gsPreset);
+  else initWave();
+};
+setMode('physarum');
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.getElementById('btn-seed').onclick = () => { gsPreset++; setMode(mode); };
+cv.addEventListener('pointerdown', e => { ptrDown = true; ptrX = e.clientX / innerWidth; ptrY = e.clientY / innerHeight; });
+cv.addEventListener('pointermove', e => { ptrX = e.clientX / innerWidth; ptrY = e.clientY / innerHeight; });
+window.addEventListener('pointerup', () => ptrDown = false);
+
+let fc = 0, ft = performance.now();
+function loop(now) {
+  fc++; if (now - ft >= 1000) { document.getElementById('fps').textContent = fc + ' FPS'; fc = 0; ft = now; }
+  if (mode === 'physarum') stepPhysarum();
+  else if (mode === 'gs') stepGS();
+  else stepWave();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ============================================================================
+   2) MODAL ENGINE
+   ============================================================================ */
+const mbg = document.getElementById('mbg'), mt = document.getElementById('mt'), mb = document.getElementById('mb');
+document.getElementById('mc').onclick = () => mbg.classList.remove('open');
+mbg.onclick = e => { if (e.target === mbg) mbg.classList.remove('open'); };
+const openM = (t, h) => { mt.textContent = t; mb.innerHTML = h; mbg.classList.add('open'); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ============================================================================
+   3) REAL 4-QUBIT QUANTUM STATEVECTOR SIMULATOR (16 Complex Amplitudes)
+   ============================================================================ */
+const NQ = 4, DIM = 1 << NQ;
+let qr = new Float64Array(DIM), qi = new Float64Array(DIM);
+let qLog = ['|0000⟩'];
+function qReset() { qr.fill(0); qi.fill(0); qr[0] = 1; qLog = ['|0000⟩']; }
+qReset();
+
+function apply1Q(q, m) {
+  // m = [aR,aI, bR,bI, cR,cI, dR,dI] for 2x2 unitary
+  const bit = 1 << q;
+  for (let i = 0; i < DIM; i++) {
+    if (i & bit) continue;
+    const j = i | bit;
+    const xR = qr[i], xI = qi[i], yR = qr[j], yI = qi[j];
+    qr[i] = m[0]*xR - m[1]*xI + m[2]*yR - m[3]*yI;
+    qi[i] = m[0]*xI + m[1]*xR + m[2]*yI + m[3]*yR;
+    qr[j] = m[4]*xR - m[5]*xI + m[6]*yR - m[7]*yI;
+    qi[j] = m[4]*xI + m[5]*xR + m[6]*yI + m[7]*yR;
+  }
+}
+const ISQ = Math.SQRT1_2;
+const GATES = {
+  H: [ISQ,0, ISQ,0, ISQ,0, -ISQ,0],
+  X: [0,0, 1,0, 1,0, 0,0],
+  Y: [0,0, 0,-1, 0,1, 0,0],
+  Z: [1,0, 0,0, 0,0, -1,0],
+  S: [1,0, 0,0, 0,0, 0,1]
+};
+function applyCNOT(ctrl, tgt) {
+  const cb = 1 << ctrl, tb = 1 << tgt;
+  for (let i = 0; i < DIM; i++) {
+    if ((i & cb) && !(i & tb)) {
+      const j = i | tb;
+      const tr = qr[i], ti = qi[i];
+      qr[i] = qr[j]; qi[i] = qi[j]; qr[j] = tr; qi[j] = ti;
+    }
+  }
+}
+function sampleQ() {
+  const r = Math.random(); let acc = 0;
+  for (let i = 0; i < DIM; i++) { acc += qr[i]*qr[i] + qi[i]*qi[i]; if (r <= acc) return i; }
+  return DIM - 1;
+}
+
+function tabQuantum() {
+  const render = (extra = '') => {
+    const probs = Array.from({ length: DIM }, (_, i) => qr[i]*qr[i] + qi[i]*qi[i]);
+    openM('⚛️ محاكي معالج كمّي حقيقي (4-Qubit Statevector)', `
+      <div class="note">شفافية علمية: هذه محاكاة جبر خطّي حقيقية لحالة 4 كيوبت (16 سعة عقدية α ∈ ℂ¹⁶) تعمل على معالجك الكلاسيكي وليست شريحة كمّية فيزيائية.</div>
+      <div class="row">
+        <select class="sel" id="q-tgt" style="width:120px;"><option value="0">كيوبت q0</option><option value="1">كيوبت q1</option><option value="2">كيوبت q2</option><option value="3">كيوبت q3</option></select>
+        <button class="btn btn-r" data-g="H">H (تراكب)</button>
+        <button class="btn btn-r" data-g="X">X</button>
+        <button class="btn btn-r" data-g="Y">Y</button>
+        <button class="btn btn-r" data-g="Z">Z</button>
+        <button class="btn btn-r" data-g="S">S (طور)</button>
+        <button class="btn btn-r" id="q-cnot">CNOT q0→q1</button>
+      </div>
+      <div class="row">
+        <button class="btn on btn-r" id="q-bell">تشابك Bell |Φ⁺⟩</button>
+        <button class="btn btn-r" id="q-ghz">تشابك GHZ-4</button>
+        <button class="btn btn-r" id="q-allh">تراكب 16 حالة</button>
+        <button class="btn btn-r" id="q-meas">🎲 قياس 1024 مرة</button>
+        <button class="btn btn-r" id="q-rst">↺ تصفير</button>
+      </div>
+      <div class="card mono" style="font-size:11px;color:var(--c2);">الدائرة: ${esc(qLog.slice(-10).join(' → '))}</div>
+      ${extra ? `<div class="card mono" style="font-size:11px;color:var(--c1);">${esc(extra)}</div>` : ''}
+      <div class="qgrid">
+        ${probs.map((p, i) => `<div class="qbar">|${i.toString(2).padStart(4,'0')}⟩ ${(p*100).toFixed(1)}%<div class="qfill" style="width:${(p*100).toFixed(1)}%"></div></div>`).join('')}
+      </div>
+    `);
+    mb.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+      const q = Number(document.getElementById('q-tgt').value), g = b.dataset.g;
+      apply1Q(q, GATES[g]); qLog.push(`${g}(q${q})`); render();
+    });
+    document.getElementById('q-cnot').onclick = () => { applyCNOT(0, 1); qLog.push('CNOT(0,1)'); render(); };
+    document.getElementById('q-bell').onclick = () => { qReset(); apply1Q(0, GATES.H); applyCNOT(0, 1); qLog = ['|0000⟩','H(q0)','CNOT(0,1)']; render(); };
+    document.getElementById('q-ghz').onclick = () => { qReset(); apply1Q(0, GATES.H); applyCNOT(0,1); applyCNOT(1,2); applyCNOT(2,3); qLog = ['|0000⟩','H(0)','CNOT(0→1→2→3)']; render(); };
+    document.getElementById('q-allh').onclick = () => { qReset(); for(let i=0;i<4;i++) apply1Q(i, GATES.H); qLog = ['|0000⟩','H⊗4']; render(); };
+    document.getElementById('q-rst').onclick = () => { qReset(); render(); };
+    document.getElementById('q-meas').onclick = () => {
+      const counts = {};
+      for (let s = 0; s < 1024; s++) { const k = sampleQ().toString(2).padStart(4,'0'); counts[k] = (counts[k]||0) + 1; }
+      render('نتائج القياس (1024 لقطة): ' + Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`|${k}⟩:${v}`).join('  '));
+    };
+  };
+  render();
+}
+
+/* ============================================================================
+   4) REAL IZHIKEVICH BIOLOGICAL SPIKING NEURON (ODE Differential Equation)
+   ============================================================================ */
+function tabNeuron() {
+  openM('🧠 محاكي عصبون بيولوجي حيّ (معادلة Izhikevich)', `
+    <div class="mu">معادلة تفاضلية حقيقية تحاكي نبضات القشرة الدماغية (Action Potentials):<br><span class="mono">v' = 0.04v² + 5v + 140 - u + I ,  u' = a(bv - u)</span></div>
+    <div class="row">
+      <select class="sel" id="n-reg" style="flex:1;">
+        <option value="0.02,0.2,-65,8">Regular Spiking (عادي)</option>
+        <option value="0.02,0.2,-55,4">Intrinsically Bursting (رشقات)</option>
+        <option value="0.02,0.2,-50,2">Chattering (سريع متقطع)</option>
+        <option value="0.1,0.2,-65,2">Fast Spiking (سريع مستمر)</option>
+      </select>
+      <label class="mu">تيار التحفيز I: <b id="n-iv" style="color:var(--c1);">10</b></label>
+      <input type="range" id="n-i" min="0" max="28" value="10" style="width:140px;">
+    </div>
+    <canvas class="osc" id="n-cv" width="760" height="180"></canvas>
+    <div class="card mono" id="n-stat" style="color:var(--c2);font-size:11.5px;"></div>
+  `);
+  const cvn = document.getElementById('n-cv'), c = cvn.getContext('2d');
+  const reg = document.getElementById('n-reg'), sl = document.getElementById('n-i');
+  function drawN() {
+    const [a,b,cc,d] = reg.value.split(',').map(Number);
+    const I = Number(sl.value); document.getElementById('n-iv').textContent = I;
+    let v = -65, u = b * v, spikes = 0; const trace = [];
+    for (let t = 0; t < 400; t++) {
+      // Two sub-steps for stability
+      for (let k = 0; k < 2; k++) {
+        v += 0.5 * (0.04*v*v + 5*v + 140 - u + I);
+        u += 0.5 * (a * (b*v - u));
+        if (v >= 30) { v = cc; u += d; spikes++; trace.push(30); }
+      }
+      if (trace.length <= t) trace.push(v);
+    }
+    c.fillStyle = '#02060f'; c.fillRect(0, 0, cvn.width, cvn.height);
+    c.strokeStyle = 'rgba(34,211,238,0.12)'; c.lineWidth = 1;
+    for (let y = 30; y < 180; y += 30) { c.beginPath(); c.moveTo(0,y); c.lineTo(760,y); c.stroke(); }
+    c.strokeStyle = '#34d399'; c.lineWidth = 2; c.beginPath();
+    trace.forEach((val, idx) => {
+      const x = (idx / trace.length) * cvn.width;
+      const y = cvn.height - ((val + 90) / 130) * cvn.height;
+      if (idx === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    });
+    c.stroke();
+    document.getElementById('n-stat').textContent = `Spikes/400ms: ${spikes} | Freq≈ ${(spikes*2.5).toFixed(1)} Hz | Regime: a=${a}, b=${b}, c=${cc}, d=${d}`;
+  }
+  reg.onchange = drawN; sl.oninput = drawN; drawN();
+}
+
+/* ============================================================================
+   5) LOSSLESS DNA / RNA / PROTEIN BIO-CODEC (2 bits per nucleotide)
+   ============================================================================ */
+const BASES = ['A','C','G','T'], BMAP = {A:0,C:1,G:2,T:3};
+const CODON = {AUG:'M',UUU:'F',UUC:'F',UUA:'L',UUG:'L',GCU:'A',GCC:'A',GCA:'A',GCG:'A',GGU:'G',GGC:'G',GGA:'G',GGG:'G',UGU:'C',UGC:'C',GAU:'D',GAC:'D',GAA:'E',GAG:'E',CAU:'H',CAC:'H',AAA:'K',AAG:'K',AAU:'N',AAC:'N',CCU:'P',CCC:'P',CCA:'P',CCG:'P',CAA:'Q',CAG:'Q',CGU:'R',CGC:'R',CGA:'R',CGG:'R',UCU:'S',UCC:'S',UCA:'S',UCG:'S',ACU:'T',ACC:'T',ACA:'T',ACG:'T',GUU:'V',GUC:'V',GUA:'V',GUG:'V',UGG:'W',UAU:'Y',UAC:'Y',UAA:'*',UAG:'*',UGA:'*'};
+function encodeDNA(str) {
+  const bytes = new TextEncoder().encode(str); let out = '';
+  for (const byte of bytes) {
+    out += BASES[(byte>>6)&3] + BASES[(byte>>4)&3] + BASES[(byte>>2)&3] + BASES[byte&3];
+  }
+  return out;
+}
+function decodeDNA(dna) {
+  const clean = dna.toUpperCase().replace(/[^ACGT]/g,'');
+  const arr = new Uint8Array(Math.floor(clean.length / 4));
+  for (let i = 0; i < arr.length; i++) {
+    arr[i] = (BMAP[clean[i*4]]<<6)|(BMAP[clean[i*4+1]]<<4)|(BMAP[clean[i*4+2]]<<2)|BMAP[clean[i*4+3]];
+  }
+  return new TextDecoder().decode(arr);
+}
+function tabDNA() {
+  openM('🧬 محوّل تخزين البيانات على شريط DNA / RNA', `
+    <div class="mu">ترميز حقيقي غير فاقد للبيانات (2 بت لكل قاعدة نيتروجينية A/C/G/T) — تماماً كما تُخزّن الأرشيفات في الحمض النووي الاصطناعي.</div>
+    <input class="inp" id="dn-in" value="STAR SYSTEM V38" placeholder="اكتب أي نص عربي أو إنجليزي...">
+    <div class="row">
+      <button class="btn on btn-r" id="dn-enc">تحويل إلى DNA</button>
+      <button class="btn btn-r" id="dn-dec">فك DNA إلى نص</button>
+    </div>
+    <textarea class="ta" id="dn-out" rows="4" placeholder="تسلسل DNA يظهر هنا..."></textarea>
+    <div class="card mono" id="dn-stat" style="font-size:11px;color:var(--c1);"></div>
+  `);
+  const inp = document.getElementById('dn-in'), out = document.getElementById('dn-out'), st = document.getElementById('dn-stat');
+  const runEnc = () => {
+    const dna = encodeDNA(inp.value); out.value = dna;
+    const gc = dna.length ? (((dna.match(/[GC]/g)||[]).length / dna.length) * 100).toFixed(1) : 0;
+    const rna = dna.replace(/T/g, 'U');
+    let prot = ''; for (let i = 0; i + 2 < rna.length && prot.length < 24; i += 3) prot += CODON[rna.slice(i,i+3)] || '?';
+    st.textContent = `Length: ${dna.length} nt | GC-Content: ${gc}% | mRNA: ${rna.slice(0,36)}... | Codon→AA: ${prot}`;
+  };
+  document.getElementById('dn-enc').onclick = runEnc;
+  document.getElementById('dn-dec').onclick = () => {
+    try { inp.value = decodeDNA(out.value); st.textContent = 'تم فك التسلسل الجيني واسترجاع النص الأصلي بنجاح.'; }
+    catch (e) { st.textContent = 'خطأ: ' + e.message; }
+  };
+  runEnc();
+}
+
+/* ============================================================================
+   6) HUB
+   ============================================================================ */
+function tabHub() {
+  const links = [
+    ['STAR_SYSTEM_V37_WEBGL_NEXUS.html', 'محرّك GPU WebGL GLSL + تشفير ECDH P-256 (V37)'],
+    ['STAR_SYSTEM_V36_SINGULARITY_COMMAND.html', 'مركز القيادة ثلاثي الأبعاد (V36)'],
+    ['TRINITY_OS_V_INFINITY_SINGULARITY.html', 'TRINITY OS V∞ (APP FORGE + IndexedDB)'],
+    ['DELTA_PLAY_STUDIO_V33_MAX.html', 'Delta Play Studio V33 MAX'],
+    ['index.html', 'بوابة منظومة النجوم V38.0']
+  ];
+  openM('🚀 منظومة النجوم V38.0 QUANTUM × BIO MASTER (114 ملف مسطّح)',
+    links.map(([u,t]) => `<a class="card" href="./${u}" style="text-decoration:none;color:var(--tx);display:flex;justify-content:space-between;align-items:center;"><span><b>${esc(t)}</b><br><small class="mono" style="color:var(--mu);">${esc(u)}</small></span><span class="ver">فتح ↗</span></a>`).join('')
+  );
+}
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  const t = b.dataset.tab;
+  if (t === 'quantum') tabQuantum();
+  else if (t === 'neuron') tabNeuron();
+  else if (t === 'dna') tabDNA();
+  else tabHub();
+});
+})();
+</script>
+</body>
+</html>
