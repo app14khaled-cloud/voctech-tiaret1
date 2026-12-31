@@ -1,6 +1,8 @@
-const CACHE_NAME = 'star-system-v17.1-linked';
+const CACHE_NAME = 'star-system-v18.2-enroll';
 const ASSETS = [
   'index.html',
+  'mfa_enroll.html',
+  'nova_os.html',
   'sun_core.html',
   'planet_shield.html',
   'planet_gamma.html',

@@ -296,7 +296,22 @@
   function isWebAuthnSupported() {
     return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
   }
+  function _toB64Url(bytes) {
+    let s = '';
+    const u8 = new Uint8Array(bytes);
+    for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function _fromB64Url(b64u) {
+    const pad = '='.repeat((4 - (b64u.length % 4)) % 4);
+    const b64 = (b64u + pad).replace(/-/g, '+').replace(/_/g, '/');
+    return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  }
+  const WEBAUTHN_META_KEY = 'solar_webauthn_meta_v17_2';
   async function registerBiometric(label) {
+    if (!hasOwnerSession()) {
+      return { ok: false, error: 'مرفوض: تسجيل البصمة يتطلب جلسة مالك موثّقة أولاً.' };
+    }
     if (!isWebAuthnSupported()) return { ok: false, error: 'المتصفح أو الجهاز لا يدعم WebAuthn حالياً.' };
     try {
       const challenge = new Uint8Array(32);
@@ -315,26 +330,76 @@
       });
       const b64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
       localStorage.setItem(WEBAUTHN_CRED_KEY, b64);
-      await logAudit('WEBAUTHN_REGISTER', 'INFO', 'تم تسجيل بصمة WebAuthn بنجاح');
-      return { ok: true, id: b64 };
+      let pubKeyB64 = '';
+      if (cred.response && typeof cred.response.getPublicKey === 'function') {
+        const pk = cred.response.getPublicKey();
+        if (pk) pubKeyB64 = _toB64Url(pk);
+      }
+      localStorage.setItem(WEBAUTHN_META_KEY, JSON.stringify({
+        credIdB64: b64,
+        origin: location.origin,
+        rpId: location.hostname || '',
+        pubKeySpkiB64Url: pubKeyB64,
+        createdAt: new Date().toISOString(),
+        serverVerified: false
+      }));
+      await logAudit('WEBAUTHN_REGISTER', 'INFO', 'تم تسجيل مفتاح WebAuthn محلياً (غير موثّق خادمياً بعد)');
+      return { ok: true, id: b64, serverVerified: false };
     } catch (err) {
       await logAudit('WEBAUTHN_FAIL', 'WARN', 'فشل تسجيل البصمة: ' + (err && err.message || err));
       return { ok: false, error: (err && err.message) || 'تم إلغاء عملية البصمة' };
     }
   }
-  async function verifyBiometric() {
+  async function verifyBiometric(serverVerifyEndpoint) {
+    if (!hasOwnerSession()) {
+      return { ok: false, error: 'مرفوض: يلزم تسجيل الدخول كمالك من البوابة أولاً.' };
+    }
     const saved = localStorage.getItem(WEBAUTHN_CRED_KEY);
-    if (!saved) return { ok: false, error: 'لم تُسجَّل بصمة بعد. اضغط تسجيل البصمة أولاً.' };
+    if (!saved) return { ok: false, error: 'لم يُسجَّل مفتاح بصمة لهذا الجهاز. التسجيل متاح للمالك بعد الدخول فقط.' };
     if (!isWebAuthnSupported()) return { ok: false, error: 'المتصفح لا يدعم WebAuthn.' };
     try {
       const rawId = Uint8Array.from(atob(saved), c => c.charCodeAt(0));
       const challenge = new Uint8Array(32);
       crypto.getRandomValues(challenge);
-      await navigator.credentials.get({
+      const expectedChallenge = _toB64Url(challenge);
+      const assertion = await navigator.credentials.get({
         publicKey: { challenge, allowCredentials: [{ id: rawId, type: 'public-key' }], userVerification: 'required', timeout: 60000 }
       });
-      await logAudit('WEBAUTHN_VERIFY', 'INFO', 'تحقق بصمة ناجح');
-      return { ok: true };
+      if (!assertion || !assertion.response || !assertion.response.clientDataJSON || !assertion.response.authenticatorData || !assertion.response.signature) {
+        return { ok: false, error: 'استجابة WebAuthn ناقصة.' };
+      }
+      const cd = JSON.parse(new TextDecoder().decode(new Uint8Array(assertion.response.clientDataJSON)));
+      if (cd.type !== 'webauthn.get') return { ok: false, error: 'نوع التحقق غير صالح.' };
+      if (cd.challenge !== expectedChallenge) return { ok: false, error: 'فشل تطابق التحدي العشوائي (Challenge mismatch).' };
+      if (location.protocol.startsWith('http') && cd.origin !== location.origin) {
+        return { ok: false, error: 'عدم تطابق النطاق (Origin mismatch).' };
+      }
+      const authData = new Uint8Array(assertion.response.authenticatorData);
+      if (authData.length < 37) return { ok: false, error: 'بيانات المصادق غير مكتملة.' };
+      const flags = authData[32];
+      const upFlag = (flags & 0x01) !== 0;
+      const uvFlag = (flags & 0x04) !== 0;
+      if (!upFlag || !uvFlag) return { ok: false, error: 'لم يُؤكَّد حضور المستخدم أو التحقق البيومتري.' };
+      let serverVerified = false;
+      if (serverVerifyEndpoint) {
+        const resp = await fetch(serverVerifyEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            id: assertion.id,
+            rawId: _toB64Url(assertion.rawId),
+            clientDataJSON: _toB64Url(assertion.response.clientDataJSON),
+            authenticatorData: _toB64Url(assertion.response.authenticatorData),
+            signature: _toB64Url(assertion.response.signature),
+            expectedChallenge
+          })
+        });
+        if (!resp.ok) return { ok: false, error: 'رفض الخادم توقيع البصمة.' };
+        serverVerified = true;
+      }
+      await logAudit('WEBAUTHN_VERIFY', 'INFO', serverVerified ? 'تحقق WebAuthn موثّق من الخادم' : 'تحقق WebAuthn محلي فقط (يعتمد على قفل هذا الجهاز)');
+      return { ok: true, serverVerified, localWarning: !serverVerified };
     } catch (err) {
       await logAudit('WEBAUTHN_DENY', 'WARN', 'فشل تحقق البصمة');
       return { ok: false, error: (err && err.message) || 'لم تكتمل البصمة' };

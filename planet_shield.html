@@ -43,6 +43,7 @@
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
+    <a class="btn" href="nova_os.html?v=18.0">🚀 NOVA OS</a>
     <a class="btn" href="index.html">← المنظومة</a>
     <a class="btn" href="sun_core.html?v=17.1">☀ الشمس</a>
     <a class="btn" href="master_portal_3010.html?v=17.1">🧭 البوابة</a>
@@ -54,10 +55,11 @@
 <div id="shieldGate" class="gate">
   <h2 style="color:#bfdbfe;margin-bottom:6px;">قفل كوكب الدرع (البصمة أو 2FA فقط)</h2>
   <p class="muted">لا تُقبل كلمات المرور العادية ولا روابط الضيوف للدخول إلى كوكب الدرع.</p>
+  <p class="muted" style="margin-top:6px;padding:8px;border:1px solid #f59e0b66;border-radius:10px;background:rgba(245,158,11,0.08);color:#fde68a;font-size:12px;">تنبيه أمني صادق: التحقق في الملفات الثابتة داخل المتصفح محلي فقط ولا يعوّض الخادم الخلفي. لمنع دخول أي جهاز غريب فعلياً، اربط الموقع بـ Cloudflare Access أو Firebase Auth + MFA أو <code>star_auth_server.py</code>.</p>
   <div style="margin-top:12px;padding:10px;border:1px solid #334155;border-radius:12px;">
     <b>الخيار 1: البصمة (WebAuthn / Passkey)</b>
     <div style="display:flex;gap:6px;margin-top:6px;">
-      <button class="btn" id="sBioReg">تسجيل البصمة</button>
+      <span class="muted" style="align-self:center;font-size:12px;">التسجيل متاح داخل الشمس بعد توثيق المالك فقط.</span>
       <button class="btn ok" id="sBioVer">دخول بالبصمة</button>
     </div>
   </div>
@@ -205,12 +207,11 @@
       unlock();
     }
   }
-  document.getElementById('sBioReg').classList.add('hidden');
-  document.getElementById('sBioReg').addEventListener('click', async () => {
-    const r = await S.registerBiometric('khaled-shield-owner');
-    document.getElementById('sGateMsg').textContent = r.ok ? 'تم تسجيل البصمة بنجاح. اضغط دخول بالبصمة.' : r.error;
-  });
   document.getElementById('sBioVer').addEventListener('click', async () => {
+    if (!S.hasOwnerSession()) {
+      document.getElementById('sGateMsg').textContent = 'مرفوض: يلزم تسجيل الدخول أولاً من بوابة index.html.';
+      return;
+    }
     const r = await S.verifyBiometric();
     if (r.ok) unlock(); else document.getElementById('sGateMsg').textContent = r.error;
   });
@@ -230,6 +231,10 @@
     document.getElementById('sTotpSec').textContent = 'السر: ' + S.generateTotpSecret(20);
   });
   document.getElementById('sTotpVer').addEventListener('click', async () => {
+    if (!S.hasOwnerSession()) {
+      document.getElementById('sGateMsg').textContent = 'مرفوض: يلزم تسجيل الدخول أولاً من بوابة index.html.';
+      return;
+    }
     const r = await S.verifyTotp(document.getElementById('sTotpIn').value);
     if (r.ok) unlock(); else document.getElementById('sGateMsg').textContent = r.error;
   });

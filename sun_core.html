@@ -56,6 +56,7 @@
     <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <a class="btn" href="nova_os.html?v=18.0">🚀 NOVA OS</a>
     <a class="btn" href="index.html">← النظام الشمسي</a>
     <a class="btn" href="planet_shield.html">🛡 الدرع</a>
     <a class="btn" href="planet_gamma.html?v=17.1">🪐 غاما</a>
@@ -264,7 +265,7 @@
   } else {
     const pol = S.getSecPolicy().sun;
     const needBio = !!pol.bio;
-    const needTotp = !!pol.totp && !!S.getTotpSecret();
+    const needTotp = !!pol.totp;
     if (!needBio && !needTotp) { openSunApp(); }
     else {
       gate.classList.remove('hidden');

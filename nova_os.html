@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https:; frame-ancestors 'none';">
+<title>NOVA OS V18.0 — نواة منظومة النجوم والأمن الموحّد</title>
+<link rel="manifest" href="manifest.json?v=18.0">
+<script src="eye_guard.js?v=18.0"></script>
+<script src="solar_3d_core.js?v=18.0"></script>
+<script src="solar_registry.js?v=18.0"></script>
+<style>
+  :root{
+    --bg:#040712; --bg2:#091024; --glass:rgba(13,22,48,.68); --border:rgba(99,179,237,.24);
+    --txt:#e2e8f0; --dim:#94a3b8; --cyan:#22d3ee; --em:#34d399; --gold:#fbbf24; --rose:#fb7185; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1200px 700px at 80% -10%, rgba(34,211,238,.12), transparent 60%),
+               radial-gradient(900px 600px at 10% 110%, rgba(167,139,250,.14), transparent 60%),
+               var(--bg);
+    color:var(--txt); min-height:100vh; overflow-x:hidden;
+  }
+  .topbar{
+    position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:12px 16px; background:rgba(4,7,18,.82); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border); flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .orb{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;
+    background:conic-gradient(from 40deg,var(--cyan),var(--violet),var(--em),var(--cyan));
+    color:#020617; box-shadow:0 0 22px rgba(34,211,238,.35);
+  }
+  .brand h1{font-size:16px;line-height:1.2}
+  .brand small{color:var(--cyan);font-size:11px;display:block}
+  .nav-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;
+    border:1px solid var(--border);background:rgba(15,23,42,.82);color:var(--txt);
+    cursor:pointer;text-decoration:none;transition:.16s;
+  }
+  .btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,#0891b2,#2563eb);border-color:transparent;color:#fff;font-weight:700}
+  .btn.em{border-color:rgba(52,211,153,.5);color:#a7f3d0}
+  .btn.warn{border-color:rgba(251,191,36,.5);color:#fde68a}
+  .btn.rose{border-color:rgba(251,113,133,.5);color:#fecdd3}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{padding:9px 14px;border-radius:12px;border:1px solid var(--border);background:var(--glass);color:var(--dim);cursor:pointer;font-size:13px;font-weight:600}
+  .tab.active{background:rgba(34,211,238,.16);color:#fff;border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.18)}
+  .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:16px;backdrop-filter:blur(12px)}
+  .card h2{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .muted{color:var(--dim);font-size:12px;line-height:1.6}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:rgba(4,7,18,.6);border:1px solid var(--border);border-radius:14px;padding:12px}
+  .kpi b{font-size:20px;color:var(--cyan);display:block}
+  .kpi span{font-size:11px;color:var(--dim)}
+  canvas#orrery{width:100%;height:340px;display:block;border-radius:14px;background:radial-gradient(circle at 50% 50%, #0d1633, #03060f);cursor:pointer}
+  .audit-list{display:grid;gap:8px;margin-top:10px}
+  .audit-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.18);font-size:12px}
+  .tag{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .tag.ok{background:rgba(16,185,129,.18);color:#6ee7b7}
+  .tag.warn{background:rgba(245,158,11,.18);color:#fcd34d}
+  .tag.bad{background:rgba(244,63,94,.18);color:#fda4af}
+  .field{display:grid;gap:6px;margin-top:10px}
+  input,textarea,select{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.28);
+    background:rgba(2,6,23,.78);color:var(--txt);font-size:13px;outline:none;
+  }
+  input:focus,textarea:focus{border-color:var(--cyan)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+  .app{display:block;text-decoration:none;color:var(--txt);padding:12px;border-radius:14px;background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.2);transition:.15s}
+  .app:hover{border-color:var(--cyan);transform:translateY(-2px);background:rgba(15,23,42,.88)}
+  .app b{display:block;font-size:13px;margin-bottom:4px}
+  .app small{color:var(--dim);font-size:11px}
+  .panel{display:none}
+  .panel.active{display:grid;gap:14px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;word-break:break-all}
+  .score-ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;border:6px solid var(--gold);box-shadow:0 0 24px rgba(251,191,36,.22)}
+  .notice{padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde68a;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="orb">N</div>
+    <div>
+      <h1>NOVA OS V18.0 — نظام التشغيل الموحّد للمنظومة الشمسية</h1>
+      <small id="verLine">V18.0-NOVA · Web Crypto · Zero-Trust Console</small>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <a class="btn primary" href="index.html?v=18.0">🔐 بوابة الدخول</a>
+    <a class="btn" href="sun_core.html?v=18.0">☀ الشمس</a>
+    <a class="btn" href="planet_gamma.html?v=18.0">🪐 غاما</a>
+    <a class="btn" href="planet_beta.html?v=18.0">🔮 بيطا</a>
+    <a class="btn" href="planet_delta.html?v=18.0">Δ دالتا</a>
+    <a class="btn em" href="planet_shield.html?v=18.0">🛡 الدرع</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis">
+    <div class="kpi"><b id="kVer">V18.0</b><span>الإصدار الحي (SolarCore)</span></div>
+    <div class="kpi"><b id="kSec">--/100</b><span>تقييم الأمان الصادق (العميل)</span></div>
+    <div class="kpi"><b id="kPages">35</b><span>صفحة وتطبيق متكامل</span></div>
+    <div class="kpi"><b id="kHw">--</b><span>الأنوية / الذاكرة / الشبكة</span></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-t="overview">🌌 خريطة النجوم الحية</button>
+    <button class="tab" data-t="security">🛡️ مركز الأمان الحقيقي</button>
+    <button class="tab" data-t="vault">🔐 خزنة AES-256-GCM</button>
+    <button class="tab" data-t="identity">🪪 هوية الجهاز و 2FA</button>
+    <button class="tab" data-t="apps">🧭 كل التطبيقات (35)</button>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="t-overview" class="panel active">
+    <div class="grid">
+      <div class="card">
+        <h2>🌌 مدار المنظومة التفاعلي (اضغط على أي كوكب للانتقال)</h2>
+        <canvas id="orrery" width="760" height="340"></canvas>
+        <div class="row">
+          <span class="muted" id="planetHint">اضغط على أي جرم سماوي لفتحه مباشرةً.</span>
+          <button class="btn" id="btnPause">⏸ إيقاف/تشغيل المدار</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>⚡ الحالة الحقيقية الآن</h2>
+        <div class="audit-list" id="quickStatus"></div>
+        <div class="notice" style="margin-top:12px">
+          <strong>شفافية أمنية:</strong> بدون خادم خلفي (مثل Cloudflare Access أو Firebase Auth + MFA أو <code>star_auth_server.py</code>)، أي قفل داخل المتصفح فقط يُعدّ حاجزاً محلياً ولا يحمي بيانات شديدة الحساسية من أجهزة أخرى.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SECURITY AUDIT -->
+  <section id="t-security" class="panel">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div class="score-ring" id="secRing">--</div>
+        <div style="flex:1;min-width:220px">
+          <h2>🛡️ التدقيق الأمني الحي (فحوصات متصفح حقيقية)</h2>
+          <p class="muted">يفحص قدرات المتصفح الفعلية ووجود خادم موثق. سقف التقييم بدون خادم خلفي هو <strong>70/100</strong> بصدق تام حتى لا تُمنح طمأنينة وهمية.</p>
+          <div class="row">
+            <button class="btn primary" id="btnRunAudit">🔄 إعادة الفحص الآن</button>
+            <button class="btn em" onclick="window.StarDefense&&window.StarDefense.openHudModal()">فتح درع العين</button>
+          </div>
+        </div>
+      </div>
+      <div class="audit-list" id="auditList"></div>
+    </div>
+  </section>
+
+  <!-- 3. AES-256-GCM VAULT -->
+  <section id="t-vault" class="panel">
+    <div class="grid">
+      <div class="card">
+        <h2>🔐 خزنة تشفير حقيقية (PBKDF2-SHA256 + AES-256-GCM)</h2>
+        <p class="muted">كل التشفير يتم داخل جهازك عبر Web Crypto API القياسية (310,000 دورة اشتقاق مفتاح، Salt عشوائي 16 بايت، IV عشوائي 12 بايت). لا تُرسل أي بيانات لأي خادم.</p>
+        <div class="field">
+          <label class="muted">عبارة المرور القوية</label>
+          <input id="vPass" type="password" placeholder="أدخل عبارة مرور قوية (10 أحرف فأكثر)">
+        </div>
+        <div class="field">
+          <label class="muted">النص السري المراد تشفيره</label>
+          <textarea id="vPlain" rows="4" placeholder="اكتب ملاحظة أو بيانات خاصة للتشفير..."></textarea>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnEnc">🔒 تشفير AES-256-GCM</button>
+          <button class="btn em" id="btnDec">🔓 فك التشفير</button>
+          <button class="btn" id="btnCopyEnc">نسخ النص المشفّر</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📦 الناتج المشفّر (JSON قابل للحفظ)</h2>
+        <textarea id="vCipher" rows="9" class="mono" placeholder='{"alg":"AES-256-GCM",...}'></textarea>
+        <p class="muted" id="vMsg" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. IDENTITY & TOTP -->
+  <section id="t-identity" class="panel">
+    <div class="grid">
+      <div class="card">
+        <h2>🪪 مفتاح هوية الجهاز (ECDSA P-256 · Web Crypto)</h2>
+        <p class="muted">ينشئ زوج مفاتيح حقيقي داخل المتصفح لتوقيع النصوص والتحقق منها، مع استخراج بصمة SHA-256 للمفتاح العام لربطه مستقبلاً بالخادم.</p>
+        <div class="row">
+          <button class="btn primary" id="btnGenId">توليد هوية ECDSA</button>
+          <button class="btn em" id="btnSignMsg">توقيع الرسالة والتحقق</button>
+        </div>
+        <div class="field"><input id="idMsg" value="NOVA-OS-V18-AUTH-TEST" placeholder="رسالة للاختبار"></div>
+        <div id="idOut" class="mono muted" style="margin-top:10px;line-height:1.7"></div>
+      </div>
+      <div class="card">
+        <h2>⏱️ مولّد ومختبِر TOTP (RFC 6238 · 2FA)</h2>
+        <p class="muted">يولّد سرّاً عشوائياً قياسياً متوافقاً مع Google Authenticator وAegis، ويعرض الرمز المتغيّر كل 30 ثانية مع العدّاد.</p>
+        <div class="row">
+          <button class="btn warn" id="btnNewTotp">إنشاء سر 2FA جديد</button>
+          <span class="tag ok" id="totpTimer">--s</span>
+        </div>
+        <div style="font-size:32px;font-weight:900;letter-spacing:6px;color:var(--cyan);margin:14px 0" id="totpCode">------</div>
+        <div class="mono muted" id="totpUri"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ALL APPS -->
+  <section id="t-apps" class="panel">
+    <div class="card">
+      <h2>🧭 كل صفحات منظومة النجوم (35 صفحة متصلة)</h2>
+      <div class="row">
+        <input id="appSearch" placeholder="ابحث باسم الصفحة أو المجال (مثال: غاما، أمان، AI، فيزياء)..." style="flex:1;min-width:220px">
+        <select id="appCat" style="width:auto;min-width:150px">
+          <option value="all">كل التصنيفات</option>
+          <option value="core">الأساسية والكواكب</option>
+          <option value="sec">الأمن والتشفير</option>
+          <option value="ai">الذكاء والفيزياء</option>
+          <option value="dev">التطوير والمختبرات</option>
+        </select>
+      </div>
+      <div class="apps" id="appsGrid"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const ver = (window.SolarCore && window.SolarCore.version) || 'V18.0-NOVA';
+  document.getElementById('kVer').textContent = ver;
+  document.getElementById('verLine').textContent = ver + ' · Web Crypto · Zero-Trust Console';
+  const cores = navigator.hardwareConcurrency || '?';
+  const mem = navigator.deviceMemory ? navigator.deviceMemory + 'GB' : 'غير متاح';
+  const net = navigator.onLine ? 'متصل' : 'أوفلاين';
+  document.getElementById('kHw').textContent = `${cores}C · ${mem} · ${net}`;
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('t-' + btn.dataset.t).classList.add('active');
+    });
+  });
+
+  // 3D-like Interactive Orrery
+  const cv = document.getElementById('orrery');
+  const ctx = cv.getContext('2d');
+  const bodies = [
+    { name:'الشمس (SOC)', href:'sun_core.html?v=18.0', r:0, size:20, color:'#fbbf24', spd:0 },
+    { name:'غاما Γ', href:'planet_gamma.html?v=18.0', r:58, size:10, color:'#22d3ee', spd:.018 },
+    { name:'قمر Γ-1', href:'gamma_moon_ai.html?v=18.0', r:82, size:6, color:'#99f6e4', spd:.029 },
+    { name:'بيطا β', href:'planet_beta.html?v=18.0', r:110, size:11, color:'#a78bfa', spd:.013 },
+    { name:'دالتا Δ', href:'planet_delta.html?v=18.0', r:140, size:11, color:'#fb923c', spd:.010 },
+    { name:'الدرع', href:'planet_shield.html?v=18.0', r:168, size:9, color:'#34d399', spd:.015 },
+    { name:'سجل الهاش D-1', href:'star_ledger.html?v=18.0', r:196, size:7, color:'#facc15', spd:.008 },
+    { name:'GENESIS AI', href:'genesis_ai_3099.html?v=18.0', r:222, size:8, color:'#f472b6', spd:.0065 },
+  ];
+  let ang = bodies.map((_, i) => i * 0.9), paused = false, lastPos = [];
+  const stars = Array.from({length:90}, () => ({x:Math.random()*cv.width,y:Math.random()*cv.height,a:.25+Math.random()*.7,s:.7+Math.random()*1.6}));
+  document.getElementById('btnPause').onclick = () => paused = !paused;
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const st of stars) { ctx.fillStyle = `rgba(226,232,240,${st.a})`; ctx.fillRect(st.x, st.y, st.s, st.s); }
+    const cx = cv.width / 2, cy = cv.height / 2;
+    lastPos = [];
+    bodies.forEach((b, i) => {
+      if (!paused) ang[i] += b.spd;
+      if (b.r > 0) {
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(148,163,184,.16)';
+        ctx.ellipse(cx, cy, b.r * 1.38, b.r * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      const x = cx + Math.cos(ang[i]) * b.r * 1.38;
+      const y = cy + Math.sin(ang[i]) * b.r * 0.68;
+      const gr = ctx.createRadialGradient(x, y, 1, x, y, b.size * 2.2);
+      gr.addColorStop(0, b.color); gr.addColorStop(1, 'transparent');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, b.size * 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(x, y, b.size, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(b.name, x, y - b.size - 7);
+      lastPos.push({b, x, y});
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  cv.addEventListener('click', (e) => {
+    const rect = cv.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (cv.width / rect.width);
+    const sy = (e.clientY - rect.top) * (cv.height / rect.height);
+    for (const p of lastPos) {
+      if (Math.hypot(sx - p.x, sy - p.y) <= p.b.size + 14) {
+        document.getElementById('planetHint').textContent = 'جارٍ الفتح: ' + p.b.name;
+        location.href = p.b.href; return;
+      }
+    }
+  });
+
+  // Honest Real Security Audit
+  function runAudit() {
+    const items = [
+      ['اتصال آمن HTTPS / SecureContext', window.isSecureContext, 15, window.isSecureContext ? 'آمن' : 'غير آمن'],
+      ['واجهة Web Crypto (AES-256 / ECDSA)', !!(window.crypto && crypto.subtle), 15, 'متاح'],
+      ['دعم WebAuthn / Passkey في المتصفح', !!window.PublicKeyCredential, 10, window.PublicKeyCredential ? 'مدعوم' : 'غير مدعوم'],
+      ['تفعيل سياسة CSP في الصفحة', !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'), 10, 'مفعّل'],
+      ['درع بؤبؤ العين (eye_guard.js)', !!window.StarDefense, 10, window.StarDefense ? 'V' + window.StarDefense.version : 'غائب'],
+      ['تسجيل Service Worker للعمل دون إنترنت', 'serviceWorker' in navigator, 10, 'مدعوم'],
+      ['التحقق الخلفي الحقيقي (Server-Side Auth)', false, 30, 'غير مربوط بعد (مطلوب Cloudflare Access أو Firebase MFA أو star_auth_server.py)'],
+    ];
+    let score = 0;
+    const html = items.map(([label, ok, pts, note]) => {
+      if (ok) score += pts;
+      const cls = ok ? 'ok' : (pts >= 30 ? 'bad' : 'warn');
+      return `<div class="audit-row"><span>${label}</span><span class="tag ${cls}">${ok ? '+' + pts : '0'} · ${note}</span></div>`;
+    }).join('');
+    document.getElementById('auditList').innerHTML = html;
+    document.getElementById('quickStatus').innerHTML = html;
+    document.getElementById('kSec').textContent = `${score}/100`;
+    document.getElementById('secRing').textContent = `${score}%`;
+    document.getElementById('secRing').style.borderColor = score >= 70 ? '#34d399' : '#fbbf24';
+  }
+  runAudit();
+  document.getElementById('btnRunAudit').onclick = runAudit;
+
+  // AES-256-GCM Vault
+  const b64 = u8 => btoa(String.fromCharCode(...u8));
+  const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function deriveKey(pass, salt) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:310000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  }
+  document.getElementById('btnEnc').onclick = async () => {
+    const pass = document.getElementById('vPass').value, plain = document.getElementById('vPlain').value;
+    if (pass.length < 8) return document.getElementById('vMsg').textContent = 'أدخل عبارة مرور من 8 أحرف على الأقل.';
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pass, salt);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(plain)));
+    document.getElementById('vCipher').value = JSON.stringify({alg:'AES-256-GCM', kdf:'PBKDF2-SHA256', iter:310000, salt:b64(salt), iv:b64(iv), ct:b64(ct)}, null, 2);
+    document.getElementById('vMsg').textContent = '✓ تم التشفير الحقيقي بنجاح.';
+  };
+  document.getElementById('btnDec').onclick = async () => {
+    try {
+      const pass = document.getElementById('vPass').value;
+      const pkg = JSON.parse(document.getElementById('vCipher').value);
+      const key = await deriveKey(pass, ub64(pkg.salt));
+      const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:ub64(pkg.iv)}, key, ub64(pkg.ct));
+      document.getElementById('vPlain').value = new TextDecoder().decode(pt);
+      document.getElementById('vMsg').textContent = '✓ تم فك التشفير والتحقق من سلامة البيانات.';
+    } catch (e) {
+      document.getElementById('vMsg').textContent = '✗ فشل فك التشفير (عبارة مرور خاطئة أو نص معدّل).';
+    }
+  };
+  document.getElementById('btnCopyEnc').onclick = () => navigator.clipboard && navigator.clipboard.writeText(document.getElementById('vCipher').value);
+
+  // ECDSA P-256 Device Identity
+  let idPair = null;
+  document.getElementById('btnGenId').onclick = async () => {
+    idPair = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, false, ['sign','verify']);
+    const spki = new Uint8Array(await crypto.subtle.exportKey('spki', idPair.publicKey));
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', spki));
+    const fp = Array.from(hash).map(x => x.toString(16).padStart(2,'0')).join(':');
+    document.getElementById('idOut').textContent = '✓ تم إنشاء مفتاح غير قابل للاستخراج.\nبصمة المفتاح العام (SHA-256):\n' + fp;
+  };
+  document.getElementById('btnSignMsg').onclick = async () => {
+    if (!idPair) return document.getElementById('idOut').textContent = 'أنشئ هوية ECDSA أولاً.';
+    const data = new TextEncoder().encode(document.getElementById('idMsg').value);
+    const sig = new Uint8Array(await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, idPair.privateKey, data));
+    const ok = await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, idPair.publicKey, sig, data);
+    document.getElementById('idOut').textContent = (ok ? '✓ التوقيع صحيح (ECDSA P-256)' : '✗ فشل التحقق') + '\nالتوقيع (Base64): ' + b64(sig).slice(0, 72) + '...';
+  };
+
+  // Pure WebCrypto RFC 6238 TOTP
+  const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let totpSecret = '';
+  function randB32(len=20){ const a=crypto.getRandomValues(new Uint8Array(len)); return Array.from(a, x=>ALPHA[x%32]).join(''); }
+  function b32ToBytes(s){ let bits=''; for(const c of s.toUpperCase()){ const i=ALPHA.indexOf(c); if(i>=0) bits+=i.toString(2).padStart(5,'0'); } const out=[]; for(let i=0;i+8<=bits.length;i+=8) out.push(parseInt(bits.slice(i,i+8),2)); return new Uint8Array(out); }
+  async function totpNow(sec){
+    const step = Math.floor(Date.now()/30000);
+    const buf = new ArrayBuffer(8); new DataView(buf).setUint32(4, step, false);
+    const key = await crypto.subtle.importKey('raw', b32ToBytes(sec), {name:'HMAC', hash:'SHA-1'}, false, ['sign']);
+    const h = new Uint8Array(await crypto.subtle.sign('HMAC', key, buf));
+    const off = h[h.length-1] & 15;
+    const num = ((h[off]&127)<<24)|((h[off+1]&255)<<16)|((h[off+2]&255)<<8)|(h[off+3]&255);
+    return String(num % 1000000).padStart(6,'0');
+  }
+  async function refreshTotp(){
+    if (!totpSecret) return;
+    document.getElementById('totpCode').textContent = await totpNow(totpSecret);
+    document.getElementById('totpTimer').textContent = (30 - (Math.floor(Date.now()/1000)%30)) + 's';
+  }
+  document.getElementById('btnNewTotp').onclick = () => {
+    totpSecret = randB32(20);
+    document.getElementById('totpUri').textContent = `otpauth://totp/StarSystem:Owner?secret=${totpSecret}&issuer=StarSystem`;
+    refreshTotp();
+  };
+  setInterval(refreshTotp, 1000);
+
+  // Full 35-page catalog
+  const APPS = [
+    ['nova_os.html','NOVA OS V18.0','core','نظام التشغيل الموحّد + خزنة AES-256'],
+    ['index.html','بوابة الدخول','core','واجهة الدخول الأساسية + Firebase'],
+    ['sun_core.html','الشمس (SOC)','core','مقر القيادة والمراقبة'],
+    ['planet_gamma.html','كوكب غاما Γ','core','المنصة البيداغوجية وتيارت'],
+    ['gamma_moon_ai.html','قمر غاما Γ-1','ai','الذكاء التحليلي لقمر غاما'],
+    ['gamma_shield.html','درع غاما','sec','حماية كوكب غاما'],
+    ['planet_beta.html','كوكب بيطا β','sec','مختبر التشفير والأمن الدفاعي'],
+    ['planet_delta.html','كوكب دالتا Δ','dev','تحليل التطبيقات وSTELLAR V2'],
+    ['planet_shield.html','كوكب الدرع','sec','فحص النزاهة والحصن الدفاعي'],
+    ['star_ledger.html','سجل الهاش D-1','sec','سلسلة كتل SHA-256 وECDSA'],
+    ['master_portal_3010.html','البوابة الشاملة 3010','core','دليل كل الصفحات مع البحث'],
+    ['live_hub_3010.html','البث الحي 3010','core','نبض الكواكب الموحّد'],
+    ['cosmos_command.html','القيادة 3D','core','مرصد ثلاثي الأبعاد تفاعلي'],
+    ['future_matrix.html','مصفوفة المستقبل','core','لوحة موحّدة لكل الكواكب'],
+    ['gamma_3010.html','غاما 3010','core','لوحة غاما المستقبلية'],
+    ['beta_3010.html','بيطا 3010','sec','رادار بيطا ومختبر SHA-256'],
+    ['delta_3010.html','دالتا 3010','dev','تحسين باريتو وتوليد المخططات'],
+    ['apex_command_3099.html','APEX 3099','sec','PQC · SM-2 · YARA دفاعي'],
+    ['genesis_ai_3099.html','GENESIS AI 3099','ai','صواريخ وراثية · Boids · L-System'],
+    ['omega_ai_matrix.html','OMEGA AI','ai','Tensor · PageRank · Self-Attention'],
+    ['singularity_os_3099.html','SINGULARITY 3099','ai','جاذبات لورينز الغريبة RK4'],
+    ['physics_sandbox_3099.html','مختبر الفيزياء 3099','ai','قماش Verlet · بندول مزدوج'],
+    ['synth_lab_3010.html','SYNTH LAB 3010','dev','مؤلف صوتي · A* · Conway'],
+    ['quantum_neural_forge.html','مصهر الكم والعصب','ai','كرة بلوخ · MLP · FFT'],
+    ['hyper_engine_3d.html','محرك N-Body 3D','ai','جاذبية · فركتالات · موجات PDE'],
+    ['webgl_singularity.html','WebGL Singularity','ai','ثقب أسود GLSL وRay-Marching'],
+    ['raytracer_studio.html','استوديو Ray-Tracer','ai','تتبع أشعة Whitted'],
+    ['neuro_voice_os.html','النظام الصوتي','ai','أوامر عربية صوتية'],
+    ['aegis_omega_soc.html','AEGIS-Ω SOC','sec','محاكي SOC ثلاثي الأبعاد'],
+    ['binary_explorer.html','المستكشف الثنائي','sec','Magic Bytes · Entropy · YARA'],
+    ['play_scout.html','Play Scout','dev','تعلّم نظيف من التطبيقات'],
+    ['stellar_lab.html','STELLAR V2','dev','محرك البحث التطوري'],
+    ['nasa_mission_lab.html','مختبر الفضاء','dev','معايير CCSDS وPower of 10'],
+    ['quantum_designer.html','المصمم الكمي','dev','تصميم بصري تفاعلي'],
+    ['evolution_lab.html','Evolution Lab','dev','تحويل إلى STELLAR V2'],
+  ];
+  function renderApps() {
+    const q = document.getElementById('appSearch').value.trim().toLowerCase();
+    const cat = document.getElementById('appCat').value;
+    const list = APPS.filter(([f,t,c,d]) => (cat==='all' || c===cat) && (!q || (f+t+d).toLowerCase().includes(q)));
+    document.getElementById('appsGrid').innerHTML = list.map(([f,t,,d]) =>
+      `<a class="app" href="${f}?v=18.0"><b>${t}</b><small>${d}</small><div class="mono" style="color:var(--cyan);margin-top:4px">${f}</div></a>`
+    ).join('');
+  }
+  renderApps();
+  document.getElementById('appSearch').oninput = renderApps;
+  document.getElementById('appCat').onchange = renderApps;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com; frame-ancestors 'none';">
+<title>ربط Google Authenticator (Firebase TOTP MFA) — V18.2</title>
+<script src="eye_guard.js?v=18.2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0%,#0f2942,#050914 60%);color:#e2e8f0;min-height:100vh;padding:16px;display:flex;align-items:center;justify-content:center}
+  .card{width:100%;max-width:460px;background:rgba(13,22,48,.92);border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  h1{font-size:18px;margin-bottom:6px;color:#e0f2fe}
+  .sub{font-size:12px;color:#94a3b8;line-height:1.6;margin-bottom:14px}
+  label{display:block;font-size:12px;color:#cbd5e1;margin:10px 0 4px}
+  input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#030712;color:#f8fafc;font-size:14px;outline:none}
+  input:focus{border-color:#38bdf8}
+  .btn{width:100%;margin-top:12px;padding:11px 14px;border:0;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff}
+  .btn.em{background:linear-gradient(135deg,#059669,#10b981)}
+  .btn.warn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#020617}
+  .btn.alt{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.35)}
+  .step{margin-top:14px;padding:12px;border-radius:12px;background:rgba(2,6,23,.65);border:1px solid rgba(148,163,184,.2)}
+  .hidden{display:none}
+  .secret{font-family:ui-monospace,monospace;font-size:15px;letter-spacing:1.5px;color:#38bdf8;word-break:break-all;background:#020617;padding:10px;border-radius:8px;border:1px dashed #38bdf8;margin:8px 0;text-align:center;user-select:all}
+  .msg{margin-top:12px;font-size:13px;line-height:1.6;padding:10px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.25)}
+  .msg.ok{border-color:#34d399;color:#a7f3d0}
+  .msg.err{border-color:#fb7185;color:#fecdd3}
+  a.otp{display:block;text-align:center;margin-top:8px;padding:9px;border-radius:9px;background:rgba(56,189,248,.14);color:#7dd3fc;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(56,189,248,.4)}
+  .foot{display:flex;gap:8px;margin-top:14px}
+  .foot a{flex:1;text-align:center;padding:8px;border-radius:9px;background:#0f172a;color:#94a3b8;text-decoration:none;font-size:12px;border:1px solid rgba(148,163,184,.25)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔐 ربط Google Authenticator (Firebase MFA)</h1>
+  <p class="sub">أداة رسمية لمرة واحدة لربط حساب المالك في مشروع <strong>voctech-tiaret</strong> بالمصادقة الثنائية الحقيقية على خادم Google (REST API v2).</p>
+
+  <!-- Step 1: Login -->
+  <div id="step1" class="step">
+    <strong style="font-size:13px">1) تسجيل الدخول للحصول على جلسة موثّقة</strong>
+    <label>البريد الإلكتروني</label>
+    <input id="email" type="email" dir="ltr" placeholder="app14khaled@gmail.com" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="pass" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password">
+    <button class="btn" id="btnLogin" type="button">تسجيل الدخول ومتابعة</button>
+  </div>
+
+  <!-- Step 2: Verify email if needed -->
+  <div id="stepVerify" class="step hidden">
+    <strong style="font-size:13px;color:#fde68a">2) تأكيد البريد الإلكتروني مطلوب أولاً</strong>
+    <p class="sub" style="margin:6px 0 0">تشترط Google أن يكون بريدك الإلكتروني مؤكّداً قبل ربط تطبيق المصادقة <code>TOTP</code>.</p>
+    <button class="btn warn" id="btnSendVerify" type="button">إرسال رابط تأكيد البريد</button>
+    <button class="btn alt" id="btnRecheck" type="button">أكّدت بريدي — تحقّق الآن</button>
+  </div>
+
+  <!-- Step 3: Start TOTP Enrollment -->
+  <div id="stepStart" class="step hidden">
+    <strong style="font-size:13px;color:#6ee7b7">2) البريد مؤكّد ✓ — ابدأ ربط تطبيق المصادقة</strong>
+    <button class="btn em" id="btnStart" type="button">توليد مفتاح Google Authenticator الرسمي</button>
+  </div>
+
+  <!-- Step 4: Finalize -->
+  <div id="stepFinal" class="step hidden">
+    <strong style="font-size:13px;color:#38bdf8">3) أضف المفتاح في Google Authenticator ثم أدخل الرمز</strong>
+    <div id="secretBox" class="secret" dir="ltr"></div>
+    <button class="btn alt" id="btnCopy" type="button">نسخ المفتاح السري</button>
+    <a id="otpLink" class="otp" href="#">فتح تطبيق Google Authenticator مباشرةً</a>
+    <label>أدخل الرمز المكوّن من 6 أرقام من التطبيق</label>
+    <input id="otpCode" type="tel" maxlength="6" dir="ltr" placeholder="123456" autocomplete="one-time-code">
+    <button class="btn em" id="btnFinalize" type="button">تأكيد وتفعيل Firebase MFA نهائياً</button>
+  </div>
+
+  <div id="msg" class="msg hidden"></div>
+
+  <div class="foot">
+    <a href="index.html?v=18.2">← بوابة الدخول</a>
+    <a href="nova_os.html?v=18.2">🚀 NOVA OS</a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DEFAULT_CFG = {"apiKey": "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ", "authDomain": "voctech-tiaret.firebaseapp.com", "projectId": "voctech-tiaret", "storageBucket": "voctech-tiaret.firebasestorage.app", "messagingSenderId": "385803274204", "appId": "1:385803274204:web:aceb8f38799cbb1696f119", "measurementId": "G-MSDTTNVPQT"};
+  let cfg = DEFAULT_CFG;
+  try {
+    const raw = localStorage.getItem('solar_firebase_config_v5');
+    if (raw) cfg = JSON.parse(raw);
+  } catch {}
+
+  const API_KEY = cfg.apiKey;
+  let idToken = '';
+  let userEmail = '';
+  let sessionInfo = '';
+  let sharedSecret = '';
+
+  const $ = id => document.getElementById(id);
+  function showMsg(txt, cls = '') {
+    const el = $('msg');
+    el.className = 'msg ' + cls;
+    el.textContent = txt;
+    el.classList.remove('hidden');
+  }
+
+  async function postJson(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
+    return data;
+  }
+
+  async function checkVerified() {
+    const d = await postJson('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + encodeURIComponent(API_KEY), { idToken });
+    const u = d.users && d.users[0];
+    const verified = !!(u && u.emailVerified);
+    if (verified) {
+      $('stepVerify').classList.add('hidden');
+      $('stepStart').classList.remove('hidden');
+      showMsg('بريدك مؤكّد ✓ — اضغط زر توليد مفتاح Google Authenticator.', 'ok');
+    } else {
+      $('stepVerify').classList.remove('hidden');
+      $('stepStart').classList.add('hidden');
+      showMsg('بريدك الإلكتروني غير مؤكّد بعد. اضغط «إرسال رابط تأكيد البريد» ثم افتح بريدك واضغط الرابط.', 'err');
+    }
+  }
+
+  $('btnLogin').onclick = async () => {
+    try {
+      const email = $('email').value.trim();
+      const pass = $('pass').value;
+      if (!email || !pass) return showMsg('أدخل البريد وكلمة المرور.', 'err');
+      showMsg('جارٍ التحقق من Firebase...');
+      const d = await postJson('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(API_KEY), {
+        email, password: pass, returnSecureToken: true
+      });
+      if (d.mfaPendingCredential && !d.idToken) {
+        return showMsg('مبروك! هذا الحساب مربوط بالفعل بـ Firebase MFA!', 'ok');
+      }
+      idToken = d.idToken;
+      userEmail = d.email || email;
+      $('step1').classList.add('hidden');
+      await checkVerified();
+    } catch (e) {
+      showMsg('خطأ تسجيل الدخول: ' + e.message, 'err');
+    }
+  };
+
+  $('btnSendVerify').onclick = async () => {
+    try {
+      await postJson('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(API_KEY), {
+        requestType: 'VERIFY_EMAIL', idToken
+      });
+      showMsg('✓ أُرسلت رسالة تأكيد إلى بريدك. افتحها واضغط الرابط ثم اضغط «أكّدت بريدي».', 'ok');
+    } catch (e) {
+      showMsg('تعذر الإرسال: ' + e.message, 'err');
+    }
+  };
+
+  $('btnRecheck').onclick = async () => {
+    try { await checkVerified(); } catch (e) { showMsg('خطأ التحقق: ' + e.message, 'err'); }
+  };
+
+  $('btnStart').onclick = async () => {
+    try {
+      showMsg('جارٍ إنشاء سرّ TOTP رسمي على خادم Google...');
+      const d = await postJson('https://identitytoolkit.googleapis.com/v2/accounts/mfaEnrollment:start?key=' + encodeURIComponent(API_KEY), {
+        idToken, totpEnrollmentInfo: {}
+      });
+      const info = d.totpSessionInfo;
+      if (!info || !info.sharedSecretKey || !info.sessionInfo) throw new Error('لم يرجع الخادم totpSessionInfo');
+      sharedSecret = info.sharedSecretKey;
+      sessionInfo = info.sessionInfo;
+      $('secretBox').textContent = sharedSecret;
+      const uri = `otpauth://totp/StarSystem:${encodeURIComponent(userEmail)}?secret=${encodeURIComponent(sharedSecret)}&issuer=StarSystem&digits=${info.verificationCodeLength || 6}&period=${info.periodSec || 30}`;
+      $('otpLink').href = uri;
+      $('stepStart').classList.add('hidden');
+      $('stepFinal').classList.remove('hidden');
+      showMsg('✓ تم توليد السرّ الرسمي. انسخه أو اضغط فتح التطبيق، ثم أدخل الرمز المكوّن من 6 أرقام.', 'ok');
+    } catch (e) {
+      showMsg('فشل بدء الربط: ' + e.message, 'err');
+    }
+  };
+
+  $('btnCopy').onclick = () => {
+    if (navigator.clipboard && sharedSecret) navigator.clipboard.writeText(sharedSecret);
+    showMsg('تم نسخ المفتاح السري — الصقه في Google Authenticator.', 'ok');
+  };
+
+  $('btnFinalize').onclick = async () => {
+    try {
+      const code = $('otpCode').value.trim();
+      if (!/^[0-9]{6}$/.test(code)) return showMsg('أدخل 6 أرقام فقط من تطبيق المصادقة.', 'err');
+      showMsg('جارٍ تأكيد الرمز على خادم Google...');
+      await postJson('https://identitytoolkit.googleapis.com/v2/accounts/mfaEnrollment:finalize?key=' + encodeURIComponent(API_KEY), {
+        idToken,
+        displayName: 'Khaled Authenticator',
+        totpVerificationInfo: { sessionInfo, verificationCode: code }
+      });
+      $('stepFinal').classList.add('hidden');
+      showMsg('🎉 مبروك! تم ربط حسابك رسمياً بـ Firebase TOTP MFA على خوادم Google. الآن أي دخول من أي هاتف أو متصفح جديد سيطلب رمز الـ 6 أرقام ولن يدخل أحد غيرك!', 'ok');
+    } catch (e) {
+      showMsg('فشل التأكيد: ' + e.message, 'err');
+    }
+  };
+})();
+</script>
+</body>
+</html>
