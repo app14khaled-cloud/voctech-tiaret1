@@ -8,7 +8,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V15.4</title>
+<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V17.1</title>
 <style>
   :root { --bg:#06070d; --card:#0f1420; --bd:#332615; --gold:#f59e0b; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -46,19 +46,22 @@
   .kpi { background:#080d18; border:1px solid #1e293b; border-radius:10px; padding:10px; text-align:center; }
   .kpi b { display:block; font-size:19px; color:#fde68a; }
 </style>
-<script src="eye_guard.js?v=15.4"></script>
-<script src="solar_3d_core.js?v=15.4"></script>
+<script src="eye_guard.js?v=17.1"></script>
+<script src="solar_3d_core.js?v=17.1"></script>
 </head>
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V15.4)</h1>
+    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V17.1)</h1>
     <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
     <a class="btn" href="index.html">← النظام الشمسي</a>
     <a class="btn" href="planet_shield.html">🛡 الدرع</a>
-    <a class="btn" href="planet_gamma.html?v=8.2">🪐 غاما</a>
+    <a class="btn" href="planet_gamma.html?v=17.1">🪐 غاما</a>
+    <a class="btn" href="cosmos_command.html?v=17.1">🌌 القيادة 3D</a>
+    <a class="btn" href="apex_command_3099.html?v=17.1">⚛️ PQC 3099</a>
+    <a class="btn" href="master_portal_3010.html?v=17.1">🧭 البوابة (34)</a>
     <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
   </div>
 </div>
@@ -455,7 +458,7 @@
   ];
   window.SolarCore.mountOrbital3D(document.getElementById('sun3dCanvas'), {
     coreColor: '#fbbf24', ringColor: '#38bdf8', accentColor: '#34d399',
-    hexShield: false, label: 'SUN CORE · V15.4', nodes: nodes
+    hexShield: false, label: 'SUN CORE · V17.1', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const badge = document.getElementById('sunFdirBadge');

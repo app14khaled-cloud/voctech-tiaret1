@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=()" />
-  <title>كوكب غاما الكمي الماسي Γ — V15.4</title>
+  <title>كوكب غاما الكمي الماسي Γ — V17.1</title>
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <meta name="theme-color" content="#0d9488" />
-  <link rel="manifest" href="manifest.json?v=15.4" />
+  <link rel="manifest" href="manifest.json?v=17.1" />
   <style>
     :root {
       --bg: #050914;
@@ -669,7 +669,7 @@
     @media print { #gmAiFab, #gmAiDrawer { display: none !important; } }
 
   </style>
-<script src="eye_guard.js?v=15.4"></script>
+<script src="eye_guard.js?v=17.1"></script>
 </head>
 <body>
 
@@ -705,7 +705,7 @@
       <div class="brand">
         <div class="brand-orb">Γ</div>
         <div>
-          <h1>كوكب غاما الكمي الماسي V15.4</h1>
+          <h1>كوكب غاما الكمي الماسي V17.1</h1>
           <small id="topSourceLabel">ولاية تيارت · بيانات رسمية مدمجة جاهزة</small>
         </div>
       </div>
@@ -726,7 +726,10 @@
       <input id="omniSearch" type="search" placeholder="بحث شامل فوري: اكتب رمز تخصص (مثل INT01Q) أو مؤسسة أو نمط..." />
       <button id="btnOmniGo" class="btn-sm btn-primary" type="button">بحث</button>
       <button id="btnCmdK" class="btn-sm" type="button" title="لوحة الأوامر السريعة (Ctrl+K)">⌘ أوامر</button>
-      <a class="btn-sm" href="gamma_moon_ai.html?v=15.4" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <a class="btn-sm" href="gamma_moon_ai.html?v=17.1" style="text-decoration:none;border-color:rgba(153,246,228,0.55);color:#ccfbf1;">🌙 قمر AI</a>
+      <a class="btn-sm" href="gamma_3010.html?v=17.1" style="text-decoration:none;border-color:rgba(56,189,248,0.65);color:#bae6fd;">🚀 غاما 3010</a>
+      <a class="btn-sm" href="apex_command_3099.html?v=17.1" style="text-decoration:none;border-color:rgba(167,139,250,0.6);color:#ddd6fe;">🧠 SM-2</a>
+      <a class="btn-sm" href="master_portal_3010.html?v=17.1" style="text-decoration:none;border-color:rgba(52,211,153,0.6);color:#a7f3d0;">🧭 البوابة</a>
       <button id="btnThemeToggle" class="btn-sm" type="button" title="تبديل الوضع الليلي / النهاري">☀️</button>
     </div>
 
@@ -1544,7 +1547,7 @@
   <div id="toast"></div>
 
   <!-- Scripts (Clean, ordered, zero duplication) -->
-  <script src="solar_registry.js?v=15.4"></script>
+  <script src="solar_registry.js?v=17.1"></script>
   <script src="solar_security_core.js?v=15.4"></script>
   <script src="gamma_real_offers.js?v=15.4"></script>
   <script src="rnfc_user_staged.js?v=15.4"></script>
@@ -2569,7 +2572,7 @@
       })();
       // Register fresh SW v15.4 & clear stale V5/V6 caches
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('sw.js?v=15.4').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=17.1').then((reg) => reg.update()).catch(() => {});
       }
       if ('caches' in window) {
         caches.keys().then((ks) => ks.forEach((k) => { if (k !== 'solar-cosmos-v15.4') caches.delete(k); })).catch(() => {});

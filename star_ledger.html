@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0e1a">
-  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V15.4</title>
+  <title>⛓ سجل التحقق وسلسلة الهاش — منظومة النجوم V17.1</title>
   <style>
     :root { --bg:#070b14; --card:#0f172a; --bd:rgba(251,191,36,0.28); --gold:#fbbf24; --teal:#2dd4bf; --ok:#22c55e; --bad:#ef4444; --tx:#f8fafc; --mut:#94a3b8; }
     * { box-sizing:border-box; }
@@ -32,18 +32,19 @@
     .kpi b { font-size:18px; color:var(--gold); display:block; }
     .kpi small { font-size:10.5px; color:var(--mut); }
   </style>
-<script src="eye_guard.js?v=15.4"></script>
-<script src="solar_3d_core.js?v=15.4"></script>
+<script src="eye_guard.js?v=17.1"></script>
+<script src="solar_3d_core.js?v=17.1"></script>
 </head>
 <body>
   <header>
     <div class="brand">
       <b>⛓ سجل التحقق وسلسلة الهاش (SHA-256 · ECDSA P-256)</b>
-      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V15.4</small>
+      <small>توقيع رسمي للتقارير والملفات + كشف فوري لأي تزوير — منظومة النجوم 3D V17.1</small>
     </div>
     <div class="row">
       <a class="btn alt" href="index.html">🌌 منظومة النجوم</a>
-      <a class="btn alt" href="planet_gamma.html?v=15.4">🪐 كوكب غاما</a>
+      <a class="btn alt" href="planet_gamma.html?v=17.1">🪐 كوكب غاما</a>
+      <a class="btn alt" href="master_portal_3010.html?v=17.1">🧭 البوابة</a>
     </div>
   </header>
 
@@ -215,7 +216,7 @@
   const nodes = [{name:'GENESIS',health:100},{name:'SHA-256',health:100},{name:'APPEND',health:100},{name:'CRC-16',health:100}];
   window.SolarCore.mountOrbital3D(document.getElementById('ledger3dCanvas'), {
     coreColor: '#22d3ee', ringColor: '#34d399', accentColor: '#fbbf24',
-    hexShield: true, label: 'LEDGER D-1 · V15.4', nodes: nodes
+    hexShield: true, label: 'LEDGER D-1 · V17.1', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const b = document.getElementById('ledgerFdirBadge');

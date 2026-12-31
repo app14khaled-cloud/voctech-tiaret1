@@ -332,10 +332,10 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
 .ft-prog>div{height:100%;background:linear-gradient(90deg,#34d399,#38bdf8);transition:width .4s}
 
 </style>
-<script src="eye_guard.js?v=15.4"></script>
+<script src="eye_guard.js?v=17.1"></script>
 <script src="solar_registry.js?v=10.8"></script>
 <script src="solar_security_core.js?v=10.8"></script>
-<script src="solar_3d_core.js?v=15.4"></script>
+<script src="solar_3d_core.js?v=17.1"></script>
 </head>
 <body>
 
@@ -363,14 +363,18 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
     <div class="orb">β</div>
     <div>
       <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
-      <div class="sub">PLANET BETA · V15.4 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+      <div class="sub">PLANET BETA · V17.1 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
     </div>
   </div>
   <div class="hdr-actions">
     <button type="button" class="eye-btn" onclick="openEyeShield()"><span class="eye-pupil"></span>درع بؤبؤ العين</button>
     <button type="button" class="back-btn" onclick="lockBetaNow()" title="قفل فوري">🔒 قفل</button>
     <span class="pill-badge">محلي 100%</span>
-    <a class="back-btn" href="index.html">🌌 البوابة</a>
+    <a class="back-btn" href="beta_3010.html?v=17.1">🚀 بيطا 3010</a>
+    <a class="back-btn" href="apex_command_3099.html?v=17.1">🛡️ فحص دفاعي</a>
+    <a class="back-btn" href="aegis_omega_soc.html?v=17.1">AEGIS-Ω</a>
+    <a class="back-btn" href="master_portal_3010.html?v=17.1">🧭 البوابة</a>
+    <a class="back-btn" href="index.html?v=17.1">🌌 الدخول</a>
   </div>
 </header>
 
@@ -2625,7 +2629,7 @@ renderTypes();
   const nodes = [{name:'CRYPTO',health:100},{name:'CSP',health:100},{name:'SANDBOX',health:100},{name:'CASTLE',health:100}];
   window.SolarCore.mountOrbital3D(document.getElementById('beta3dCanvas'), {
     coreColor: '#38bdf8', ringColor: '#a78bfa', accentColor: '#34d399',
-    hexShield: true, label: 'BETA β · V15.4', nodes: nodes
+    hexShield: true, label: 'BETA β · V17.1', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const b = document.getElementById('betaFdirBadge');

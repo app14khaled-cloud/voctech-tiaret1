@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<title>كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (للمالك فقط) V15.4</title>
+<title>كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (للمالك فقط) V17.1</title>
 <style>
   :root { --bg:#040814; --card:#0d1629; --bd:#1e3a5f; --ac:#60a5fa; --ok:#10b981; --bad:#ef4444; --txt:#e2e8f0; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -33,18 +33,19 @@
   .chk { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12px; }
   .chk input { width:auto; }
 </style>
-<script src="eye_guard.js?v=15.4"></script>
-<script src="solar_3d_core.js?v=15.4"></script>
+<script src="eye_guard.js?v=17.1"></script>
+<script src="solar_3d_core.js?v=17.1"></script>
 </head>
 <body>
 <div class="hdr">
   <div>
-    <h1>🛡 كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (V15.4)</h1>
+    <h1>🛡 كوكب الدرع — منظومة الدفاع السيبراني المتقدمة والحصن المنيع (V17.1)</h1>
     <div class="muted">مستقل تماماً · للمالك خالد فقط (بلا تفويض إطلاقاً) · الدخول بالبصمة أو 2FA فقط</div>
   </div>
   <div style="display:flex;gap:8px;">
     <a class="btn" href="index.html">← المنظومة</a>
-    <a class="btn" href="sun_core.html">☀ الشمس</a>
+    <a class="btn" href="sun_core.html?v=17.1">☀ الشمس</a>
+    <a class="btn" href="master_portal_3010.html?v=17.1">🧭 البوابة</a>
     <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
   </div>
 </div>
@@ -427,7 +428,7 @@
   ];
   window.SolarCore.mountOrbital3D(document.getElementById('shield3dCanvas'), {
     coreColor: '#34d399', ringColor: '#38bdf8', accentColor: '#6ee7b7',
-    hexShield: true, label: 'HEX SHIELD · V15.4', nodes: nodes
+    hexShield: true, label: 'HEX SHIELD · V17.1', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const badge = document.getElementById('shieldFdirBadge');
