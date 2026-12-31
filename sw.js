@@ -1,5 +1,5 @@
-/* sw.js — V36.0 SINGULARITY_MASTER */
-const CACHE_NAME = 'star-system-v36.0-singularity-master';
+/* sw.js — V38.0 QUANTUM_BIO */
+const CACHE_NAME = 'star-system-v38.0-quantum-bio';
 const ASSETS = [
   "index.html",
   "nexus_core.html",
@@ -34,6 +34,8 @@ const ASSETS = [
   "trinity_orb.html",
   "trinity_universe.html",
   "devourer.html",
+  "STAR_SYSTEM_V37_WEBGL_NEXUS.html",
+  "STAR_SYSTEM_V38_QUANTUM_BIO.html",
   "manifest.json"
 ];
 
