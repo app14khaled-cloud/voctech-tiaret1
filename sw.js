@@ -1,4 +1,4 @@
-const CACHE_NAME = 'star-system-v21.0-infinity';
+const CACHE_NAME = 'star-system-v22.0-glass';
 const ASSETS = [
   'index.html',
   'cloud_nexus.html',

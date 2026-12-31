@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050814">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>واجهة الزجاج السائل — V22.0 GLASS</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+:root{
+  --bg1:#081229;--bg2:#141b41;--bg3:#040711;
+  --glass:rgba(255,255,255,0.11);--glass-b:rgba(255,255,255,0.22);
+  --txt:#f8fafc;--sub:#cbd5e1;
+}
+body.theme-aurora{--bg1:#042f2e;--bg2:#1e1b4b;--bg3:#020617;}
+body.theme-sunset{--bg1:#451a03;--bg2:#4c0519;--bg3:#09090b;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--txt);}
+body{
+  background:radial-gradient(circle at 20% 18%,var(--bg1) 0%,transparent 48%),
+             radial-gradient(circle at 82% 28%,var(--bg2) 0%,transparent 52%),
+             linear-gradient(180deg,var(--bg1),var(--bg3));
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.42;pointer-events:none;z-index:0;}
+.orb1{width:260px;height:260px;background:#38bdf8;top:12%;right:-40px;}
+.orb2{width:290px;height:290px;background:#a855f7;bottom:14%;left:-60px;}
+.statusbar{
+  position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px 6px;font-size:13px;font-weight:700;letter-spacing:.2px;
+}
+.island{
+  background:#02040a;border:1px solid rgba(255,255,255,0.16);
+  border-radius:999px;padding:6px 14px;min-width:132px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;transition:all .26s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 8px 26px rgba(0,0,0,0.65);font-size:12px;
+}
+.island.open{min-width:250px;padding:9px 16px;border-color:rgba(56,189,248,0.55);}
+.island .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;}
+.widget-row{
+  position:relative;z-index:5;max-width:440px;width:92%;margin:8px auto 6px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:10px;
+}
+.widget{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;
+  padding:12px 14px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.28);
+}
+.clock-big{font-size:32px;font-weight:700;line-height:1.05;letter-spacing:-1px;}
+.date-sub{font-size:11.5px;color:var(--sub);margin-top:3px;}
+.pager{
+  position:relative;z-index:5;flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start;
+}
+.pager::-webkit-scrollbar{display:none;}
+.page{
+  flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:10px 16px;
+}
+.grid{
+  width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;
+}
+.app{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--txt);
+  transition:transform .16s cubic-bezier(.2,.9,.3,1.2);
+}
+.app:active{transform:scale(0.88);}
+.squircle{
+  width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;box-shadow:0 10px 22px rgba(0,0,0,0.34),inset 0 1px 1px rgba(255,255,255,0.45);
+}
+.app span{font-size:11.5px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,0.6);}
+.mid-bar{
+  position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:8px;
+}
+.dots{display:flex;gap:7px;}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.32);transition:all .2s;}
+.dots i.on{background:#fff;width:16px;border-radius:999px;}
+.spot-pill{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:999px;
+  padding:6px 15px;font-size:12px;color:#e2e8f0;backdrop-filter:blur(18px);
+  cursor:pointer;display:flex;align-items:center;gap:6px;
+}
+.dock-wrap{position:relative;z-index:10;display:flex;justify-content:center;padding:0 14px 12px;}
+.dock{
+  width:100%;max-width:440px;display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);
+  border-radius:28px;padding:10px 12px;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);
+}
+.dock .squircle{width:54px;height:54px;border-radius:15px;font-size:24px;}
+.sheet{
+  position:fixed;inset:0;z-index:50;background:rgba(4,8,18,0.62);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  display:none;align-items:flex-start;justify-content:center;padding:24px 16px;
+}
+.sheet.show{display:flex;}
+.sheet-card{
+  width:min(430px,96vw);background:rgba(15,23,42,0.88);border:1px solid rgba(255,255,255,0.22);
+  border-radius:26px;padding:18px;display:grid;gap:12px;box-shadow:0 24px 70px rgba(0,0,0,0.7);
+}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.cc-btn{
+  padding:13px;border-radius:16px;border:1px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.09);color:#fff;font-weight:600;font-size:13px;cursor:pointer;text-align:center;
+}
+.spot-inp{
+  width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(125,211,252,0.4);
+  background:rgba(2,6,23,0.8);color:#fff;font-size:14px;outline:none;user-select:text;
+}
+.spot-res{max-height:52vh;overflow:auto;display:grid;gap:6px;}
+.spot-item{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 12px;
+  border-radius:12px;background:rgba(255,255,255,0.07);color:#f8fafc;text-decoration:none;font-size:13px;
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<div class="statusbar">
+  <span id="sbTime">12:00</span>
+  <div class="island" id="dynIsland" title="اضغط لفتح مركز التحكم">
+    <span class="dot"></span>
+    <span id="islandTxt">MFA ✓ · V22.0 GLASS</span>
+  </div>
+  <span id="sbNet">● متصل</span>
+</div>
+
+<div class="widget-row">
+  <div class="widget">
+    <div class="clock-big" id="bigClock">12:00</div>
+    <div class="date-sub" id="bigDate">—</div>
+  </div>
+  <div class="widget" style="display:flex;flex-direction:column;justify-content:space-between;">
+    <div style="font-size:11.5px;color:#7dd3fc;font-weight:700;">حالة المنظومة</div>
+    <div style="font-size:20px;font-weight:800;color:#6ee7b7;">7/7 متزامن</div>
+    <div style="font-size:11px;color:var(--sub);" id="wPeers">42 صفحة · حماية MFA</div>
+  </div>
+</div>
+
+<div class="pager" id="pager">
+  <div class="page"><div class="grid" id="pg1"></div></div>
+  <div class="page"><div class="grid" id="pg2"></div></div>
+</div>
+
+<div class="mid-bar">
+  <div class="dots"><i class="on" id="d0"></i><i id="d1"></i></div>
+  <div class="spot-pill" id="btnSpot">🔍 بحث سريع في 42 صفحة</div>
+</div>
+
+<div class="dock-wrap">
+  <div class="dock">
+    <a class="app" href="index.html"><div class="squircle" style="background:linear-gradient(145deg,#38bdf8,#0369a1);">🏠</div></a>
+    <a class="app" href="cloud_nexus.html"><div class="squircle" style="background:linear-gradient(145deg,#10b981,#047857);">☁️</div></a>
+    <a class="app" href="infinity_studio.html"><div class="squircle" style="background:linear-gradient(145deg,#e879f9,#6d28d9);">∞</div></a>
+    <a class="app" href="galaxy_sync_hub.html"><div class="squircle" style="background:linear-gradient(145deg,#fbbf24,#d97706);">🪐</div></a>
+  </div>
+</div>
+
+<div class="sheet" id="ccSheet">
+  <div class="sheet-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:15px;">🎛️ مركز التحكم — V22.0 GLASS</strong>
+      <button class="cc-btn" style="padding:6px 11px;" id="ccClose">إغلاق</button>
+    </div>
+    <div class="cc-grid">
+      <button class="cc-btn" onclick="document.body.className=''">🌌 ثيم كوني</button>
+      <button class="cc-btn" onclick="document.body.className='theme-aurora'">🟢 ثيم الشفق</button>
+      <button class="cc-btn" onclick="document.body.className='theme-sunset'">🔥 ثيم الشمس</button>
+      <button class="cc-btn" id="ccPing">📡 نبضة تزامن</button>
+    </div>
+    <div style="font-size:12px;color:#cbd5e1;background:rgba(2,6,23,0.6);border-radius:12px;padding:10px;line-height:1.6;">
+      هذه واجهة ويب بتجربة زجاج سائل سريعة ومستوحاة من iOS داخل المتصفح (وليست نظام تشغيل أصلي)، وكل بياناتك الحقيقية محمية على خوادم Google بـ Firebase MFA.
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="spotSheet">
+  <div class="sheet-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:15px;">🔍 بحث Spotlight (42 صفحة)</strong>
+      <button class="cc-btn" style="padding:6px 11px;" id="spotClose">إغلاق</button>
+    </div>
+    <input class="spot-inp" id="spotInp" placeholder="اكتب اسم أي صفحة أو كوكب...">
+    <div class="spot-res" id="spotRes"></div>
+  </div>
+</div>
+
+<script>
+const PG1 = [{"file": "sun_core.html", "name": "الشمس", "icon": "☀️", "bg": "linear-gradient(145deg,#fbbf24,#ea580c)"}, {"file": "planet_gamma.html", "name": "غاما", "icon": "🟢", "bg": "linear-gradient(145deg,#34d399,#059669)"}, {"file": "planet_beta.html", "name": "بيتا", "icon": "🔷", "bg": "linear-gradient(145deg,#38bdf8,#0284c7)"}, {"file": "planet_delta.html", "name": "دالتا", "icon": "🟣", "bg": "linear-gradient(145deg,#a78bfa,#6d28d9)"}, {"file": "planet_shield.html", "name": "الدرع", "icon": "🛡️", "bg": "linear-gradient(145deg,#f59e0b,#b45309)"}, {"file": "gamma_moon_ai.html", "name": "قمر AI", "icon": "🌙", "bg": "linear-gradient(145deg,#818cf8,#4338ca)"}, {"file": "star_ledger.html", "name": "السجل", "icon": "⛓️", "bg": "linear-gradient(145deg,#fb7185,#be123c)"}, {"file": "infinity_studio.html", "name": "الفضاء ∞", "icon": "🌌", "bg": "linear-gradient(145deg,#e879f9,#4f46e5)"}, {"file": "galaxy_sync_hub.html", "name": "التوازي", "icon": "🪐", "bg": "linear-gradient(145deg,#22d3ee,#6366f1)"}, {"file": "sovereign_command.html", "name": "السيادة", "icon": "🛰️", "bg": "linear-gradient(145deg,#0ea5e9,#0f172a)"}, {"file": "nova_os.html", "name": "NOVA OS", "icon": "🚀", "bg": "linear-gradient(145deg,#c084fc,#1e1b4b)"}, {"file": "cloud_nexus.html", "name": "السحابة", "icon": "☁️", "bg": "linear-gradient(145deg,#10b981,#0f766e)"}];
+const PG2 = [{"file": "infinity_deck.html", "name": "اللوحة", "icon": "⚡", "bg": "linear-gradient(145deg,#38bdf8,#1d4ed8)"}, {"file": "master_portal_3010.html", "name": "الموحدة", "icon": "🏛️", "bg": "linear-gradient(145deg,#64748b,#1e293b)"}, {"file": "cosmos_command.html", "name": "الجسر 3D", "icon": "🌠", "bg": "linear-gradient(145deg,#f472b6,#4c1d95)"}, {"file": "apex_command_3099.html", "name": "APEX", "icon": "💎", "bg": "linear-gradient(145deg,#2dd4bf,#0369a1)"}, {"file": "live_hub_3010.html", "name": "المركز الحي", "icon": "🔴", "bg": "linear-gradient(145deg,#ef4444,#7f1d1d)"}, {"file": "genesis_ai_3099.html", "name": "Genesis", "icon": "🧠", "bg": "linear-gradient(145deg,#8b5cf6,#ec4899)"}, {"file": "aegis_omega_soc.html", "name": "إيجيس", "icon": "⚔️", "bg": "linear-gradient(145deg,#f97316,#7c2d12)"}, {"file": "binary_explorer.html", "name": "الباينري", "icon": "🔬", "bg": "linear-gradient(145deg,#06b6d4,#164e63)"}, {"file": "mfa_enroll.html", "name": "MFA ربط", "icon": "🔑", "bg": "linear-gradient(145deg,#eab308,#854d0e)"}, {"file": "raytracer_studio.html", "name": "Raytrace", "icon": "💠", "bg": "linear-gradient(145deg,#60a5fa,#312e81)"}, {"file": "hyper_engine_3d.html", "name": "Physics", "icon": "💥", "bg": "linear-gradient(145deg,#fb923c,#be185d)"}, {"file": "quantum_neural_forge.html", "name": "Quantum", "icon": "⚛️", "bg": "linear-gradient(145deg,#a855f7,#0e7490)"}];
+const ALL_FILES = ["aegis_omega_soc.html", "apex_command_3099.html", "beta_3010.html", "binary_explorer.html", "cloud_nexus.html", "cosmos_command.html", "delta_3010.html", "evolution_lab.html", "future_matrix.html", "galaxy_sync_hub.html", "gamma_3010.html", "gamma_moon_ai.html", "gamma_shield.html", "genesis_ai_3099.html", "hyper_engine_3d.html", "index.html", "infinity_deck.html", "infinity_studio.html", "live_hub_3010.html", "master_portal_3010.html", "mfa_enroll.html", "nasa_mission_lab.html", "neuro_voice_os.html", "nova_os.html", "omega_ai_matrix.html", "physics_sandbox_3099.html", "planet_beta.html", "planet_delta.html", "planet_gamma.html", "planet_shield.html", "play_scout.html", "quantum_designer.html", "quantum_neural_forge.html", "raytracer_studio.html", "singularity_os_3099.html", "sovereign_command.html", "star_ledger.html", "stellar_ios.html", "stellar_lab.html", "sun_core.html", "synth_lab_3010.html", "webgl_singularity.html"];
+function renderGrid(el, list){
+  document.getElementById(el).innerHTML = list.map(a =>
+    `<a class="app" href="${a.file}"><div class="squircle" style="background:${a.bg};">${a.icon}</div><span>${a.name}</span></a>`
+  ).join('');
+}
+renderGrid('pg1', PG1);
+renderGrid('pg2', PG2);
+
+function tick(){
+  const now = new Date();
+  const hm = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sbTime').textContent = hm;
+  document.getElementById('bigClock').textContent = hm;
+  document.getElementById('bigDate').textContent = now.toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('sbNet').textContent = navigator.onLine ? '● متصل' : '○ أوفلاين';
+}
+tick(); setInterval(tick, 15000);
+
+const pager = document.getElementById('pager');
+pager.addEventListener('scroll', () => {
+  const p = Math.round(pager.scrollLeft / Math.max(pager.clientWidth, 1));
+  const idx = Math.abs(p) >= 1 ? 1 : 0;
+  document.getElementById('d0').classList.toggle('on', idx === 0);
+  document.getElementById('d1').classList.toggle('on', idx === 1);
+});
+
+document.getElementById('dynIsland').addEventListener('click', () => {
+  document.getElementById('ccSheet').classList.add('show');
+});
+document.getElementById('ccClose').addEventListener('click', () => document.getElementById('ccSheet').classList.remove('show'));
+document.getElementById('ccPing').addEventListener('click', () => {
+  if (window.GalaxySync) window.GalaxySync.pingAll();
+  const txt = document.getElementById('islandTxt');
+  txt.textContent = 'تم إرسال نبضة تزامن ✓';
+  document.getElementById('dynIsland').classList.add('open');
+  setTimeout(() => { txt.textContent = 'MFA ✓ · V22.0 GLASS'; document.getElementById('dynIsland').classList.remove('open'); }, 1800);
+});
+
+function drawSpot(q='') {
+  const qq = q.trim().toLowerCase();
+  const hits = ALL_FILES.filter(f => !qq || f.toLowerCase().includes(qq));
+  document.getElementById('spotRes').innerHTML = hits.map(f =>
+    `<a class="spot-item" href="${f}"><span style="font-family:monospace;direction:ltr;">${f}</span><span>فتح ←</span></a>`
+  ).join('');
+}
+document.getElementById('btnSpot').addEventListener('click', () => {
+  document.getElementById('spotSheet').classList.add('show'); drawSpot('');
+  setTimeout(() => document.getElementById('spotInp').focus(), 100);
+});
+document.getElementById('spotClose').addEventListener('click', () => document.getElementById('spotSheet').classList.remove('show'));
+document.getElementById('spotInp').addEventListener('input', e => drawSpot(e.target.value));
+</script>
+</body>
+</html>
