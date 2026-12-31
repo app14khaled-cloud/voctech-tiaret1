@@ -336,6 +336,8 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
 <script src="solar_registry.js?v=10.8"></script>
 <script src="solar_security_core.js?v=10.8"></script>
 <script src="solar_3d_core.js?v=17.1"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
 </head>
 <body>
 
@@ -363,7 +365,7 @@ button.btn.alt{background:transparent;color:var(--dim);border:1px solid var(--li
     <div class="orb">β</div>
     <div>
       <h1>كوكب بيطا β — مختبر التشفير والأمن الدفاعي</h1>
-      <div class="sub">PLANET BETA · V17.1 · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
+      <div class="sub">PLANET BETA · V20.0 GALAXY · CRYPTO · SOC · SANDBOX · STATIC ANALYSIS</div>
     </div>
   </div>
   <div class="hdr-actions">
@@ -2630,7 +2632,7 @@ renderTypes();
   const nodes = [{name:'CRYPTO',health:100},{name:'CSP',health:100},{name:'SANDBOX',health:100},{name:'CASTLE',health:100}];
   window.SolarCore.mountOrbital3D(document.getElementById('beta3dCanvas'), {
     coreColor: '#38bdf8', ringColor: '#a78bfa', accentColor: '#34d399',
-    hexShield: true, label: 'BETA β · V17.1', nodes: nodes
+    hexShield: true, label: 'BETA β · V20.0 GALAXY', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const b = document.getElementById('betaFdirBadge');

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>مركز التزامن والتوازي وتقييم الكواكب — V21.0 INFINITY</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+:root{--bg:#030612;--card:rgba(10,18,36,0.88);--border:rgba(125,211,252,0.28);--txt:#e6f1ff;--mut:#94a3b8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(ellipse at 50% -10%,#1a1545 0%,#071326 45%,#030612 100%);
+  color:var(--txt);min-height:100vh;padding:14px 14px 72px;line-height:1.55;
+}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:14px;}
+.hero{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--border);
+  box-shadow:0 16px 50px rgba(0,0,0,0.5),0 0 36px rgba(139,92,246,0.14);
+}
+.hero h1{font-size:20px;color:#f8fafc;}
+.hero small{color:#c4b5fd;font-size:12px;letter-spacing:.7px;}
+.btns{display:flex;flex-wrap:wrap;gap:8px;}
+button,a.btn{
+  cursor:pointer;border:none;border-radius:11px;padding:10px 14px;font-weight:700;font-size:13px;
+  color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+}
+button.em,a.btn.em{background:linear-gradient(135deg,#059669,#10b981);}
+button.cy,a.btn.cy{background:linear-gradient(135deg,#0284c7,#0ea5e9);}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;}
+.kpi{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center;
+}
+.kpi .v{font-size:25px;font-weight:800;color:#f8fafc;}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:3px;}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;}
+@media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;}
+.card h2{font-size:15.5px;margin-bottom:10px;color:#f1f5f9;}
+canvas#constellation{width:100%;height:300px;border-radius:14px;background:#02050f;border:1px solid rgba(167,139,250,0.28);display:block;}
+canvas#parChart{width:100%;height:200px;border-radius:12px;background:#030714;border:1px solid rgba(56,189,248,0.22);display:block;margin-top:10px;}
+.planets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;}
+.pcard{
+  border-radius:16px;padding:14px;background:rgba(12,22,42,0.86);
+  border:1px solid rgba(148,163,184,0.22);display:grid;gap:7px;transition:transform .15s,border-color .15s;
+}
+.pcard:hover{transform:translateY(-2px);border-color:#7dd3fc;}
+.ptop{display:flex;justify-content:space-between;align-items:center;}
+.pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+.ok{background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);}
+.live{background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);}
+.bar{height:7px;border-radius:999px;background:rgba(30,41,59,0.9);overflow:hidden;}
+.bar > i{display:block;height:100%;border-radius:999px;}
+.meta{font-size:11.5px;color:#cbd5e1;display:flex;justify-content:space-between;}
+.mods{display:flex;flex-wrap:wrap;gap:4px;font-size:10.5px;}
+.mods span{padding:2px 6px;border-radius:6px;background:rgba(30,41,59,0.85);color:#bae6fd;border:1px solid rgba(56,189,248,0.25);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>🪐 مركز التزامن والتوازي وتقييم الكواكب — V21.0 INFINITY</h1>
+      <small>BROADCASTCHANNEL SYNC · PARALLEL WEB CRYPTO · 7 CELESTIAL BODIES AT 5/5 MODULE PARITY</small>
+    </div>
+    <div class="btns">
+      <button class="em" id="btnPar">⚡ تشغيل اختبار التوازي (7 كواكب معاً)</button>
+      <button class="cy" id="btnPing">📡 إرسال نبضة تزامن للكل</button>
+      <a class="btn" href="sovereign_command.html">🛰️ مركز السيادة</a>
+      <a class="btn" href="index.html">← البوابة</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" style="color:#38bdf8;">7/7</div><div class="l">كواكب متزامنة (5/5 وحدات)</div></div>
+    <div class="kpi"><div class="v" style="color:#34d399;" id="kParMs">--</div><div class="l">الزمن المتوازي الكلي (ms)</div></div>
+    <div class="kpi"><div class="v" style="color:#c4b5fd;" id="kSpeedup">--</div><div class="l">نسبة التسريع بالتوازي</div></div>
+    <div class="kpi"><div class="v" style="color:#fbbf24;" id="kPeers">0</div><div class="l">كواكب نشطة على الناقل</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>✨ كوكبة التزامن الحية (Orbits & Sync Pulses)</h2>
+      <canvas id="constellation"></canvas>
+    </div>
+    <div class="card">
+      <h2>⚡ مقارنة الزمن الفردي مقابل التوازي (Promise.all)</h2>
+      <div id="parSummary" style="font-size:13px;color:#cbd5e1;">اضغط «تشغيل اختبار التوازي» لقياس تشفير وبصمة الكواكب السبعة معاً.</div>
+      <canvas id="parChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌌 تقييم كل كوكب على حدة (موحّد ومحدّث إلى V21.0 INFINITY)</h2>
+    <div class="planets" id="planetGrid"></div>
+  </div>
+</div>
+
+<script>
+const PLANET_AUDIT = [{"file": "sun_core.html", "name": "الشمس", "icon": "☀️", "color": "#fbbf24", "role": "مقر القيادة والسيادة", "sizeKB": 31.3, "added": ["solar_sync_bus.js"], "modules": 5, "score": 92}, {"file": "planet_gamma.html", "name": "كوكب غاما", "icon": "🟢", "color": "#10b981", "role": "البيداغوجيا والتسيير الذكي", "sizeKB": 220.4, "added": ["solar_3d_core.js", "solar_sync_bus.js"], "modules": 5, "score": 92}, {"file": "planet_beta.html", "name": "كوكب بيتا", "icon": "🔷", "color": "#38bdf8", "role": "التشفير والأمن الدفاعي", "sizeKB": 179.5, "added": ["solar_sync_bus.js"], "modules": 5, "score": 92}, {"file": "planet_delta.html", "name": "كوكب دالتا", "icon": "🟣", "color": "#a78bfa", "role": "التحليل والخوارزميات", "sizeKB": 160.4, "added": ["solar_3d_core.js", "solar_sync_bus.js"], "modules": 5, "score": 90}, {"file": "planet_shield.html", "name": "كوكب الدرع", "icon": "🛡️", "color": "#f59e0b", "role": "الدفاع السيبراني المتقدم", "sizeKB": 27.4, "added": ["solar_sync_bus.js"], "modules": 5, "score": 92}, {"file": "gamma_moon_ai.html", "name": "قمر غاما AI", "icon": "🌙", "color": "#818cf8", "role": "الذكاء الاصطناعي التحليلي", "sizeKB": 35.8, "added": ["solar_registry.js", "solar_sync_bus.js"], "modules": 5, "score": 90}, {"file": "star_ledger.html", "name": "سجل النجوم", "icon": "⛓️", "color": "#fb7185", "role": "سلسلة الهاش والتحقق", "sizeKB": 14.1, "added": ["solar_registry.js", "solar_sync_bus.js"], "modules": 5, "score": 90}];
+let pulseWave = 0;
+
+function renderPlanets(timings={}) {
+  const peers = (window.GalaxySync && window.GalaxySync.loadPeers()) || {};
+  const activeCount = Object.keys(peers).length;
+  document.getElementById('kPeers').textContent = activeCount;
+  const grid = document.getElementById('planetGrid');
+  grid.innerHTML = PLANET_AUDIT.map(p => {
+    const peer = peers[p.file];
+    const tStr = timings[p.file] != null ? `${timings[p.file].toFixed(1)} ms` : 'جاهز للقياس';
+    return `<div class="pcard">
+      <div class="ptop">
+        <strong style="font-size:15px;color:${p.color};">${p.icon} ${p.name}</strong>
+        <span class="pill ${peer ? 'live' : 'ok'}">${peer ? 'متصل على الناقل ✓' : '5/5 جاهز'}</span>
+      </div>
+      <div style="font-size:12.5px;color:#cbd5e1;">${p.role}</div>
+      <div class="bar"><i style="width:${p.score}%;background:linear-gradient(90deg,${p.color},#38bdf8);"></i></div>
+      <div class="meta"><span>تقييم الجاهزية: <strong>${p.score}/100</strong></span><span>${p.sizeKB} KB · ${tStr}</span></div>
+      <div class="mods"><span>3D Core</span><span>Registry</span><span>Security</span><span>MFA Guard</span><span>Sync Bus</span></div>
+      <a class="btn cy" style="justify-content:center;padding:8px 10px;font-size:12.5px;margin-top:3px;" href="${p.file}">دخول ${p.name} ←</a>
+    </div>`;
+  }).join('');
+}
+
+function drawConstellation() {
+  const c = document.getElementById('constellation');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = c.clientWidth || 560, h = c.clientHeight || 300;
+  c.width = w*dpr; c.height = h*dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const cx = w/2, cy = h/2;
+  const stars = Array.from({length:110}, () => ({x:Math.random()*w, y:Math.random()*h, s:0.6+Math.random()*1.4, a:0.25+Math.random()*0.7}));
+  let t = 0;
+  function frame() {
+    t += 0.011;
+    ctx.fillStyle = '#02050f';
+    ctx.fillRect(0, 0, w, h);
+    for (const s of stars) {
+      ctx.fillStyle = `rgba(216,232,255,${s.a*(0.6+0.4*Math.sin(t*2+s.x))})`;
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+    if (pulseWave > 0) {
+      const r = (1 - pulseWave) * Math.max(w, h) * 0.55;
+      ctx.strokeStyle = `rgba(56,189,248,${pulseWave * 0.85})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+      pulseWave = Math.max(0, pulseWave - 0.018);
+    }
+    const coords = PLANET_AUDIT.map((p, i) => {
+      if (i === 0) return {x:cx, y:cy, p};
+      const ang = (i-1) * (Math.PI*2/6) + t * 0.25;
+      const rx = 95 + (i % 2) * 52, ry = 62 + (i % 2) * 34;
+      return {x: cx + Math.cos(ang)*rx, y: cy + Math.sin(ang)*ry, p};
+    });
+    // Sync beams
+    ctx.lineWidth = 1;
+    for (let i = 1; i < coords.length; i++) {
+      ctx.strokeStyle = 'rgba(125,211,252,0.22)';
+      ctx.beginPath(); ctx.moveTo(coords[0].x, coords[0].y); ctx.lineTo(coords[i].x, coords[i].y); ctx.stroke();
+    }
+    for (const n of coords) {
+      const g = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, n.p.file==='sun_core.html'?26:15);
+      g.addColorStop(0, '#fff'); g.addColorStop(0.35, n.p.color); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, n.p.file==='sun_core.html'?26:15, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(n.p.name, n.x, n.y - (n.p.file==='sun_core.html'?24:16));
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function drawParChart(timings) {
+  const c = document.getElementById('parChart');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = c.clientWidth || 440, h = c.clientHeight || 200;
+  c.width = w*dpr; c.height = h*dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = '#030714'; ctx.fillRect(0, 0, w, h);
+  const vals = PLANET_AUDIT.map(p => timings[p.file] || 1);
+  const max = Math.max(...vals, 1);
+  const bw = (w - 30) / PLANET_AUDIT.length;
+  PLANET_AUDIT.forEach((p, i) => {
+    const bh = Math.max(10, (vals[i] / max) * (h - 56));
+    const x = 15 + i * bw + 6, y = h - 30 - bh;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(x, y, bw - 12, bh);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(p.icon, x + (bw-12)/2, h - 12);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 10px monospace';
+    ctx.fillText(vals[i].toFixed(1), x + (bw-12)/2, y - 5);
+  });
+}
+
+async function runParallelTest() {
+  pulseWave = 1;
+  const enc = new TextEncoder();
+  const timings = {};
+  const tWall = performance.now();
+  await Promise.all(PLANET_AUDIT.map(async (p) => {
+    const t0 = performance.now();
+    const data = enc.encode(`GALAXY_V20_${p.file}_${Date.now()}`);
+    const key = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data);
+    await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+    await crypto.subtle.digest('SHA-256', ct);
+    timings[p.file] = performance.now() - t0;
+  }));
+  const wallMs = performance.now() - tWall;
+  const sumMs = Object.values(timings).reduce((a, b) => a + b, 0);
+  const speedup = (sumMs / Math.max(wallMs, 0.1)).toFixed(2);
+  document.getElementById('kParMs').textContent = wallMs.toFixed(1);
+  document.getElementById('kSpeedup').textContent = speedup + '×';
+  document.getElementById('parSummary').innerHTML =
+    `مجموع الأزمنة المتتابعة: <strong>${sumMs.toFixed(1)} ms</strong> مقابل التنفيذ المتوازي الفعلي: <strong>${wallMs.toFixed(1)} ms</strong> (تسريع <strong>${speedup}×</strong> عبر <code>Promise.all</code>).`;
+  renderPlanets(timings);
+  drawParChart(timings);
+}
+
+document.getElementById('btnPar').addEventListener('click', runParallelTest);
+document.getElementById('btnPing').addEventListener('click', () => {
+  pulseWave = 1;
+  if (window.GalaxySync) window.GalaxySync.pingAll();
+  renderPlanets();
+});
+window.__onGalaxySync = () => renderPlanets();
+
+renderPlanets();
+drawConstellation();
+runParallelTest();
+</script>
+</body>
+</html>

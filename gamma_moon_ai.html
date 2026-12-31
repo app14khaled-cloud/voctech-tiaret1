@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
-  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V17.1</title>
+  <title>قمر غاما Γ-1 — الذكاء الاصطناعي التحليلي V20.0 GALAXY</title>
   <style>
     :root {
       --bg: #030712;
@@ -95,6 +95,10 @@
   </style>
 <script src="eye_guard.js?v=17.1"></script>
 <script src="solar_3d_core.js?v=17.1"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_sync_bus.js"></script>
 </head>
 <body>
   <header>
@@ -102,7 +106,7 @@
       <div class="moon-orb">Γ-1</div>
       <div>
         <b>قمر غاما Γ-1 — برنامج الذكاء الاصطناعي</b>
-        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V17.1</small>
+        <small>يدور في مدار كوكب غاما · منظومة النجوم 3D V20.0 GALAXY</small>
       </div>
     </div>
     <div class="nav-btns">
@@ -417,7 +421,7 @@
       }
 
 
-      // ================= V15.4 STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
+      // ================= V20.0 GALAXY STATISTICAL & SCIENTIFIC LAB (SPSS/Minitab/Stata/R/Python) =================
       function parseNums() {
         const raw = (document.getElementById('statInput')?.value || '').trim();
         return raw.split(/[\s,;،]+/).map(Number).filter((x) => Number.isFinite(x));
@@ -588,7 +592,7 @@
   const nodes = [{name:'NLP',health:100},{name:'METRICS',health:100},{name:'RISK',health:100},{name:'EXPORT',health:100}];
   window.SolarCore.mountOrbital3D(document.getElementById('gammaMoon3dCanvas'), {
     coreColor: '#a78bfa', ringColor: '#38bdf8', accentColor: '#6ee7b7',
-    hexShield: false, label: 'MOON Γ-1 · V17.1', nodes: nodes
+    hexShield: false, label: 'MOON Γ-1 · V20.0 GALAXY', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const b = document.getElementById('gammaMoonFdirBadge');

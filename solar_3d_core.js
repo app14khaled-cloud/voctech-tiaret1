@@ -284,7 +284,7 @@
   }
 
   global.SolarCore = {
-    version: 'V18.4-CLOUD',
+    version: 'V21.0 INFINITY',
     escHtml: escHtml,
     calcEntropy: calcEntropy,
     sha256Hex: sha256Hex,

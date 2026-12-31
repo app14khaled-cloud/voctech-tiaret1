@@ -8,7 +8,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V17.1</title>
+<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V20.0 GALAXY</title>
 <style>
   :root { --bg:#06070d; --card:#0f1420; --bd:#332615; --gold:#f59e0b; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#f1f5f9; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -48,11 +48,13 @@
 </style>
 <script src="eye_guard.js?v=17.1"></script>
 <script src="solar_3d_core.js?v=17.1"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
 </head>
 <body>
 <div class="hdr">
   <div>
-    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V17.1)</h1>
+    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V20.0 GALAXY)</h1>
     <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -256,7 +258,7 @@
   function openSunApp() {
     gate.classList.add('hidden');
     app.classList.remove('hidden');
-    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V15.4)');
+    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V20.0 GALAXY)');
     loadPolicyUI(); renderSoc(); renderLinks(); renderBans(); renderVault();
   }
 
@@ -462,7 +464,7 @@
   ];
   window.SolarCore.mountOrbital3D(document.getElementById('sun3dCanvas'), {
     coreColor: '#fbbf24', ringColor: '#38bdf8', accentColor: '#34d399',
-    hexShield: false, label: 'SUN CORE · V17.1', nodes: nodes
+    hexShield: false, label: 'SUN CORE · V20.0 GALAXY', nodes: nodes
   });
   const fdir = window.SolarCore.evaluateFDIR(nodes);
   const badge = document.getElementById('sunFdirBadge');

@@ -1,19 +1,202 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isVerifiedOwner() {
-      return request.auth != null
-        && request.auth.token.email == 'app14khaled@gmail.com'
+
+    // =====================================
+    // 1. AUTHENTICATION (MFA ENFORCED)
+    // =====================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validAuthAge() {
+      return signedIn()
+        && request.auth.token.auth_time is int
+        && request.time.toMillis() >=
+           request.auth.token.auth_time * 1000
+        && request.time.toMillis() -
+           request.auth.token.auth_time * 1000 < 3600000;
+    }
+
+    function isStrictAuth() {
+      return signedIn()
         && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider
+          in ['password', 'google.com']
+        && validAuthAge();
+    }
+
+    function isAdmin() {
+      return isStrictAuth()
+        && request.auth.token.email == 'app14khaled@gmail.com'
         && request.auth.token.firebase.sign_in_second_factor != null;
     }
 
-    // خزنة المالك السحابية المشفّرة (لا قراءة ولا كتابة بدون MFA خادمي!)
-    match /users/{uid}/vault_notes/{docId} {
-      allow read, write: if isVerifiedOwner() && request.auth.uid == uid;
+    function validId(id) {
+      return id is string
+        && id.matches('^[A-Za-z0-9_-]{2,128}$');
     }
 
-    // منع كل شيء آخر افتراضياً (Default Deny)
+    function noScript(value) {
+      return value is string
+        && !value.matches(
+          '(?i).*(<|>|script|javascript:|onerror|onload).*'
+        );
+    }
+
+    // =====================================
+    // 2. APPLICATION DATA
+    // =====================================
+
+    match /voctech_app/{docId} {
+      allow read: if isAdmin();
+
+      allow create, update: if isAdmin()
+        && validId(docId)
+        && request.resource.data.keys().size() <= 40
+        && request.resource.data.size() <= 100;
+
+      allow delete: if false;
+    }
+
+    // =====================================
+    // 3. PORTAL SUBMISSIONS
+    // =====================================
+
+    match /portal_submissions/{subId} {
+
+      allow create: if
+        subId.matches('^[A-Za-z0-9_-]{8,128}$')
+        && request.resource.data.keys().hasAll([
+          'name',
+          'token'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'token',
+          'date',
+          'institution',
+          'phone',
+          'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && noScript(request.resource.data.name)
+        && request.resource.data.token is string
+        && request.resource.data.token.matches(
+          '^[A-Za-z0-9_-]{12,128}$'
+        );
+
+      allow read: if isAdmin();
+
+      allow update, delete: if false;
+    }
+
+    // =====================================
+    // 4. PORTAL TOKENS
+    // =====================================
+
+    match /portal_tokens/{tokId} {
+
+      allow get: if
+        tokId.matches('^[A-Za-z0-9_-]{12,128}$')
+        && resource != null;
+
+      allow list: if isAdmin();
+
+      allow create, update: if isAdmin()
+        && tokId.matches('^[A-Za-z0-9_-]{12,128}$')
+        && request.resource.data.keys().size() <= 10;
+
+      allow delete: if false;
+    }
+
+    // =====================================
+    // 5. KNOWLEDGE BASE
+    // =====================================
+
+    match /gamma_knowledge_base/{docId} {
+
+      allow read: if isAdmin();
+
+      allow create, update: if isAdmin()
+        && validId(docId)
+        && request.resource.data.keys().size() <= 30;
+
+      allow delete: if false;
+    }
+
+    // =====================================
+    // 6. ERP V2.5 SYNCHRONIZATION
+    // =====================================
+
+    match /erp_v23_sync/{userId} {
+
+      function validSyncIdentity() {
+        return userId.matches('^[A-Za-z0-9]{20,128}$')
+          && (
+            request.auth.uid == userId
+            || isAdmin()
+          );
+      }
+
+      function validSyncPayload() {
+        return request.resource.data.keys().hasOnly([
+          'payload',
+          'updatedAt',
+          'version'
+        ])
+        && request.resource.data.keys().hasAll([
+          'payload',
+          'updatedAt',
+          'version'
+        ])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() > 2
+        && request.resource.data.payload.size() < 900000
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.matches(
+          '^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z$'
+        )
+        && request.resource.data.version is string
+        && request.resource.data.version.matches(
+          '^V[0-9]+\.[0-9]+$'
+        );
+      }
+
+      allow read: if isStrictAuth()
+        && validSyncIdentity();
+
+      allow create: if isStrictAuth()
+        && request.auth.uid == userId
+        && validSyncIdentity()
+        && validSyncPayload();
+
+      allow update: if isStrictAuth()
+        && request.auth.uid == userId
+        && validSyncIdentity()
+        && validSyncPayload()
+        && request.resource.data.updatedAt !=
+           resource.data.updatedAt;
+
+      allow delete: if false;
+    }
+
+    // =====================================
+    // 7. ENCRYPTED CLOUD VAULT (CLOUD NEXUS)
+    // =====================================
+
+    match /users/{uid}/vault_notes/{docId} {
+      allow read, write: if isAdmin() && request.auth.uid == uid;
+    }
+
+    // =====================================
+    // 8. GLOBAL DENY
+    // =====================================
+
     match /{document=**} {
       allow read, write: if false;
     }

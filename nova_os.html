@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https:; frame-ancestors 'none';">
-<title>NOVA OS V18.0 — نواة منظومة النجوم والأمن الموحّد</title>
+<title>NOVA OS V21.0 — نواة منظومة النجوم والأمن الموحّد</title>
 <link rel="manifest" href="manifest.json?v=18.0">
 <script src="eye_guard.js?v=18.0"></script>
 <script src="solar_3d_core.js?v=18.0"></script>
@@ -86,14 +86,16 @@
   .score-ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;border:6px solid var(--gold);box-shadow:0 0 24px rgba(251,191,36,.22)}
   .notice{padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde68a;font-size:12px;line-height:1.6}
 </style>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <div class="orb">N</div>
     <div>
-      <h1>NOVA OS V18.0 — نظام التشغيل الموحّد للمنظومة الشمسية</h1>
-      <small id="verLine">V18.0-NOVA · Web Crypto · Zero-Trust Console</small>
+      <h1>NOVA OS V21.0 — نظام التشغيل الموحّد للمنظومة الشمسية</h1>
+      <small id="verLine">V21.0-NOVA · Web Crypto · Zero-Trust Console</small>
     </div>
   </div>
   <div class="nav-actions">
@@ -109,7 +111,7 @@
 
 <main class="wrap">
   <section class="kpis">
-    <div class="kpi"><b id="kVer">V18.0</b><span>الإصدار الحي (SolarCore)</span></div>
+    <div class="kpi"><b id="kVer">V21.0</b><span>الإصدار الحي (SolarCore)</span></div>
     <div class="kpi"><b id="kSec">--/100</b><span>تقييم الأمان الصادق (العميل)</span></div>
     <div class="kpi"><b id="kPages">35</b><span>صفحة وتطبيق متكامل</span></div>
     <div class="kpi"><b id="kHw">--</b><span>الأنوية / الذاكرة / الشبكة</span></div>
@@ -237,7 +239,7 @@
 
 <script>
 (() => {
-  const ver = (window.SolarCore && window.SolarCore.version) || 'V18.0-NOVA';
+  const ver = (window.SolarCore && window.SolarCore.version) || 'V21.0-NOVA';
   document.getElementById('kVer').textContent = ver;
   document.getElementById('verLine').textContent = ver + ' · Web Crypto · Zero-Trust Console';
   const cores = navigator.hardwareConcurrency || '?';
@@ -409,7 +411,7 @@
 
   // Full 35-page catalog
   const APPS = [
-    ['nova_os.html','NOVA OS V18.0','core','نظام التشغيل الموحّد + خزنة AES-256'],
+    ['nova_os.html','NOVA OS V21.0','core','نظام التشغيل الموحّد + خزنة AES-256'],
     ['index.html','بوابة الدخول','core','واجهة الدخول الأساسية + Firebase'],
     ['sun_core.html','الشمس (SOC)','core','مقر القيادة والمراقبة'],
     ['planet_gamma.html','كوكب غاما Γ','core','المنصة البيداغوجية وتيارت'],

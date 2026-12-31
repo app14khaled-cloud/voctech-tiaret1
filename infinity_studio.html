@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>أستوديو الفضاء اللانهائي — V21.0 INFINITY</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+:root{--glass:rgba(7,14,28,0.72);--brd:rgba(125,211,252,0.32);--txt:#f1f5f9;--acc:#38bdf8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#02040a;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;}
+canvas#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:crosshair;}
+.top-hud{
+  position:fixed;top:52px;left:12px;right:12px;z-index:20;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  pointer-events:none;
+}
+.pill-box{
+  pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--glass);border:1px solid var(--brd);border-radius:999px;
+  padding:7px 14px;backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,0.45);
+  font-size:12px;
+}
+.pill-box a{color:#bae6fd;text-decoration:none;font-weight:600;padding:2px 6px;border-radius:999px;}
+.pill-box a:hover{background:rgba(56,189,248,0.2);}
+.stats{font-family:ui-monospace,SFMono-Regular,monospace;color:#6ee7b7;font-weight:700;}
+.panel{
+  position:fixed;bottom:14px;left:12px;right:12px;z-index:20;max-width:960px;margin:0 auto;
+  background:var(--glass);border:1px solid var(--brd);border-radius:20px;
+  padding:12px 14px;backdrop-filter:blur(14px);box-shadow:0 16px 50px rgba(0,0,0,0.65);
+  display:grid;gap:10px;
+}
+.modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.btn{
+  cursor:pointer;border:1px solid rgba(148,163,184,0.28);border-radius:11px;
+  padding:7px 12px;background:rgba(15,23,42,0.8);color:#e2e8f0;
+  font-size:12.5px;font-weight:600;transition:all .15s;
+}
+.btn.active{background:linear-gradient(135deg,#0284c7,#8b5cf6);border-color:#7dd3fc;color:#fff;box-shadow:0 0 18px rgba(56,189,248,0.4);}
+.btn.em{background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.5);color:#6ee7b7;}
+.btn.am{background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.48);color:#fde68a;}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:center;}
+.sl{display:grid;gap:3px;font-size:11.5px;color:#cbd5e1;}
+.sl input[type=range]{width:100%;accent-color:#38bdf8;}
+.pals{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,0.4);}
+.dot.sel{border-color:#fff;transform:scale(1.18);box-shadow:0 0 12px rgba(255,255,255,0.7);}
+.toggle-min{
+  position:fixed;bottom:14px;right:14px;z-index:25;display:none;
+}
+@media(max-width:600px){.top-hud{top:68px;}.panel{padding:10px;gap:8px;}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="top-hud">
+  <div class="pill-box">
+    <strong style="color:#f8fafc;">∞ أستوديو الفضاء اللانهائي</strong>
+    <span style="color:#c4b5fd;font-weight:700;">V21.0 INFINITY</span>
+    <span class="stats" id="fpsBox">60 FPS</span>
+    <span class="stats" id="ptBox" style="color:#7dd3fc;">1400 جُسيم</span>
+  </div>
+  <div class="pill-box">
+    <a href="infinity_deck.html">⚡ اللوحة الشاملة</a>
+    <a href="galaxy_sync_hub.html">🪐 التوازي</a>
+    <a href="sovereign_command.html">🛰️ السيادة</a>
+    <a href="index.html">← الرئيسية</a>
+  </div>
+</div>
+
+<div class="panel" id="ctrlPanel">
+  <div class="modes">
+    <button class="btn active" data-m="galaxy">🌌 مجرة حلزونية</button>
+    <button class="btn" data-m="blackhole">⚫ ثقب أسود</button>
+    <button class="btn" data-m="neural">⚡ شبكة كمية</button>
+    <button class="btn" data-m="warp">🌀 قفزة زمكان</button>
+    <button class="btn em" id="btnSound">🔇 الصوت الفضائي</button>
+    <button class="btn am" id="btnShot">📸 حفظ لقطة PNG</button>
+    <button class="btn" id="btnHide">▾ إخفاء</button>
+  </div>
+  <div class="sliders">
+    <label class="sl">سرعة الزمن: <span id="spdVal">1.0×</span><input id="spd" type="range" min="0.1" max="3.5" step="0.1" value="1.0"></label>
+    <label class="sl">كثافة الجسيمات: <span id="denVal">1400</span><input id="den" type="range" min="400" max="2400" step="100" value="1400"></label>
+    <label class="sl">قوة جاذبية اللمس: <span id="grvVal">1.2</span><input id="grv" type="range" min="0" max="3" step="0.1" value="1.2"></label>
+    <div class="pals" title="ثيم الألوان">
+      <span style="font-size:11.5px;color:#cbd5e1;">الألوان:</span>
+      <span class="dot sel" data-p="cosmos" style="background:linear-gradient(135deg,#38bdf8,#8b5cf6);"></span>
+      <span class="dot" data-p="solar" style="background:linear-gradient(135deg,#fde047,#f97316);"></span>
+      <span class="dot" data-p="gamma" style="background:linear-gradient(135deg,#34d399,#06b6d4);"></span>
+      <span class="dot" data-p="nova" style="background:linear-gradient(135deg,#fb7185,#a855f7);"></span>
+    </div>
+  </div>
+</div>
+<button class="btn active toggle-min" id="btnShow">▴ إظهار التحكم</button>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  let W = 1, H = 1, CX = 0, CY = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    CX = W / 2; CY = H / 2;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize); resize();
+
+  const PALETTES = {
+    cosmos: ['#e0f2fe','#38bdf8','#818cf8','#c084fc'],
+    solar:  ['#fffbeb','#fde047','#fb923c','#f43f5e'],
+    gamma:  ['#ecfdf5','#34d399','#22d3ee','#38bdf8'],
+    nova:   ['#fff1f2','#fb7185','#e879f9','#6366f1']
+  };
+  let mode = 'galaxy', palKey = 'cosmos', speed = 1.0, density = 1400, grav = 1.2;
+  let pointer = {x: CX, y: CY, active: false};
+  canvas.addEventListener('pointerdown', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+  canvas.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+  window.addEventListener('pointerup', () => { pointer.active = false; });
+
+  let stars = [], nodes = [];
+  function buildData() {
+    stars = Array.from({length: density}, (_, i) => {
+      const arm = i % 4;
+      const dist = Math.pow(Math.random(), 0.72);
+      const angle = arm * (Math.PI / 2) + dist * 5.2 + (Math.random() - 0.5) * 0.55;
+      return {
+        dist, angle, z: Math.random() * 1.0 + 0.05,
+        sz: 0.7 + Math.random() * 2.1,
+        cIdx: Math.floor(Math.random() * 4),
+        wx: (Math.random() - 0.5) * W * 1.6,
+        wy: (Math.random() - 0.5) * H * 1.6,
+        wz: Math.random() * W + 1
+      };
+    });
+    const nCount = Math.min(95, Math.max(40, Math.floor(density / 20)));
+    nodes = Array.from({length: nCount}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 1.1, vy: (Math.random() - 0.5) * 1.1,
+      cIdx: Math.floor(Math.random() * 4), p: Math.random() * Math.PI * 2
+    }));
+    document.getElementById('ptBox').textContent = (mode === 'neural' ? nCount + ' عقدة' : density + ' جُسيم');
+  }
+  buildData();
+
+  // Optional Web Audio ambient drone
+  let audioCtx = null, masterGain = null, soundOn = false;
+  function toggleSound() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0;
+      masterGain.connect(audioCtx.destination);
+      [55, 82.4, 110, 164.8].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = freq;
+        g.gain.value = 0.08 / (i + 1);
+        osc.connect(g); g.connect(masterGain); osc.start();
+      });
+    }
+    soundOn = !soundOn;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    masterGain.gain.setTargetAtTime(soundOn ? 0.45 : 0.0, audioCtx.currentTime, 0.25);
+    const b = document.getElementById('btnSound');
+    b.textContent = soundOn ? '🔊 الصوت فعّال' : '🔇 الصوت الفضائي';
+  }
+
+  let t = 0, frames = 0, lastFps = performance.now();
+  function draw() {
+    t += 0.008 * speed;
+    const pal = PALETTES[palKey];
+    const maxR = Math.min(W, H) * 0.46;
+
+    if (mode === 'warp') {
+      ctx.fillStyle = 'rgba(2,4,10,0.28)';
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      ctx.fillStyle = 'rgba(2,4,12,0.34)';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (mode === 'galaxy') {
+      const core = ctx.createRadialGradient(CX, CY, 4, CX, CY, maxR * 0.45);
+      core.addColorStop(0, '#ffffff'); core.addColorStop(0.18, pal[1]); core.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = core; ctx.beginPath(); ctx.arc(CX, CY, maxR * 0.45, 0, Math.PI * 2); ctx.fill();
+      for (const s of stars) {
+        const a = s.angle + t * (1.2 - s.dist * 0.72);
+        let x = CX + Math.cos(a) * s.dist * maxR;
+        let y = CY + Math.sin(a) * s.dist * maxR * 0.62;
+        if (pointer.active && grav > 0) {
+          const dx = pointer.x - x, dy = pointer.y - y;
+          const d2 = dx*dx + dy*dy + 3500;
+          const f = (grav * 2200) / d2;
+          x += dx * f; y += dy * f;
+        }
+        ctx.fillStyle = pal[s.cIdx];
+        ctx.fillRect(x, y, s.sz, s.sz);
+      }
+    } else if (mode === 'blackhole') {
+      const diskR = Math.min(W, H) * 0.24;
+      const lens = ctx.createRadialGradient(CX, CY, diskR * 0.32, CX, CY, diskR * 1.9);
+      lens.addColorStop(0, 'rgba(0,0,0,1)');
+      lens.addColorStop(0.32, pal[1]);
+      lens.addColorStop(0.55, pal[2]);
+      lens.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = lens; ctx.beginPath(); ctx.arc(CX, CY, diskR * 1.9, 0, Math.PI * 2); ctx.fill();
+      for (const s of stars) {
+        const r = diskR * (0.45 + s.dist * 1.55);
+        const a = s.angle + t * (2.6 / (0.4 + s.dist));
+        let x = CX + Math.cos(a) * r;
+        let y = CY + Math.sin(a) * r * 0.32;
+        if (pointer.active && grav > 0) {
+          y += (pointer.y - CY) * 0.08 * grav;
+          x += (pointer.x - CX) * 0.04 * grav;
+        }
+        ctx.fillStyle = pal[s.cIdx];
+        ctx.fillRect(x, y, s.sz * 1.1, s.sz * 1.1);
+      }
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(CX, CY, diskR * 0.36, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = pal[0]; ctx.lineWidth = 2; ctx.stroke();
+    } else if (mode === 'neural') {
+      for (const n of nodes) {
+        n.x += n.vx * speed; n.y += n.vy * speed; n.p += 0.05 * speed;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+        if (pointer.active && grav > 0) {
+          const dx = pointer.x - n.x, dy = pointer.y - n.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist < 260) { n.x += (dx / dist) * grav * 1.6; n.y += (dy / dist) * grav * 1.6; }
+        }
+      }
+      const thresh = Math.min(145, Math.max(95, W / 8));
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+          if (d < thresh) {
+            ctx.strokeStyle = pal[nodes[i].cIdx];
+            ctx.globalAlpha = (1 - d / thresh) * 0.55;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      for (const n of nodes) {
+        const r = 3 + Math.sin(n.p) * 1.4;
+        ctx.fillStyle = pal[n.cIdx];
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mode === 'warp') {
+      const vx = pointer.active ? (pointer.x - CX) * 0.08 * grav : 0;
+      const vy = pointer.active ? (pointer.y - CY) * 0.08 * grav : 0;
+      for (const s of stars) {
+        const oldZ = s.wz;
+        s.wz -= 18 * speed;
+        if (s.wz <= 2) {
+          s.wx = (Math.random() - 0.5) * W * 1.6;
+          s.wy = (Math.random() - 0.5) * H * 1.6;
+          s.wz = W; continue;
+        }
+        const k = 260 / s.wz, ok = 260 / oldZ;
+        const x1 = CX + s.wx * k + vx, y1 = CY + s.wy * k + vy;
+        const x2 = CX + s.wx * ok + vx, y2 = CY + s.wy * ok + vy;
+        ctx.strokeStyle = pal[s.cIdx];
+        ctx.lineWidth = Math.min(3, (1 - s.wz / W) * 2.8);
+        ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+    }
+
+    frames++;
+    const now = performance.now();
+    if (now - lastFps >= 500) {
+      document.getElementById('fpsBox').textContent = Math.round(frames * 1000 / (now - lastFps)) + ' FPS';
+      frames = 0; lastFps = now;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-m]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); mode = b.dataset.m; buildData();
+  }));
+  document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => {
+    document.querySelectorAll('.dot').forEach(x => x.classList.remove('sel'));
+    d.classList.add('sel'); palKey = d.dataset.p;
+  }));
+  document.getElementById('spd').addEventListener('input', e => { speed = +e.target.value; document.getElementById('spdVal').textContent = speed.toFixed(1)+'×'; });
+  document.getElementById('den').addEventListener('input', e => { density = +e.target.value; document.getElementById('denVal').textContent = density; buildData(); });
+  document.getElementById('grv').addEventListener('input', e => { grav = +e.target.value; document.getElementById('grvVal').textContent = grav.toFixed(1); });
+  document.getElementById('btnSound').addEventListener('click', toggleSound);
+  document.getElementById('btnShot').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = `star_system_infinity_${mode}.png`;
+    a.href = canvas.toDataURL('image/png'); a.click();
+  });
+  document.getElementById('btnHide').addEventListener('click', () => {
+    document.getElementById('ctrlPanel').style.display = 'none';
+    document.getElementById('btnShow').style.display = 'inline-block';
+  });
+  document.getElementById('btnShow').addEventListener('click', () => {
+    document.getElementById('ctrlPanel').style.display = 'grid';
+    document.getElementById('btnShow').style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>

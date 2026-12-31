@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>لوحة الأوامر الكونية الشاملة — V21.0 INFINITY</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#162447 0%,#060d1f 52%,#02040a 100%);
+  color:#e6f1ff;min-height:100vh;padding:16px 14px 80px;line-height:1.5;
+}
+.wrap{max-width:1220px;margin:0 auto;display:grid;gap:14px;}
+.hero{
+  padding:18px 20px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(139,92,246,0.18),rgba(10,18,36,0.92));
+  border:1px solid rgba(125,211,252,0.35);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.55);
+}
+.hero h1{font-size:21px;color:#fff;}
+.hero p{font-size:13px;color:#cbd5e1;margin-top:3px;}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+.qbtn{
+  padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:13px;
+  color:#fff;background:linear-gradient(135deg,#0284c7,#6366f1);
+}
+.qbtn.em{background:linear-gradient(135deg,#059669,#10b981);}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.toolbar input{
+  flex:1;min-width:210px;padding:11px 14px;border-radius:12px;border:1px solid rgba(125,211,252,0.35);
+  background:rgba(7,15,30,0.88);color:#fff;font-size:13.5px;
+}
+.chip{
+  padding:8px 13px;border-radius:999px;cursor:pointer;font-size:12.5px;
+  background:rgba(15,23,42,0.85);border:1px solid rgba(148,163,184,0.28);color:#cbd5e1;
+}
+.chip.active{background:rgba(56,189,248,0.24);border-color:#38bdf8;color:#fff;font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;}
+.card{
+  display:grid;gap:6px;padding:13px;border-radius:15px;text-decoration:none;color:#e6f1ff;
+  background:rgba(10,19,38,0.84);border:1px solid rgba(148,163,184,0.22);
+  transition:transform .15s,border-color .15s;
+}
+.card:hover{transform:translateY(-2px);border-color:#38bdf8;}
+.fn{font-family:monospace;font-size:11.5px;color:#7dd3fc;direction:ltr;text-align:right;}
+.badge{font-size:10.5px;padding:2px 7px;border-radius:999px;font-weight:700;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>∞ لوحة الأوامر الكونية الشاملة — V21.0 INFINITY</h1>
+      <p>وصول فوري موحّد لكل صفحات المنظومة الـ <strong>41</strong> مع حالة التزامن والحماية</p>
+    </div>
+    <div class="qbtns">
+      <a class="qbtn" href="infinity_studio.html">∞ أستوديو الفضاء</a>
+      <a class="qbtn" href="galaxy_sync_hub.html">🪐 التوازي</a>
+      <a class="qbtn em" href="cloud_nexus.html">☁️ السحابة</a>
+      <a class="qbtn" href="sovereign_command.html">🛰️ السيادة</a>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input id="search" placeholder="ابحث فوراً عن أي كوكب أو أداة أو مختبر...">
+    <span class="chip active" data-g="all">الكل (41)</span>
+    <span class="chip" data-g="cmd">القيادة العليا</span>
+    <span class="chip" data-g="planet">الكواكب السبعة</span>
+    <span class="chip" data-g="sec">الأمن والتشفير</span>
+    <span class="chip" data-g="lab">المختبرات</span>
+    <span class="chip" data-g="gate">البوابات</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const ITEMS = [{"file": "aegis_omega_soc.html", "cat": "الأمن والتشفير", "g": "sec", "col": "#fb7185", "guarded": true}, {"file": "apex_command_3099.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "beta_3010.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "binary_explorer.html", "cat": "الأمن والتشفير", "g": "sec", "col": "#fb7185", "guarded": true}, {"file": "cloud_nexus.html", "cat": "البوابات العامة", "g": "gate", "col": "#34d399", "guarded": false}, {"file": "cosmos_command.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "delta_3010.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "evolution_lab.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "future_matrix.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "galaxy_sync_hub.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "gamma_3010.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "gamma_moon_ai.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "gamma_shield.html", "cat": "الأمن والتشفير", "g": "sec", "col": "#fb7185", "guarded": true}, {"file": "genesis_ai_3099.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "hyper_engine_3d.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "index.html", "cat": "البوابات العامة", "g": "gate", "col": "#34d399", "guarded": false}, {"file": "infinity_deck.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "infinity_studio.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "live_hub_3010.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "master_portal_3010.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "mfa_enroll.html", "cat": "البوابات العامة", "g": "gate", "col": "#34d399", "guarded": false}, {"file": "nasa_mission_lab.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "neuro_voice_os.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "nova_os.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "omega_ai_matrix.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "physics_sandbox_3099.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "planet_beta.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "planet_delta.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "planet_gamma.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "planet_shield.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "play_scout.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "quantum_designer.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "quantum_neural_forge.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "raytracer_studio.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "singularity_os_3099.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "sovereign_command.html", "cat": "القيادة العليا", "g": "cmd", "col": "#38bdf8", "guarded": true}, {"file": "star_ledger.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "stellar_lab.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "sun_core.html", "cat": "الكواكب السبعة", "g": "planet", "col": "#fbbf24", "guarded": true}, {"file": "synth_lab_3010.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}, {"file": "webgl_singularity.html", "cat": "الذكاء والمختبرات", "g": "lab", "col": "#a78bfa", "guarded": true}];
+let grp = 'all';
+function draw() {
+  const q = (document.getElementById('search').value || '').trim().toLowerCase();
+  const list = ITEMS.filter(x => (grp === 'all' || x.g === grp) && (!q || x.file.toLowerCase().includes(q) || x.cat.includes(q)));
+  document.getElementById('grid').innerHTML = list.map(x => `
+    <a class="card" href="${x.file}" style="border-top:2px solid ${x.col};">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-size:13px;color:${x.col};">${x.cat}</strong>
+        <span class="badge" style="background:${x.guarded?'rgba(16,185,129,0.2)':'rgba(56,189,248,0.18)'};color:${x.guarded?'#6ee7b7':'#7dd3fc'};">${x.guarded?'MFA ✓':'GATEWAY'}</span>
+      </div>
+      <span class="fn">${x.file}</span>
+    </a>`).join('');
+}
+document.getElementById('search').addEventListener('input', draw);
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(k => k.classList.remove('active'));
+  c.classList.add('active'); grp = c.dataset.g; draw();
+}));
+draw();
+</script>
+</body>
+</html>

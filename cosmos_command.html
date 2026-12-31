@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
-<title>جسر القيادة الكوني 3D — منظومة النجوم V15.5</title>
+<title>جسر القيادة الكوني 3D — منظومة النجوم V19.0</title>
 <script src="eye_guard.js"></script>
 <script src="solar_3d_core.js"></script>
 <style>
@@ -194,6 +194,8 @@
   }
   .mobile-only { display: none; }
 </style>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
 </head>
 <body>
 <canvas id="cosmosCanvas"></canvas>
@@ -294,7 +296,7 @@
     if (cv) cv.textContent = 'STAR SYSTEM ' + SC.version + ' • CCSDS + FDIR';
   }
 
-  // Unified Star System bodies & high-tech stations (100% real pages in V15.5)
+  // Unified Star System bodies & high-tech stations (100% real pages in V19.0)
   const BODIES = [
     {
       id: 'sun', name: 'قلب الشمس', en: 'SUN CORE', kind: 'نجم مركزي', href: 'sun_core.html',
@@ -510,7 +512,7 @@
     }
     if (SC && SC.buildCCSDSFrame) {
       const label = targetBody ? targetBody.id.toUpperCase() : 'COSMOS';
-      const payload = 'V15.5|' + label + '|T=' + state.simTime.toFixed(1);
+      const payload = 'V19.0|' + label + '|T=' + state.simTime.toFixed(1);
       const frame = SC.buildCCSDSFrame(0x201, state.seq++, payload, false);
       const crcHex = '0x' + frame.crc.toString(16).toUpperCase().padStart(4, '0');
       ccsdsBox.textContent = frame.hex + '\nCRC-16/CCITT-FALSE: ' + crcHex + ' | LEN: ' + frame.bytes.length + 'B';

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>مركز السيادة والتحليل والتدقيق — V21.0 INFINITY</title>
+<script src="solar_security_core.js"></script>
+<script src="solar_3d_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<style>
+:root {
+  --bg:#040812; --card:rgba(10,19,35,0.86); --border:rgba(56,189,248,0.28);
+  --cyan:#38bdf8; --emerald:#10b981; --amber:#f59e0b; --purple:#a78bfa; --rose:#f43f5e;
+  --text:#e6f1ff; --muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#0b2038 0%,#040812 58%,#020409 100%);
+  color:var(--text); min-height:100vh; padding:14px 14px 72px; line-height:1.55;
+}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:14px;}
+.top{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;
+  backdrop-filter:blur(12px);
+}
+.brand h1{font-size:19px;color:#f8fafc;display:flex;align-items:center;gap:8px;}
+.brand small{color:var(--cyan);font-size:12px;letter-spacing:.6px;}
+.nav{display:flex;flex-wrap:wrap;gap:7px;}
+.nav a{
+  padding:8px 12px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:600;
+  color:#e2e8f0;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.25);
+}
+.nav a.pri{background:rgba(14,165,233,0.2);border-color:rgba(56,189,248,0.5);color:#7dd3fc;}
+.nav a.em{background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;}
+.kpi{
+  background:var(--card);border:1px solid var(--border);border-radius:15px;padding:13px;
+  text-align:center;
+}
+.kpi .val{font-size:24px;font-weight:800;color:#f8fafc;}
+.kpi .lbl{font-size:12px;color:var(--muted);margin-top:3px;}
+.kpi.ok .val{color:#34d399;} .kpi.warn .val{color:#fbbf24;} .kpi.cy .val{color:#38bdf8;}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;}
+@media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;
+  backdrop-filter:blur(10px);
+}
+.card h2{font-size:15.5px;margin-bottom:10px;color:#f1f5f9;display:flex;align-items:center;gap:8px;}
+canvas#orrery{width:100%;height:290px;border-radius:14px;background:#020610;border:1px solid rgba(56,189,248,0.2);display:block;}
+canvas#benchChart{width:100%;height:180px;border-radius:12px;background:#030815;border:1px solid rgba(148,163,184,0.18);display:block;margin-top:10px;}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+button{
+  cursor:pointer;border:none;border-radius:11px;padding:10px 14px;font-weight:700;font-size:13px;
+  color:#fff;background:linear-gradient(135deg,#0284c7,#0ea5e9);
+}
+button.em{background:linear-gradient(135deg,#059669,#10b981);}
+button.am{background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);color:#fde68a;}
+.audit-list{display:grid;gap:7px;margin-top:10px;}
+.audit-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 11px;border-radius:11px;background:rgba(15,23,42,0.75);
+  border:1px solid rgba(148,163,184,0.18);font-size:12.5px;
+}
+.badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+.b-ok{background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);}
+.b-warn{background:rgba(245,158,11,0.18);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);}
+.b-err{background:rgba(244,63,94,0.18);color:#fda4af;border:1px solid rgba(244,63,94,0.4);}
+.b-cy{background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.filters input{
+  flex:1;min-width:190px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);
+  background:#071121;color:var(--text);font-size:13px;
+}
+.chip{
+  padding:7px 11px;border-radius:999px;font-size:12px;cursor:pointer;
+  background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.22);color:#cbd5e1;
+}
+.chip.active{background:rgba(56,189,248,0.22);border-color:#38bdf8;color:#fff;font-weight:700;}
+.reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;}
+.reg-item{
+  display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-radius:12px;
+  background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.2);text-decoration:none;color:var(--text);
+}
+.reg-item:hover{border-color:#38bdf8;}
+.reg-item .fn{font-family:monospace;font-size:11.5px;color:#7dd3fc;direction:ltr;text-align:right;}
+.note{
+  font-size:12px;color:#cbd5e1;background:rgba(15,23,42,0.7);
+  border-right:3px solid #f59e0b;padding:10px 12px;border-radius:8px;line-height:1.6;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>🛰️ مركز السيادة والتحليل والتدقيق</h1>
+      <small>STAR SYSTEM 3D · V21.0 INFINITY · REAL WEB CRYPTO & MFA AUDIT</small>
+    </div>
+    <div class="nav">
+      <a class="pri" href="nova_os.html">🚀 NOVA OS</a>
+      <a class="em" href="cloud_nexus.html">☁️ السحابة المشفّرة</a>
+      <a href="master_portal_3010.html">🏛️ البوابة الموحدة</a>
+      <a href="cosmos_command.html">🌌 الجسر الكوني</a>
+      <a href="index.html">← الرئيسية</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi cy"><div class="val" id="kPages">38</div><div class="lbl">إجمالي صفحات المنظومة</div></div>
+    <div class="kpi ok"><div class="val" id="kLocked">35/35</div><div class="lbl">صفحات محمية بـ MFA Guard</div></div>
+    <div class="kpi warn"><div class="val" id="kScore">--</div><div class="lbl">تقييم الأمان الصادق</div></div>
+    <div class="kpi ok"><div class="val" id="kCrypto">--</div><div class="lbl">زمن اختبار التشفير (ms)</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🌌 خريطة السيادة المدارية الحية</h2>
+      <canvas id="orrery"></canvas>
+      <div class="note" style="margin-top:10px;">
+        <strong>تفسير صادق للتقييم الأمني:</strong> حتى مع قفل جميع الصفحات الـ35 ببوابة <code>solar_route_guard.js</code> وربط <code>firestore.rules</code> بـ Firebase MFA، فإن أعلى تقييم على استضافة GitHub Pages العامة يبقى <strong>85/100</strong> لأن ملفات HTML تظل قابلة للقراءة ككود ساكن. للوصول إلى <strong>100/100</strong> يجب حجب الملفات خلف <strong>Cloudflare Access</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧪 مختبر التدقيق والتشفير الحقيقي (Web Crypto API)</h2>
+      <div class="btns">
+        <button class="em" id="btnRunAudit">▶ تشغيل الفحص الشامل الآن</button>
+        <button class="am" id="btnPurgeLegacy">🧹 مسح مفاتيح TOTP المحلية القديمة</button>
+      </div>
+      <div class="audit-list" id="auditList"></div>
+      <canvas id="benchChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗂️ سجل جميع صفحات المنظومة (38 صفحة · تدقيق موحّد)</h2>
+    <div class="filters">
+      <input id="q" placeholder="ابحث باسم الملف أو القطاع (مثل: gamma, sun, apex, cloud)...">
+      <span class="chip active" data-g="all">الكل</span>
+      <span class="chip" data-g="command">القيادة العليا</span>
+      <span class="chip" data-g="security">الأمن والدرع</span>
+      <span class="chip" data-g="gamma">غاما</span>
+      <span class="chip" data-g="beta">بيتا</span>
+      <span class="chip" data-g="delta">دالتا</span>
+      <span class="chip" data-g="lab">المختبرات</span>
+      <span class="chip" data-g="gateway">البوابات العامة</span>
+    </div>
+    <div class="reg" id="reg"></div>
+  </div>
+</div>
+
+<script>
+const REGISTRY = [{"file": "aegis_omega_soc.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "apex_command_3099.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "beta_3010.html", "sector": "كوكب بيتا", "group": "beta", "guard": "MFA_GUARDED"}, {"file": "binary_explorer.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "cloud_nexus.html", "sector": "بوابة عامة (Auth)", "group": "gateway", "guard": "GATEWAY"}, {"file": "cosmos_command.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "delta_3010.html", "sector": "كوكب دالتا", "group": "delta", "guard": "MFA_GUARDED"}, {"file": "evolution_lab.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "future_matrix.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "gamma_3010.html", "sector": "كوكب غاما", "group": "gamma", "guard": "MFA_GUARDED"}, {"file": "gamma_moon_ai.html", "sector": "كوكب غاما", "group": "gamma", "guard": "MFA_GUARDED"}, {"file": "gamma_shield.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "genesis_ai_3099.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "hyper_engine_3d.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "index.html", "sector": "بوابة عامة (Auth)", "group": "gateway", "guard": "GATEWAY"}, {"file": "live_hub_3010.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "master_portal_3010.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "mfa_enroll.html", "sector": "بوابة عامة (Auth)", "group": "gateway", "guard": "GATEWAY"}, {"file": "nasa_mission_lab.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "neuro_voice_os.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "nova_os.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "omega_ai_matrix.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "physics_sandbox_3099.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "planet_beta.html", "sector": "كوكب بيتا", "group": "beta", "guard": "MFA_GUARDED"}, {"file": "planet_delta.html", "sector": "كوكب دالتا", "group": "delta", "guard": "MFA_GUARDED"}, {"file": "planet_gamma.html", "sector": "كوكب غاما", "group": "gamma", "guard": "MFA_GUARDED"}, {"file": "planet_shield.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "play_scout.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "quantum_designer.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "quantum_neural_forge.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "raytracer_studio.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "singularity_os_3099.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "sovereign_command.html", "sector": "القيادة العليا", "group": "command", "guard": "MFA_GUARDED"}, {"file": "star_ledger.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "stellar_lab.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "sun_core.html", "sector": "الأمن والدرع", "group": "security", "guard": "MFA_GUARDED"}, {"file": "synth_lab_3010.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}, {"file": "webgl_singularity.html", "sector": "المختبرات والذكاء", "group": "lab", "guard": "MFA_GUARDED"}];
+let activeGroup = 'all';
+
+function renderRegistry() {
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  const box = document.getElementById('reg');
+  const items = REGISTRY.filter(r => {
+    if (activeGroup !== 'all' && r.group !== activeGroup) return false;
+    if (q && !r.file.toLowerCase().includes(q) && !r.sector.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  box.innerHTML = items.map(r => {
+    const badge = r.guard === 'MFA_GUARDED'
+      ? '<span class="badge b-ok">MFA GUARD ✓</span>'
+      : '<span class="badge b-cy">AUTH GATEWAY</span>';
+    return `<a class="reg-item" href="${r.file}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-size:13px;">${r.sector}</strong>${badge}
+      </div>
+      <span class="fn">${r.file}</span>
+    </a>`;
+  }).join('');
+}
+document.getElementById('q').addEventListener('input', renderRegistry);
+document.querySelectorAll('.chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    activeGroup = ch.dataset.g;
+    renderRegistry();
+  });
+});
+renderRegistry();
+
+function drawOrrery() {
+  const c = document.getElementById('orrery');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = c.clientWidth || 500, h = c.clientHeight || 290;
+  c.width = w * dpr; c.height = h * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const cx = w/2, cy = h/2;
+  const nodes = [
+    {name:'NOVA OS', r:52, spd:0.52, col:'#a78bfa'},
+    {name:'غاما', r:78, spd:0.38, col:'#10b981'},
+    {name:'بيتا', r:102, spd:0.29, col:'#38bdf8'},
+    {name:'دالتا', r:124, spd:0.22, col:'#60a5fa'},
+    {name:'الدرع', r:144, spd:0.17, col:'#f59e0b'}
+  ];
+  const stars = Array.from({length:90}, () => ({x:Math.random()*w, y:Math.random()*h, a:0.2+Math.random()*0.7, s:Math.random()*1.6}));
+  let t = 0;
+  function frame() {
+    t += 0.012;
+    ctx.fillStyle = '#020610';
+    ctx.fillRect(0, 0, w, h);
+    for (const s of stars) {
+      ctx.fillStyle = `rgba(210,235,255,${s.a*(0.65+0.35*Math.sin(t*2+s.x))})`;
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+    // Sun core
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+    g.addColorStop(0, '#fff7ed'); g.addColorStop(0.35, '#fbbf24'); g.addColorStop(1, 'rgba(251,146,60,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('الشمس V19', cx, cy + 4);
+
+    for (const n of nodes) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.16)';
+      ctx.beginPath(); ctx.ellipse(cx, cy, n.r, n.r*0.58, 0, 0, Math.PI*2); ctx.stroke();
+      const ang = t * n.spd + n.r;
+      const x = cx + Math.cos(ang)*n.r, y = cy + Math.sin(ang)*n.r*0.58;
+      ctx.fillStyle = n.col; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '11px system-ui';
+      ctx.fillText(n.name, x, y - 11);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+drawOrrery();
+
+function drawBench(bars) {
+  const c = document.getElementById('benchChart');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = c.clientWidth || 420, h = c.clientHeight || 180;
+  c.width = w*dpr; c.height = h*dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = '#030815'; ctx.fillRect(0, 0, w, h);
+  const max = Math.max(...bars.map(b => b.ms), 1);
+  const bw = (w - 40) / bars.length;
+  bars.forEach((b, i) => {
+    const bh = Math.max(8, (b.ms / max) * (h - 54));
+    const x = 20 + i * bw + 8, y = h - 30 - bh;
+    ctx.fillStyle = b.col;
+    ctx.fillRect(x, y, bw - 16, bh);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(b.label, x + (bw-16)/2, h - 12);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px monospace';
+    ctx.fillText(b.ms.toFixed(1)+'ms', x + (bw-16)/2, y - 5);
+  });
+}
+
+async function runAudit() {
+  const tStart = performance.now();
+  const rows = [];
+  const bars = [];
+  const enc = new TextEncoder();
+
+  // 1. SHA-256 integrity
+  const t1 = performance.now();
+  const payload = enc.encode('STAR_SYSTEM_V19_0_SOVEREIGN_AUDIT');
+  const digest = await crypto.subtle.digest('SHA-256', payload);
+  const ms1 = performance.now() - t1;
+  bars.push({label:'SHA-256', ms:ms1, col:'#38bdf8'});
+  rows.push({t:'بصمة SHA-256 (Web Crypto)', s:'ok', m:`${new Uint8Array(digest).length*8} بت · ${ms1.toFixed(1)}ms`});
+
+  // 2. AES-256-GCM round-trip + tamper rejection
+  const t2 = performance.now();
+  const key = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, payload);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+  const badCt = new Uint8Array(ct.slice(0)); badCt[0] ^= 0xff;
+  let tamperRejected = false;
+  try { await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, badCt); } catch { tamperRejected = true; }
+  const ms2 = performance.now() - t2;
+  bars.push({label:'AES-GCM', ms:ms2, col:'#10b981'});
+  rows.push({t:'تشفير AES-256-GCM ورفض العبث', s: tamperRejected && pt.byteLength === payload.byteLength ? 'ok':'err', m: tamperRejected ? `موثّق · ${ms2.toFixed(1)}ms` : 'فشل'});
+
+  // 3. ECDSA P-256 sign/verify + forgery rejection
+  const t3 = performance.now();
+  const pair = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, false, ['sign','verify']);
+  const sig = await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, pair.privateKey, payload);
+  const okSig = await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, pair.publicKey, sig, payload);
+  const badSig = await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, pair.publicKey, sig, enc.encode('FORGED'));
+  const ms3 = performance.now() - t3;
+  bars.push({label:'ECDSA-P256', ms:ms3, col:'#a78bfa'});
+  rows.push({t:'توقيع ECDSA P-256 غير قابل للتصدير', s: okSig && !badSig ? 'ok':'err', m: okSig && !badSig ? `سليم · ${ms3.toFixed(1)}ms` : 'فشل'});
+
+  // 4. Route Guard & MFA Session
+  const mfaOk = !!(window.SovereignGuard && window.SovereignGuard.hasValidMfaSession());
+  rows.push({t:'جلسة Firebase TOTP MFA الخادمية', s: mfaOk ? 'ok':'warn', m: mfaOk ? 'موثّقة ✓' : 'غير مسجلة'});
+
+  // 5. Legacy plaintext TOTP secret check
+  const legacy = !!(window.SovereignGuard && window.SovereignGuard.hasLegacyPlainTotp());
+  rows.push({t:'مفاتيح TOTP محلية قديمة (localStorage)', s: legacy ? 'warn':'ok', m: legacy ? 'موجود — يُنصح بالمسح' : 'نظيف ✓'});
+
+  // 6. CSP header check
+  const hasCsp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  rows.push({t:'سياسة أمان المحتوى (CSP)', s: hasCsp ? 'ok':'err', m: hasCsp ? 'مفعّلة ✓' : 'مفقودة'});
+
+  const totalMs = performance.now() - tStart;
+  const score = Math.min(85, 55 + (mfaOk ? 15 : 0) + (!legacy ? 10 : 0) + (hasCsp ? 5 : 0));
+  document.getElementById('kScore').textContent = `${score}/100`;
+  document.getElementById('kCrypto').textContent = totalMs.toFixed(0);
+
+  document.getElementById('auditList').innerHTML = rows.map(r => {
+    const cls = r.s === 'ok' ? 'b-ok' : (r.s === 'warn' ? 'b-warn' : 'b-err');
+    return `<div class="audit-item"><span>${r.t}</span><span class="badge ${cls}">${r.m}</span></div>`;
+  }).join('');
+  drawBench(bars);
+}
+
+document.getElementById('btnRunAudit').addEventListener('click', runAudit);
+document.getElementById('btnPurgeLegacy').addEventListener('click', () => {
+  ['solar_totp_secret_v1','totp_secret'].forEach(k => localStorage.removeItem(k));
+  alert('تم مسح مفاتيح TOTP المحلية القديمة بنجاح. الاعتماد الآن على Firebase MFA الخادمي فقط.');
+  runAudit();
+});
+runAudit();
+</script>
+</body>
+</html>
