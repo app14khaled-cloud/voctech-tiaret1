@@ -1,7 +1,7 @@
 /* solar_sync_bus.js — ناقل التزامن والتوازي بين الكواكب V20.0 GALAXY */
 (function(){
   'use strict';
-  const VERSION = 'V22.0 GLASS';
+  const VERSION = 'V27.0 NEXUS_5IN1';
   const BUS_NAME = 'star_system_galaxy_bus_v20';
   const STORE_KEY = 'star_system_galaxy_peers_v20';
   const PLANETS = [{"file": "sun_core.html", "name": "الشمس", "icon": "☀️", "color": "#fbbf24", "role": "مقر القيادة والسيادة"}, {"file": "planet_gamma.html", "name": "كوكب غاما", "icon": "🟢", "color": "#10b981", "role": "البيداغوجيا والتسيير الذكي"}, {"file": "planet_beta.html", "name": "كوكب بيتا", "icon": "🔷", "color": "#38bdf8", "role": "التشفير والأمن الدفاعي"}, {"file": "planet_delta.html", "name": "كوكب دالتا", "icon": "🟣", "color": "#a78bfa", "role": "التحليل والخوارزميات"}, {"file": "planet_shield.html", "name": "كوكب الدرع", "icon": "🛡️", "color": "#f59e0b", "role": "الدفاع السيبراني المتقدم"}, {"file": "gamma_moon_ai.html", "name": "قمر غاما AI", "icon": "🌙", "color": "#818cf8", "role": "الذكاء الاصطناعي التحليلي"}, {"file": "star_ledger.html", "name": "سجل النجوم", "icon": "⛓️", "color": "#fb7185", "role": "سلسلة الهاش والتحقق"}];
@@ -105,6 +105,24 @@
   }
   if (document.body) init();
   else document.addEventListener('DOMContentLoaded', init, { once: true });
+
+  
+  /* V26.0 AEGIS: pause requestAnimationFrame loops when tab is hidden (battery & CPU guard) */
+  if (!window.__aegisRafThrottle && typeof window.requestAnimationFrame === 'function') {
+    window.__aegisRafThrottle = true;
+    const _origRAF = window.requestAnimationFrame.bind(window);
+    const _queued = [];
+    window.requestAnimationFrame = function(cb) {
+      if (document.hidden) { _queued.push(cb); return 0; }
+      return _origRAF(cb);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && _queued.length) {
+        const batch = _queued.splice(0, _queued.length);
+        batch.forEach(fn => _origRAF(fn));
+      }
+    });
+  }
 
   window.GalaxySync = { version: VERSION, planets: PLANETS, emitHeartbeat, loadPeers, pingAll: () => emitHeartbeat('PING') };
 })();

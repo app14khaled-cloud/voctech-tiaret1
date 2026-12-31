@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>KhaledOS Web Kernel — V26.0 AEGIS_HARDENED</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+:root{
+  --bgA:#071226;--bgB:#191544;--bgC:#03060f;
+  --glass:rgba(13,22,42,0.78);--panel:rgba(255,255,255,0.09);
+  --brd:rgba(255,255,255,0.18);--txt:#f8fafc;--sub:#cbd5e1;--acc:#38bdf8;
+}
+body.t-aurora{--bgA:#06373a;--bgB:#1e1b4b;--bgC:#020617;--acc:#34d399;}
+body.t-solar{--bgA:#451a03;--bgB:#500724;--bgC:#09090b;--acc:#fbbf24;}
+body.t-obsidian{--bgA:#09090b;--bgB:#18181b;--bgC:#000;--acc:#a78bfa;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--txt);}
+body{
+  background:radial-gradient(circle at 18% 15%,var(--bgA),transparent 50%),
+             radial-gradient(circle at 84% 25%,var(--bgB),transparent 52%),
+             linear-gradient(180deg,var(--bgA),var(--bgC));
+  display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+}
+/* Top Bar & Dynamic Island */
+.topbar{
+  position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;font-size:12.5px;font-weight:700;
+}
+.island{
+  background:#02040a;border:1px solid rgba(255,255,255,0.16);border-radius:999px;
+  padding:6px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,0.6);transition:all .2s;font-size:11.5px;
+}
+.island .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;}
+/* Desktop / Home Grid */
+.desktop{
+  position:relative;flex:1;overflow:auto;padding:18px 16px 96px;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.hero-widget{
+  width:min(460px,96%);display:grid;grid-template-columns:1.2fr 1fr;gap:10px;
+}
+.widget{
+  background:var(--panel);border:1px solid var(--brd);border-radius:22px;padding:13px 15px;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.grid{
+  width:min(460px,96%);display:grid;grid-template-columns:repeat(4,1fr);gap:18px 12px;
+}
+.ico{
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none;
+  transition:transform .14s;
+}
+.ico:active{transform:scale(0.88);}
+.sq{
+  width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;box-shadow:0 10px 22px rgba(0,0,0,0.38),inset 0 1px 1px rgba(255,255,255,0.45);
+}
+.ico span{font-size:11.5px;text-shadow:0 1px 4px rgba(0,0,0,0.7);}
+/* Dock */
+.dock-wrap{
+  position:fixed;bottom:10px;left:0;right:0;z-index:45;display:flex;justify-content:center;padding:0 12px;
+  pointer-events:none;
+}
+.dock{
+  pointer-events:auto;width:min(440px,96%);display:flex;justify-content:space-around;align-items:center;
+  background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);border-radius:28px;
+  padding:8px 10px;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  box-shadow:0 16px 40px rgba(0,0,0,0.5);
+}
+.dock .sq{width:50px;height:50px;border-radius:14px;font-size:22px;}
+/* Window Manager */
+.win{
+  position:fixed;z-index:60;top:54px;left:50%;transform:translateX(-50%);
+  width:min(760px,96vw);height:min(74vh,640px);
+  background:var(--glass);border:1px solid var(--brd);border-radius:22px;
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  box-shadow:0 28px 80px rgba(0,0,0,0.72);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.win-hd{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
+  background:rgba(255,255,255,0.06);border-bottom:1px solid var(--brd);cursor:move;
+}
+.lights{display:flex;gap:7px;}
+.lights b{width:12px;height:12px;border-radius:50%;cursor:pointer;display:block;}
+.l-r{background:#ff5f57;} .l-y{background:#febc2e;} .l-g{background:#28c840;}
+.win-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;}
+/* Controls */
+input,textarea,select{
+  background:rgba(2,6,23,0.72);border:1px solid var(--brd);border-radius:10px;
+  color:#fff;padding:9px 11px;font-size:13px;outline:none;font-family:inherit;
+}
+button.b{
+  cursor:pointer;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12.5px;
+  color:#fff;background:linear-gradient(135deg,#0284c7,#0ea5e9);
+}
+button.b.em{background:linear-gradient(135deg,#059669,#10b981);}
+button.b.rd{background:linear-gradient(135deg,#e11d48,#be123c);}
+button.b.am{background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.5);color:#fde68a;}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.f-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:9px 11px;border-radius:11px;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);font-size:12.5px;
+}
+/* Terminal */
+.term{
+  flex:1;background:#02060d;border:1px solid rgba(56,189,248,0.25);border-radius:12px;
+  padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+  color:#6ee7b7;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap;
+}
+.term-in{display:flex;gap:6px;direction:ltr;}
+.term-in input{flex:1;font-family:ui-monospace,monospace;direction:ltr;}
+/* Calc */
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.calc-grid button{
+  padding:15px;border-radius:14px;border:none;font-size:18px;font-weight:700;cursor:pointer;
+  background:rgba(255,255,255,0.11);color:#fff;
+}
+.calc-grid button.op{background:#f59e0b;color:#111;}
+/* Toast */
+.toast{
+  position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:120;
+  background:rgba(7,15,28,0.94);border:1px solid var(--acc);border-radius:999px;
+  padding:8px 16px;font-size:12.5px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  display:none;
+}
+</style>
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="topbar">
+  <span id="clk">12:00</span>
+  <div class="island" id="island"><span class="dot"></span><span id="islandTxt">KhaledOS · V26.0 AEGIS_HARDENED</span></div>
+  <span id="net">● متصل</span>
+</div>
+
+<div class="desktop">
+  <div class="hero-widget">
+    <div class="widget">
+      <div style="font-size:32px;font-weight:800;line-height:1.05;" id="bigClk">12:00</div>
+      <div style="font-size:11.5px;color:var(--sub);margin-top:3px;" id="bigDate">—</div>
+    </div>
+    <div class="widget" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="font-size:11px;color:var(--acc);font-weight:700;">نواة النظام</div>
+      <div style="font-size:18px;font-weight:800;color:#6ee7b7;" id="wFiles">0 ملف</div>
+      <div style="font-size:11px;color:var(--sub);" id="wWin">0 نافذة مفتوحة</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="ico" onclick="openApp('files')"><div class="sq" style="background:linear-gradient(145deg,#38bdf8,#0369a1);">📁</div><span>الملفات</span></div>
+    <div class="ico" onclick="openApp('notes')"><div class="sq" style="background:linear-gradient(145deg,#facc15,#ca8a04);">📝</div><span>الملاحظات</span></div>
+    <div class="ico" onclick="openApp('term')"><div class="sq" style="background:linear-gradient(145deg,#334155,#020617);">💻</div><span>الطرفية</span></div>
+    <div class="ico" onclick="openApp('calc')"><div class="sq" style="background:linear-gradient(145deg,#fb923c,#c2410c);">🧮</div><span>الحاسبة</span></div>
+    <div class="ico" onclick="openApp('sec')"><div class="sq" style="background:linear-gradient(145deg,#10b981,#065f46);">🔐</div><span>الأمان</span></div>
+    <div class="ico" onclick="openApp('hub')"><div class="sq" style="background:linear-gradient(145deg,#a78bfa,#5b21b6);">🌌</div><span>المنظومة</span></div>
+    <div class="ico" onclick="openApp('cloud')"><div class="sq" style="background:linear-gradient(145deg,#10b981,#0f766e);">☁️</div><span>السحابة</span></div>
+    <div class="ico" onclick="openApp('settings')"><div class="sq" style="background:linear-gradient(145deg,#94a3b8,#334155);">⚙️</div><span>الإعدادات</span></div>
+    <div class="ico" onclick="location.href='year_2027_celebration.html'"><div class="sq" style="background:linear-gradient(145deg,#fde047,#ea580c);">🎆</div><span>2027</span></div>
+    <div class="ico" onclick="location.href='infinity_studio.html'"><div class="sq" style="background:linear-gradient(145deg,#e879f9,#4f46e5);">∞</div><span>الفضاء</span></div>
+  </div>
+</div>
+
+<div class="dock-wrap">
+  <div class="dock">
+    <div class="ico" onclick="openApp('files')"><div class="sq" style="background:linear-gradient(145deg,#38bdf8,#0369a1);">📁</div></div>
+    <div class="ico" onclick="openApp('term')"><div class="sq" style="background:linear-gradient(145deg,#334155,#020617);">💻</div></div>
+    <div class="ico" onclick="openApp('notes')"><div class="sq" style="background:linear-gradient(145deg,#facc15,#ca8a04);">📝</div></div>
+    <div class="ico" onclick="location.href='cloud_nexus.html'"><div class="sq" style="background:linear-gradient(145deg,#10b981,#047857);">☁️</div></div>
+  </div>
+</div>
+
+<div id="winLayer"></div>
+
+<script>
+const VFS_KEY = 'khaled_os_vfs_v1';
+const THEME_KEY = 'khaled_os_theme_v1';
+const ALL_PAGES = ["aegis_omega_soc.html", "apex_command_3099.html", "beta_3010.html", "binary_explorer.html", "cloud_nexus.html", "cosmos_command.html", "delta_3010.html", "evolution_lab.html", "future_matrix.html", "galaxy_sync_hub.html", "gamma_3010.html", "gamma_moon_ai.html", "gamma_shield.html", "genesis_ai_3099.html", "hyper_engine_3d.html", "index.html", "infinity_deck.html", "infinity_studio.html", "khaled_os_kernel.html", "live_hub_3010.html", "master_portal_3010.html", "mfa_enroll.html", "nasa_mission_lab.html", "neuro_voice_os.html", "nova_os.html", "omega_ai_matrix.html", "physics_sandbox_3099.html", "planet_beta.html", "planet_delta.html", "planet_gamma.html", "planet_shield.html", "play_scout.html", "quantum_designer.html", "quantum_neural_forge.html", "raytracer_studio.html", "singularity_os_3099.html", "sovereign_command.html", "star_ledger.html", "stellar_ios.html", "stellar_lab.html", "sun_core.html", "synth_lab_3010.html", "webgl_singularity.html"];
+let zTop = 60, openWins = new Map(), termCwd = '/';
+
+function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window.__tTm);
+  window.__tTm = setTimeout(() => t.style.display = 'none', 2100);
+}
+
+function loadVFS() {
+  try {
+    const raw = localStorage.getItem(VFS_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  const seed = {
+    '/welcome.txt': 'مرحباً يا خالد في نواة KhaledOS V26.0 — هذا نظام ملفات حقيقي محفوظ في جهازك!',
+    '/security_status.txt': 'Firebase Identity Platform TOTP MFA: ACTIVE | Cloud Vault: AES-256-GCM'
+  };
+  saveVFS(seed); return seed;
+}
+function saveVFS(vfs) {
+  localStorage.setItem(VFS_KEY, JSON.stringify(vfs));
+  document.getElementById('wFiles').textContent = Object.keys(vfs).length + ' ملف';
+}
+function normPath(p) {
+  if (!p.startsWith('/')) p = '/' + p;
+  return p.replace(/\/+/g, '/');
+}
+
+function applyTheme(t) {
+  document.body.className = t ? ('t-' + t) : '';
+  localStorage.setItem(THEME_KEY, t || '');
+}
+applyTheme(localStorage.getItem(THEME_KEY) || '');
+
+function tick() {
+  const now = new Date();
+  const hm = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('clk').textContent = hm;
+  document.getElementById('bigClk').textContent = hm;
+  document.getElementById('bigDate').textContent = now.toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('net').textContent = navigator.onLine ? '● متصل' : '○ أوفلاين';
+  document.getElementById('wFiles').textContent = Object.keys(loadVFS()).length + ' ملف';
+  document.getElementById('wWin').textContent = openWins.size + ' نافذة مفتوحة';
+}
+tick(); setInterval(tick, 10000);
+
+function createWin(id, title, renderFn) {
+  if (openWins.has(id)) {
+    const w = openWins.get(id);
+    w.style.zIndex = ++zTop;
+    return w;
+  }
+  const w = document.createElement('div');
+  w.className = 'win'; w.style.zIndex = ++zTop;
+  w.innerHTML = `<div class="win-hd">
+    <div class="lights"><b class="l-r" title="إغلاق"></b><b class="l-y" title="إعادة"></b><b class="l-g" title="ملء"></b></div>
+    <strong style="font-size:13.5px;">${title}</strong>
+    <span style="font-size:11px;color:#94a3b8;">V26.0 AEGIS_HARDENED</span>
+  </div><div class="win-body"></div>`;
+  const body = w.querySelector('.win-body');
+  w.querySelector('.l-r').onclick = () => { w.remove(); openWins.delete(id); tick(); };
+  w.querySelector('.l-g').onclick = () => {
+    const full = w.dataset.full === '1';
+    w.style.width = full ? 'min(760px,96vw)' : '98vw';
+    w.style.height = full ? 'min(74vh,640px)' : '84vh';
+    w.dataset.full = full ? '0' : '1';
+  };
+  w.addEventListener('pointerdown', () => w.style.zIndex = ++zTop);
+  document.getElementById('winLayer').appendChild(w);
+  openWins.set(id, w); tick();
+  renderFn(body);
+  return w;
+}
+
+// Safe calculator parser (no eval!)
+function safeCalc(expr) {
+  const clean = expr.replace(/[^0-9+\-*/().]/g, '');
+  if (!clean) return '0';
+  const tokens = clean.match(/\d+(?:\.\d+)?|[+\-*/()]/g);
+  if (!tokens) return 'خطأ';
+  let pos = 0;
+  function parseExpr() {
+    let v = parseTerm();
+    while (tokens[pos] === '+' || tokens[pos] === '-') {
+      const op = tokens[pos++]; const r = parseTerm();
+      v = op === '+' ? v + r : v - r;
+    }
+    return v;
+  }
+  function parseTerm() {
+    let v = parseFactor();
+    while (tokens[pos] === '*' || tokens[pos] === '/') {
+      const op = tokens[pos++]; const r = parseFactor();
+      v = op === '*' ? v * r : (r === 0 ? NaN : v / r);
+    }
+    return v;
+  }
+  function parseFactor() {
+    if (tokens[pos] === '(') { pos++; const v = parseExpr(); pos++; return v; }
+    if (tokens[pos] === '-') { pos++; return -parseFactor(); }
+    return parseFloat(tokens[pos++] || '0');
+  }
+  const res = parseExpr();
+  return Number.isFinite(res) ? String(Number(res.toFixed(8))) : 'خطأ';
+}
+
+function openApp(id) {
+  if (id === 'files') return createWin('files', '📁 مدير الملفات (VFS حقيقي)', (b) => {
+    function draw() {
+      const vfs = loadVFS();
+      const keys = Object.keys(vfs).sort();
+      b.innerHTML = `<div class="row">
+        <input id="fName" placeholder="اسم الملف (مثال: plan.txt)" style="flex:1;min-width:140px;">
+        <button class="b em" id="fAdd">+ إنشاء</button>
+        <button class="b am" id="fExp">⬇ تصدير JSON</button>
+      </div>
+      <div id="fList" style="display:grid;gap:7px;"></div>`;
+      const list = b.querySelector('#fList');
+      keys.forEach(k => {
+        const el = document.createElement('div'); el.className = 'f-item';
+        el.innerHTML = `<span style="direction:ltr;font-family:monospace;">${escHtml(k)} <small style="color:#94a3b8;">(${String(vfs[k]||"").length}B)</small></span>
+        <div class="row">
+          <button class="b" data-open="${escHtml(k)}">فتح</button>
+          <button class="b" data-dl="${escHtml(k)}">تنزيل</button>
+          <button class="b rd" data-del="${escHtml(k)}">حذف</button>
+        </div>`;
+        list.appendChild(el);
+      });
+      b.querySelector('#fAdd').onclick = () => {
+        const n = normPath((b.querySelector('#fName').value || '').trim() || `note_${Date.now()}.txt`);
+        const v = loadVFS(); v[n] = ''; saveVFS(v); toast('تم إنشاء ' + n); draw();
+      };
+      b.querySelector('#fExp').onclick = () => {
+        const blob = new Blob([JSON.stringify(loadVFS(), null, 2)], {type:'application/json'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'khaled_os_vfs_backup.json'; a.click();
+      };
+      list.querySelectorAll('[data-del]').forEach(x => x.onclick = () => {
+        const v = loadVFS(); delete v[x.dataset.del]; saveVFS(v); toast('تم الحذف'); draw();
+      });
+      list.querySelectorAll('[data-dl]').forEach(x => x.onclick = () => {
+        const v = loadVFS(); const blob = new Blob([v[x.dataset.dl]||''], {type:'text/plain;charset=utf-8'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = x.dataset.dl.replace(/^\//,''); a.click();
+      });
+      list.querySelectorAll('[data-open]').forEach(x => x.onclick = () => openEditor(x.dataset.open));
+    }
+    draw();
+  });
+
+  if (id === 'cloud') return openCloudApp();
+  if (id === 'notes') return openEditor('/note_main.txt');
+
+  if (id === 'term') return createWin('term', '💻 الطرفية (KhaledOS Shell)', (b) => {
+    b.innerHTML = `<div class="term" id="tOut">KhaledOS Kernel V26.0 AEGIS_HARDENED — اكتب help لعرض الأوامر
+</div>
+      <div class="term-in"><input id="tCmd" placeholder="ls | cat /welcome.txt | sha256 hi | date | uname | open calc">
+      <button class="b em" id="tRun">تشغيل</button></div>`;
+    const out = b.querySelector('#tOut'), inp = b.querySelector('#tCmd');
+    const log = s => { out.textContent += s + '\n'; out.scrollTop = out.scrollHeight; };
+    async function run(raw) {
+      const line = raw.trim(); if (!line) return;
+      log('$ ' + line);
+      const [cmd, ...rest] = line.split(/\s+/);
+      const arg = rest.join(' ');
+      const vfs = loadVFS();
+      if (cmd === 'help') log('الأوامر: ls, cat <f>, touch <f>, write <f> <txt>, rm <f>, sha256 <txt>, date, uname, whoami, open <app>, clear');
+      else if (cmd === 'ls') log(Object.keys(vfs).sort().join('\n') || '(فارغ)');
+      else if (cmd === 'cat') log(vfs[normPath(arg)] ?? 'ملف غير موجود');
+      else if (cmd === 'touch') { vfs[normPath(arg||'new.txt')] = ''; saveVFS(vfs); log('تم الإنشاء'); }
+      else if (cmd === 'write') { const p = normPath(rest[0]||'out.txt'); vfs[p] = rest.slice(1).join(' '); saveVFS(vfs); log('تم الحفظ في ' + p); }
+      else if (cmd === 'rm') { delete vfs[normPath(arg)]; saveVFS(vfs); log('تم الحذف'); }
+      else if (cmd === 'date') log(new Date().toString());
+      else if (cmd === 'uname') log('KhaledOS WebKernel V26.0 AEGIS_HARDENED (' + navigator.platform + ')');
+      else if (cmd === 'whoami') log('app14khaled@gmail.com (Owner)');
+      else if (cmd === 'sha256') {
+        const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(arg));
+        log(Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join(''));
+      }
+      else if (cmd === 'open') openApp(arg || 'files');
+      else if (cmd === 'clear') out.textContent = '';
+      else log('أمر غير معروف: ' + cmd);
+    }
+    b.querySelector('#tRun').onclick = () => { run(inp.value); inp.value=''; };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { run(inp.value); inp.value=''; } });
+  });
+
+  if (id === 'calc') return createWin('calc', '🧮 الآلة الحاسبة', (b) => {
+    let expr = '';
+    b.innerHTML = `<input id="cDisp" readonly value="0" style="font-size:28px;text-align:left;direction:ltr;font-weight:700;">
+      <div class="calc-grid">
+        ${['7','8','9','/','4','5','6','*','1','2','3','-','C','0','.','+'].map(k=>`<button data-k="${k}" class="${'/*-+'.includes(k)?'op':''}">${k}</button>`).join('')}
+        <button data-k="=" class="op" style="grid-column:span 4;">=</button>
+      </div>`;
+    const d = b.querySelector('#cDisp');
+    b.querySelectorAll('button[data-k]').forEach(btn => btn.onclick = () => {
+      const k = btn.dataset.k;
+      if (k === 'C') expr = '';
+      else if (k === '=') expr = safeCalc(expr);
+      else expr += k;
+      d.value = expr || '0';
+    });
+  });
+
+  if (id === 'sec') return createWin('sec', '🔐 مراقب الأمان والتشفير', async (b) => {
+    b.innerHTML = '<div style="font-size:13px;">جارٍ الفحص الفعلي داخل المتصفح...</div>';
+    const t0 = performance.now();
+    const k = await crypto.subtle.generateKey({name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({name:'AES-GCM',iv}, k, new TextEncoder().encode('KHALED_OS_VERIFY'));
+    await crypto.subtle.decrypt({name:'AES-GCM',iv}, k, ct);
+    const ms = (performance.now()-t0).toFixed(1);
+    const mfa = !!(window.SovereignGuard && window.SovereignGuard.hasValidMfaSession());
+    const used = new Blob([JSON.stringify(localStorage)]).size;
+    b.innerHTML = `
+      <div class="f-item"><span>اختبار AES-256-GCM الحي</span><strong style="color:#6ee7b7;">سليم ✓ (${ms} ms)</strong></div>
+      <div class="f-item"><span>جلسة Firebase TOTP MFA</span><strong style="color:${mfa?'#6ee7b7':'#fcd34d'};">${mfa?'موثّقة ✓':'غير مسجلة'}</strong></div>
+      <div class="f-item"><span>استخدام localStorage</span><strong>${(used/1024).toFixed(1)} KB</strong></div>
+      <div class="f-item"><span>عدد صفحات المنظومة المحمية</span><strong>40/40 (+3 بوابات)</strong></div>
+      <button class="b em" onclick="location.href='cloud_nexus.html'">☁️ فتح الخزنة السحابية المشفّرة</button>`;
+  });
+
+  if (id === 'hub') return createWin('hub', '🌌 جميع صفحات المنظومة (43)', (b) => {
+    b.innerHTML = `<input id="hQ" placeholder="ابحث عن أي صفحة...">
+      <div id="hList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px;"></div>`;
+    const draw = (q='') => {
+      const qq = q.trim().toLowerCase();
+      b.querySelector('#hList').innerHTML = ALL_PAGES.filter(f=>!qq||f.toLowerCase().includes(qq)).map(f =>
+        `<a class="f-item" href="${f}" style="text-decoration:none;color:#7dd3fc;font-family:monospace;direction:ltr;">${f}</a>`
+      ).join('');
+    };
+    draw();
+    b.querySelector('#hQ').oninput = e => draw(e.target.value);
+  });
+
+  if (id === 'settings') return createWin('settings', '⚙️ إعدادات النظام', (b) => {
+    b.innerHTML = `
+      <div class="row">
+        <button class="b" onclick="applyTheme('');toast('ثيم كوني')">🌌 كوني</button>
+        <button class="b em" onclick="applyTheme('aurora');toast('ثيم الشفق')">🟢 شفق</button>
+        <button class="b am" onclick="applyTheme('solar');toast('ثيم الشمس')">🔥 شمس</button>
+        <button class="b" onclick="applyTheme('obsidian');toast('ثيم داكن')">⚫ داكن</button>
+      </div>
+      <button class="b rd" id="resetVfs">إعادة ضبط نظام الملفات (VFS)</button>
+      <div style="font-size:12px;color:#cbd5e1;line-height:1.6;">
+        هذا نظام تشغيل ويب وظيفي بالكامل داخل المتصفح (نوافذ، نظام ملفات VFS، طرفية أوامر حقيقية، تشفير AES-256-GCM، وآلة حاسبة آمنة). ليس نواة Apple iOS أصلية لأن ذلك مستحيل داخل HTML، لكنه يعمل فعلياً كنظام مصغّر على هاتفك وحاسوبك.
+      </div>`;
+    b.querySelector('#resetVfs').onclick = () => {
+      localStorage.removeItem(VFS_KEY); loadVFS(); toast('تمت إعادة ضبط VFS');
+    };
+  });
+}
+
+
+// ---- Real E2EE Firestore Cloud Sync (KhaledOS V26.0) ----
+let __cloudSession = { idToken: null, uid: null, email: null, mfa: false };
+const __FB_KEY = "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ";
+const __FB_PID = "voctech-tiaret";
+
+function __b64enc(buf) {
+  return btoa(String.fromCharCode(...new Uint8Array(buf)));
+}
+function __b64dec(b64) {
+  const bin = atob(b64); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+async function __deriveKey(pass, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+async function __encryptJson(obj, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await __deriveKey(pass, salt);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { s: __b64enc(salt), iv: __b64enc(iv), ct: __b64enc(ct) };
+}
+async function __decryptJson(pack, pass) {
+  const salt = __b64dec(pack.s), iv = __b64dec(pack.iv), ct = __b64dec(pack.ct);
+  const key = await __deriveKey(pass, salt);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function openCloudApp() {
+  createWin('cloud', '☁️ مزامنة السحابة المشفّرة (Firestore + E2EE)', (b) => {
+    b.innerHTML = `
+      <div class="f-item"><span>حالة الاتصال</span><strong id="clSt" style="color:${__cloudSession.idToken?'#6ee7b7':'#fcd34d'};">${__cloudSession.idToken?'متصل + MFA ✓':'غير متصل'}</strong></div>
+      <div class="row">
+        <input id="clEmail" placeholder="البريد" value="app14khaled@gmail.com" style="flex:1;min-width:160px;">
+        <input id="clPass" type="password" placeholder="كلمة مرور الحساب" style="flex:1;min-width:140px;">
+        <button class="b" id="clLogin">دخول MFA</button>
+      </div>
+      <div class="row">
+        <input id="clKey" type="password" placeholder="عبارة التشفير السرية للـ VFS (8 أحرف فأكثر)" style="flex:1;min-width:200px;">
+      </div>
+      <div class="row">
+        <button class="b em" id="clPush">⬆ تشفير ورفع VFS للسحابة</button>
+        <button class="b am" id="clPull">⬇ استرجاع وفك تشفير من السحابة</button>
+        <button class="b rd" id="clOut">خروج</button>
+      </div>
+      <div id="clLog" style="font-size:12.5px;color:#cbd5e1;line-height:1.6;background:rgba(2,6,23,0.65);border-radius:10px;padding:9px 11px;">
+        تُشفَّر كل ملفات <code>VFS</code> داخل جهازك بـ <strong>AES-256-GCM (310,000)</strong> قبل رفعها إلى <code>users/{uid}/vault_notes/khaled_os_vfs_snapshot</code>. رمز <code>idToken</code> يبقى في الذاكرة المؤقتة فقط.
+      </div>`;
+    const log = (m, col='#cbd5e1') => {
+      const el = b.querySelector('#clLog'); el.style.color = col; el.textContent = m;
+    };
+    const setSt = (t, c) => {
+      const el = b.querySelector('#clSt'); el.textContent = t; el.style.color = c;
+    };
+
+    b.querySelector('#clLogin').onclick = async () => {
+      const email = b.querySelector('#clEmail').value.trim();
+      const password = b.querySelector('#clPass').value;
+      if (!email || !password) return log('أدخل البريد وكلمة المرور.', '#fda4af');
+      log('جارٍ المصادقة عبر خوادم Google...');
+      try {
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${__FB_KEY}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const d = await r.json();
+        if (!r.ok) return log('فشل الدخول: ' + (d.error && d.error.message || r.status), '#fda4af');
+        if (d.mfaPendingCredential) {
+          const enrollId = d.mfaInfo && d.mfaInfo[0] && d.mfaInfo[0].mfaEnrollmentId;
+          const code = prompt('أدخل رمز Google Authenticator (6 أرقام):');
+          if (!code) return log('تم إلغاء إدخال رمز MFA.', '#fcd34d');
+          const mr = await fetch(`https://identitytoolkit.googleapis.com/v2/accounts/mfaSignIn:finalize?key=${__FB_KEY}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mfaPendingCredential: d.mfaPendingCredential, mfaEnrollmentId: enrollId, totpVerificationInfo: { verificationCode: code.trim() } })
+          });
+          const md = await mr.json();
+          if (!mr.ok) return log('فشل MFA: ' + (md.error && md.error.message || mr.status), '#fda4af');
+          __cloudSession = { idToken: md.idToken, uid: md.localId || JSON.parse(atob(md.idToken.split('.')[1])).user_id, email, mfa: true };
+        } else {
+          __cloudSession = { idToken: d.idToken, uid: d.localId, email, mfa: false };
+        }
+        setSt(__cloudSession.mfa ? 'متصل + MFA ✓' : 'متصل (بلا MFA)', __cloudSession.mfa ? '#6ee7b7' : '#fcd34d');
+        log('تم تسجيل الدخول بنجاح!', '#6ee7b7');
+      } catch (e) {
+        log('خطأ شبكة: ' + e.message, '#fda4af');
+      }
+    };
+
+    b.querySelector('#clPush').onclick = async () => {
+      if (!__cloudSession.idToken) return log('سجّل الدخول السحابي أولاً.', '#fda4af');
+      const pass = b.querySelector('#clKey').value;
+      if (!pass || pass.length < 8) return log('أدخل عبارة تشفير لا تقل عن 8 أحرف.', '#fda4af');
+      try {
+        const t0 = performance.now();
+        log('جارٍ تشفير جميع ملفات VFS محلياً...');
+        const pack = await __encryptJson(loadVFS(), pass);
+        const url = `https://firestore.googleapis.com/v1/projects/${__FB_PID}/databases/(default)/documents/users/${__cloudSession.uid}/vault_notes/khaled_os_vfs_snapshot`;
+        const body = {
+          fields: {
+            title: { stringValue: 'KhaledOS VFS Snapshot' },
+            cipher: { stringValue: JSON.stringify(pack) },
+            updatedAt: { stringValue: new Date().toISOString() },
+            version: { stringValue: 'V26.0 AEGIS_HARDENED' }
+          }
+        };
+        const r = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + __cloudSession.idToken },
+          body: JSON.stringify(body)
+        });
+        const d = await r.json();
+        if (!r.ok) return log('رفض Firestore الرفع: ' + ((d.error && d.error.message) || r.status), '#fda4af');
+        log(`تم التشفير والرفع بنجاح ✓ (${(performance.now()-t0).toFixed(0)} ms)`, '#6ee7b7');
+        toast('تمت مزامنة VFS مع السحابة ✓');
+      } catch (e) {
+        log('خطأ: ' + e.message, '#fda4af');
+      }
+    };
+
+    b.querySelector('#clPull').onclick = async () => {
+      if (!__cloudSession.idToken) return log('سجّل الدخول السحابي أولاً.', '#fda4af');
+      const pass = b.querySelector('#clKey').value;
+      if (!pass || pass.length < 8) return log('أدخل عبارة التشفير المستخدمة عند الرفع.', '#fda4af');
+      try {
+        const t0 = performance.now();
+        const url = `https://firestore.googleapis.com/v1/projects/${__FB_PID}/databases/(default)/documents/users/${__cloudSession.uid}/vault_notes/khaled_os_vfs_snapshot`;
+        const r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + __cloudSession.idToken } });
+        const d = await r.json();
+        if (!r.ok) return log('تعذّر الجلب: ' + ((d.error && d.error.message) || r.status), '#fda4af');
+        const raw = d.fields && d.fields.cipher && d.fields.cipher.stringValue;
+        if (!raw) return log('لا توجد نسخة سحابية محفوظة بعد.', '#fcd34d');
+        const restored = await __decryptJson(JSON.parse(raw), pass);
+        saveVFS(restored);
+        log(`تم الاسترجاع وفك التشفير بنجاح ✓ (${Object.keys(restored).length} ملف · ${(performance.now()-t0).toFixed(0)} ms)`, '#6ee7b7');
+        toast('تمت استعادة ملفاتك من السحابة ✓');
+      } catch (e) {
+        log('فشل فك التشفير (تأكد من عبارة التشفير): ' + e.message, '#fda4af');
+      }
+    };
+
+    b.querySelector('#clOut').onclick = () => {
+      __cloudSession = { idToken: null, uid: null, email: null, mfa: false };
+      setSt('غير متصل', '#fcd34d');
+      log('تم تسجيل الخروج ومسح رمز idToken من الذاكرة.');
+    };
+  });
+}
+
+function openEditor(path) {
+  const p = normPath(path);
+  createWin('edit_' + p, '📝 محرر: ' + p, (b) => {
+    const vfs = loadVFS();
+    b.innerHTML = `<textarea id="edTxt" style="flex:1;min-height:240px;line-height:1.6;">${(vfs[p]||'').replace(/</g,'&lt;')}</textarea>
+      <div class="row">
+        <button class="b em" id="edSave">💾 حفظ</button>
+        <button class="b" id="edDl">⬇ تنزيل</button>
+      </div>`;
+    b.querySelector('#edSave').onclick = () => {
+      const v = loadVFS(); v[p] = b.querySelector('#edTxt').value; saveVFS(v); toast('تم حفظ ' + p);
+    };
+    b.querySelector('#edDl').onclick = () => {
+      const blob = new Blob([b.querySelector('#edTxt').value], {type:'text/plain;charset=utf-8'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = p.replace(/^\//,''); a.click();
+    };
+  });
+}
+</script>
+</body>
+</html>

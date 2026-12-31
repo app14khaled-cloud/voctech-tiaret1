@@ -1,0 +1,407 @@
+{
+  "version": "V27.0 NEXUS_5IN1",
+  "generated_at": "2026-12-31",
+  "file_count": 100,
+  "files": {
+    "Dockerfile": {
+      "bytes": 428,
+      "sha256": "96817ae1be6e770aa446403bc1d99fae5745c498e82f2378b4bfd17297bc67b4"
+    },
+    "README_AR.md": {
+      "bytes": 5719,
+      "sha256": "730fff6eeb532c8c3b32fe983b45b766fb2ad4470265421f8dd007a35e66a4c3"
+    },
+    "aegis_omega_soc.html": {
+      "bytes": 31121,
+      "sha256": "a2e9153253279046631476d5e397569f0f280b01487ee9b0b3fed581ffeab6e5"
+    },
+    "algoscope_advanced.py": {
+      "bytes": 7819,
+      "sha256": "2b621f1e296e841cf8e24721326c390f3ebaa920450da88bb3562d9f59ef30b4"
+    },
+    "algoscope_autospec.py": {
+      "bytes": 3100,
+      "sha256": "74addd2b3b14f761ce20cf60a2fa101ec7222383c62dab852df59abd1b7d9a1a"
+    },
+    "algoscope_clone.py": {
+      "bytes": 4500,
+      "sha256": "3d6b1370225a575865261fdce1dad5ea1bc80403ec1ab43913fc1e57df6ddab6"
+    },
+    "algoscope_genesis.py": {
+      "bytes": 11409,
+      "sha256": "873898adef0bd5c198742200ff8019f6b6d37a4c869d2ebbf1b9cbe1353ad9cc"
+    },
+    "algoscope_main.py": {
+      "bytes": 8499,
+      "sha256": "32ab8c32e09dde311e2d5c90201113062b2973135c2b87dd461630c8a4186bc0"
+    },
+    "algoscope_studio.py": {
+      "bytes": 3703,
+      "sha256": "cd154fdc9ba43eae95562c8798490b8e19defc35994530cabbbfaf96a9a406db"
+    },
+    "algoscope_test_advanced.py": {
+      "bytes": 734,
+      "sha256": "7b8afe3929ee040b858e1796d5d097c23614a5585be4612bd51a3bd27b0e370e"
+    },
+    "algoscope_test_autospec.py": {
+      "bytes": 475,
+      "sha256": "30e3bc1bc234ee2c9cd2f92caa073c4f1d68dd0c29b619c141ea7072360d30f7"
+    },
+    "algoscope_test_core.py": {
+      "bytes": 752,
+      "sha256": "945d17e88ef13b2f5faf349dd9cd0eab113a425066515ae1720f4681b74c14e8"
+    },
+    "algoscope_test_genesis.py": {
+      "bytes": 613,
+      "sha256": "5c0c2aa32054d85ba5d1e2b377f840e0f5128adbf25f599f3b302bf50e8d9731"
+    },
+    "algoscope_test_titan.py": {
+      "bytes": 525,
+      "sha256": "ddde91ce21fcd1b72a8028addacd6b33346d8f22a4dc023a77c52d49b9bd97f9"
+    },
+    "algoscope_titan.py": {
+      "bytes": 4582,
+      "sha256": "b47c3afe07a653768e97c45c7c01991bf5244522ed6641f16b4883aec039589a"
+    },
+    "apex_command_3099.html": {
+      "bytes": 20148,
+      "sha256": "1dc72f65d16fe5e19209009787104f3b8d33b165210f53b71e446a4dfac617ca"
+    },
+    "app_spec.json": {
+      "bytes": 818,
+      "sha256": "e58149369953e188077844e9b9955263e542991f306015ed80529c706b814a21"
+    },
+    "beta_3010.html": {
+      "bytes": 11160,
+      "sha256": "560b75db58fd720db42be21e403cb1611e0a2d88f40c593b8312191f8f1574e4"
+    },
+    "binary_explorer.html": {
+      "bytes": 32000,
+      "sha256": "4873e7440a1379758909e7e0f631a318187265dc222f051b3a114e4278668a1a"
+    },
+    "cloud-sync-engine.js": {
+      "bytes": 12457,
+      "sha256": "3fd6c35bc2fec8c47d64ad6a136fcd9d9f6ef58cce319d7758ace8a94cf799af"
+    },
+    "cloud_nexus.html": {
+      "bytes": 18472,
+      "sha256": "f2648ae877f82b2bdfb7fdded5ec1b395ca393734899ef121d7f0de0b5df74df"
+    },
+    "cloudflare_device_cookie_worker.mjs": {
+      "bytes": 1810,
+      "sha256": "20238d5744c1b1c5628d6a2463c5c2cb4428f6c93c9f448e5f0b781659fc3a82"
+    },
+    "cosmos_command.html": {
+      "bytes": 37800,
+      "sha256": "5e72659bcaa3bd4048d505d28c63bacefa5447320193421c705aeca1ea9350a8"
+    },
+    "delta_3010.html": {
+      "bytes": 12427,
+      "sha256": "429c3fc307421f5fdc02f18199c4fbe1986d83d2fae3ef46bc7244c8f062b81d"
+    },
+    "evolution_lab.html": {
+      "bytes": 2153,
+      "sha256": "21681f383ad157f17bfc8d77b04e263555dd26b5d1974b78a5405d9b41e4a212"
+    },
+    "evolution_lab_app.py": {
+      "bytes": 502,
+      "sha256": "cc725f99ba5a004047475e5f9c67c87ded05e01f103e00f0d88c8e5a13f1615c"
+    },
+    "evolution_lab_stellar_app.py": {
+      "bytes": 11861,
+      "sha256": "433093c2f9f459d957134dbab9b9b5786880fa47a543f46d8bfa878bce84f991"
+    },
+    "exporters.py": {
+      "bytes": 8948,
+      "sha256": "e9911332f1d93fc78662c3a3b5abc0dde95c75e0d5ddc5484c17f86d186bad1e"
+    },
+    "eye_guard.js": {
+      "bytes": 9553,
+      "sha256": "2bbf100f6eb88f9f39883c5074d3d7f4d55159294b77e2539a33e9ccab5e9744"
+    },
+    "firestore.rules": {
+      "bytes": 5628,
+      "sha256": "079d8fb17c3a3d54aae1f0550dd38584847bdc5e3621755f1da06ec312d98c0d"
+    },
+    "future_matrix.html": {
+      "bytes": 18127,
+      "sha256": "ef9960a418f6f963e989c00632a2b7ef240475a2476439d760f396e0dab02880"
+    },
+    "galaxy_sync_hub.html": {
+      "bytes": 13946,
+      "sha256": "b1640327c1e9abc621d22cf979eeb8cf5ff672b058359b0dbc566dcce518706c"
+    },
+    "gamma_3010.html": {
+      "bytes": 12209,
+      "sha256": "5f64ea3583bdd11ac13a590b4cefd6b262bc7ef2beef1e04c6ef1cb52b31bc64"
+    },
+    "gamma_data.js": {
+      "bytes": 110878,
+      "sha256": "c6eb39fa3b03d1690cf66a0c337fb8c64c8d274c9c6d07d86e7739c9483d48e3"
+    },
+    "gamma_moon_ai.html": {
+      "bytes": 36644,
+      "sha256": "e44382aafa3b4bc1715f7fb884e492188bf3337348f30f1ab91352f12671be48"
+    },
+    "gamma_real_offers.js": {
+      "bytes": 205729,
+      "sha256": "3a6064fd95a985f9bad548242d89dc9bea3de96f88b2c0dfae43d42f0a3cad4a"
+    },
+    "gamma_shield.html": {
+      "bytes": 17057,
+      "sha256": "320b7124f59b26831eac186b425526b4b611e229eccc3bbab46d5269c5f31208"
+    },
+    "genesis_ai_3099.html": {
+      "bytes": 13227,
+      "sha256": "1828053c9cbc24c0a60c8fcfe2decf8988402c0f3804ac4933e2739a3b36fd07"
+    },
+    "hyper_engine_3d.html": {
+      "bytes": 23261,
+      "sha256": "b38d1590911944b320b97a79396a45a0ea2ab325bbe0c21222ab6457ccc0cd07"
+    },
+    "icon-192.png": {
+      "bytes": 47822,
+      "sha256": "859f9c2de9f3b9807af14e5bfbf73288194f5b2b77a7ff7790b1b0b3e6d184ba"
+    },
+    "icon-512.png": {
+      "bytes": 253687,
+      "sha256": "f0072ffbe14b20bc61aaf8701ef0d980299929c81bd7d98b11ab65c6f6bc324c"
+    },
+    "index.html": {
+      "bytes": 97319,
+      "sha256": "13fda55ca9c450fbcdeba6529a15ebff9c7be158b6b84c88a10f982fb8b2a423"
+    },
+    "infinity_deck.html": {
+      "bytes": 10481,
+      "sha256": "9589e8c64c58e10cb62de5162b15363dd018be6f0deaf38645c733a8a40f4408"
+    },
+    "infinity_studio.html": {
+      "bytes": 15353,
+      "sha256": "75e4fbf0a8bd273e0409bfe8d210aacf36a77f29b4de90787530f9d7c65d62a1"
+    },
+    "khaled_os_kernel.html": {
+      "bytes": 34290,
+      "sha256": "63619c6aed0b895ba832b12573b21a66fa2620b052f81dd1b1397fb6bb5e51cd"
+    },
+    "live_hub_3010.html": {
+      "bytes": 12847,
+      "sha256": "edd25b77d324a8a911d73b83196d0764d78842c3c19847038f2ededa7909cc88"
+    },
+    "manifest.json": {
+      "bytes": 856,
+      "sha256": "8497a88a7c0a33824ce5517ebce6219ad18bcda1b99baea88449757d7b58f16c"
+    },
+    "master_portal_3010.html": {
+      "bytes": 12382,
+      "sha256": "b86cdce705ef68823b413f1be1646eeff26938eb8d3c7f644960bb89dc83c559"
+    },
+    "mfa_enroll.html": {
+      "bytes": 11730,
+      "sha256": "6623d1ea7f50b9b0221e3654bf275efd84bf69b114879a78f2e858dece112f41"
+    },
+    "nasa_mission_lab.html": {
+      "bytes": 13860,
+      "sha256": "88f7690e31f37b7287626390bc443c6447122f3dc6323adedab4f607501ab137"
+    },
+    "neuro_voice_os.html": {
+      "bytes": 19254,
+      "sha256": "f212336f05502a65ed28fb227eabfb25facc2e7ec96b504e8d7a1a41bf23880b"
+    },
+    "nexus_ai_worker.js": {
+      "bytes": 2611,
+      "sha256": "55b1ab1d67696bd5851266de36381bf8d949369b4c2110793f482fe58609c714"
+    },
+    "nexus_cf_worker.mjs": {
+      "bytes": 2692,
+      "sha256": "07040c48a1ac4cd54c31911193938f2c2ce974b5c810816e5724b65c8e002676"
+    },
+    "nexus_core.html": {
+      "bytes": 12612,
+      "sha256": "b1d8313656054e65fa3808b21b59c3b388c864eff02ac01dd276becee0b374dc"
+    },
+    "nexus_db_engine.js": {
+      "bytes": 3693,
+      "sha256": "5fb83c4f18bab93296264d855af4b3d75d2fae4d49d86990d0249643489d410c"
+    },
+    "nexus_p2p_sync.js": {
+      "bytes": 2433,
+      "sha256": "d94c0bd7c889edc65da9771afcddf198fd43e0b76ee4fdcbd1c8d3bc0aec94ca"
+    },
+    "nexus_termux_server.py": {
+      "bytes": 5265,
+      "sha256": "9d914581be56ee596be1fc17d5057503de1e967426fd01bf87bcc80e9a058617"
+    },
+    "nova_os.html": {
+      "bytes": 28998,
+      "sha256": "8a259e1bc3f330496f099f820254bf8ea8642728475d548feb442974c39a980c"
+    },
+    "omega_ai_matrix.html": {
+      "bytes": 13195,
+      "sha256": "6253dfd6bfa109a6cdfe0ace126b861c5fc279a9f660cbbb6152d93304802ea8"
+    },
+    "omega_schedule.yml": {
+      "bytes": 4947,
+      "sha256": "4c1e7f405e92218adf4626ded113261daa2ab52074e9f6ed0dbc217a7c08e05f"
+    },
+    "physics_sandbox_3099.html": {
+      "bytes": 10037,
+      "sha256": "1d5292be77ea98023271e75417c5a48a23e5e0963893ee87f35e364185241ebe"
+    },
+    "planet_beta.html": {
+      "bytes": 183829,
+      "sha256": "808db1eeb06c862122c1e19b5774885aff83232618a38241c724ca1d7624105a"
+    },
+    "planet_delta.html": {
+      "bytes": 164275,
+      "sha256": "409fe32003fe30406c57a3497be65e309f8da0fe030dfe17e616fca99216d73f"
+    },
+    "planet_gamma.html": {
+      "bytes": 225672,
+      "sha256": "56ea4cdcf69d32966ecab7c5527fd27ad6e352a66e6bb3af6ec7186dee423c5e"
+    },
+    "planet_shield.html": {
+      "bytes": 28026,
+      "sha256": "d3dbcb47bfadd24f5d3a2595a43e637013cd3488d0eaa653f19ae14d8ec4d3c6"
+    },
+    "play_scout.html": {
+      "bytes": 11046,
+      "sha256": "72d474281b4e38e45ddd48f9b05071af325bb7305c36db9e208d882a4d7e93fc"
+    },
+    "quantum_designer.html": {
+      "bytes": 6774,
+      "sha256": "a8ea2f0c6a324e6197225722b018e57e26348f199501c7e866ad5512964c4370"
+    },
+    "quantum_neural_forge.html": {
+      "bytes": 34565,
+      "sha256": "a3f8e706343d45bd6d4134e910cfa0d4a4daf278aa9c88302e8c175c85b02e09"
+    },
+    "raytracer_studio.html": {
+      "bytes": 20166,
+      "sha256": "39d969fca05b21eadf21c510a39e61a45c853b190deeb10e730f8b27c7c2cf37"
+    },
+    "requirements_stellar.txt": {
+      "bytes": 80,
+      "sha256": "2c25bcf6f6af44cf6e1bc52368306558dcb2083bf2ac2138b981af918396a82b"
+    },
+    "rnfc_domains_2026.json": {
+      "bytes": 1796,
+      "sha256": "a3f651afe99aaf2d4d20de17b693ee27d1590aec2920ce9abcf5c4e3d9ed1de7"
+    },
+    "rnfc_takwin_catalog.json": {
+      "bytes": 268925,
+      "sha256": "31b6c0f9d8efb2953f6a3c5ca4a965f1c720114ecbed6839cac9502c4cd34769"
+    },
+    "rnfc_user_staged.js": {
+      "bytes": 21071,
+      "sha256": "9096ad91cef3c7bd19943853fdd337fa05c02beb0aa7ba5eaa41c0cf4d5c6d3a"
+    },
+    "scheduler_cpsat.py": {
+      "bytes": 24469,
+      "sha256": "c1ad075c5f4d0ca5a1b776762ecbd9f3cc5bb1ef644b3a3acd6ecabc578e25d0"
+    },
+    "singularity_os_3099.html": {
+      "bytes": 10413,
+      "sha256": "752d1de79c833c57dbe92258c7a59fe1b9f77c15741dba23090d9f9daaf49a37"
+    },
+    "solar_3d_core.js": {
+      "bytes": 11173,
+      "sha256": "72be8cf5965f55525d18ea5c9de847f1ae418c5155b58895f9654183142e3b08"
+    },
+    "solar_registry.js": {
+      "bytes": 2854,
+      "sha256": "81a8c5ca405691704f6bc6fc30ad36cb6280cdc6e99cd40ef1fd41a7419bf35c"
+    },
+    "solar_route_guard.js": {
+      "bytes": 7336,
+      "sha256": "1aa29b9f626668d86e19cfc8f5b101efe14c124a3f60f48b1710d9066781358c"
+    },
+    "solar_security_core.js": {
+      "bytes": 38786,
+      "sha256": "9932142879b2165496ffe823f031fec8a90dbad2c8314a323f36909eb9191e77"
+    },
+    "solar_sync_bus.js": {
+      "bytes": 6482,
+      "sha256": "9cb91231b73bff923b39c03a1ccf992c11baa0597364bf8755199f8e61f2a74a"
+    },
+    "sovereign_command.html": {
+      "bytes": 21172,
+      "sha256": "64b59b9c15d669c60b1bc766bd0e16aaf65fb8e520a7e6445a4994db87f05d50"
+    },
+    "star_auth_server.py": {
+      "bytes": 7064,
+      "sha256": "c3c5a9c48556efd8ee8c2fc51abaf32f1e50d0be236a71209f68fbb071fa81c9"
+    },
+    "star_ledger.html": {
+      "bytes": 14476,
+      "sha256": "deb1152a7d07cabf2cd8b7253b8352b042a75da6a72f5d6cdda4ddafa5b370ca"
+    },
+    "start_termux.sh": {
+      "bytes": 223,
+      "sha256": "0ef07917f5d45853ecfae63828e959a032dcbc6c895b7e4d661a82170e13863c"
+    },
+    "stellar_cloud_api.py": {
+      "bytes": 7627,
+      "sha256": "069ad075dab3855d17cd7b802225b9bdd27c607bbb50f373c08b3fb938316396"
+    },
+    "stellar_cloud_deploy.yml": {
+      "bytes": 1413,
+      "sha256": "b04ab123593a402a0839491cdc72e58ce9bd7ccb994920aa2fc0774a7a3d525b"
+    },
+    "stellar_cloud_schema.sql": {
+      "bytes": 2838,
+      "sha256": "0b931b4427dd95c23e14fda3490e1be57d4991ce74d9226f5a1cec7003490c29"
+    },
+    "stellar_cloud_worker.mjs": {
+      "bytes": 6739,
+      "sha256": "f475d6c01878f85755a33d5c146b33b64a6a8827b84e8d653510bf66178b4562"
+    },
+    "stellar_ios.html": {
+      "bytes": 16508,
+      "sha256": "f741ce630c999b0d6ab3906b93a99e6a10aa7d342b34266178240f565dd9d5f8"
+    },
+    "stellar_lab.html": {
+      "bytes": 16308,
+      "sha256": "738d06e7c6fbecc746386c58e3782a976059e92ff6c50c59db9f7dd468675f77"
+    },
+    "sun_core.html": {
+      "bytes": 32097,
+      "sha256": "4d709a383f4cc303f7b975ba09bddf9786d78922322435aaa3491b7d315910c4"
+    },
+    "supabase_schema.sql": {
+      "bytes": 3307,
+      "sha256": "ef15ebb0a9e152e3dc2c12cd000ad0d921e238af60de4f67f996cc51195c9fac"
+    },
+    "supabase_schema_modules.sql": {
+      "bytes": 2453,
+      "sha256": "ac7967905d661209845ab5f39009b9b9a03be4e62ce27b134ed75bc7baef09e7"
+    },
+    "sw.js": {
+      "bytes": 1729,
+      "sha256": "b94c2a208d6e21ffbe671a5231c2aa888d7a121ac5f64200795dc73733fcfb67"
+    },
+    "sync_takwin_rnfc_template.yml": {
+      "bytes": 1326,
+      "sha256": "83a3dc4a9e258c49b11be3e54e1daa6b955c676e2ae9f594249c2efd7db9b90c"
+    },
+    "synth_lab_3010.html": {
+      "bytes": 17576,
+      "sha256": "d15134a4ab2e629f6f5622ddb7de2c1deb7283a017f553af9bef284109c13fef"
+    },
+    "tiaret_analytics_engine.py": {
+      "bytes": 3329,
+      "sha256": "85fbba1ac354fb11479cd688fc0ea3a7103cb19af6dfe40e58fb5d76b5f425ca"
+    },
+    "tiaret_oversight_rls.sql": {
+      "bytes": 3307,
+      "sha256": "ef15ebb0a9e152e3dc2c12cd000ad0d921e238af60de4f67f996cc51195c9fac"
+    },
+    "webgl_singularity.html": {
+      "bytes": 16257,
+      "sha256": "a004fe38549b2ed6e6428b1434b0ce7854d3b02f07692671f44f04b7d99cf7f1"
+    },
+    "year_2027_celebration.html": {
+      "bytes": 7888,
+      "sha256": "7f849ce83492d149da64fee104781166b6fea967e7ae673e4d25f56e50fd4939"
+    }
+  }
+}

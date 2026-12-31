@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; worker-src 'self' blob:; connect-src 'self' https: http://127.0.0.1:8787; img-src 'self' data: https: blob:;">
+<title>NEXUS 5-in-1 — المحرك المجاني الشامل (V27.0 NEXUS_5IN1)</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<script src="nexus_db_engine.js"></script>
+<script src="nexus_p2p_sync.js"></script>
+<style>
+:root{--bg:#040812;--card:rgba(10,19,36,0.9);--brd:rgba(56,189,248,0.28);--txt:#e6f1ff;--mut:#94a3b8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 0%,#0b2540,#040812 62%);color:var(--txt);min-height:100vh;padding:12px 12px 80px;line-height:1.55;}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:12px;}
+.hd{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;}
+.hd h1{font-size:18px;color:#fff;} .hd small{color:#6ee7b7;font-size:12px;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;}
+.tab{cursor:pointer;padding:9px 13px;border-radius:11px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.25);color:#cbd5e1;font-size:13px;font-weight:600;}
+.tab.active{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#7dd3fc;color:#fff;}
+.pane{display:none;background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:16px;gap:10px;}
+.pane.active{display:grid;}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+input,textarea{background:#061020;border:1px solid var(--brd);border-radius:10px;color:#fff;padding:9px 11px;font-size:13px;font-family:inherit;outline:none;}
+textarea{width:100%;min-height:80px;direction:ltr;font-family:ui-monospace,monospace;font-size:11.5px;}
+button,a.btn{cursor:pointer;border:none;border-radius:10px;padding:9px 13px;font-weight:700;font-size:12.5px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);}
+button.em{background:linear-gradient(135deg,#059669,#10b981);} button.am{background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.5);color:#fde68a;} button.rd{background:linear-gradient(135deg,#e11d48,#be123c);}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.18);font-size:12.5px;}
+.code{background:#02060e;border:1px solid rgba(148,163,184,0.2);border-radius:11px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px;direction:ltr;text-align:left;color:#6ee7b7;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <h1>⚡ NEXUS 5-in-1 — المحرك البديل المجاني (\$0)</h1>
+      <small>V27.0 NEXUS_5IN1 · IndexedDB + Web Worker BM25 + WebRTC P2P + Termux SQLite + CF Worker</small>
+    </div>
+    <div class="row">
+      <a class="btn" href="cloud_nexus.html">☁️ السحابة</a>
+      <a class="btn" href="index.html">← الرئيسية</a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-t="db">1. 🗄️ قاعدة البيانات</button>
+    <button class="tab" data-t="ai">2. 🧠 محلّل BM25</button>
+    <button class="tab" data-t="p2p">3. 📡 نقل P2P</button>
+    <button class="tab" data-t="termux">4. 📱 خادم Termux</button>
+    <button class="tab" data-t="cf">5. 🛡️ CF Worker</button>
+  </div>
+
+  <!-- TAB 1: IndexedDB -->
+  <div class="pane active" id="p-db">
+    <div class="row">
+      <input id="dbTitle" placeholder="عنوان السجل" style="flex:1;min-width:150px;">
+      <input id="dbCat" placeholder="التصنيف" value="عام" style="width:120px;">
+      <input id="dbDet" placeholder="تفاصيل" style="flex:1;min-width:140px;">
+      <button class="em" id="btnAdd">+ حفظ</button>
+    </div>
+    <div class="row">
+      <button class="am" id="btnExpCsv">⬇ تصدير CSV</button>
+      <button class="am" id="btnExpJson">⬇ تصدير JSON</button>
+      <button class="rd" id="btnClr">مسح الكل</button>
+      <span id="dbCount" style="font-size:12.5px;color:#7dd3fc;">0 سجل</span>
+    </div>
+    <div id="dbList" style="display:grid;gap:6px;"></div>
+  </div>
+
+  <!-- TAB 2: Web Worker BM25 & Duplicates -->
+  <div class="pane" id="p-ai">
+    <div class="row">
+      <input id="aiQ" placeholder="بحث دلالي عربي ذكي (يطبع الهمزات والتاء المربوطة)..." style="flex:1;">
+      <button class="em" id="btnSearch">🔍 بحث BM25</button>
+      <button class="am" id="btnDup">🧪 كشف التكرارات</button>
+    </div>
+    <div id="aiOut" style="display:grid;gap:7px;font-size:13px;color:#cbd5e1;"></div>
+  </div>
+
+  <!-- TAB 3: WebRTC P2P -->
+  <div class="pane" id="p-p2p">
+    <div style="font-size:12.5px;color:#cbd5e1;">نقل مباشر بين هاتفك وحاسوبك عبر <strong>WebRTC DataChannel</strong> دون أي خادم تخزين وسيط.</div>
+    <div class="row">
+      <button id="btnOffer">1) إنشاء Offer (الجهاز أ)</button>
+      <button class="em" id="btnAnswer">2) قبول Offer وإنتاج Answer (الجهاز ب)</button>
+      <button class="am" id="btnAccept">3) قبول Answer (الجهاز أ)</button>
+      <button class="em" id="btnSendDb">📤 إرسال قاعدة البيانات مباشرة</button>
+    </div>
+    <textarea id="p2pOut" placeholder="كود Offer / Answer هنا..."></textarea>
+    <div id="p2pStat" style="font-size:12.5px;color:#fde68a;">الحالة: غير متصل</div>
+  </div>
+
+  <!-- TAB 4: Termux Local Server -->
+  <div class="pane" id="p-termux">
+    <div style="font-size:13px;color:#cbd5e1;">شغّل خادم Python + SQLite3 الحقيقي مجاناً من جيبك داخل تطبيق <strong>Termux</strong>:</div>
+    <div class="code">pkg install python -y
+bash start_termux.sh
+# أو للتحقق الذاتي:
+python3 nexus_termux_server.py --selftest</div>
+    <div class="row">
+      <button class="em" id="btnPingTermux">اختبار الاتصال بـ 127.0.0.1:8787</button>
+      <span id="txStat" style="font-size:12.5px;color:#cbd5e1;"></span>
+    </div>
+  </div>
+
+  <!-- TAB 5: Cloudflare Worker -->
+  <div class="pane" id="p-cf">
+    <div style="font-size:13px;color:#cbd5e1;line-height:1.65;">
+      ملف <strong><code>nexus_cf_worker.mjs</code></strong> جاهز للنشر على <strong>Cloudflare Workers (مجاني 100,000 طلب/يوم دون Visa)</strong>.<br>
+      يتحقق من <code>iss</code> و<code>aud</code> و<code>exp</code> و<code>email_verified</code> و<strong><code>sign_in_second_factor != null</code></strong> ويضيف رؤوس الحماية (<code>no-referrer</code>، <code>nosniff</code>، <code>SAMEORIGIN</code>).
+    </div>
+    <div class="code">wrangler deploy nexus_cf_worker.mjs --name voctech-tiaret-gate</div>
+  </div>
+</div>
+
+<script>
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('p-' + t.dataset.t).classList.add('active');
+});
+
+async function renderDB() {
+  const rows = await NexusDB.getAll();
+  document.getElementById('dbCount').textContent = rows.length + ' سجل';
+  document.getElementById('dbList').innerHTML = rows.slice(-80).reverse().map(r => `
+    <div class="item">
+      <span><strong>${esc(r.title)}</strong> <small style="color:#7dd3fc;">[${esc(r.category)}]</small> <small style="color:#94a3b8;">${esc(r.details)}</small></span>
+      <button class="rd" style="padding:5px 9px;" onclick="delRec(${r.id})">حذف</button>
+    </div>`).join('');
+}
+window.delRec = async id => { await NexusDB.remove(id); renderDB(); };
+document.getElementById('btnAdd').onclick = async () => {
+  const title = document.getElementById('dbTitle').value.trim();
+  if (!title) return;
+  await NexusDB.addRecord({ title, category: document.getElementById('dbCat').value, details: document.getElementById('dbDet').value });
+  document.getElementById('dbTitle').value = ''; document.getElementById('dbDet').value = '';
+  renderDB();
+};
+document.getElementById('btnClr').onclick = async () => { await NexusDB.clearAll(); renderDB(); };
+document.getElementById('btnExpCsv').onclick = async () => {
+  const blob = new Blob([NexusDB.toCSV(await NexusDB.getAll())], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nexus_records.csv'; a.click();
+};
+document.getElementById('btnExpJson').onclick = async () => {
+  const blob = new Blob([JSON.stringify(await NexusDB.getAll(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nexus_records.json'; a.click();
+};
+renderDB();
+
+// Pillar 3: Web Worker
+const worker = new Worker('nexus_ai_worker.js');
+worker.onmessage = (ev) => {
+  const d = ev.data;
+  const out = document.getElementById('aiOut');
+  if (d.cmd === 'ANALYZE_OK') {
+    const dupHtml = d.duplicates.length
+      ? d.duplicates.map(x => `<div class="item"><span>تكرار: <strong>${esc(x.key)}</strong></span><span style="color:#fda4af;">${x.count}×</span></div>`).join('')
+      : '<div class="item"><span>لا توجد تكرارات ✓</span><span style="color:#6ee7b7;">نظيف</span></div>';
+    out.innerHTML = `<div class="item"><span>تحليل خلفي مكتمل</span><strong>${d.total} سجل · ${d.ms} ms</strong></div>` + dupHtml;
+  } else if (d.cmd === 'SEARCH_OK') {
+    out.innerHTML = `<div class="item"><span>نتائج BM25 (${d.results.length})</span><strong>${d.ms} ms</strong></div>` +
+      d.results.map(r => `<div class="item"><span><strong>${esc(r.title)}</strong> [${esc(r.category)}]</span><small style="color:#7dd3fc;">score: ${r.score ?? '-'}</small></div>`).join('');
+  }
+};
+document.getElementById('btnDup').onclick = async () => worker.postMessage({ cmd: 'ANALYZE', records: await NexusDB.getAll() });
+document.getElementById('btnSearch').onclick = async () => worker.postMessage({ cmd: 'SEARCH', records: await NexusDB.getAll(), query: document.getElementById('aiQ').value });
+
+// Pillar 2: WebRTC P2P
+NexusP2P.onState(s => document.getElementById('p2pStat').textContent = 'الحالة: ' + s);
+NexusP2P.onMessage(async raw => {
+  try {
+    const payload = JSON.parse(raw);
+    if (Array.isArray(payload.records)) {
+      const n = await NexusDB.bulkImport(payload.records);
+      document.getElementById('p2pStat').textContent = `تم استلام واستيراد ${n} سجل مباشرةً عبر P2P ✓`;
+      renderDB();
+    }
+  } catch {}
+});
+document.getElementById('btnOffer').onclick = async () => { document.getElementById('p2pOut').value = await NexusP2P.createOffer(); };
+document.getElementById('btnAnswer').onclick = async () => { document.getElementById('p2pOut').value = await NexusP2P.acceptOfferAndAnswer(document.getElementById('p2pOut').value); };
+document.getElementById('btnAccept').onclick = async () => { await NexusP2P.acceptAnswer(document.getElementById('p2pOut').value); };
+document.getElementById('btnSendDb').onclick = async () => {
+  NexusP2P.sendJson({ records: await NexusDB.getAll() });
+  document.getElementById('p2pStat').textContent = 'تم إرسال القاعدة مباشرةً للجهاز الآخر ✓';
+};
+
+// Pillar 4: Termux health probe
+document.getElementById('btnPingTermux').onclick = async () => {
+  const el = document.getElementById('txStat');
+  try {
+    const r = await fetch('http://127.0.0.1:8787/api/health');
+    const d = await r.json();
+    el.textContent = d.ok ? 'متصل بخادم Termux SQLite3 ✓' : 'استجابة غير متوقعة';
+  } catch {
+    el.textContent = 'غير متصل (شغّل start_termux.sh داخل Termux أولاً)';
+  }
+};
+</script>
+</body>
+</html>

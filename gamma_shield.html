@@ -78,7 +78,7 @@ html,body{height:100%;overflow:hidden;background:#02040a;font-family:Tahoma,Aria
 'use strict';
 function enterGammaApp() {
   if (window.parent && window.parent !== window) {
-    window.parent.postMessage({ type: 'SOLAR_OPEN_APP', id: 'gamma' }, '*');
+    window.parent.postMessage({ type: 'SOLAR_OPEN_APP', id: 'gamma' }, location.origin || self.origin);
   } else {
     location.href = './planet_gamma.html';
   }

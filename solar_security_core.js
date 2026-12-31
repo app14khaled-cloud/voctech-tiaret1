@@ -413,7 +413,7 @@
     crypto.getRandomValues(a);
     let out = '';
     for (let i = 0; i < len; i++) out += B32_ALPHA[a[i] % 32];
-    localStorage.setItem(TOTP_SECRET_KEY, out);
+    /* V26.0 AEGIS: plaintext local TOTP storage disabled in favor of Firebase server MFA */
     logAudit('TOTP_SETUP', 'INFO', 'تم توليد سر مصادقة ثنائية (TOTP) محلي جديد');
     return out;
   }

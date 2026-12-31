@@ -28,6 +28,11 @@ service cloud.firestore {
         && validAuthAge();
     }
 
+    function isStrictMfaAuth() {
+      return isStrictAuth()
+        && request.auth.token.firebase.sign_in_second_factor != null;
+    }
+
     function isAdmin() {
       return isStrictAuth()
         && request.auth.token.email == 'app14khaled@gmail.com'
@@ -167,15 +172,15 @@ service cloud.firestore {
         );
       }
 
-      allow read: if isStrictAuth()
+      allow read: if isStrictMfaAuth()
         && validSyncIdentity();
 
-      allow create: if isStrictAuth()
+      allow create: if isStrictMfaAuth()
         && request.auth.uid == userId
         && validSyncIdentity()
         && validSyncPayload();
 
-      allow update: if isStrictAuth()
+      allow update: if isStrictMfaAuth()
         && request.auth.uid == userId
         && validSyncIdentity()
         && validSyncPayload()

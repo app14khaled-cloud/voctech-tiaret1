@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050814">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
-<title>واجهة الزجاج السائل — V22.0 GLASS</title>
+<title>واجهة الزجاج السائل — V26.0 AEGIS_HARDENED</title>
 <script src="solar_3d_core.js"></script>
 <script src="solar_registry.js"></script>
 <script src="solar_security_core.js"></script>
@@ -122,6 +122,7 @@ body{
   border-radius:12px;background:rgba(255,255,255,0.07);color:#f8fafc;text-decoration:none;font-size:13px;
 }
 </style>
+<meta name="referrer" content="no-referrer">
 </head>
 <body>
 <div class="orb orb1"></div><div class="orb orb2"></div>
@@ -130,7 +131,7 @@ body{
   <span id="sbTime">12:00</span>
   <div class="island" id="dynIsland" title="اضغط لفتح مركز التحكم">
     <span class="dot"></span>
-    <span id="islandTxt">MFA ✓ · V22.0 GLASS</span>
+    <span id="islandTxt">MFA ✓ · V26.0 AEGIS_HARDENED</span>
   </div>
   <span id="sbNet">● متصل</span>
 </div>
@@ -169,7 +170,7 @@ body{
 <div class="sheet" id="ccSheet">
   <div class="sheet-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:15px;">🎛️ مركز التحكم — V22.0 GLASS</strong>
+      <strong style="font-size:15px;">🎛️ مركز التحكم — V26.0 AEGIS_HARDENED</strong>
       <button class="cc-btn" style="padding:6px 11px;" id="ccClose">إغلاق</button>
     </div>
     <div class="cc-grid">
@@ -234,7 +235,7 @@ document.getElementById('ccPing').addEventListener('click', () => {
   const txt = document.getElementById('islandTxt');
   txt.textContent = 'تم إرسال نبضة تزامن ✓';
   document.getElementById('dynIsland').classList.add('open');
-  setTimeout(() => { txt.textContent = 'MFA ✓ · V22.0 GLASS'; document.getElementById('dynIsland').classList.remove('open'); }, 1800);
+  setTimeout(() => { txt.textContent = 'MFA ✓ · V26.0 AEGIS_HARDENED'; document.getElementById('dynIsland').classList.remove('open'); }, 1800);
 });
 
 function drawSpot(q='') {
