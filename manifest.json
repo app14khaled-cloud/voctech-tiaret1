@@ -1,6 +1,6 @@
 {
-  "name": "منظومة النجوم — هدية 2027 (V25.0 NEW_YEAR_2027)",
-  "short_name": "النجوم 2027",
+  "name": "منظومة النجوم 3D V33.0 DELTA PLAY MAX",
+  "short_name": "TRINITY V33",
   "description": "مقر العمليات السيادية وكوكب غاما الكمي الماسي ودرع الدفاع السيبراني",
   "id": "./index.html",
   "start_url": "./index.html",
@@ -29,6 +29,28 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "TRINITY OS V31 HYPER",
+      "short_name": "TRINITY V31",
+      "description": "الواجهة الموحدة V31 مع مساحات العمل والمتجر والمؤقت والمهام",
+      "url": "./TRINITY_OS_V31.html"
+    },
+    {
+      "name": "TRINITY OS V30",
+      "short_name": "TRINITY",
+      "description": "تشغيل الواجهة الموحدة iOS × Android × HarmonyOS",
+      "url": "./TRINITY_OS_V30.html"
+    },
+    {
+      "name": "NEXUS 5-in-1 + السحابة",
+      "url": "./nexus_core.html"
+    },
+    {
+      "name": "KhaledOS",
+      "url": "./khaled_os_kernel.html"
     }
   ]
 }

@@ -1,7 +1,7 @@
 /* solar_route_guard.js — بوابة السيادة الموحّدة V19.0 SOVEREIGN */
 (function(){
   'use strict';
-  const VERSION = 'V27.0 NEXUS_5IN1';
+  const VERSION = 'V29.0 FINAL_MASTER';
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const PUBLIC_PAGES = new Set(['index.html', 'mfa_enroll.html', 'cloud_nexus.html']);
   if (PUBLIC_PAGES.has(page)) return;

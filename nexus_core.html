@@ -5,8 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; worker-src 'self' blob:; connect-src 'self' https: http://127.0.0.1:8787; img-src 'self' data: https: blob:;">
-<title>NEXUS 5-in-1 — المحرك المجاني الشامل (V27.0 NEXUS_5IN1)</title>
-<script src="solar_3d_core.js"></script>
+<title>NEXUS 5-in-1 — المحرك المجاني الشامل (V29.0 FINAL_MASTER)</title>
+<script src="solar_3d_core.js">
+// Tab 6: Real Firestore E2EE Sync for NexusDB
+let __ncSess = { idToken: null, uid: null, mfa: false };
+const __NC_KEY = "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ";
+const __NC_PID = "voctech-tiaret";
+const __ncE = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const __ncD = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function __ncDerive(pass, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+document.getElementById('ncLogin').onclick = async () => {
+  const email = document.getElementById('ncEmail').value.trim();
+  const password = document.getElementById('ncPass').value;
+  const log = document.getElementById('ncLog');
+  if (!email || !password) return log.textContent = 'أدخل البريد وكلمة المرور.';
+  try {
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${__NC_KEY}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, returnSecureToken: true })
+    });
+    const d = await r.json();
+    if (!r.ok) return log.textContent = 'فشل الدخول: ' + ((d.error && d.error.message) || r.status);
+    if (d.mfaPendingCredential) {
+      const enrollId = d.mfaInfo && d.mfaInfo[0] && d.mfaInfo[0].mfaEnrollmentId;
+      const code = prompt('أدخل رمز Google Authenticator (6 أرقام):');
+      if (!code) return;
+      const mr = await fetch(`https://identitytoolkit.googleapis.com/v2/accounts/mfaSignIn:finalize?key=${__NC_KEY}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mfaPendingCredential: d.mfaPendingCredential, mfaEnrollmentId: enrollId, totpVerificationInfo: { verificationCode: code.trim() } })
+      });
+      const md = await mr.json();
+      if (!mr.ok) return log.textContent = 'فشل MFA: ' + ((md.error && md.error.message) || mr.status);
+      __ncSess = { idToken: md.idToken, uid: md.localId || JSON.parse(atob(md.idToken.split('.')[1])).user_id, mfa: true };
+    } else {
+      __ncSess = { idToken: d.idToken, uid: d.localId, mfa: false };
+    }
+    document.getElementById('ncStat').textContent = __ncSess.mfa ? 'متصل + MFA ✓' : 'متصل (بلا MFA)';
+    document.getElementById('ncStat').style.color = __ncSess.mfa ? '#6ee7b7' : '#fcd34d';
+    log.textContent = 'تم تسجيل الدخول بنجاح ✓';
+  } catch (e) { log.textContent = 'خطأ شبكة: ' + e.message; }
+};
+document.getElementById('ncPush').onclick = async () => {
+  const log = document.getElementById('ncLog');
+  const pass = document.getElementById('ncKey').value;
+  if (!__ncSess.idToken) return log.textContent = 'سجّل الدخول أولاً.';
+  if (pass.length < 8) return log.textContent = 'عبارة التشفير يجب أن تكون 8 أحرف فأكثر.';
+  try {
+    const rows = await NexusDB.getAll();
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await __ncDerive(pass, salt), new TextEncoder().encode(JSON.stringify(rows)));
+    const pack = { s: __ncE(salt), iv: __ncE(iv), ct: __ncE(ct) };
+    const url = `https://firestore.googleapis.com/v1/projects/${__NC_PID}/databases/(default)/documents/users/${__ncSess.uid}/vault_notes/nexus_db_snapshot`;
+    const r = await fetch(url, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + __ncSess.idToken },
+      body: JSON.stringify({ fields: { title: { stringValue: 'NexusDB Snapshot' }, cipher: { stringValue: JSON.stringify(pack) }, updatedAt: { stringValue: new Date().toISOString() } } })
+    });
+    const d = await r.json();
+    if (!r.ok) return log.textContent = 'رفض Firestore: ' + ((d.error && d.error.message) || r.status);
+    log.textContent = `تم تشفير ورفع ${rows.length} سجل إلى السحابة ✓`;
+  } catch (e) { log.textContent = 'خطأ: ' + e.message; }
+};
+document.getElementById('ncPull').onclick = async () => {
+  const log = document.getElementById('ncLog');
+  const pass = document.getElementById('ncKey').value;
+  if (!__ncSess.idToken) return log.textContent = 'سجّل الدخول أولاً.';
+  if (pass.length < 8) return log.textContent = 'أدخل عبارة التشفير.';
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${__NC_PID}/databases/(default)/documents/users/${__ncSess.uid}/vault_notes/nexus_db_snapshot`;
+    const r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + __ncSess.idToken } });
+    const d = await r.json();
+    if (!r.ok) return log.textContent = 'تعذّر الجلب: ' + ((d.error && d.error.message) || r.status);
+    const raw = d.fields && d.fields.cipher && d.fields.cipher.stringValue;
+    if (!raw) return log.textContent = 'لا توجد نسخة سحابية بعد.';
+    const p = JSON.parse(raw);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: __ncD(p.iv) }, await __ncDerive(pass, __ncD(p.s)), __ncD(p.ct));
+    const rows = JSON.parse(new TextDecoder().decode(pt));
+    const n = await NexusDB.bulkImport(rows);
+    renderDB();
+    log.textContent = `تم استرجاع وفك تشفير ${n} سجل بنجاح ✓`;
+  } catch (e) { log.textContent = 'فشل فك التشفير: ' + e.message; }
+};
+
+window.editRec = async id => {
+  const rows = await NexusDB.getAll();
+  const r = rows.find(x => x.id === id);
+  if (!r) return;
+  const nt = prompt('تعديل العنوان:', r.title);
+  if (nt === null || !nt.trim()) return;
+  const nd = prompt('تعديل التفاصيل:', r.details || '');
+  await NexusDB.updateRecord(id, { title: nt, details: nd !== null ? nd : r.details });
+  renderDB();
+};
+const _impCsv = document.getElementById('impCsv');
+if (_impCsv) _impCsv.onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const n = await NexusDB.importCSV(await f.text());
+  alert('تم استيراد ' + n + ' سجل من CSV ✓');
+  renderDB();
+};
+const _audBtn = document.getElementById('btnAuditLog');
+if (_audBtn) _audBtn.onclick = async () => {
+  const logs = await NexusDB.getAuditLog(12);
+  alert(logs.length ? logs.map(l => `[${l.action}] ${l.detail} (${l.ts.slice(11,19)})`).join('\n') : 'لا توجد أحداث مسجلة بعد.');
+};
+</script>
 <script src="solar_registry.js"></script>
 <script src="solar_security_core.js"></script>
 <script src="solar_route_guard.js"></script>
@@ -39,7 +144,7 @@ button.em{background:linear-gradient(135deg,#059669,#10b981);} button.am{backgro
   <div class="hd">
     <div>
       <h1>⚡ NEXUS 5-in-1 — المحرك البديل المجاني (\$0)</h1>
-      <small>V27.0 NEXUS_5IN1 · IndexedDB + Web Worker BM25 + WebRTC P2P + Termux SQLite + CF Worker</small>
+      <small>V29.0 FINAL_MASTER · IndexedDB + Web Worker BM25 + WebRTC P2P + Termux SQLite + CF Worker</small>
     </div>
     <div class="row">
       <a class="btn" href="cloud_nexus.html">☁️ السحابة</a>
@@ -53,6 +158,7 @@ button.em{background:linear-gradient(135deg,#059669,#10b981);} button.am{backgro
     <button class="tab" data-t="p2p">3. 📡 نقل P2P</button>
     <button class="tab" data-t="termux">4. 📱 خادم Termux</button>
     <button class="tab" data-t="cf">5. 🛡️ CF Worker</button>
+    <button class="tab" data-t="cloud">6. ☁️ سحابة Firestore</button>
   </div>
 
   <!-- TAB 1: IndexedDB -->
@@ -65,6 +171,8 @@ button.em{background:linear-gradient(135deg,#059669,#10b981);} button.am{backgro
     </div>
     <div class="row">
       <button class="am" id="btnExpCsv">⬇ تصدير CSV</button>
+      <label class="tab" style="cursor:pointer;">⬆ استيراد CSV<input id="impCsv" type="file" accept=".csv" style="display:none;"></label>
+      <button id="btnAuditLog">📜 سجل التدقيق</button>
       <button class="am" id="btnExpJson">⬇ تصدير JSON</button>
       <button class="rd" id="btnClr">مسح الكل</button>
       <span id="dbCount" style="font-size:12.5px;color:#7dd3fc;">0 سجل</span>
@@ -116,6 +224,24 @@ python3 nexus_termux_server.py --selftest</div>
     </div>
     <div class="code">wrangler deploy nexus_cf_worker.mjs --name voctech-tiaret-gate</div>
   </div>
+
+  <!-- TAB 6: Real Firestore E2EE Cloud Sync for Nexus IndexedDB -->
+  <div class="pane" id="p-cloud">
+    <div class="item"><span>حالة السحابة (voctech-tiaret)</span><strong id="ncStat" style="color:#fcd34d;">غير متصل</strong></div>
+    <div class="row">
+      <input id="ncEmail" value="app14khaled@gmail.com" placeholder="البريد" style="flex:1;min-width:160px;">
+      <input id="ncPass" type="password" placeholder="كلمة مرور الحساب" style="flex:1;min-width:140px;">
+      <button id="ncLogin">دخول MFA</button>
+    </div>
+    <div class="row">
+      <input id="ncKey" type="password" placeholder="عبارة تشفير قاعدة IndexedDB (8+ أحرف)" style="flex:1;">
+      <button class="em" id="ncPush">⬆ تشفير ورفع</button>
+      <button class="am" id="ncPull">⬇ استرجاع وفك تشفير</button>
+    </div>
+    <div id="ncLog" style="font-size:12.5px;color:#cbd5e1;line-height:1.6;">
+      يشفّر جميع سجلات <strong>IndexedDB</strong> محلياً بـ <code>AES-256-GCM (310,000)</code> قبل رفعها إلى <code>users/{uid}/vault_notes/nexus_db_snapshot</code>.
+    </div>
+  </div>
 </div>
 
 <script>
@@ -133,7 +259,7 @@ async function renderDB() {
   document.getElementById('dbList').innerHTML = rows.slice(-80).reverse().map(r => `
     <div class="item">
       <span><strong>${esc(r.title)}</strong> <small style="color:#7dd3fc;">[${esc(r.category)}]</small> <small style="color:#94a3b8;">${esc(r.details)}</small></span>
-      <button class="rd" style="padding:5px 9px;" onclick="delRec(${r.id})">حذف</button>
+      <button style="padding:5px 9px;" onclick="editRec(${r.id})">تعديل</button> <button class="rd" style="padding:5px 9px;" onclick="delRec(${r.id})">حذف</button>
     </div>`).join('');
 }
 window.delRec = async id => { await NexusDB.remove(id); renderDB(); };

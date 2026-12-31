@@ -284,7 +284,7 @@
   }
 
   global.SolarCore = {
-    version: 'V27.0 NEXUS_5IN1',
+    version: 'V29.0 FINAL_MASTER',
     escHtml: escHtml,
     calcEntropy: calcEntropy,
     sha256Hex: sha256Hex,

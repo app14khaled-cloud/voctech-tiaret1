@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090d16">
+<title>TRINITY OS V31 HYPER — iOS × Android × HarmonyOS × Stage</title>
+<style>
+:root{
+  --accent:#4f8cff;
+  --accent-2:#a855f7;
+  --accent-3:#22d3ee;
+  --accent-soft:rgba(79,140,255,0.18);
+  --bg-0:#070b14;
+  --bg-1:#0d1424;
+  --glass:rgba(16,24,42,0.58);
+  --glass-strong:rgba(14,20,36,0.82);
+  --border:rgba(255,255,255,0.14);
+  --border-hi:rgba(255,255,255,0.28);
+  --text:#f3f6ff;
+  --muted:#9fb0d0;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --radius-lg:26px;
+  --radius-md:18px;
+  --radius-sm:12px;
+  --blur:22px;
+  --icon-radius:24%;
+  --dock-radius:30px;
+  --shadow:0 22px 60px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.18);
+  --brightness:1;
+}
+
+/* ===== Dynamic OS Modes ===== */
+body[data-os="ios"]{
+  --radius-lg:28px; --radius-md:20px; --icon-radius:23%; --dock-radius:34px; --blur:28px;
+}
+body[data-os="android"]{
+  --radius-lg:32px; --radius-md:24px; --icon-radius:50%; --dock-radius:42px; --blur:14px;
+  --glass:rgba(20,26,42,0.86);
+}
+body[data-os="harmony"]{
+  --radius-lg:20px; --radius-md:14px; --icon-radius:30%; --dock-radius:22px; --blur:24px;
+  --border:rgba(120,200,255,0.22);
+}
+
+/* ===== Material You / Theme Palettes ===== */
+body[data-theme="sapphire"]{--accent:#4f8cff;--accent-2:#7c3aed;--accent-3:#38bdf8;--accent-soft:rgba(79,140,255,0.2);}
+body[data-theme="emerald"]{--accent:#10b981;--accent-2:#06b6d4;--accent-3:#34d399;--accent-soft:rgba(16,185,129,0.2);}
+body[data-theme="sunset"]{--accent:#f97316;--accent-2:#ec4899;--accent-3:#fbbf24;--accent-soft:rgba(249,115,22,0.2);}
+body[data-theme="rose"]{--accent:#f43f5e;--accent-2:#a855f7;--accent-3:#fb7185;--accent-soft:rgba(244,63,94,0.2);}
+body[data-theme="cyber"]{--accent:#00e5ff;--accent-2:#8b5cf6;--accent-3:#00ffa3;--accent-soft:rgba(0,229,255,0.18);}
+body[data-theme="light"]{
+  --bg-0:#e7eefb; --bg-1:#d6e3f8; --glass:rgba(255,255,255,0.68); --glass-strong:rgba(255,255,255,0.88);
+  --border:rgba(15,23,42,0.12); --border-hi:rgba(15,23,42,0.24); --text:#0f172a; --muted:#475569;
+  --shadow:0 18px 46px rgba(15,23,42,0.14), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Noto Sans Arabic","Cairo",Tahoma,sans-serif;
+  background:var(--bg-0);color:var(--text);
+  user-select:none;
+}
+#brightness-layer{
+  position:fixed;inset:0;background:#000;pointer-events:none;z-index:9999;
+  opacity:calc(1 - var(--brightness));transition:opacity .15s ease;
+}
+
+/* ===== Live Nebula Wallpaper ===== */
+#wallpaper-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;}
+.wallpaper-overlay{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 20% 15%, rgba(79,140,255,0.18), transparent 45%),
+             radial-gradient(circle at 80% 80%, rgba(168,85,247,0.16), transparent 45%);
+}
+body[data-theme="light"] .wallpaper-overlay{
+  background:radial-gradient(circle at 20% 15%, rgba(79,140,255,0.25), transparent 50%),
+             radial-gradient(circle at 80% 80%, rgba(236,72,153,0.18), transparent 50%);
+}
+
+/* ===== Glass utility ===== */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(var(--blur)) saturate(1.45);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.glass-strong{
+  background:var(--glass-strong);
+  backdrop-filter:blur(calc(var(--blur) + 6px)) saturate(1.5);
+  -webkit-backdrop-filter:blur(calc(var(--blur) + 6px)) saturate(1.5);
+  border:1px solid var(--border-hi);
+  box-shadow:var(--shadow);
+}
+
+/* ===== Boot / Lock Screen ===== */
+#lock-screen{
+  position:fixed;inset:0;z-index:800;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;padding:42px 20px 38px;
+  background:radial-gradient(circle at 50% 25%, rgba(79,140,255,0.24), transparent 52%),
+             rgba(6,10,20,0.68);
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+}
+#lock-screen.unlocked{opacity:0;pointer-events:none;transform:scale(1.06);}
+.lock-badge{
+  font-size:12px;letter-spacing:.4px;padding:6px 14px;border-radius:99px;
+  background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);color:#dce7ff;
+  display:flex;align-items:center;gap:8px;
+}
+.lock-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);}
+.lock-clock-wrap{text-align:center;color:#fff;}
+.lock-date{font-size:15px;opacity:.85;margin-bottom:6px;font-weight:500;}
+.lock-time{font-size:clamp(54px,13vw,92px);font-weight:700;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums;}
+.lock-sub{font-size:13px;color:#b8c8ea;margin-top:10px;}
+.lock-panel{
+  width:min(360px,92vw);padding:20px;border-radius:28px;
+  background:rgba(15,23,42,0.58);border:1px solid rgba(255,255,255,0.18);
+  text-align:center;
+}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:12px 0 16px;}
+.pin-dot{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.5);transition:all .2s;}
+.pin-dot.filled{background:var(--accent);border-color:var(--accent);transform:scale(1.15);}
+.unlock-btn{
+  width:100%;padding:13px 18px;border-radius:16px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:15px;font-weight:700;font-family:inherit;
+  box-shadow:0 10px 26px rgba(79,140,255,0.38);transition:transform .16s;
+}
+.unlock-btn:active{transform:scale(.97);}
+.lock-note{font-size:11px;color:#9fb0d0;margin-top:10px;line-height:1.5;}
+
+/* ===== Status Bar + Dynamic Island ===== */
+#status-bar{
+  position:fixed;top:0;left:0;right:0;height:44px;z-index:250;
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+  font-size:12.5px;font-weight:600;
+}
+.status-group{display:flex;align-items:center;gap:10px;}
+.status-pill{
+  cursor:pointer;padding:4px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);transition:all .2s;
+}
+body[data-theme="light"] .status-pill{background:rgba(15,23,42,0.07);border-color:rgba(15,23,42,0.1);}
+.status-pill:hover{background:var(--accent-soft);border-color:var(--accent);}
+#dynamic-island{
+  position:fixed;top:7px;left:50%;transform:translateX(-50%);z-index:300;
+  min-width:168px;max-width:92vw;height:30px;padding:0 14px;border-radius:99px;
+  background:rgba(5,7,12,0.92);border:1px solid rgba(255,255,255,0.16);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:600;
+  cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);
+  transition:all .32s cubic-bezier(.22,1,.36,1);overflow:hidden;white-space:nowrap;
+}
+#dynamic-island.expanded{height:58px;min-width:min(360px,92vw);border-radius:28px;padding:0 18px;}
+.island-wave{display:flex;align-items:center;gap:2.5px;height:14px;}
+.island-wave span{width:2.5px;border-radius:99px;background:var(--accent-3);animation:wave 1.1s ease-in-out infinite;}
+.island-wave span:nth-child(2){animation-delay:.18s;height:10px;}
+.island-wave span:nth-child(3){animation-delay:.36s;height:14px;}
+.island-wave span:nth-child(4){animation-delay:.52s;height:8px;}
+@keyframes wave{0%,100%{transform:scaleY(.45);opacity:.6;}50%{transform:scaleY(1.1);opacity:1;}}
+
+/* ===== Desktop Area ===== */
+#desktop{
+  position:fixed;inset:44px 0 88px 0;z-index:20;
+  overflow-y:auto;overflow-x:hidden;padding:18px 16px 24px;
+  scrollbar-width:none;
+}
+#desktop::-webkit-scrollbar{display:none;}
+.desktop-inner{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
+
+/* ===== OS Switcher Strip ===== */
+.os-switcher{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:10px 14px;border-radius:var(--radius-md);
+}
+.os-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.os-tab{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:7px 14px;border-radius:99px;font-family:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:all .22s;display:flex;align-items:center;gap:6px;
+}
+.os-tab.active{
+  color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px rgba(79,140,255,0.32);
+}
+.search-trigger{
+  flex:1;min-width:190px;max-width:340px;display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(255,255,255,0.06);color:var(--muted);font-size:12.5px;cursor:pointer;font-family:inherit;
+}
+body[data-theme="light"] .search-trigger{background:rgba(15,23,42,0.05);}
+
+/* ===== Live Widgets Grid (iOS + Android + Harmony Service Cards) ===== */
+.widgets-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;
+}
+.widget{
+  padding:16px;border-radius:var(--radius-lg);position:relative;overflow:hidden;
+  transition:transform .22s ease, border-color .22s ease;
+}
+.widget:hover{transform:translateY(-2px);border-color:var(--border-hi);}
+.widget-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;color:var(--muted);font-weight:700;}
+.widget-title{display:flex;align-items:center;gap:6px;color:var(--text);font-size:13.5px;font-weight:700;}
+.w-big{font-size:32px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
+.w-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted);}
+.pill-badge{
+  font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent-3);border:1px solid rgba(255,255,255,0.12);
+}
+body[data-theme="light"] .pill-badge{color:var(--accent);}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.chip-btn{
+  border:1px solid var(--border);background:rgba(255,255,255,0.07);color:var(--text);
+  padding:6px 11px;border-radius:99px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip-btn:hover,.chip-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.metric-bar{height:7px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:6px;}
+.metric-bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-3));transition:width .4s ease;}
+
+/* ===== App Grid ===== */
+.section-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;}
+.app-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 12px;
+}
+.app-tile{
+  display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+  background:none;border:none;color:var(--text);font-family:inherit;padding:4px;
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+}
+.app-tile:hover{transform:translateY(-4px) scale(1.03);}
+.app-tile:active{transform:scale(.93);}
+.app-icon{
+  width:64px;height:64px;border-radius:var(--icon-radius);
+  display:grid;place-items:center;font-size:28px;color:#fff;position:relative;
+  box-shadow:0 12px 26px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.36);
+  transition:border-radius .3s ease;
+}
+.app-icon::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(155deg,rgba(255,255,255,0.32),transparent 46%);pointer-events:none;
+}
+.app-name{font-size:12px;font-weight:600;text-align:center;line-height:1.25;max-width:92px;}
+
+/* ===== Floating Dock ===== */
+#dock-wrap{
+  position:fixed;bottom:12px;left:0;right:0;z-index:260;display:flex;justify-content:center;padding:0 12px;pointer-events:none;
+}
+#dock{
+  pointer-events:auto;display:flex;align-items:center;gap:10px;padding:9px 14px;
+  border-radius:var(--dock-radius);max-width:100%;overflow-x:auto;scrollbar-width:none;
+  transition:border-radius .3s ease;
+}
+#dock::-webkit-scrollbar{display:none;}
+.dock-btn{
+  width:50px;height:50px;min-width:50px;border-radius:var(--icon-radius);border:none;cursor:pointer;
+  display:grid;place-items:center;font-size:23px;color:#fff;position:relative;
+  box-shadow:0 8px 18px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.32);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), border-radius .3s ease;
+}
+.dock-btn:hover{transform:translateY(-6px) scale(1.1);}
+.dock-btn.running::after{
+  content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--accent-3);
+}
+.dock-sep{width:1px;height:30px;background:var(--border);margin:0 2px;flex-shrink:0;}
+
+/* ===== Multi-Window System ===== */
+#windows-layer{position:fixed;inset:44px 0 84px 0;z-index:180;pointer-events:none;}
+.os-win{
+  position:absolute;pointer-events:auto;display:flex;flex-direction:column;
+  width:min(760px,calc(100vw - 24px));height:min(540px,calc(100vh - 150px));
+  border-radius:var(--radius-lg);overflow:hidden;
+  animation:winIn .26s cubic-bezier(.22,1,.36,1);
+}
+.os-win.maximized{
+  inset:6px !important;width:auto !important;height:auto !important;border-radius:18px;
+}
+.os-win.minimized{display:none;}
+@keyframes winIn{from{opacity:0;transform:scale(.94) translateY(14px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.win-bar{
+  height:44px;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);cursor:grab;background:rgba(255,255,255,0.04);
+}
+.win-bar:active{cursor:grabbing;}
+.win-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;}
+.win-controls{display:flex;align-items:center;gap:8px;}
+.win-dot{
+  width:13px;height:13px;border-radius:50%;border:none;cursor:pointer;padding:0;
+  transition:transform .15s;
+}
+.win-dot:hover{transform:scale(1.18);}
+.dot-close{background:#ff5f57;} .dot-min{background:#febc2e;} .dot-max{background:#28c840;}
+.win-body{flex:1;overflow:auto;padding:16px;user-select:text;}
+
+@media (max-width:720px){
+  .os-win{inset:4px !important;width:auto !important;height:auto !important;border-radius:20px;}
+  .app-grid{grid-template-columns:repeat(4,1fr);gap:14px 8px;}
+  .app-icon{width:58px;height:58px;font-size:25px;}
+}
+
+/* ===== Overlays: Control Center, Spotlight, Toast ===== */
+#control-center{
+  position:fixed;top:52px;left:14px;z-index:450;width:min(330px,calc(100vw - 28px));
+  padding:16px;border-radius:26px;display:none;flex-direction:column;gap:12px;
+}
+#control-center.open{display:flex;animation:winIn .2s ease;}
+.cc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.cc-tile{
+  padding:12px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,0.06);
+  color:var(--text);cursor:pointer;font-family:inherit;text-align:right;display:flex;align-items:center;gap:10px;
+  transition:all .18s;
+}
+.cc-tile.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+.cc-slider-box{padding:10px 12px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.05);}
+.cc-slider-box label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:700;}
+.cc-slider-box input[type=range]{width:100%;accent-color:var(--accent);}
+.palette-row{display:flex;gap:8px;justify-content:space-between;}
+.swatch{
+  flex:1;height:28px;border-radius:99px;border:2px solid rgba(255,255,255,0.28);cursor:pointer;
+  transition:transform .16s;
+}
+.swatch:hover{transform:scale(1.08);}
+
+#spotlight-backdrop{
+  position:fixed;inset:0;z-index:500;background:rgba(3,6,14,0.58);backdrop-filter:blur(10px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:12vh;
+}
+#spotlight-backdrop.open{display:flex;}
+#spotlight{width:min(560px,92vw);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;}
+#spotlight input{
+  width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--border-hi);
+  background:rgba(0,0,0,0.26);color:var(--text);font-family:inherit;font-size:15px;outline:none;
+}
+body[data-theme="light"] #spotlight input{background:rgba(255,255,255,0.75);}
+.sp-results{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;}
+.sp-item{
+  padding:10px 12px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.05);border:1px solid transparent;font-size:13px;
+}
+.sp-item:hover{background:var(--accent-soft);border-color:var(--accent);}
+
+#toast{
+  position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);z-index:900;
+  padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;
+  transition:all .26s ease;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== Shared App Controls ===== */
+.btn{
+  border:1px solid var(--border);background:rgba(255,255,255,0.08);color:var(--text);
+  padding:8px 13px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:all .16s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+.btn-danger{background:rgba(239,68,68,0.18);border-color:rgba(239,68,68,0.45);color:#fca5a5;}
+.input,.textarea,.select{
+  width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--border);
+  background:rgba(0,0,0,0.22);color:var(--text);font-family:inherit;font-size:13px;outline:none;
+}
+body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-theme="light"] .select{background:rgba(255,255,255,0.85);}
+.input:focus,.textarea:focus{border-color:var(--accent);}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.card{padding:12px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.04);}
+.muted{color:var(--muted);font-size:12px;}
+
+/* ===== Super Device Constellation ===== */
+.constellation-box{
+  position:relative;height:300px;border-radius:20px;border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 50%, rgba(79,140,255,0.16), rgba(0,0,0,0.28) 70%);
+  overflow:hidden;
+}
+.constellation-box svg{position:absolute;inset:0;width:100%;height:100%;}
+.node-btn{
+  position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:none;color:var(--text);font-family:inherit;cursor:pointer;z-index:2;
+}
+.node-orb{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;
+  background:rgba(15,23,42,0.82);border:2px solid rgba(255,255,255,0.22);
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);transition:all .24s;
+}
+.node-btn.linked .node-orb{
+  border-color:var(--accent-3);background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 24px rgba(34,211,238,0.55);transform:scale(1.08);
+}
+.node-label{font-size:11px;font-weight:700;background:rgba(0,0,0,0.45);padding:2px 8px;border-radius:99px;color:#fff;}
+
+/* ===== Terminal ===== */
+.term-out{
+  background:rgba(4,7,14,0.86);color:#a7f3d0;border:1px solid rgba(34,211,238,0.22);
+  border-radius:14px;padding:12px;height:310px;overflow:auto;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  font-size:12.5px;line-height:1.6;direction:ltr;text-align:left;white-space:pre-wrap;
+}
+
+/* ===== Calculator ===== */
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.calc-key{
+  padding:14px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.07);
+  color:var(--text);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.calc-key.op{background:var(--accent-soft);color:var(--accent-3);}
+.calc-key.eq{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent;}
+
+/* ===== Studio Canvas ===== */
+#studio-canvas{width:100%;height:260px;border-radius:16px;border:1px solid var(--border);background:#050811;display:block;}
+.synth-pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.synth-pad{
+  padding:14px 8px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(160deg,rgba(79,140,255,0.2),rgba(168,85,247,0.16));
+  color:var(--text);font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;
+}
+.synth-pad:active{transform:scale(.95);background:var(--accent);color:#fff;}
+
+/* ===== Files ===== */
+.file-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.04);
+}
+
+/* ===== V31 HYPER Extensions ===== */
+.ws-pills{display:flex;gap:4px;align-items:center;}
+.ws-pill{
+  padding:4px 10px;border-radius:99px;border:1px solid var(--border);
+  background:rgba(255,255,255,0.06);color:var(--muted);font-size:11.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.ws-pill.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent;}
+#notif-center{
+  position:fixed;top:52px;right:14px;z-index:460;width:min(330px,calc(100vw - 28px));
+  max-height:72vh;padding:16px;border-radius:26px;display:none;flex-direction:column;gap:10px;overflow:hidden;
+}
+#notif-center.open{display:flex;animation:winIn .2s ease;}
+.notif-list{overflow:auto;display:flex;flex-direction:column;gap:8px;max-height:54vh;}
+.notif-item{padding:10px 12px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.05);font-size:12px;}
+.notif-item strong{display:block;font-size:12.5px;margin-bottom:2px;}
+.win-snap{
+  border:1px solid var(--border);background:rgba(255,255,255,0.08);color:var(--text);
+  font-size:11px;font-weight:700;padding:2px 6px;border-radius:7px;cursor:pointer;font-family:inherit;
+}
+.win-snap:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.os-win.snap-right{left:50% !important;right:6px !important;top:6px !important;bottom:6px !important;width:auto !important;height:auto !important;border-radius:18px;}
+.os-win.snap-left{left:6px !important;right:50% !important;top:6px !important;bottom:6px !important;width:auto !important;height:auto !important;border-radius:18px;}
+.os-win.ws-hidden{display:none !important;}
+.kanban-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+.kanban-col{padding:10px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.04);display:flex;flex-direction:column;gap:8px;}
+.task-card{padding:9px;border-radius:12px;background:rgba(0,0,0,0.22);border:1px solid var(--border);font-size:12.5px;}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
+.timer-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0;}
+
+</style>
+</head>
+<body data-os="ios" data-theme="sapphire">
+<canvas id="wallpaper-canvas"></canvas>
+<div class="wallpaper-overlay"></div>
+<div id="brightness-layer"></div>
+
+<!-- ===== Lock Screen ===== -->
+<section id="lock-screen" aria-label="شاشة القفل">
+  <div class="lock-badge"><span class="lock-dot"></span>TRINITY OS V31 HYPER · مساحات عمل + متجر تطبيقات + إشعارات</div>
+  <div class="lock-clock-wrap">
+    <div class="lock-date" id="lock-date">الخميس، 31 ديسمبر 2026</div>
+    <div class="lock-time" id="lock-time">19:24</div>
+    <div class="lock-sub">iOS Liquid Glass × Android Material You × HarmonyOS Super Device</div>
+  </div>
+  <div class="lock-panel">
+    <div style="font-size:13px;font-weight:700;color:#fff;">دخول سريع إلى النظام</div>
+    <div class="pin-dots"><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span></div>
+    <button class="unlock-btn" id="unlock-btn">افتح TRINITY OS V31 HYPER</button>
+    <div class="lock-note">ملاحظة أمان صريحة: هذه شاشة واجهة محلية فقط، والحماية الفعلية للبيانات تتم عبر التشفير المحلي Web Crypto AES-256-GCM أو بوابة الخادم/Firestore MFA.</div>
+  </div>
+</section>
+
+<!-- ===== Status Bar ===== -->
+<header id="status-bar">
+  <div class="status-group">
+    <span class="status-pill" id="btn-lock" title="قفل الشاشة">🔒 <span id="status-time">19:24</span></span>
+    <span class="status-pill" id="status-os-label">iOS</span>
+  </div>
+  <div class="status-group">
+    <span class="status-pill" id="btn-spotlight">🔍 بحث</span>
+    <span class="status-pill" id="btn-notif">🔔 <span id="notif-badge">1</span></span>
+    <span class="status-pill" id="btn-cc">🎛️ تحكم</span>
+  </div>
+</header>
+
+<!-- ===== Dynamic Island ===== -->
+<div id="dynamic-island" title="اضغط للتوسيع">
+  <div class="island-wave"><span></span><span></span><span></span><span></span></div>
+  <span id="island-text">TRINITY V31 HYPER جاهز</span>
+</div>
+
+<!-- ===== Control Center ===== -->
+<aside id="control-center" class="glass-strong">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <strong style="font-size:14px;">مركز التحكم الموحّد</strong>
+    <button class="btn" id="cc-close" style="padding:4px 10px;">إغلاق</button>
+  </div>
+  <div class="cc-grid">
+    <button class="cc-tile active" data-cc="sound" id="cc-sound"><span>🔊</span><div><div style="font-size:12px;font-weight:700;">الصوت الذكي</div><div class="muted" style="font-size:10px;color:inherit;opacity:.8;">Web Audio</div></div></button>
+    <button class="cc-tile active" data-cc="super" id="cc-super"><span>🪐</span><div><div style="font-size:12px;font-weight:700;">Super Device</div><div class="muted" style="font-size:10px;color:inherit;opacity:.8;" id="cc-linked-count">3 متصل</div></div></button>
+    <button class="cc-tile" data-cc="focus" id="cc-focus"><span>🌙</span><div><div style="font-size:12px;font-weight:700;">وضع التركيز</div><div class="muted" style="font-size:10px;color:inherit;opacity:.8;">هادئ</div></div></button>
+    <button class="cc-tile active" data-cc="motion" id="cc-motion"><span>✨</span><div><div style="font-size:12px;font-weight:700;">الخلفية الحية</div><div class="muted" style="font-size:10px;color:inherit;opacity:.8;">60fps</div></div></button>
+  </div>
+  <div class="cc-slider-box">
+    <label><span>السطوع</span><span id="bright-val">100%</span></label>
+    <input type="range" id="bright-slider" min="45" max="100" value="100">
+  </div>
+  <div class="cc-slider-box">
+    <label><span>قوة الزجاج (Blur)</span><span id="blur-val">22px</span></label>
+    <input type="range" id="blur-slider" min="6" max="36" value="22">
+  </div>
+  <div>
+    <div class="muted" style="margin-bottom:6px;font-weight:700;">ألوان Material You الديناميكية</div>
+    <div class="palette-row">
+      <button class="swatch" data-set-theme="sapphire" style="background:linear-gradient(135deg,#4f8cff,#7c3aed);" title="Sapphire"></button>
+      <button class="swatch" data-set-theme="emerald" style="background:linear-gradient(135deg,#10b981,#06b6d4);" title="Emerald"></button>
+      <button class="swatch" data-set-theme="sunset" style="background:linear-gradient(135deg,#f97316,#ec4899);" title="Sunset"></button>
+      <button class="swatch" data-set-theme="rose" style="background:linear-gradient(135deg,#f43f5e,#a855f7);" title="Rose"></button>
+      <button class="swatch" data-set-theme="cyber" style="background:linear-gradient(135deg,#00e5ff,#8b5cf6);" title="Cyber"></button>
+      <button class="swatch" data-set-theme="light" style="background:linear-gradient(135deg,#f8fafc,#93c5fd);" title="Light"></button>
+    </div>
+  </div>
+</aside>
+
+
+<!-- ===== Notification Center (V31) ===== -->
+<aside id="notif-center" class="glass-strong">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <strong style="font-size:14px;">مركز الإشعارات والنشاط</strong>
+    <div class="row">
+      <button class="btn" id="notif-clear" style="padding:4px 9px;font-size:11px;">مسح</button>
+      <button class="btn" id="notif-close" style="padding:4px 9px;font-size:11px;">إغلاق</button>
+    </div>
+  </div>
+  <div class="notif-list" id="notif-list"></div>
+</aside>
+
+<!-- ===== Spotlight / Arabic AI Search ===== -->
+<div id="spotlight-backdrop">
+  <div id="spotlight" class="glass-strong">
+    <input type="text" id="spotlight-input" placeholder="ابحث بالعربية أو الإنجليزية عن تطبيق، ملف، ملاحظة، أو أمر...">
+    <div class="sp-results" id="spotlight-results"></div>
+  </div>
+</div>
+
+<!-- ===== Main Desktop ===== -->
+<main id="desktop">
+  <div class="desktop-inner">
+    <section class="os-switcher glass">
+      <div class="os-tabs" role="tablist" aria-label="تبديل بيئة النظام">
+        <button class="os-tab active" data-os-switch="ios"> iOS Glass</button>
+        <button class="os-tab" data-os-switch="android">🤖 Android You</button>
+        <button class="os-tab" data-os-switch="harmony">✦ HarmonyOS</button>
+      </div>
+      <div class="ws-pills" aria-label="مساحات العمل">
+        <span class="muted" style="font-size:11px;margin-left:4px;">مساحة:</span>
+        <button class="ws-pill active" data-ws="1">1</button>
+        <button class="ws-pill" data-ws="2">2</button>
+        <button class="ws-pill" data-ws="3">3</button>
+      </div>
+      <button class="search-trigger" id="desktop-search-btn">🔍 البحث والأوامر الذكية (Ctrl+K)</button>
+    </section>
+
+    <!-- Live Service Cards / Widgets -->
+    <section class="widgets-grid">
+      <article class="widget glass">
+        <div class="widget-head"><span class="widget-title">🪐 كوكبة Super Device</span><span class="pill-badge" id="w-device-badge">3 أجهزة متصلة</span></div>
+        <div class="w-big" id="w-time">19:24</div>
+        <div class="w-row"><span>حافظة موحّدة بين العقد</span><button class="chip-btn" id="w-open-super">افتح الكوكبة</button></div>
+        <div class="chip-row" id="w-quick-nodes"></div>
+      </article>
+
+      <article class="widget glass">
+        <div class="widget-head"><span class="widget-title">🛡️ خزنة التشفير الحقيقية</span><span class="pill-badge">AES-256-GCM</span></div>
+        <div class="w-row"><span>الملفات في النظام المحلي (VFS)</span><strong id="w-vfs-count">0</strong></div>
+        <div class="metric-bar"><i id="w-vfs-bar" style="width:40%;"></i></div>
+        <div class="w-row" style="margin-top:10px;"><span>الملاحظات المشفّرة/المحفوظة</span><strong id="w-notes-count">0</strong></div>
+        <div class="chip-row">
+          <button class="chip-btn" data-open-app="vault">تشفير نص/ملف</button>
+          <button class="chip-btn" data-open-app="files">إدارة الملفات</button>
+        </div>
+      </article>
+
+      <article class="widget glass">
+        <div class="widget-head"><span class="widget-title">⚡ أداء النواة</span><span class="pill-badge" id="w-fps">60 fps</span></div>
+        <div class="w-row"><span>أنوية المعالج المتاحة</span><strong id="w-cores">—</strong></div>
+        <div class="w-row"><span>الذاكرة / وضع الاتصال</span><strong id="w-net">—</strong></div>
+        <div class="chip-row">
+          <button class="chip-btn" data-open-app="terminal">الطرفية</button>
+          <button class="chip-btn" data-open-app="studio">استوديو الإبداع</button>
+          <button class="chip-btn" data-open-app="settings">الإعدادات</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-label">
+      <span>التطبيقات المثبّتة (تعمل 100% دون إنترنت · قابلة للتخصيص من المتجر)</span>
+      <span id="open-count">0 نوافذ مفتوحة</span>
+    </div>
+    <section class="app-grid" id="app-grid"></section>
+  </div>
+</main>
+
+<!-- ===== Windows Layer ===== -->
+<div id="windows-layer"></div>
+
+<!-- ===== Floating Dock ===== -->
+<div id="dock-wrap">
+  <nav id="dock" class="glass-strong" aria-label="شريط التطبيقات السريع"></nav>
+</div>
+
+<div id="toast" class="glass-strong"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'trinity_os_v31_state';
+  const defaultState = {
+    os: 'ios',
+    theme: 'sapphire',
+    sound: true,
+    motion: true,
+    focus: false,
+    brightness: 100,
+    blur: 22,
+    linkedNodes: ['phone', 'cloud', 'termux'],
+    clipboard: 'مرحباً من TRINITY OS V31 HYPER — الحافظة الموحّدة جاهزة!',
+    workspace: 1,
+    installedApps: ['store', 'tasks', 'timer', 'converter', 'portal'],
+    tasks: [
+      { id: 't1', text: 'تجربة مساحات العمل 1 و 2 و 3', col: 'todo' },
+      { id: 't2', text: 'تشفير ملاحظة عبر AES-256-GCM', col: 'doing' },
+      { id: 't3', text: 'ترقية المنظومة إلى V31 HYPER', col: 'done' }
+    ],
+    notifications: [
+      { title: 'ترقية V31 HYPER', body: 'تم تفعيل مساحات العمل، متجر التطبيقات، الانقسام الذكي للنوافذ، ومركز الإشعارات.', ts: 'الآن' }
+    ],
+    notes: [
+      { id: 'n1', title: 'خارطة 2027', tag: 'هدف', body: '# خطة 2027\n- ربط **Cloudflare Pages** مجاناً\n- تفعيل خزنة **AES-256-GCM**\n- تشغيل العقدة المحلية على Termux', enc: false, ts: Date.now() }
+    ],
+    vfs: [
+      { id: 'f1', name: 'welcome.md', folder: '/home/khaled', content: 'أهلاً بك يا خالد في TRINITY OS V30.\nكل ملف هنا يُحفظ محلياً في متصفحك ويمكن تنزيله أو تشفيره.', ts: Date.now() },
+      { id: 'f2', name: 'architecture.txt', folder: '/system', content: 'Trinity Fusion:\n1) iOS Liquid Glass\n2) Android Material You\n3) HarmonyOS Super Device', ts: Date.now() },
+      { id: 'f3', name: 'goals_2027.txt', folder: '/home/khaled', content: '1. إطلاق منصة متكاملة بدون خادم مدفوع\n2. إتقان Web Crypto وIndexedDB وCloudflare Workers\n3. بناء مشاريع عربية رائدة', ts: Date.now() }
+    ]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+    } catch {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+  const state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    refreshWidgets();
+  }
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+  function normalizeAr(t) {
+    return String(t || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  }
+
+  /* ===== Audio Feedback (Web Audio API) ===== */
+  let audioCtx = null;
+  function playTone(freq = 520, dur = 0.08, type = 'sine', vol = 0.06) {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch {}
+  }
+
+  /* ===== Toast & Dynamic Island ===== */
+  let toastTimer = null, islandTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+  function setIsland(msg, expand = true) {
+    const isl = document.getElementById('dynamic-island');
+    document.getElementById('island-text').textContent = msg;
+    if (expand) {
+      isl.classList.add('expanded');
+      clearTimeout(islandTimer);
+      islandTimer = setTimeout(() => isl.classList.remove('expanded'), 2800);
+    }
+  }
+  document.getElementById('dynamic-island').addEventListener('click', () => {
+    document.getElementById('dynamic-island').classList.toggle('expanded');
+    playTone(660, 0.06);
+  });
+
+  /* ===== Real Web Crypto AES-256-GCM + PBKDF2 ===== */
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  function b64e(buf) {
+    let s = ''; const b = new Uint8Array(buf);
+    for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function b64d(str) {
+    const s = atob(str.trim()); const b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  async function deriveKey(password, salt) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 180000, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+    );
+  }
+  async function encryptText(plain, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(password, salt);
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
+    return JSON.stringify({ v: 1, alg: 'AES-256-GCM', s: b64e(salt), iv: b64e(iv), c: b64e(ct) });
+  }
+  async function decryptText(payload, password) {
+    const obj = JSON.parse(payload);
+    const key = await deriveKey(password, b64d(obj.s));
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(obj.iv) }, key, b64d(obj.c));
+    return dec.decode(pt);
+  }
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', enc.encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ===== Safe Math Evaluator (no eval) ===== */
+  function safeCalc(expr) {
+    const clean = String(expr || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '');
+    if (!clean || !/^[0-9+\-*/().%]+$/.test(clean)) throw new Error('تعبير غير صالح');
+    const tokens = clean.match(/(\d+(?:\.\d+)?|\.\d+|[+\-*/()%])/g);
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const next = () => tokens[pos++];
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = next(), right = parseTerm();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+    function parseTerm() {
+      let left = parseFactor();
+      while (peek() === '*' || peek() === '/' || peek() === '%') {
+        const op = next(), right = parseFactor();
+        if (op === '/' && right === 0) throw new Error('القسمة على صفر');
+        left = op === '*' ? left * right : op === '/' ? left / right : left % right;
+      }
+      return left;
+    }
+    function parseFactor() {
+      if (peek() === '+') { next(); return parseFactor(); }
+      if (peek() === '-') { next(); return -parseFactor(); }
+      if (peek() === '(') {
+        next(); const val = parseExpr();
+        if (next() !== ')') throw new Error('قوس غير مغلق');
+        return val;
+      }
+      const num = parseFloat(next());
+      if (Number.isNaN(num)) throw new Error('رقم غير صالح');
+      return num;
+    }
+    const res = parseExpr();
+    if (pos !== tokens.length) throw new Error('صياغة غير مكتملة');
+    return Number.isInteger(res) ? res : Number(res.toFixed(8));
+  }
+
+  /* ===== Super Device Nodes ===== */
+  const SUPER_NODES = [
+    { id: 'phone', name: 'هاتف خالد', icon: '📱', x: 18, y: 28, role: 'Android Node' },
+    { id: 'tablet', name: 'لوحي', icon: '📲', x: 82, y: 28, role: 'iPadOS View' },
+    { id: 'laptop', name: 'حاسوب', icon: '💻', x: 18, y: 74, role: 'Desktop Hub' },
+    { id: 'cloud', name: 'سحابة Firebase', icon: '☁️', x: 82, y: 74, role: 'voctech-tiaret' },
+    { id: 'termux', name: 'Termux SQLite', icon: '🛠️', x: 50, y: 15, role: 'Local Server' },
+    { id: 'p2p', name: 'ربط P2P', icon: '🔗', x: 50, y: 86, role: 'WebRTC Mesh' }
+  ];
+
+  /* ===== App Registry ===== */
+  const APPS = [
+    { id: 'super', name: 'Super Device', icon: '🪐', grad: 'linear-gradient(135deg,#06b6d4,#3b82f6)', dock: true },
+    { id: 'files', name: 'الملفات VFS', icon: '📁', grad: 'linear-gradient(135deg,#3b82f6,#6366f1)', dock: true },
+    { id: 'notes', name: 'الملاحظات', icon: '📝', grad: 'linear-gradient(135deg,#f59e0b,#f97316)', dock: true },
+    { id: 'vault', name: 'خزنة التشفير', icon: '🔐', grad: 'linear-gradient(135deg,#10b981,#059669)', dock: true },
+    { id: 'terminal', name: 'الطرفية', icon: '>_', grad: 'linear-gradient(135deg,#1e293b,#0f172a)', dock: true },
+    { id: 'studio', name: 'استوديو الإبداع', icon: '🎨', grad: 'linear-gradient(135deg,#ec4899,#8b5cf6)', dock: true },
+    { id: 'calc', name: 'الحاسبة الذكية', icon: '🧮', grad: 'linear-gradient(135deg,#64748b,#334155)', dock: false },
+    { id: 'store', name: 'المتجر', icon: '🛍️', grad: 'linear-gradient(135deg,#38bdf8,#2563eb)', dock: false, optional: true },
+    { id: 'tasks', name: 'المهام', icon: '✅', grad: 'linear-gradient(135deg,#22c55e,#16a34a)', dock: false, optional: true },
+    { id: 'timer', name: 'المؤقت', icon: '⏱️', grad: 'linear-gradient(135deg,#f43f5e,#e11d48)', dock: false, optional: true },
+    { id: 'converter', name: 'المحوّل', icon: '🔄', grad: 'linear-gradient(135deg,#a855f7,#7c3aed)', dock: false, optional: true },
+    { id: 'portal', name: 'بوابة النجوم', icon: '🌌', grad: 'linear-gradient(135deg,#0ea5e9,#6366f1)', dock: false, optional: true },
+    { id: 'settings', name: 'الإعدادات', icon: '⚙️', grad: 'linear-gradient(135deg,#475569,#1e293b)', dock: true }
+  ];
+
+  /* ===== Apply OS & Theme ===== */
+  function applyLook() {
+    document.body.dataset.os = state.os;
+    document.body.dataset.theme = state.theme;
+    document.documentElement.style.setProperty('--brightness', (state.brightness / 100).toFixed(2));
+    document.documentElement.style.setProperty('--blur', state.blur + 'px');
+    document.getElementById('bright-val').textContent = state.brightness + '%';
+    document.getElementById('bright-slider').value = state.brightness;
+    document.getElementById('blur-val').textContent = state.blur + 'px';
+    document.getElementById('blur-slider').value = state.blur;
+    const osLabels = { ios: 'iOS Glass', android: 'Android You', harmony: 'HarmonyOS' };
+    document.getElementById('status-os-label').textContent = osLabels[state.os] || 'TRINITY';
+    document.querySelectorAll('[data-os-switch]').forEach(b => b.classList.toggle('active', b.dataset.osSwitch === state.os));
+    document.getElementById('cc-sound').classList.toggle('active', state.sound);
+    document.getElementById('cc-motion').classList.toggle('active', state.motion);
+    document.getElementById('cc-focus').classList.toggle('active', state.focus);
+  }
+
+  /* ===== Live Clock ===== */
+  function updateClock() {
+    const now = new Date();
+    const hm = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const dStr = now.toLocaleDateString('ar-DZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('lock-time').textContent = hm;
+    document.getElementById('lock-date').textContent = dStr;
+    document.getElementById('status-time').textContent = hm;
+    document.getElementById('w-time').textContent = hm;
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  /* ===== Refresh Desktop Widgets ===== */
+  function refreshWidgets() {
+    const linked = state.linkedNodes.length;
+    document.getElementById('w-device-badge').textContent = linked + ' أجهزة متصلة';
+    document.getElementById('cc-linked-count').textContent = linked + ' متصل';
+    document.getElementById('w-vfs-count').textContent = state.vfs.length + ' ملف';
+    document.getElementById('w-notes-count').textContent = state.notes.length + ' ملاحظة';
+    document.getElementById('w-vfs-bar').style.width = Math.min(100, Math.max(12, state.vfs.length * 16)) + '%';
+    document.getElementById('w-cores').textContent = (navigator.hardwareConcurrency || '?') + ' أنوية';
+    const mem = navigator.deviceMemory ? navigator.deviceMemory + 'GB · ' : '';
+    document.getElementById('w-net').textContent = mem + (navigator.onLine ? 'متصل' : 'أوفلاين');
+    const qn = document.getElementById('w-quick-nodes');
+    qn.innerHTML = SUPER_NODES.slice(0, 4).map(n =>
+      `<button class="chip-btn ${state.linkedNodes.includes(n.id) ? 'on' : ''}" data-toggle-node="${n.id}">${n.icon} ${escHtml(n.name)}</button>`
+    ).join('');
+    qn.querySelectorAll('[data-toggle-node]').forEach(btn => {
+      btn.addEventListener('click', () => toggleNode(btn.dataset.toggleNode));
+    });
+  }
+
+  function toggleNode(id) {
+    const i = state.linkedNodes.indexOf(id);
+    const node = SUPER_NODES.find(n => n.id === id);
+    if (i >= 0) { state.linkedNodes.splice(i, 1); setIsland('تم فصل ' + node.name); playTone(320, 0.08); }
+    else { state.linkedNodes.push(id); setIsland('تم ربط ' + node.name + ' بكوكبة Super Device'); playTone(640, 0.1); }
+    saveState();
+    const openSuper = windows.get('super');
+    if (openSuper) renderSuperApp(openSuper.body);
+  }
+
+  /* ===== Render App Grid & Dock ===== */
+  function renderLaunchers() {
+    const grid = document.getElementById('app-grid');
+    grid.innerHTML = APPS.filter(a => !a.optional || (state.installedApps || []).includes(a.id)).map(a => `
+      <button class="app-tile" data-open-app="${a.id}">
+        <div class="app-icon" style="background:${a.grad}">${a.icon}</div>
+        <span class="app-name">${escHtml(a.name)}</span>
+      </button>
+    `).join('');
+    const dock = document.getElementById('dock');
+    const dockApps = APPS.filter(a => a.dock);
+    dock.innerHTML = dockApps.map(a => `
+      <button class="dock-btn" data-open-app="${a.id}" data-dock-id="${a.id}" style="background:${a.grad}" title="${escHtml(a.name)}">${a.icon}</button>
+    `).join('') + `<div class="dock-sep"></div><button class="dock-btn" id="dock-search" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)" title="بحث">🔍</button>`;
+    document.querySelectorAll('[data-open-app]').forEach(el => {
+      el.addEventListener('click', () => openApp(el.dataset.openApp));
+    });
+    document.getElementById('dock-search').addEventListener('click', openSpotlight);
+  }
+
+  /* ===== V31 Notification Center & Workspaces ===== */
+  function pushNotif(title, body) {
+    state.notifications = state.notifications || [];
+    const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    state.notifications.unshift({ title, body, ts: t });
+    state.notifications = state.notifications.slice(0, 25);
+    saveState();
+    renderNotifs();
+  }
+  function renderNotifs() {
+    const list = document.getElementById('notif-list');
+    const badge = document.getElementById('notif-badge');
+    const arr = state.notifications || [];
+    if (badge) badge.textContent = arr.length;
+    if (!list) return;
+    list.innerHTML = arr.length ? arr.map(n => `
+      <div class="notif-item">
+        <div class="row" style="justify-content:space-between;"><strong>${escHtml(n.title)}</strong><span class="muted" style="font-size:10px;">${escHtml(n.ts)}</span></div>
+        <div class="muted">${escHtml(n.body)}</div>
+      </div>
+    `).join('') : '<div class="muted" style="text-align:center;padding:18px;">لا توجد إشعارات جديدة</div>';
+  }
+  function switchWorkspace(ws) {
+    state.workspace = ws;
+    document.querySelectorAll('[data-ws]').forEach(b => b.classList.toggle('active', Number(b.dataset.ws) === ws));
+    windows.forEach(w => {
+      w.el.classList.toggle('ws-hidden', w.ws !== ws);
+    });
+    saveState();
+    setIsland('مساحة العمل ' + ws, false);
+    playTone(480 + ws * 55, 0.05);
+  }
+
+  /* ===== Window Manager ===== */
+  let zTop = 200;
+  const windows = new Map();
+  function updateWinStats() {
+    document.getElementById('open-count').textContent = windows.size + ' نوافذ مفتوحة';
+    document.querySelectorAll('[data-dock-id]').forEach(b => b.classList.toggle('running', windows.has(b.dataset.dockId)));
+  }
+
+  function openApp(id) {
+    const app = APPS.find(a => a.id === id);
+    if (!app) return;
+    playTone(540, 0.06);
+    if (windows.has(id)) {
+      const w = windows.get(id);
+      if (w.ws !== state.workspace) switchWorkspace(w.ws);
+      w.el.classList.remove('minimized');
+      w.el.style.zIndex = ++zTop;
+      return;
+    }
+    const win = document.createElement('section');
+    win.className = 'os-win glass-strong';
+    const offset = (windows.size % 5) * 24;
+    win.style.left = Math.max(12, 40 + offset) + 'px';
+    win.style.top = Math.max(10, 22 + offset) + 'px';
+    win.style.zIndex = ++zTop;
+    win.innerHTML = `
+      <div class="win-bar">
+        <div class="win-title"><span>${app.icon}</span><span>${escHtml(app.name)}</span></div>
+        <div class="win-controls">
+          <button class="win-snap" data-snap="right" title="انقسام يمين">◫</button>
+          <button class="win-snap" data-snap="left" title="انقسام يسار">◪</button>
+          <button class="win-dot dot-min" title="تصغير"></button>
+          <button class="win-dot dot-max" title="تكبير"></button>
+          <button class="win-dot dot-close" title="إغلاق"></button>
+        </div>
+      </div>
+      <div class="win-body"></div>
+    `;
+    const body = win.querySelector('.win-body');
+    const bar = win.querySelector('.win-bar');
+    win.addEventListener('pointerdown', () => { win.style.zIndex = ++zTop; });
+    win.querySelector('.dot-close').addEventListener('click', () => { win.remove(); windows.delete(id); updateWinStats(); playTone(300, 0.05); });
+    win.querySelector('.dot-min').addEventListener('click', () => { win.classList.add('minimized'); toast('تم تصغير ' + app.name + ' في الشريط'); });
+    win.querySelector('.dot-max').addEventListener('click', () => { win.classList.toggle('maximized'); });
+
+    // Dragging on desktop
+    let dragging = false, sx = 0, sy = 0, lx = 0, ly = 0;
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('.win-controls') || window.innerWidth <= 720 || win.classList.contains('maximized')) return;
+      dragging = true; sx = e.clientX; sy = e.clientY;
+      lx = win.offsetLeft; ly = win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      win.style.left = (lx + e.clientX - sx) + 'px';
+      win.style.top = Math.max(0, ly + e.clientY - sy) + 'px';
+    });
+    bar.addEventListener('pointerup', () => { dragging = false; });
+
+    document.getElementById('windows-layer').appendChild(win);
+    win.querySelector('[data-snap="right"]').addEventListener('click', () => { win.classList.remove('maximized','snap-left'); win.classList.toggle('snap-right'); });
+    win.querySelector('[data-snap="left"]').addEventListener('click', () => { win.classList.remove('maximized','snap-right'); win.classList.toggle('snap-left'); });
+    windows.set(id, { el: win, body, ws: state.workspace || 1 });
+    setIsland('تم فتح ' + app.name, false);
+    updateWinStats();
+
+    if (id === 'super') renderSuperApp(body);
+    else if (id === 'files') renderFilesApp(body);
+    else if (id === 'notes') renderNotesApp(body);
+    else if (id === 'vault') renderVaultApp(body);
+    else if (id === 'terminal') renderTerminalApp(body);
+    else if (id === 'studio') renderStudioApp(body);
+    else if (id === 'calc') renderCalcApp(body);
+    else if (id === 'store') renderStoreApp(body);
+    else if (id === 'tasks') renderTasksApp(body);
+    else if (id === 'timer') renderTimerApp(body);
+    else if (id === 'converter') renderConverterApp(body);
+    else if (id === 'portal') renderPortalApp(body);
+    else if (id === 'settings') renderSettingsApp(body);
+  }
+
+  /* ===== APP 1: HarmonyOS Super Device ===== */
+  function renderSuperApp(body) {
+    const lines = state.linkedNodes.map(id => {
+      const n = SUPER_NODES.find(x => x.id === id);
+      if (!n) return '';
+      return `<line x1="50%" y1="50%" x2="${n.x}%" y2="${n.y}%" stroke="url(#beam)" stroke-width="2.6" stroke-dasharray="7 5">
+        <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.4s" repeatCount="indefinite"/>
+      </line>`;
+    }).join('');
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <strong>كوكبة الأجهزة الموحّدة (HarmonyOS DNA)</strong>
+            <div class="muted">اضغط على أي عقدة لربطها أو فصلها عن نواة TRINITY المركزية.</div>
+          </div>
+          <span class="pill-badge">${state.linkedNodes.length} / ${SUPER_NODES.length} متصل</span>
+        </div>
+        <div class="constellation-box">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs><linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.09)" stroke-dasharray="2 3"/>
+            <circle cx="50" cy="50" r="19" fill="none" stroke="rgba(34,211,238,0.18)"/>
+            ${lines}
+          </svg>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;">
+            <div style="width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 36px rgba(79,140,255,0.65);border:2px solid #fff;">⚡</div>
+            <div class="node-label" style="margin-top:4px;">TRINITY Core</div>
+          </div>
+          ${SUPER_NODES.map(n => `
+            <button class="node-btn ${state.linkedNodes.includes(n.id) ? 'linked' : ''}" data-node="${n.id}" style="left:${n.x}%;top:${n.y}%;">
+              <span class="node-orb">${n.icon}</span>
+              <span class="node-label">${escHtml(n.name)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="card">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">📋 الحافظة الموحّدة (Universal Clipboard)</div>
+          <div class="row">
+            <input class="input" id="uc-input" style="flex:1;" value="${escHtml(state.clipboard)}">
+            <button class="btn btn-primary" id="uc-save">مزامنة محلية</button>
+            <button class="btn" id="uc-copy">نسخ</button>
+          </div>
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('[data-node]').forEach(b => b.addEventListener('click', () => toggleNode(b.dataset.node)));
+    body.querySelector('#uc-save').addEventListener('click', () => {
+      state.clipboard = body.querySelector('#uc-input').value;
+      saveState(); toast('تم تحديث الحافظة الموحّدة لجميع العقد'); setIsland('الحافظة جاهزة للارسال');
+    });
+    body.querySelector('#uc-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(body.querySelector('#uc-input').value); toast('تم النسخ للحافظة'); } catch { toast('تم الحفظ داخل النظام'); }
+    });
+  }
+
+  /* ===== APP 2: Files VFS ===== */
+  function renderFilesApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>مدير الملفات المحلي (VFS)</strong>
+          <div class="row">
+            <input type="text" class="input" id="vfs-search" placeholder="بحث في الملفات..." style="width:170px;">
+            <button class="btn btn-primary" id="vfs-new">+ ملف جديد</button>
+            <label class="btn" style="cursor:pointer;">⬆️ رفع ملف<input type="file" id="vfs-upload" hidden></label>
+          </div>
+        </div>
+        <div id="vfs-editor" class="card" style="display:none;flex-direction:column;gap:8px;">
+          <input class="input" id="vfs-name" placeholder="اسم الملف مثل: note.md">
+          <textarea class="textarea" id="vfs-content" rows="5" placeholder="محتوى الملف..."></textarea>
+          <div class="row">
+            <button class="btn btn-primary" id="vfs-save">حفظ</button>
+            <button class="btn" id="vfs-cancel">إلغاء</button>
+          </div>
+        </div>
+        <div id="vfs-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    `;
+    let editId = null;
+    const editor = body.querySelector('#vfs-editor');
+    const nameIn = body.querySelector('#vfs-name');
+    const contentIn = body.querySelector('#vfs-content');
+    const list = body.querySelector('#vfs-list');
+    function draw(q = '') {
+      const nq = normalizeAr(q);
+      const items = state.vfs.filter(f => !nq || normalizeAr(f.name + ' ' + f.content).includes(nq));
+      list.innerHTML = items.length ? items.map(f => `
+        <div class="file-row">
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;">📄 ${escHtml(f.name)}</div>
+            <div class="muted">${escHtml(f.folder)} · ${f.content.length} حرف</div>
+          </div>
+          <div class="row">
+            <button class="btn" data-edit="${f.id}">فتح</button>
+            <button class="btn" data-dl="${f.id}">تنزيل</button>
+            <button class="btn btn-danger" data-del="${f.id}">حذف</button>
+          </div>
+        </div>
+      `).join('') : '<div class="muted" style="text-align:center;padding:20px;">لا توجد ملفات مطابقة.</div>';
+      list.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
+        const f = state.vfs.find(x => x.id === b.dataset.edit);
+        if (!f) return;
+        editId = f.id; nameIn.value = f.name; contentIn.value = f.content; editor.style.display = 'flex';
+      }));
+      list.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => {
+        const f = state.vfs.find(x => x.id === b.dataset.dl);
+        if (!f) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([f.content], { type: 'text/plain;charset=utf-8' }));
+        a.download = f.name; a.click(); URL.revokeObjectURL(a.href);
+        toast('تم تنزيل ' + f.name);
+      }));
+      list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        state.vfs = state.vfs.filter(x => x.id !== b.dataset.del);
+        saveState(); draw(body.querySelector('#vfs-search').value); toast('تم حذف الملف');
+      }));
+    }
+    body.querySelector('#vfs-new').addEventListener('click', () => {
+      editId = null; nameIn.value = 'new_file_' + (state.vfs.length + 1) + '.txt'; contentIn.value = ''; editor.style.display = 'flex';
+    });
+    body.querySelector('#vfs-cancel').addEventListener('click', () => editor.style.display = 'none');
+    body.querySelector('#vfs-save').addEventListener('click', () => {
+      const name = nameIn.value.trim();
+      if (!name) return toast('اكتب اسم الملف أولاً');
+      if (editId) {
+        const f = state.vfs.find(x => x.id === editId);
+        if (f) { f.name = name; f.content = contentIn.value; f.ts = Date.now(); }
+      } else {
+        state.vfs.unshift({ id: 'f' + Date.now(), name, folder: '/home/khaled', content: contentIn.value, ts: Date.now() });
+      }
+      editor.style.display = 'none'; saveState(); draw(body.querySelector('#vfs-search').value); toast('تم حفظ الملف محلياً');
+    });
+    body.querySelector('#vfs-search').addEventListener('input', e => draw(e.target.value));
+    body.querySelector('#vfs-upload').addEventListener('change', async e => {
+      const file = e.target.files[0]; if (!file) return;
+      const text = await file.text();
+      state.vfs.unshift({ id: 'f' + Date.now(), name: file.name, folder: '/uploads', content: text.slice(0, 60000), ts: Date.now() });
+      saveState(); draw(); toast('تم استيراد ' + file.name);
+    });
+    draw();
+  }
+
+  /* ===== APP 3: Notes Studio + Encryption ===== */
+  function renderNotesApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>مفكرة TRINITY المشفّرة</strong>
+          <button class="btn btn-primary" id="nt-new">+ ملاحظة جديدة</button>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row">
+            <input class="input" id="nt-title" placeholder="عنوان الملاحظة" style="flex:1;">
+            <input class="input" id="nt-tag" placeholder="وسم" style="width:100px;">
+          </div>
+          <textarea class="textarea" id="nt-body" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
+          <div class="row">
+            <input class="input" id="nt-pass" type="password" placeholder="كلمة مرور (اختيارية للتشفير)" style="flex:1;">
+            <button class="btn btn-primary" id="nt-save">حفظ</button>
+            <button class="btn" id="nt-enc">🔒 تشفير وحفظ</button>
+          </div>
+        </div>
+        <div id="nt-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    `;
+    const list = body.querySelector('#nt-list');
+    function draw() {
+      list.innerHTML = state.notes.map(n => `
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <strong>${n.enc ? '🔒 ' : '📝 '}${escHtml(n.title)}</strong>
+            <span class="pill-badge">${escHtml(n.tag || 'عام')}</span>
+          </div>
+          <div class="muted" style="white-space:pre-wrap;word-break:break-word;max-height:80px;overflow:hidden;">${escHtml(n.enc ? 'محتوى مشفّر بـ AES-256-GCM — اضغط فك التشفير' : n.body)}</div>
+          <div class="row" style="margin-top:8px;">
+            ${n.enc ? `<button class="btn" data-dec="${n.id}">🔓 فك التشفير</button>` : ''}
+            <button class="btn btn-danger" data-ndel="${n.id}">حذف</button>
+          </div>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-ndel]').forEach(b => b.addEventListener('click', () => {
+        state.notes = state.notes.filter(x => x.id !== b.dataset.ndel);
+        saveState(); draw(); toast('تم حذف الملاحظة');
+      }));
+      list.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', async () => {
+        const n = state.notes.find(x => x.id === b.dataset.dec);
+        const pwd = body.querySelector('#nt-pass').value || prompt('أدخل كلمة المرور لفك التشفير:');
+        if (!pwd) return;
+        try {
+          const pt = await decryptText(n.body, pwd);
+          body.querySelector('#nt-title').value = n.title;
+          body.querySelector('#nt-tag').value = n.tag || '';
+          body.querySelector('#nt-body').value = pt;
+          toast('تم فك التشفير بنجاح');
+        } catch { toast('كلمة المرور غير صحيحة'); }
+      }));
+    }
+    body.querySelector('#nt-new').addEventListener('click', () => {
+      body.querySelector('#nt-title').value = ''; body.querySelector('#nt-tag').value = ''; body.querySelector('#nt-body').value = '';
+    });
+    body.querySelector('#nt-save').addEventListener('click', () => {
+      const t = body.querySelector('#nt-title').value.trim() || 'ملاحظة بدون عنوان';
+      const b = body.querySelector('#nt-body').value;
+      state.notes.unshift({ id: 'n' + Date.now(), title: t, tag: body.querySelector('#nt-tag').value.trim() || 'عام', body: b, enc: false, ts: Date.now() });
+      saveState(); draw(); toast('تم حفظ الملاحظة');
+    });
+    body.querySelector('#nt-enc').addEventListener('click', async () => {
+      const pwd = body.querySelector('#nt-pass').value;
+      if (pwd.length < 4) return toast('أدخل كلمة مرور من 4 أحرف فأكثر');
+      const t = body.querySelector('#nt-title').value.trim() || 'ملاحظة مشفّرة';
+      const ct = await encryptText(body.querySelector('#nt-body').value, pwd);
+      state.notes.unshift({ id: 'n' + Date.now(), title: t, tag: 'AES-256', body: ct, enc: true, ts: Date.now() });
+      saveState(); draw(); body.querySelector('#nt-body').value = ''; toast('تم التشفير والحفظ بـ AES-256-GCM');
+    });
+    draw();
+  }
+
+  /* ===== APP 4: Crypto Vault ===== */
+  function renderVaultApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <strong>خزنة التشفير الحقيقية (Web Crypto API)</strong>
+        <div class="muted">PBKDF2-SHA256 (180,000 دورة) + AES-256-GCM مباشرةً داخل متصفحك بدون إرسال أي حرف إلى أي خادم.</div>
+        <textarea class="textarea" id="v-in" rows="4" placeholder="أدخل النص المراد تشفيره أو فك تشفيره..."></textarea>
+        <div class="row">
+          <input class="input" id="v-pass" type="password" placeholder="كلمة المرور السرية" style="flex:1;">
+          <button class="btn btn-primary" id="v-enc">🔒 تشفير</button>
+          <button class="btn" id="v-dec">🔓 فك التشفير</button>
+          <button class="btn" id="v-hash">#️⃣ SHA-256</button>
+        </div>
+        <textarea class="textarea" id="v-out" rows="4" readonly placeholder="الناتج يظهر هنا..."></textarea>
+        <div class="row" style="justify-content:space-between;">
+          <span class="muted" id="v-entropy">قوة كلمة المرور: —</span>
+          <button class="btn" id="v-copy">نسخ الناتج</button>
+        </div>
+      </div>
+    `;
+    const passIn = body.querySelector('#v-pass');
+    passIn.addEventListener('input', () => {
+      const p = passIn.value;
+      let pool = 0;
+      if (/[a-z]/.test(p)) pool += 26;
+      if (/[A-Z]/.test(p)) pool += 26;
+      if (/[0-9]/.test(p)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(p)) pool += 32;
+      const bits = pool ? Math.round(p.length * Math.log2(pool)) : 0;
+      body.querySelector('#v-entropy').textContent = `قوة كلمة المرور: ${bits} بت (${bits >= 70 ? 'قوية' : bits >= 45 ? 'متوسطة' : 'ضعيفة'})`;
+    });
+    body.querySelector('#v-enc').addEventListener('click', async () => {
+      if (!passIn.value) return toast('أدخل كلمة المرور أولاً');
+      try {
+        body.querySelector('#v-out').value = await encryptText(body.querySelector('#v-in').value, passIn.value);
+        toast('تم التشفير بنجاح');
+      } catch (e) { toast('خطأ في التشفير: ' + e.message); }
+    });
+    body.querySelector('#v-dec').addEventListener('click', async () => {
+      if (!passIn.value) return toast('أدخل كلمة المرور أولاً');
+      try {
+        body.querySelector('#v-out').value = await decryptText(body.querySelector('#v-in').value, passIn.value);
+        toast('تم فك التشفير بنجاح');
+      } catch { toast('فشل فك التشفير — تحقق من النص أو كلمة المرور'); }
+    });
+    body.querySelector('#v-hash').addEventListener('click', async () => {
+      body.querySelector('#v-out').value = await sha256Hex(body.querySelector('#v-in').value);
+      toast('تم حساب بصمة SHA-256');
+    });
+    body.querySelector('#v-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(body.querySelector('#v-out').value); toast('تم النسخ'); } catch { toast('تعذر النسخ التلقائي'); }
+    });
+  }
+
+  /* ===== APP 5: Terminal ===== */
+  function renderTerminalApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="term-out" id="term-out">TRINITY OS V30 Shell — Type 'help' for commands.\n</div>
+        <div class="row">
+          <input class="input" id="term-in" style="flex:1;direction:ltr;font-family:monospace;" placeholder="help | ls | sysinfo | bench | crypto | calc 25*4 | theme cyber | clear">
+          <button class="btn btn-primary" id="term-run">تشغيل</button>
+        </div>
+      </div>
+    `;
+    const out = body.querySelector('#term-out');
+    const inp = body.querySelector('#term-in');
+    function log(t) { out.textContent += t + '\n'; out.scrollTop = out.scrollHeight; }
+    async function run(raw) {
+      const cmd = raw.trim(); if (!cmd) return;
+      log('$ ' + cmd);
+      const parts = cmd.split(/\s+/);
+      const c = parts[0].toLowerCase();
+      const arg = cmd.slice(parts[0].length).trim();
+      if (c === 'help') log('Commands: help, ls, cat <name>, sysinfo, crypto, bench, calc <expr>, os <ios|android|harmony>, theme <sapphire|emerald|sunset|rose|cyber|light>, date, whoami, clear');
+      else if (c === 'whoami') log('khaled@trinity-os-v30 (local offline kernel)');
+      else if (c === 'date') log(new Date().toString());
+      else if (c === 'ls') log(state.vfs.map(f => `${f.folder}/${f.name} (${f.content.length}B)`).join('\n') || '(empty)');
+      else if (c === 'cat') {
+        const f = state.vfs.find(x => x.name === arg);
+        log(f ? f.content : 'File not found: ' + arg);
+      } else if (c === 'sysinfo') {
+        log(`OS Mode: ${state.os} | Theme: ${state.theme}\nCores: ${navigator.hardwareConcurrency || '?'} | Online: ${navigator.onLine}\nVFS Files: ${state.vfs.length} | Notes: ${state.notes.length}\nLinked Super Nodes: ${state.linkedNodes.join(', ')}`);
+      } else if (c === 'crypto') {
+        const h = await sha256Hex('trinity-v30-' + Date.now());
+        log(`WebCrypto: ${!!window.crypto?.subtle}\nSample SHA-256: ${h}`);
+      } else if (c === 'bench') {
+        const t0 = performance.now();
+        let x = 0; for (let i = 0; i < 250000; i++) x += Math.sqrt(i);
+        const ms = (performance.now() - t0).toFixed(2);
+        log(`CPU Bench (250k sqrt): ${ms} ms | checksum=${Math.round(x)}`);
+      } else if (c === 'calc') {
+        try { log('= ' + safeCalc(arg)); } catch (e) { log('Error: ' + e.message); }
+      } else if (c === 'os' && ['ios', 'android', 'harmony'].includes(arg)) {
+        state.os = arg; applyLook(); saveState(); log('Switched OS mode to: ' + arg);
+      } else if (c === 'theme' && ['sapphire', 'emerald', 'sunset', 'rose', 'cyber', 'light'].includes(arg)) {
+        state.theme = arg; applyLook(); saveState(); log('Switched theme to: ' + arg);
+      } else if (c === 'clear') out.textContent = '';
+      else log('Unknown command. Type "help".');
+    }
+    body.querySelector('#term-run').addEventListener('click', () => { run(inp.value); inp.value = ''; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { run(inp.value); inp.value = ''; } });
+  }
+
+  /* ===== APP 6: Creative Studio (Canvas Nebula + Web Audio Synth) ===== */
+  function renderStudioApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>استوديو الفنون والصوت الحي</strong>
+          <div class="row">
+            <button class="btn" id="st-mode">تغيير النمط</button>
+            <button class="btn btn-primary" id="st-export">تصدير PNG</button>
+          </div>
+        </div>
+        <canvas id="studio-canvas" width="700" height="260"></canvas>
+        <div class="synth-pads">
+          <button class="synth-pad" data-freq="261.63">C4 دو</button>
+          <button class="synth-pad" data-freq="329.63">E4 مي</button>
+          <button class="synth-pad" data-freq="392.00">G4 صول</button>
+          <button class="synth-pad" data-freq="523.25">C5 دو*</button>
+        </div>
+      </div>
+    `;
+    const cv = body.querySelector('#studio-canvas');
+    const ctx = cv.getContext('2d');
+    let mode = 0, t = 0;
+    const pts = Array.from({ length: 65 }, (_, i) => ({
+      a: i * 0.25, r: 20 + (i * 3.1) % 110, sp: 0.008 + (i % 7) * 0.003
+    }));
+    function draw() {
+      if (!document.body.contains(cv)) return;
+      ctx.fillStyle = 'rgba(5,8,17,0.16)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      const cx = cv.width / 2, cy = cv.height / 2;
+      t += 0.02;
+      pts.forEach((p, idx) => {
+        p.a += p.sp;
+        const x = mode === 0 ? cx + Math.cos(p.a + t) * p.r * 2.2 : cx + Math.sin(p.a * 2) * (idx * 4.5);
+        const y = mode === 0 ? cy + Math.sin(p.a * 1.5) * p.r : cy + Math.cos(p.a + t) * 90;
+        ctx.fillStyle = `hsl(${(idx * 6 + t * 50) % 360}, 90%, 64%)`;
+        ctx.beginPath(); ctx.arc(x, y, mode === 0 ? 3.2 : 4.2, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+    body.querySelector('#st-mode').addEventListener('click', () => { mode = (mode + 1) % 2; playTone(600, 0.07); });
+    body.querySelector('#st-export').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'trinity_art_v30.png'; a.click();
+      toast('تم تصدير اللوحة PNG');
+    });
+    body.querySelectorAll('.synth-pad').forEach(p => p.addEventListener('click', () => {
+      playTone(parseFloat(p.dataset.freq), 0.35, 'triangle', 0.12);
+      setIsland('تشغيل نغمة ' + p.textContent, false);
+    }));
+  }
+
+  /* ===== APP 7: Safe Calculator ===== */
+  function renderCalcApp(body) {
+    const keys = ['7','8','9','÷','4','5','6','×','1','2','3','-','0','.','%','+','(',')','C','='];
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto;">
+        <input class="input" id="calc-disp" style="text-align:left;direction:ltr;font-size:24px;font-weight:800;padding:14px;" value="0">
+        <div class="calc-grid">
+          ${keys.map(k => `<button class="calc-key ${k === '=' ? 'eq' : ['+','-','×','÷','%'].includes(k) ? 'op' : ''}" data-k="${k}">${k}</button>`).join('')}
+        </div>
+        <div class="muted" style="text-align:center;">محلل حسابي آمن بدون استخدام eval()</div>
+      </div>
+    `;
+    const disp = body.querySelector('#calc-disp');
+    body.querySelectorAll('[data-k]').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.dataset.k;
+      playTone(460, 0.04);
+      if (k === 'C') disp.value = '0';
+      else if (k === '=') {
+        try { disp.value = String(safeCalc(disp.value)); } catch { toast('تعبير غير صالح'); }
+      } else {
+        disp.value = disp.value === '0' && !'.'.includes(k) ? k : disp.value + k;
+      }
+    }));
+  }
+
+  /* ===== APP 8: Settings ===== */
+  function renderSettingsApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <strong>بيئة النظام (Live OS Morphing)</strong>
+          <div class="chip-row">
+            <button class="chip-btn ${state.os==='ios'?'on':''}" data-set-os="ios"> iOS Glass</button>
+            <button class="chip-btn ${state.os==='android'?'on':''}" data-set-os="android">🤖 Android Material You</button>
+            <button class="chip-btn ${state.os==='harmony'?'on':''}" data-set-os="harmony">✦ HarmonyOS Super Device</button>
+          </div>
+        </div>
+        <div class="card">
+          <strong>لوحة الألوان الديناميكية</strong>
+          <div class="palette-row" style="margin-top:10px;">
+            <button class="swatch" data-set-theme="sapphire" style="background:linear-gradient(135deg,#4f8cff,#7c3aed);"></button>
+            <button class="swatch" data-set-theme="emerald" style="background:linear-gradient(135deg,#10b981,#06b6d4);"></button>
+            <button class="swatch" data-set-theme="sunset" style="background:linear-gradient(135deg,#f97316,#ec4899);"></button>
+            <button class="swatch" data-set-theme="rose" style="background:linear-gradient(135deg,#f43f5e,#a855f7);"></button>
+            <button class="swatch" data-set-theme="cyber" style="background:linear-gradient(135deg,#00e5ff,#8b5cf6);"></button>
+            <button class="swatch" data-set-theme="light" style="background:linear-gradient(135deg,#f8fafc,#93c5fd);"></button>
+          </div>
+        </div>
+        <div class="card">
+          <strong>بيانات النظام والنسخ الاحتياطي</strong>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" id="set-export">⬇️ تصدير حالة النظام JSON</button>
+            <button class="btn btn-danger" id="set-reset">إعادة ضبط المصنع</button>
+          </div>
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('[data-set-os]').forEach(b => b.addEventListener('click', () => {
+      state.os = b.dataset.setOs; applyLook(); saveState(); renderSettingsApp(body);
+      setIsland('تم التحويل إلى ' + b.textContent.trim());
+    }));
+    body.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
+      state.theme = b.dataset.setTheme; applyLook(); saveState(); toast('تم تطبيق الثيم ' + state.theme);
+    }));
+    body.querySelector('#set-export').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'trinity_os_v30_backup.json'; a.click(); URL.revokeObjectURL(a.href);
+      toast('تم تصدير النسخة الاحتياطية');
+    });
+    body.querySelector('#set-reset').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY); location.reload();
+    });
+  }
+
+  
+  /* ===== APP 9: Mini App Store ===== */
+  function renderStoreApp(body) {
+    const opt = APPS.filter(a => a.optional && a.id !== 'store');
+    const inst = new Set(state.installedApps || []);
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div><strong>متجر تطبيقات TRINITY المصغّر</strong><div class="muted">ثبّت أو أزل التطبيقات الإضافية مباشرةً على سطح المكتب.</div></div>
+        <div class="store-grid">
+          ${opt.map(a => `
+            <div class="card" style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+              <div class="row">
+                <div style="width:42px;height:42px;border-radius:12px;background:${a.grad};display:grid;place-items:center;font-size:20px;">${a.icon}</div>
+                <div><strong>${escHtml(a.name)}</strong><div class="muted" style="font-size:11px;">محلي · خفيف · آمن</div></div>
+              </div>
+              <button class="btn ${inst.has(a.id) ? 'btn-danger' : 'btn-primary'}" data-toggle-app="${a.id}">${inst.has(a.id) ? 'إزالة من الواجهة' : 'تثبيت الآن'}</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('[data-toggle-app]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.toggleApp;
+      state.installedApps = state.installedApps || [];
+      const idx = state.installedApps.indexOf(id);
+      const app = APPS.find(x => x.id === id);
+      if (idx >= 0) { state.installedApps.splice(idx, 1); pushNotif('المتجر', 'تمت إزالة ' + app.name); }
+      else { state.installedApps.push(id); pushNotif('المتجر', 'تم تثبيت ' + app.name); }
+      saveState(); renderLaunchers(); renderStoreApp(body);
+    }));
+  }
+
+  /* ===== APP 10: Kanban Tasks ===== */
+  function renderTasksApp(body) {
+    state.tasks = state.tasks || [];
+    const cols = [
+      { id: 'todo', label: '📌 للتنفيذ' },
+      { id: 'doing', label: '⚙️ قيد العمل' },
+      { id: 'done', label: '✅ منجز' }
+    ];
+    const donePct = state.tasks.length ? Math.round((state.tasks.filter(t => t.col === 'done').length / state.tasks.length) * 100) : 0;
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>لوحة المهام (Kanban)</strong>
+          <span class="pill-badge">الإنجاز: ${donePct}%</span>
+        </div>
+        <div class="row">
+          <input class="input" id="tk-in" placeholder="أضف مهمة جديدة..." style="flex:1;">
+          <button class="btn btn-primary" id="tk-add">+ إضافة</button>
+        </div>
+        <div class="kanban-grid">
+          ${cols.map(c => `
+            <div class="kanban-col">
+              <strong style="font-size:12.5px;">${c.label}</strong>
+              ${state.tasks.filter(t => t.col === c.id).map(t => `
+                <div class="task-card">
+                  <div style="margin-bottom:6px;">${escHtml(t.text)}</div>
+                  <div class="row" style="gap:4px;">
+                    ${c.id !== 'done' ? `<button class="btn" style="padding:3px 7px;font-size:10.5px;" data-mv="${t.id}" data-to="${c.id === 'todo' ? 'doing' : 'done'}">تقدم ◀</button>` : ''}
+                    <button class="btn btn-danger" style="padding:3px 7px;font-size:10.5px;" data-tdel="${t.id}">✕</button>
+                  </div>
+                </div>
+              `).join('') || '<div class="muted" style="font-size:11px;">فارغ</div>'}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    body.querySelector('#tk-add').addEventListener('click', () => {
+      const txt = body.querySelector('#tk-in').value.trim(); if (!txt) return;
+      state.tasks.unshift({ id: 't' + Date.now(), text: txt, col: 'todo' });
+      saveState(); pushNotif('المهام', 'أضيفت مهمة: ' + txt); renderTasksApp(body);
+    });
+    body.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
+      const t = state.tasks.find(x => x.id === b.dataset.mv);
+      if (t) t.col = b.dataset.to;
+      saveState(); renderTasksApp(body);
+    }));
+    body.querySelectorAll('[data-tdel]').forEach(b => b.addEventListener('click', () => {
+      state.tasks = state.tasks.filter(x => x.id !== b.dataset.tdel);
+      saveState(); renderTasksApp(body);
+    }));
+  }
+
+  /* ===== APP 11: Focus Timer & Stopwatch ===== */
+  function renderTimerApp(body) {
+    let sec = 25 * 60, running = false, iv = null;
+    body.innerHTML = `
+      <div class="timer-ring-wrap">
+        <strong>مؤقت التركيز الذكي (Pomodoro)</strong>
+        <svg width="170" height="170" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+          <circle id="tm-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent-3)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <text id="tm-txt" x="60" y="66" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800">25:00</text>
+        </svg>
+        <div class="row">
+          <button class="btn btn-primary" id="tm-start">بدء / إيقاف</button>
+          <button class="btn" id="tm-reset">إعادة 25 د</button>
+          <button class="btn" id="tm-5">5 د استراحة</button>
+        </div>
+      </div>
+    `;
+    let total = sec;
+    const draw = () => {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      const t = body.querySelector('#tm-txt'), arc = body.querySelector('#tm-arc');
+      if (t) t.textContent = `${m}:${s}`;
+      if (arc) arc.setAttribute('stroke-dashoffset', String(326.7 * (1 - sec / Math.max(1, total))));
+    };
+    body.querySelector('#tm-start').addEventListener('click', () => {
+      running = !running;
+      if (running) {
+        iv = setInterval(() => {
+          if (!document.body.contains(body)) { clearInterval(iv); return; }
+          if (sec > 0) { sec--; draw(); }
+          else { clearInterval(iv); running = false; playTone(880, 0.4, 'triangle', 0.14); pushNotif('المؤقت', 'انتهت جلسة التركيز!'); setIsland('انتهى مؤقت التركيز'); }
+        }, 1000);
+      } else clearInterval(iv);
+    });
+    body.querySelector('#tm-reset').addEventListener('click', () => { clearInterval(iv); running = false; total = sec = 25 * 60; draw(); });
+    body.querySelector('#tm-5').addEventListener('click', () => { clearInterval(iv); running = false; total = sec = 5 * 60; draw(); });
+  }
+
+  /* ===== APP 12: Smart Unit Converter ===== */
+  function renderConverterApp(body) {
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto;">
+        <strong>المحوّل الذكي السريع</strong>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="muted">الحجم الرقمي (MB ↔ GB ↔ KB)</label>
+          <input class="input" id="cv-mb" type="number" value="1024" placeholder="بالميجابايت MB">
+          <div class="muted" id="cv-data-out">—</div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="muted">درجة الحرارة (°C ↔ °F ↔ K)</label>
+          <input class="input" id="cv-c" type="number" value="25" placeholder="مئوية °C">
+          <div class="muted" id="cv-temp-out">—</div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="muted">حاسبة سريعة بالدينار الجزائري (سعر صرف قابل للتعديل)</label>
+          <div class="row">
+            <input class="input" id="cv-amt" type="number" value="10" style="flex:1;" placeholder="المبلغ">
+            <input class="input" id="cv-rate" type="number" value="135" style="width:110px;" placeholder="سعر الصرف">
+          </div>
+          <div class="muted" id="cv-fx-out">—</div>
+        </div>
+      </div>
+    `;
+    const calc = () => {
+      const mb = parseFloat(body.querySelector('#cv-mb').value) || 0;
+      body.querySelector('#cv-data-out').textContent = `${(mb / 1024).toFixed(3)} GB · ${(mb * 1024).toLocaleString()} KB`;
+      const c = parseFloat(body.querySelector('#cv-c').value) || 0;
+      body.querySelector('#cv-temp-out').textContent = `${(c * 9 / 5 + 32).toFixed(1)} °F · ${(c + 273.15).toFixed(1)} K`;
+      const amt = parseFloat(body.querySelector('#cv-amt').value) || 0;
+      const rate = parseFloat(body.querySelector('#cv-rate').value) || 0;
+      body.querySelector('#cv-fx-out').textContent = `${amt} × ${rate} = ${(amt * rate).toLocaleString()} دج (سعر مرجعي من إدخالك)`;
+    };
+    body.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+    calc();
+  }
+
+  /* ===== APP 13: Star System Portal Bridge ===== */
+  function renderPortalApp(body) {
+    const links = [
+      { title: 'الصفحة الرئيسية للمنظومة', url: './index.html', desc: 'البوابة الكونية ثلاثية الأبعاد' },
+      { title: 'Nexus Core (المحركات الخمسة)', url: './nexus_core.html', desc: 'IndexedDB + WebWorker + P2P + Termux + Firestore' },
+      { title: 'Cloud Nexus (Firebase MFA)', url: './cloud_nexus.html', desc: 'بوابة الدخول والمزامنة السحابية' },
+      { title: 'Khaled OS Kernel', url: './khaled_os_kernel.html', desc: 'النواة السابقة مع VFS المشفّر' },
+      { title: 'Galaxy Sync Hub', url: './galaxy_sync_hub.html', desc: 'مركز التزامن والفحص' },
+      { title: 'احتفالية 2027', url: './year_2027_celebration.html', desc: 'العداد التنازلي والألعاب النارية' }
+    ];
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <strong>بوابة منظومة النجوم 3D</strong>
+        <div class="muted">انتقل مباشرةً إلى أي وحدة من وحدات الأرشيف الكامل عند فتحه عبر GitHub Pages أو خادم محلي.</div>
+        ${links.map(l => `
+          <a href="${l.url}" class="file-row" style="text-decoration:none;color:var(--text);">
+            <div><strong>🌌 ${escHtml(l.title)}</strong><div class="muted">${escHtml(l.desc)}</div></div>
+            <span class="pill-badge">فتح ↗</span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* ===== Spotlight Search ===== */
+  const spBack = document.getElementById('spotlight-backdrop');
+  const spIn = document.getElementById('spotlight-input');
+  const spRes = document.getElementById('spotlight-results');
+  function openSpotlight() {
+    spBack.classList.add('open'); spIn.value = ''; renderSpotlight(''); spIn.focus(); playTone(620, 0.05);
+  }
+  function closeSpotlight() { spBack.classList.remove('open'); }
+  function renderSpotlight(q) {
+    const nq = normalizeAr(q);
+    const results = [];
+    APPS.forEach(a => {
+      if (!nq || normalizeAr(a.name + ' ' + a.id).includes(nq))
+        results.push({ label: `${a.icon} ${a.name}`, sub: 'تطبيق', run: () => openApp(a.id) });
+    });
+    state.vfs.forEach(f => {
+      if (nq && normalizeAr(f.name + ' ' + f.content).includes(nq))
+        results.push({ label: `📄 ${f.name}`, sub: 'ملف VFS', run: () => openApp('files') });
+    });
+    state.notes.forEach(n => {
+      if (nq && normalizeAr(n.title + ' ' + n.tag).includes(nq))
+        results.push({ label: `📝 ${n.title}`, sub: 'ملاحظة', run: () => openApp('notes') });
+    });
+    ['ios', 'android', 'harmony'].forEach(m => {
+      if (!nq || normalizeAr('تحويل نظام ' + m).includes(nq))
+        results.push({ label: `✨ التحويل إلى وضع ${m.toUpperCase()}`, sub: 'نظام', run: () => { state.os = m; applyLook(); saveState(); } });
+    });
+    spRes.innerHTML = results.slice(0, 10).map((r, i) => `
+      <div class="sp-item" data-ri="${i}"><span>${escHtml(r.label)}</span><span class="muted">${escHtml(r.sub)}</span></div>
+    `).join('') || '<div class="muted" style="padding:12px;text-align:center;">لا توجد نتائج</div>';
+    spRes.querySelectorAll('[data-ri]').forEach(el => el.addEventListener('click', () => {
+      results[el.dataset.ri].run(); closeSpotlight();
+    }));
+  }
+  spIn.addEventListener('input', e => renderSpotlight(e.target.value));
+  spBack.addEventListener('click', e => { if (e.target === spBack) closeSpotlight(); });
+
+  /* ===== Control Center & Header Wire-up ===== */
+  const cc = document.getElementById('control-center');
+  document.getElementById('btn-cc').addEventListener('click', () => cc.classList.toggle('open'));
+  document.getElementById('cc-close').addEventListener('click', () => cc.classList.remove('open'));
+  document.getElementById('btn-spotlight').addEventListener('click', openSpotlight);
+  document.getElementById('desktop-search-btn').addEventListener('click', openSpotlight);
+  document.getElementById('w-open-super').addEventListener('click', () => openApp('super'));
+  document.getElementById('btn-lock').addEventListener('click', () => {
+    document.getElementById('lock-screen').classList.remove('unlocked');
+    cc.classList.remove('open');
+  });
+  document.getElementById('unlock-btn').addEventListener('click', () => {
+    document.getElementById('lock-screen').classList.add('unlocked');
+    playTone(523, 0.08); setTimeout(() => playTone(659, 0.12), 70);
+    setIsland('مرحباً بك يا خالد في TRINITY OS V31 HYPER');
+  });
+  document.querySelectorAll('[data-os-switch]').forEach(b => b.addEventListener('click', () => {
+    state.os = b.dataset.osSwitch; applyLook(); saveState(); playTone(580, 0.06);
+    setIsland('تم التبديل إلى ' + b.textContent.trim());
+  }));
+  document.querySelectorAll('#control-center [data-set-theme]').forEach(b => b.addEventListener('click', () => {
+    state.theme = b.dataset.setTheme; applyLook(); saveState();
+  }));
+  document.getElementById('bright-slider').addEventListener('input', e => { state.brightness = +e.target.value; applyLook(); });
+  document.getElementById('bright-slider').addEventListener('change', saveState);
+  document.getElementById('blur-slider').addEventListener('input', e => { state.blur = +e.target.value; applyLook(); });
+  document.getElementById('blur-slider').addEventListener('change', saveState);
+  document.getElementById('cc-sound').addEventListener('click', () => { state.sound = !state.sound; applyLook(); saveState(); });
+  document.getElementById('cc-motion').addEventListener('click', () => { state.motion = !state.motion; applyLook(); saveState(); });
+  document.getElementById('cc-focus').addEventListener('click', () => { state.focus = !state.focus; applyLook(); saveState(); toast(state.focus ? 'تم تفعيل وضع التركيز' : 'تم إيقاف وضع التركيز'); });
+  document.getElementById('cc-super').addEventListener('click', () => { cc.classList.remove('open'); openApp('super'); });
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSpotlight(); }
+    if (e.key === 'Escape') { closeSpotlight(); cc.classList.remove('open'); }
+  });
+
+  /* ===== Live Nebula Canvas Wallpaper ===== */
+  const wp = document.getElementById('wallpaper-canvas');
+  const wctx = wp.getContext('2d');
+  let W = 0, H = 0, orbs = [];
+  function resizeWp() {
+    W = wp.width = window.innerWidth; H = wp.height = window.innerHeight;
+    orbs = Array.from({ length: 5 }, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+      r: Math.max(W, H) * (0.22 + i * 0.05)
+    }));
+  }
+  window.addEventListener('resize', resizeWp); resizeWp();
+  let lastT = performance.now(), frames = 0;
+  function tick(now) {
+    frames++;
+    if (now - lastT >= 1000) {
+      const f = document.getElementById('w-fps');
+      if (f) f.textContent = (state.motion ? frames : 0) + ' fps';
+      frames = 0; lastT = now;
+    }
+    const light = state.theme === 'light';
+    wctx.fillStyle = light ? '#e7eefb' : '#070b14';
+    wctx.fillRect(0, 0, W, H);
+    const cols = light
+      ? ['rgba(79,140,255,0.22)', 'rgba(168,85,247,0.16)', 'rgba(16,185,129,0.14)', 'rgba(236,72,153,0.14)', 'rgba(56,189,248,0.18)']
+      : ['rgba(79,140,255,0.26)', 'rgba(168,85,247,0.24)', 'rgba(6,182,212,0.18)', 'rgba(236,72,153,0.15)', 'rgba(16,185,129,0.14)'];
+    orbs.forEach((o, i) => {
+      if (state.motion) {
+        o.x += o.vx; o.y += o.vy;
+        if (o.x < 0 || o.x > W) o.vx *= -1;
+        if (o.y < 0 || o.y > H) o.vy *= -1;
+      }
+      const g = wctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0, cols[i % cols.length]); g.addColorStop(1, 'transparent');
+      wctx.fillStyle = g; wctx.fillRect(0, 0, W, H);
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ===== V31 Wire-up ===== */
+  const nc = document.getElementById('notif-center');
+  document.getElementById('btn-notif').addEventListener('click', () => { nc.classList.toggle('open'); cc.classList.remove('open'); });
+  document.getElementById('notif-close').addEventListener('click', () => nc.classList.remove('open'));
+  document.getElementById('notif-clear').addEventListener('click', () => { state.notifications = []; saveState(); renderNotifs(); });
+  document.querySelectorAll('[data-ws]').forEach(b => b.addEventListener('click', () => switchWorkspace(Number(b.dataset.ws))));
+  renderNotifs();
+  switchWorkspace(state.workspace || 1);
+
+  /* ===== Boot ===== */
+  applyLook();
+  renderLaunchers();
+  refreshWidgets();
+  updateWinStats();
+})();
+</script>
+</body>
+</html>

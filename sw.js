@@ -1,40 +1,62 @@
-const CACHE_NAME = 'star-system-v27.0-nexus';
+/* sw.js — V28.0 OMEGA_UNIFIED */
+const CACHE_NAME = 'star-system-v33.0-final';
 const ASSETS = [
-  'index.html',
-  'cloud_nexus.html',
-  'mfa_enroll.html',
-  'nova_os.html',
-  'sun_core.html',
-  'planet_shield.html',
-  'planet_gamma.html',
-  'gamma_moon_ai.html',
-  'star_ledger.html',
-  'planet_beta.html',
-  'planet_delta.html', 'stellar_lab.html', 'nasa_mission_lab.html', 'play_scout.html', 'cosmos_command.html', 'quantum_neural_forge.html', 'hyper_engine_3d.html', 'webgl_singularity.html', 'cloud-sync-engine.js', 'eye_guard.js', 'solar_3d_core.js', 'raytracer_studio.html', 'neuro_voice_os.html', 'future_matrix.html', 'delta_3010.html', 'live_hub_3010.html', 'synth_lab_3010.html', 'master_portal_3010.html', 'omega_ai_matrix.html', 'singularity_os_3099.html', 'physics_sandbox_3099.html', 'apex_command_3099.html', 'genesis_ai_3099.html', 'beta_3010.html', 'gamma_3010.html',
-  'quantum_designer.html',
-  'evolution_lab.html', 'binary_explorer.html', 'aegis_omega_soc.html', 'evolution_lab_stellar_app.py',
-  'eye_guard.js?v=17.0',
-  'gamma_real_offers.js',
-  'rnfc_user_staged.js',
-  'gamma_data.js',
-  'gamma_shield.html',
-  'solar_registry.js',
-  'solar_security_core.js',
-  'manifest.json',
-  'icon-192.png',
-  'icon-512.png'
+  "index.html",
+  "nexus_core.html",
+  "cloud_nexus.html",
+  "mfa_enroll.html",
+  "khaled_os_kernel.html",
+  "stellar_ios.html",
+  "sovereign_command.html",
+  "galaxy_sync_hub.html",
+  "infinity_studio.html",
+  "infinity_deck.html",
+  "year_2027_celebration.html",
+  "nova_os.html",
+  "sun_core.html",
+  "planet_gamma.html",
+  "planet_beta.html",
+  "planet_delta.html",
+  "planet_shield.html",
+  "gamma_moon_ai.html",
+  "star_ledger.html",
+  "solar_3d_core.js",
+  "solar_registry.js",
+  "solar_security_core.js",
+  "solar_route_guard.js",
+  "solar_sync_bus.js",
+  "nexus_db_engine.js",
+  "nexus_p2p_sync.js",
+  "nexus_ai_worker.js",
+  "eye_guard.js",
+  "manifest.json"
 ];
-self.addEventListener('install', (e) => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
-});
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
   );
 });
-self.addEventListener('fetch', (e) => {
-  e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(
+      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+    )).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    fetch(event.request).then((resp) => {
+      if (resp && resp.ok) {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+      }
+      return resp;
+    }).catch(() => caches.match(event.request))
+  );
 });

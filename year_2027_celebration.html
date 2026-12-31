@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
+<title>هدية العام الجديد 2027 — V26.0 AEGIS_HARDENED</title>
+<script src="solar_3d_core.js"></script>
+<script src="solar_registry.js"></script>
+<script src="solar_security_core.js"></script>
+<script src="solar_route_guard.js"></script>
+<script src="solar_sync_bus.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;background:#02040a;color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:auto;}
+canvas#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;touch-action:none;cursor:pointer;}
+.overlay{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 84px;gap:16px;pointer-events:none;}
+.card{
+  pointer-events:auto;width:min(620px,96vw);
+  background:rgba(7,14,30,0.74);border:1px solid rgba(251,191,36,0.38);
+  border-radius:24px;padding:20px 18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 20px 70px rgba(0,0,0,0.65),0 0 40px rgba(251,191,36,0.12);
+  text-align:center;display:grid;gap:12px;
+}
+h1{font-size:24px;background:linear-gradient(90deg,#fde047,#fb923c,#f472b6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;}
+.box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:10px 6px;}
+.box b{display:block;font-size:26px;font-weight:800;color:#fde047;font-variant-numeric:tabular-nums;}
+.box span{font-size:11px;color:#cbd5e1;}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+button,a.btn{
+  cursor:pointer;border:none;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px;
+  color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);
+}
+a.btn.cy{background:linear-gradient(135deg,#0284c7,#0ea5e9);}
+a.btn.em{background:linear-gradient(135deg,#059669,#10b981);}
+textarea{
+  width:100%;min-height:92px;border-radius:12px;border:1px solid rgba(148,163,184,0.3);
+  background:rgba(2,6,23,0.78);color:#fff;padding:10px 12px;font-size:13px;font-family:inherit;line-height:1.6;
+}
+.hint{font-size:12px;color:#94a3b8;}
+</style>
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="overlay">
+  <div class="card">
+    <div style="font-size:12px;letter-spacing:1.2px;color:#fde68a;font-weight:700;">V26.0 AEGIS_HARDENED · كل عام وأنت بخير يا خالد</div>
+    <h1>🎆 أهلاً بعام 2027 — عام الإنجاز والسيادة الرقمية</h1>
+    <div class="cd">
+      <div class="box"><b id="dd">00</b><span>يوم</span></div>
+      <div class="box"><b id="hh">00</b><span>ساعة</span></div>
+      <div class="box"><b id="mm">00</b><span>دقيقة</span></div>
+      <div class="box"><b id="ss">00</b><span>ثانية</span></div>
+    </div>
+    <div id="nyMsg" style="font-size:13.5px;color:#bae6fd;">اضغط في أي مكان بالسماء لإطلاق الألعاب النارية ✨</div>
+    <div class="btns">
+      <button id="btnBoom">🎆 إطلاق عرض ألعاب نارية</button>
+      <a class="btn cy" href="khaled_os_kernel.html">🖥️ KhaledOS V25</a>
+      <a class="btn em" href="cloud_nexus.html">☁️ السحابة المشفّرة</a>
+      <a class="btn cy" href="index.html">← الرئيسية</a>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:right;">
+    <strong style="font-size:15px;color:#fde047;">💌 كبسولة أهداف 2027 (تُحفظ داخل KhaledOS VFS)</strong>
+    <textarea id="goals" placeholder="اكتب أهم أهدافك لعام 2027 هنا... وتُحفظ مباشرة في /goals_2027.txt لتزامنها مع السحابة المشفّرة."></textarea>
+    <div class="btns" style="justify-content:flex-start;">
+      <button id="btnSaveGoals" style="background:linear-gradient(135deg,#059669,#10b981);">💾 حفظ الكبسولة في النظام</button>
+      <span id="gStat" class="hint" style="align-self:center;"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const VFS_KEY = 'khaled_os_vfs_v1';
+function loadVFS(){try{return JSON.parse(localStorage.getItem(VFS_KEY)||'{}');}catch{return {};}}
+const gEl = document.getElementById('goals');
+gEl.value = loadVFS()['/goals_2027.txt'] || '';
+document.getElementById('btnSaveGoals').onclick = () => {
+  const v = loadVFS();
+  v['/goals_2027.txt'] = gEl.value;
+  localStorage.setItem(VFS_KEY, JSON.stringify(v));
+  document.getElementById('gStat').textContent = 'تم الحفظ داخل /goals_2027.txt ✓';
+};
+
+// Fireworks physics canvas
+const c = document.getElementById('sky'), ctx = c.getContext('2d');
+let W = 1, H = 1;
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  W = window.innerWidth; H = window.innerHeight;
+  c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', resize); resize();
+
+const PAL = ['#fde047','#fb923c','#f472b6','#38bdf8','#34d399','#c084fc','#ffffff'];
+let parts = [], stars = Array.from({length:95},()=>({x:Math.random()*W,y:Math.random()*H,s:0.6+Math.random()*1.4,a:0.25+Math.random()*0.6}));
+function burst(x, y) {
+  const col = PAL[Math.floor(Math.random()*PAL.length)];
+  const n = 52;
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + (Math.random()-0.5)*0.2;
+    const sp = 1.6 + Math.random() * 4.6;
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.012+Math.random()*0.014,col,sz:1.6+Math.random()*2});
+  }
+}
+c.addEventListener('pointerdown', e => burst(e.clientX, e.clientY));
+document.getElementById('btnBoom').onclick = () => {
+  for (let i = 0; i < 4; i++) setTimeout(() => burst(W*(0.2+Math.random()*0.6), H*(0.15+Math.random()*0.4)), i*240);
+};
+
+function frame(){
+  ctx.fillStyle = 'rgba(2,4,10,0.22)'; ctx.fillRect(0,0,W,H);
+  for (const s of stars) { ctx.fillStyle = `rgba(226,232,240,${s.a})`; ctx.fillRect(s.x, s.y, s.s, s.s); }
+  if (Math.random() < 0.025) burst(W*(0.15+Math.random()*0.7), H*(0.12+Math.random()*0.45));
+  parts = parts.filter(p => p.life > 0.02);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.065; p.vx *= 0.985; p.life -= p.decay;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+frame();
+
+// Live countdown to 2027-01-01 00:00:00 local time
+const target = new Date('2027-01-01T00:00:00').getTime();
+let fired = false;
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('dd').textContent = String(d).padStart(2,'0');
+  document.getElementById('hh').textContent = String(h).padStart(2,'0');
+  document.getElementById('mm').textContent = String(m).padStart(2,'0');
+  document.getElementById('ss').textContent = String(s).padStart(2,'0');
+  if (diff === 0 && !fired) {
+    fired = true;
+    document.getElementById('nyMsg').textContent = '🎉 عام 2027 مبارك وسعيد يا خالد!';
+    document.getElementById('btnBoom').click();
+  }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
