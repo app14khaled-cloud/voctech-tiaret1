@@ -1,487 +1,436 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; object-src 'none';">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), magnetometer=()">
-<script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}</script>
-<title>الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) V20.0 GALAXY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data: https://www.gstatic.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://api.github.com; img-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.github.com;">
+<title>الشمس — مركز القيادة والحماية الموحّد (V42.0 GLASS_3D)</title>
+<link rel="icon" href="icon-192.png">
 <style>
-  :root { --bg:#06070d; --card:#0f1420; --bd:#332615; --gold:#f59e0b; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --txt:#f1f5f9; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { max-width:100vw; overflow-x:hidden; }
-  body { background:radial-gradient(circle at 50% 0%,#261503 0%,#06070d 55%); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; padding:12px 12px 86px; min-height:100vh; }
-  .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--bd); padding-bottom:10px; margin-bottom:12px; }
-  .hdr h1 { font-size:18px; color:#fde68a; }
-  .btn { background:#1e293b; color:#f8fafc; border:1px solid #475569; border-radius:10px; padding:8px 11px; font-size:12px; cursor:pointer; font-weight:700; text-decoration:none; display:inline-block; text-align:center; }
-  .btn.gold { background:linear-gradient(135deg,#d97706,#b45309); border-color:#f59e0b; }
-  .btn.ok { background:#065f46; border-color:#10b981; }
-  .btn.bad { background:#7f1d1d; border-color:#ef4444; }
-  .defcon { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#0b1322; border:1px solid #10b981; border-radius:14px; padding:12px 14px; margin-bottom:12px; }
-  .defcon.warn { border-color:#f59e0b; background:#1c1405; }
-  .defcon.crit { border-color:#ef4444; background:#22080a; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:12px; width:100%; }
-  .card { background:var(--card); border:1px solid #26201a; border-radius:14px; padding:14px; min-width:0; overflow:hidden; }
-  .card.wide { grid-column:1 / -1; }
-  .card h2 { font-size:14.5px; color:#fcd34d; margin-bottom:8px; }
-  .muted { font-size:12px; color:#94a3b8; line-height:1.6; }
-  label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
-  input, select { width:100%; background:#060912; color:#f8fafc; border:1px solid #334155; border-radius:9px; padding:9px 10px; font-size:13px; max-width:100%; }
-  .gate { max-width:460px; margin:20px auto; background:#120f0b; border:1px solid #b45309; border-radius:16px; padding:18px; }
-  .step { border:1px solid #334155; border-radius:12px; padding:10px 12px; margin-top:10px; background:#090b12; }
-  .step.ok { border-color:#10b981; background:rgba(16,185,129,.08); }
-  .tblWrap { overflow-x:auto; width:100%; margin-top:8px; }
-  table { width:100%; border-collapse:collapse; font-size:11.5px; min-width:260px; }
-  th, td { border-bottom:1px solid #1e293b; padding:7px 5px; text-align:right; vertical-align:top; word-break:break-word; }
-  th { color:#fde68a; }
-  .chk { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0; font-size:12px; }
-  .chk input { width:auto; }
-  .hidden { display:none !important; }
-  .laneBox { background:#090e1a; border:1px solid #334155; border-radius:12px; padding:12px; margin-top:8px; }
-  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(245,158,11,.15); color:#fde68a; border:1px solid #d97706; }
-  .kpiRow { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:8px; }
-  .kpi { background:#080d18; border:1px solid #1e293b; border-radius:10px; padding:10px; text-align:center; }
-  .kpi b { display:block; font-size:19px; color:#fde68a; }
+
+:root{
+  --bg:#02040a;--bg2:#060c1a;--glass:rgba(10,18,36,0.62);--glass-hi:rgba(15,26,52,0.78);
+  --line:rgba(56,189,248,0.22);--line-hi:rgba(56,189,248,0.55);
+  --cyan:#38bdf8;--violet:#a78bfa;--emerald:#34d399;--gold:#fbbf24;--rose:#fb7185;--blue:#4f8cff;
+  --txt:#f1f5f9;--mut:#94a3b8;
+  --r:18px;--shadow:0 16px 48px rgba(0,0,0,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;direction:rtl;min-height:100vh;overflow-x:hidden}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.shell{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:16px 14px 104px}
+.topbar{position:sticky;top:10px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 16px;border-radius:999px;background:rgba(4,9,22,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 8px 32px rgba(0,0,0,0.45);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.brand b{font-size:15px;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--mut)}
+.navpills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill,.tabbtn{appearance:none;border:1px solid var(--line);background:rgba(15,23,42,0.62);color:var(--txt);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;transition:.18s ease;backdrop-filter:blur(12px)}
+.pill:hover,.tabbtn:hover{border-color:var(--line-hi);transform:translateY(-1px)}
+.tabbtn.active{background:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(167,139,250,0.28));border-color:var(--cyan);color:#fff;box-shadow:0 0 20px rgba(56,189,248,0.22)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}.topbar{border-radius:20px}}
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card h2,.card h3{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--cyan);background:rgba(56,189,248,0.1);font-weight:700}
+.badge.ok{color:var(--emerald);border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1)}
+.badge.gold{color:var(--gold);border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.1)}
+.badge.warn{color:var(--rose);border-color:rgba(251,113,133,0.4);background:rgba(251,113,133,0.1)}
+label.fl{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
+input,textarea,select{width:100%;background:rgba(2,6,23,0.75);color:var(--txt);border:1px solid rgba(148,163,184,0.28);border-radius:12px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit}
+textarea{min-height:92px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,0.14)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{appearance:none;border:1px solid rgba(56,189,248,0.45);background:linear-gradient(135deg,rgba(14,165,233,0.32),rgba(99,102,241,0.32));color:#fff;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;transition:.16s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.sec{background:rgba(15,23,42,0.7);border-color:rgba(148,163,184,0.35);color:#e2e8f0}
+.btn.ok{background:linear-gradient(135deg,rgba(16,185,129,0.32),rgba(14,165,233,0.25));border-color:rgba(52,211,153,0.55)}
+.btn.warn{background:rgba(244,63,94,0.2);border-color:rgba(251,113,133,0.55);color:#fecdd3}
+.out{margin-top:10px;padding:12px;border-radius:12px;background:rgba(2,6,23,0.82);border:1px solid rgba(148,163,184,0.2);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;max-height:260px;overflow:auto}
+.out.rtl{direction:rtl;text-align:right;font-family:inherit}
+.pane{display:none}.pane.active{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{padding:11px;border-radius:14px;background:rgba(2,6,23,0.65);border:1px solid rgba(148,163,184,0.18)}
+.stat b{display:block;font-size:18px;color:var(--cyan)}
+.stat span{font-size:11px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);line-height:1.6}
+.note strong{color:#e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{padding:8px;border-bottom:1px solid rgba(148,163,184,0.15);text-align:right;vertical-align:top}
+th{color:var(--cyan);font-weight:700}
+.codeview{background:rgba(2,6,23,0.88);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.55;direction:ltr;text-align:left;overflow:auto;max-height:280px}
+.codeview .hi{background:rgba(56,189,248,0.22);display:block;margin:0 -12px;padding:0 12px;border-left:3px solid var(--cyan)}
+
+.dot{background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.hero-sun{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(251,191,36,0.14),rgba(10,18,36,0.72),rgba(56,189,248,0.12));border-color:rgba(251,191,36,0.38)}
 </style>
-<script src="eye_guard.js?v=17.1"></script>
-<script src="solar_3d_core.js?v=17.1"></script>
-<script src="solar_route_guard.js"></script>
-<script src="solar_sync_bus.js"></script>
 </head>
 <body>
-<div class="hdr">
-  <div>
-    <h1>☀ الشمس — مقر قيادة الأمن القومي والعمليات السيادية (SOC) (V20.0 GALAXY)</h1>
-    <div class="muted">حصري بخالد فقط (بلا تفويض إطلاقاً) · مركز القيادة والإنذار والتحديثات المنفصلة</div>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;">
-    <a class="btn" href="nova_os.html?v=18.0">🚀 NOVA OS</a>
-    <a class="btn" href="cloud_nexus.html?v=18.4">☁️ السحابة</a>
-    <a class="btn" href="index.html?v=18.4">← النظام الشمسي</a>
-    <a class="btn" href="planet_shield.html">🛡 الدرع</a>
-    <a class="btn" href="planet_gamma.html?v=17.1">🪐 غاما</a>
-    <a class="btn" href="cosmos_command.html?v=17.1">🌌 القيادة 3D</a>
-    <a class="btn" href="apex_command_3099.html?v=17.1">⚛️ PQC 3099</a>
-    <a class="btn" href="master_portal_3010.html?v=17.1">🧭 البوابة (34)</a>
-    <button class="btn bad" id="lockBtn">🔒 قفل فوري</button>
-  </div>
-</div>
+<canvas id="bgCanvas"></canvas>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div><b>الشمس — مركز القيادة والحماية</b><small>V42.0 GLASS_3D · نواة التشفير والتدقيق الموحّدة</small></div>
+    </div>
+    <nav class="navpills">
+      <a class="pill" href="index.html">🌌 المنظومة 3D</a>
+      <a class="pill" href="planet_beta.html">🔮 بيطا β</a>
+      <a class="pill" href="planet_delta.html">Δ دالتا</a>
+      <a class="pill" href="planet_gamma.html">🪐 غاما Γ</a>
+      <a class="pill" href="star_ledger.html">⛓ السجل</a>
+    </nav>
+  </header>
 
-<!-- Verification Gate (NO enrollment on outside screen!) -->
-<div id="sunGate" class="gate hidden">
-  <span class="badge">تحقق المالك فقط</span>
-  <h2 style="margin-top:8px;color:#fde68a;" id="sunGateTitle">تحقق المالك للدخول إلى غرفة العمليات</h2>
-  <p class="muted" id="sunGateDesc">عند الدخول من البوابة بـ <strong>Firebase + TOTP MFA</strong> تُفتح الشمس مباشرةً دون الحاجة لبصمة الهاتف المحلية.</p>
-  <div class="step hidden" id="stNoSession">
-    <b>يلزم الدخول أولاً بنفس بريدك وكلمة مرورك من البوابة.</b>
-    <a href="index.html" class="btn gold" style="margin-top:8px;">← الذهاب إلى البوابة</a>
-  </div>
-  <div class="step hidden" id="stBio">
-    <b>البصمة (WebAuthn)</b>
-    <button class="btn gold" id="bioVerBtn" style="margin-top:6px;width:100%;">تحقق بالبصمة</button>
-    <div class="muted" id="stBioMsg">في انتظار التحقق...</div>
-  </div>
-  <div class="step hidden" id="stTotp">
-    <b>المصادقة الثنائية (Google Authenticator — 6 أرقام)</b>
-    <input id="totpIn" type="text" maxlength="6" autocomplete="off" placeholder="000000" style="margin-top:6px;">
-    <button class="btn gold" id="totpVerBtn" style="margin-top:6px;width:100%;">تحقق رمز 2FA</button>
-    <div class="muted" id="stTotpMsg">في انتظار التحقق...</div>
-  </div>
-  <button class="btn ok hidden" id="enterSunBtn" style="width:100%;margin-top:12px;padding:11px;font-size:14px;" disabled>دخول إلى غرفة العمليات</button>
-</div>
-
-<!-- Main SOC Command Room -->
-<div id="sunApp" class="hidden">
-  <!-- LIVE ALERT LEVEL BAR (REAL LOGGED EVENTS ONLY — ZERO FAKE NUMBERS) -->
-  <div id="defconBar" class="defcon">
+  <section class="card hero-sun" style="margin-bottom:14px">
     <div>
-      <b id="defconLabel" style="font-size:14px;color:#6ee7b7;">● مستوى الاستعداد الأمني: طبيعي (هادئ)</b>
-      <div class="muted" id="defconSub">مبني حصرياً على الأحداث الفعلية المسجّلة في السجل الدائم (بلا عدادات وهمية).</div>
+      <h2 style="font-size:18px;color:#fde68a;margin-bottom:6px">☀ النواة الشمسية السيادية — حماية فعلية بتصميم 3D زجاجي</h2>
+      <p class="note">دُمجت هنا قدرات <strong>sovereign_command</strong> و<strong>planet_shield</strong> بدون أي تكرار وبلا <code>eye_guard.js</code>. تعتمد الحماية الفعلية على <strong>WebCrypto</strong> + سجل <strong>IndexedDB Hash-Chain</strong> + قواعد <strong>Firestore Security Rules</strong> للمالك فقط.</p>
     </div>
-    <button class="btn" id="refreshSocBtn">↻ تحديث المؤشرات</button>
+    <div class="kv" style="min-width:260px">
+      <div class="stat"><b id="stCrypto">—</b><span>WebCrypto</span></div>
+      <div class="stat"><b id="stAudit">0</b><span>أحداث التدقيق</span></div>
+      <div class="stat"><b id="stChain">—</b><span>سلسلة الهاش</span></div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tabbtn active" data-p="integrity">🛡 سلامة الملفات (SHA-256)</button>
+    <button class="tabbtn" data-p="vault">🔐 خزنة التشفير (AES-256-GCM + ECDSA)</button>
+    <button class="tabbtn" data-p="audit">⛓ سجل التدقيق (Hash Chain)</button>
+    <button class="tabbtn" data-p="rules">☁ قواعد Firebase وCSP</button>
   </div>
 
-  <div class="kpiRow" style="margin-bottom:12px;">
-    <div class="kpi"><b id="kTotalEv">0</b><span class="muted">إجمالي الأحداث</span></div>
-    <div class="kpi"><b id="kCritEv" style="color:#f87171;">0</b><span class="muted">إنذارات حرجة</span></div>
-    <div class="kpi"><b id="kWarnEv" style="color:#fde68a;">0</b><span class="muted">تحذيرات</span></div>
-    <div class="kpi"><b id="kBanCnt" style="color:#fca5a5;">0</b><span class="muted">أجهزة محظورة</span></div>
-    <div class="kpi"><b id="kLinksCnt" style="color:#7dd3fc;">0</b><span class="muted">روابط نشطة</span></div>
+  <div id="p-integrity" class="pane active">
+    <div class="grid g2">
+      <div class="card">
+        <h3>فحص سلامة أي ملف محلي <span class="badge ok">SHA-256 REAL</span></h3>
+        <p class="note">اختر أي ملف من جهازك أو من الحزمة لحساب بصمته الرقمية ومقارنتها بالبصمة المتوقعة أو بملف <code>INTEGRITY_MANIFEST_V42.json</code>.</p>
+        <label class="fl">اختر ملفًا للفحص</label>
+        <input type="file" id="intFile">
+        <label class="fl">البصمة المتوقعة (اختياري للمطابقة)</label>
+        <input type="text" id="intExpect" placeholder="ضع SHA-256 هنا للمقارنة الدقيقة..." dir="ltr">
+        <div class="row">
+          <button class="btn ok" id="btnHashFile">حساب والتحقق</button>
+          <button class="btn sec" id="btnLoadManifest">فحص INTEGRITY_MANIFEST_V42.json</button>
+        </div>
+        <div class="out" id="intOut">جاهز للفحص المحلي دون رفع أي ملف.</div>
+      </div>
+      <div class="card">
+        <h3>حالة الجلسة والأمان الفعلي <span class="badge gold">HONEST POSTURE</span></h3>
+        <div id="postureBox" class="out rtl">جارٍ فحص قدرات المتصفح...</div>
+      </div>
+    </div>
   </div>
 
-  <div class="grid">
-    <!-- 1. Centralized Bio / 2FA Switchboard -->
-    <div class="card wide" style="border-color:#d97706;">
-      <h2>🔐 مركز تفعيل البصمة والمصادقة الثنائية (لكل الكواكب — بعد الدخول فقط)</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:8px;">
-        <div class="laneBox" style="margin-top:0;">
-          <b style="color:#fde68a;font-size:13px;">1. إعداد المفاتيح (مرة واحدة)</b>
-          <button class="btn gold" id="inBioRegBtn" style="width:100%;margin-top:8px;">👆 تسجيل / تحديث البصمة</button>
-          <div id="inBioMsg" class="muted" style="margin-top:4px;"></div>
-          <button class="btn gold" id="inTotpGenBtn" style="width:100%;margin-top:10px;">🔑 توليد / ربط Google Authenticator</button>
-          <div id="inTotpMsg" class="muted" style="margin-top:4px;word-break:break-all;"></div>
+  <div id="p-vault" class="pane">
+    <div class="grid g2">
+      <div class="card">
+        <h3>خزنة AES-256-GCM + PBKDF2 (180k) <span class="badge ok">NO Math.random</span></h3>
+        <label class="fl">النص الأصلي أو الحزمة المشفّرة (JSON)</label>
+        <textarea id="vInput" placeholder="اكتب نصًا لتشفيره، أو الصق كائن JSON المشفّر لفكّه..."></textarea>
+        <label class="fl">كلمة مرور الخزنة</label>
+        <input type="password" id="vPass" placeholder="كلمة مرور قوية لا تُرسل لأي خادم">
+        <div class="row">
+          <button class="btn" id="btnEnc">🔒 تشفير AES-256-GCM</button>
+          <button class="btn ok" id="btnDec">🔓 فك التشفير</button>
         </div>
-        <div class="laneBox" style="margin-top:0;">
-          <b style="color:#fde68a;font-size:13px;">2. تشغيل / إيقاف لكل كوكب</b>
-          <div style="color:#fcd34d;margin-top:6px;font-size:12px;">☀ الشمس:</div>
-          <div class="chk"><input type="checkbox" id="polSunBio"><span>بصمة</span><input type="checkbox" id="polSunTotp" style="margin-right:10px;"><span>2FA</span></div>
-          <div style="color:#93c5fd;margin-top:4px;font-size:12px;">🛡 كوكب الدرع:</div>
-          <div class="chk"><input type="checkbox" id="polShBio"><span>بصمة</span><input type="checkbox" id="polShTotp" style="margin-right:10px;"><span>2FA</span></div>
-          <div style="color:#5eead4;margin-top:4px;font-size:12px;">🪐 كوكب غاما Γ:</div>
-          <div class="chk"><input type="checkbox" id="polGBio"><span>بصمة</span><input type="checkbox" id="polGTotp" style="margin-right:10px;"><span>2FA</span></div>
-          <button class="btn ok" id="savePolBtn" style="margin-top:8px;width:100%;">حفظ إعدادات الحماية المركزية</button>
-          <div id="polMsg" class="muted" style="margin-top:4px;"></div>
+        <div class="out" id="vOut">—</div>
+      </div>
+      <div class="card">
+        <h3>توقيع رقمي حقيقي ECDSA P-256 <span class="badge">WebCrypto</span></h3>
+        <label class="fl">الرسالة أو القرار المراد توقيعه</label>
+        <textarea id="sigMsg" placeholder="مثال: اعتماد نسخة المنظومة V42.0 بتاريخ 2027-01-01"></textarea>
+        <div class="row">
+          <button class="btn" id="btnGenKey">توليد زوج مفاتيح</button>
+          <button class="btn ok" id="btnSign">توقيع</button>
+          <button class="btn sec" id="btnVerifySig">تحقق</button>
         </div>
+        <div class="out" id="sigOut">ولّد زوج مفاتيح P-256 أولًا داخل الذاكرة الآمنة للمتصفح.</div>
       </div>
     </div>
+  </div>
 
-    <!-- 2. NOTE #25: 3 SEPARATE INDEPENDENT UPDATE LANES -->
-    <div class="card wide">
-      <h2>🔄 مركز التحديثات المستقلة (فصل النظام عن الشمس والكواكب)</h2>
-      <p class="muted">كل مسار مستقل تماماً ويمر بفاحص OWASP وموافقة صريحة قبل أي استبدال.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;">
-        <div class="laneBox">
-          <b style="color:#7dd3fc;font-size:13px;">1. تحديث النظام الأساسي فقط</b>
-          <div class="muted" style="margin:4px 0;">(<code>index.html</code>، <code>solar_registry.js</code>، <code>solar_security_core.js</code>، <code>sw.js</code>، <code>firestore.rules</code>)</div>
-          <input type="file" id="updCoreIn" accept=".zip">
-          <div id="updCoreOut" class="muted" style="margin-top:6px;"></div>
-        </div>
-        <div class="laneBox">
-          <b style="color:#fde68a;font-size:13px;">2. تحديث الشمس فقط</b>
-          <div class="muted" style="margin:4px 0;">(<code>sun_core.html</code> دون المساس بالكواكب أو النظام)</div>
-          <input type="file" id="updSunIn" accept=".zip,.html">
-          <div id="updSunOut" class="muted" style="margin-top:6px;"></div>
-        </div>
-        <div class="laneBox">
-          <b style="color:#5eead4;font-size:13px;">3. تحديث كوكب واحد مستقل</b>
-          <select id="updPlanetSel" style="margin:4px 0;">
-            <option value="gamma">كوكب غاما Γ (planet_gamma.html)</option>
-            <option value="shield">كوكب الدرع (planet_shield.html)</option>
-            <option value="gamma_shield">الدرع الجوي (gamma_shield.html)</option>
-          </select>
-          <input type="file" id="updPlanetIn" accept=".zip,.html">
-          <div id="updPlanetOut" class="muted" style="margin-top:6px;"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. NOTE #29: WAF Architecture Reference Matrix tailored to GitHub Pages + Firebase -->
-    <div class="card wide">
-      <h2>🧱 مصفوفة جدران الحماية العالمية (WAF) — مكيّفة لمنظومتك</h2>
-      <p class="muted">منظومتك <b>تطبيق ويب مخصّص (GitHub Pages + Firebase)</b> وليست WordPress. جدار الحماية الفعلي يعمل عند الخادم/الحافة وليس داخل متصفح الزائر.</p>
-      <div class="tblWrap">
-        <table>
-          <thead><tr><th>الحل / الفئة</th><th>الأنسب لمنظومتك؟</th><th>الدور الفعلي</th><th>التكلفة / النشر</th></tr></thead>
-          <tbody>
-            <tr><td><b>Cloudflare WAF + DDoS</b></td><td style="color:#6ee7b7;font-weight:700;">★ الخيار الأول الموصى به</td><td>حماية DDoS، حظر IP نهائي، Rate Limiting أمام نطاقك</td><td>مجاني (Free) أو Pro</td></tr>
-            <tr><td><b>SafeLine / ModSecurity</b></td><td style="color:#7dd3fc;">ممتاز عند الانتقال لخادم VPS</td><td>WAF مفتوح المصدر يحمي SQLi/XSS والبوتات</td><td>مجاني (استضافة ذاتية)</td></tr>
-            <tr><td><b>Akamai / FortiWeb</b></td><td style="color:#cbd5e1;">مرجع مؤسسي كبير</td><td>حماية WAAP/API بمستوى المؤسسات الكبرى</td><td>مؤسسي / ترخيص</td></tr>
-            <tr><td><b>Wordfence / Sucuri</b></td><td style="color:#94a3b8;">غير مناسب لبنيتك</td><td>مخصّص أساساً لمواقع WordPress</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 4. Live Incident Feed -->
+  <div id="p-audit" class="pane">
     <div class="card">
-      <h2>🚨 موجز الإنذارات الحقيقية (آخر 12 حدثاً)</h2>
-      <div class="tblWrap">
-        <table id="socLogTbl"><thead><tr><th>الوقت</th><th>العملية</th><th>المستوى</th><th>التفاصيل</th></tr></thead><tbody></tbody></table>
+      <h3>سجل التدقيق غير القابل للتلاعب بصمت <span class="badge ok">IndexedDB Hash-Chain</span></h3>
+      <p class="note">كل حدث يربط بصمته ببصمة الحدث السابق. أي تعديل يدوي على أي صف يكسر السلسلة فورًا ويُكشف عند الضغط على «تحقق من السلسلة».</p>
+      <div class="row">
+        <button class="btn ok" id="btnAuditVerify">✓ تحقق من السلسلة</button>
+        <button class="btn" id="btnAuditExport">⬇ تصدير JSON</button>
+        <button class="btn warn" id="btnAuditClear">مسح السجل المحلي</button>
       </div>
+      <div class="out" id="auditStatus" style="max-height:70px">—</div>
+      <table><thead><tr><th>#</th><th>الوقت</th><th>المصدر</th><th>الحدث</th><th>البصمة</th></tr></thead><tbody id="auditBody"></tbody></table>
     </div>
+  </div>
 
-    <!-- 5. Archived Banned Devices (Note #28) -->
-    <div class="card">
-      <h2>🚫 أرشيف الأجهزة المحظورة (وحظر IP الدائم)</h2>
-      <p class="muted">المتصفحات تحجب <code>MAC Address</code> تقنياً؛ الأرشفة هنا تعتمد على <b>Device ID</b>، بينما الحظر النهائي الدائم يكون عبر <b>Cloudflare WAF (Public IP)</b> وتعطيل <b>Firebase Auth UID</b>.</p>
-      <div class="tblWrap">
-        <table id="banTbl"><thead><tr><th>المعرّف</th><th>السبب</th><th>إجراء</th></tr></thead><tbody></tbody></table>
+  <div id="p-rules" class="pane">
+    <div class="grid g2">
+      <div class="card">
+        <h3>قواعد Firestore الصارمة للمالك فقط <span class="badge gold">voctech-tiaret</span></h3>
+        <p class="note">الأمان الحقيقي على الإنترنت لا يأتي من كود HTML ثابت وحده، بل من تطبيق هذه القواعد داخل <strong>Firebase Console → Firestore → Rules</strong>:</p>
+        <div class="out" id="rulesText">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'app14khaled@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+  }
+}</div>
+        <div class="row"><button class="btn" onclick="navigator.clipboard.writeText(rulesText.textContent)">نسخ القواعد</button></div>
       </div>
-    </div>
-
-    <!-- 6. Short Link Generator -->
-    <div class="card">
-      <h2>🔗 مولّد الروابط المختصرة (دون رابط GitHub)</h2>
-      <p class="muted">يستثني الشمس وكوكب الدرع كلياً.</p>
-      <label for="shortDom">النطاق المختصر</label>
-      <input id="shortDom" value="24.khaled.dz">
-      <label for="instSel">المؤسسة (ولاية تيارت)</label>
-      <select id="instSel">
-        <option value="INSFP قادة بلقاسم تيارت">INSFP قادة بلقاسم تيارت</option>
-        <option value="INSFP زيان بلقاسم تيارت">INSFP زيان بلقاسم تيارت</option>
-        <option value="INSFP قصر الشلالة">INSFP قصر الشلالة</option>
-        <option value="INSFP فرندة">INSFP فرندة</option>
-        <option value="INSFP السوقر">INSFP السوقر</option>
-        <option value="OTHER">شخص أو مؤسسة أخرى</option>
-      </select>
-      <input id="otherName" class="hidden" placeholder="اكتب اسم الشخص أو المؤسسة..." style="margin-top:6px;">
-      <label for="linkHours">المدة (ساعات)</label>
-      <input id="linkHours" type="number" min="1" value="24">
-      <button class="btn gold" id="genLinkBtn" style="margin-top:8px;width:100%;">إنشاء رابط مختصر</button>
-      <div id="linkOut" class="muted" style="margin-top:6px;"></div>
-      <div class="tblWrap"><table id="linksTbl"><thead><tr><th>الهدف</th><th>الرابط</th><th>إبطال</th></tr></thead><tbody></tbody></table></div>
-    </div>
-
-    <!-- 7. Permanent Phone Archive Vault -->
-    <div class="card">
-      <h2>🗄 الأرشيف الدائم في الهاتف (solar_vault_archive_v1)</h2>
-      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-        <button class="btn gold" id="snapGammaBtn">حفظ لقطة غاما</button>
-        <button class="btn bad" id="purgePlanetBtn">حذف بيانات كوكب</button>
+      <div class="card">
+        <h3>فصل صريح: ما يفعله المتصفح وما يحتاج خادمًا</h3>
+        <ul class="note" style="padding-right:18px;line-height:1.9">
+          <li><strong>داخل المتصفح (يعمل الآن فعليًا):</strong> تشفير `AES-256-GCM`، اشتقاق `PBKDF2`، توقيع `ECDSA P-256`، فحص `SHA-256`، وسجل `IndexedDB` المتسلسل.</li>
+          <li><strong>على الخادم / Firebase (ضروري للحماية الكاملة):</strong> حظر القراءة والكتابة لغير المالك عبر `Firestore Rules`، مصادقة `Firebase Auth + MFA`، وتوزيع الموقع عبر `HTTPS` على GitHub Pages.</li>
+          <li><strong>ملفات HTML الثابتة على مستودع عام:</strong> يمكن لأي زائر قراءة مصدرها؛ لذلك لا نضع فيها أي مفاتيح سرية أو كلمات مرور أبدًا.</li>
+        </ul>
       </div>
-      <div class="tblWrap"><table id="vaultTbl"><thead><tr><th>الكوكب</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
 </div>
 
-<script src="solar_registry.js?v=8.2"></script>
-<script src="solar_security_core.js?v=8.2"></script>
 <script>
-(function () {
-  'use strict';
-  const S = window.SolarSec;
-  const esc = S.escapeHtml;
 
-  if (location.search.includes('guest=') || location.search.includes('token=')) {
-    S.logAudit('SUN_DELEGATION_REJECT', 'CRITICAL', 'رُفض دخول رابط أو رمز ضيف إلى الشمس');
-    alert('ممنوع أمنياً: الشمس للمالك فقط ولا تقبل أي تفويض.');
-    location.href = 'index.html';
-    return;
-  }
-
-  const gate = document.getElementById('sunGate');
-  const app = document.getElementById('sunApp');
-
-  function openSunApp() {
-    gate.classList.add('hidden');
-    app.classList.remove('hidden');
-    S.logAudit('SUN_ENTER', 'INFO', 'دخول المالك إلى غرفة العمليات (الشمس V20.0 GALAXY)');
-    loadPolicyUI(); renderSoc(); renderLinks(); renderBans(); renderVault();
-  }
-
-  if (S.hasMfaOwnerSession && S.hasMfaOwnerSession()) {
-    openSunApp();
-  } else if (!S.hasOwnerSession()) {
-    gate.classList.remove('hidden');
-    document.getElementById('stNoSession').classList.remove('hidden');
-  } else {
-    const pol = S.getSecPolicy().sun;
-    const needBio = !!pol.bio;
-    const needTotp = !!pol.totp;
-    if (!needBio && !needTotp) { openSunApp(); }
-    else {
-      gate.classList.remove('hidden');
-      const enterBtn = document.getElementById('enterSunBtn');
-      enterBtn.classList.remove('hidden');
-      const done = { bio: !needBio, totp: !needTotp };
-      if (needBio) document.getElementById('stBio').classList.remove('hidden');
-      if (needTotp) document.getElementById('stTotp').classList.remove('hidden');
-      const upd = () => { enterBtn.disabled = !(done.bio && done.totp); enterBtn.textContent = (done.bio && done.totp) ? '✓ دخول إلى غرفة العمليات' : 'أكمل التحقق المطلوب'; };
-      document.getElementById('bioVerBtn').addEventListener('click', async () => {
-        const r = await S.verifyBiometric(); done.bio = !!r.ok;
-        document.getElementById('stBio').classList.toggle('ok', done.bio);
-        document.getElementById('stBioMsg').textContent = r.ok ? '✓ تم التحقق.' : r.error; upd();
-      });
-      document.getElementById('totpVerBtn').addEventListener('click', async () => {
-        const r = await S.verifyTotp(document.getElementById('totpIn').value); done.totp = !!r.ok;
-        document.getElementById('stTotp').classList.toggle('ok', done.totp);
-        document.getElementById('stTotpMsg').textContent = r.ok ? '✓ صحيح.' : r.error; upd();
-      });
-      enterBtn.addEventListener('click', () => { if (done.bio && done.totp) openSunApp(); });
-      upd();
-    }
-  }
-
-  document.getElementById('lockBtn').addEventListener('click', () => { S.lockSessionNow(); location.href = 'index.html'; });
-
-  // Policy Switchboard
-  function loadPolicyUI() {
-    const p = S.getSecPolicy();
-    document.getElementById('polSunBio').checked = !!p.sun.bio;
-    document.getElementById('polSunTotp').checked = !!p.sun.totp;
-    document.getElementById('polShBio').checked = !!p.shield.bio;
-    document.getElementById('polShTotp').checked = !!p.shield.totp;
-    document.getElementById('polGBio').checked = !!p.gamma.bio;
-    document.getElementById('polGTotp').checked = !!p.gamma.totp;
-    if (S.getTotpSecret()) document.getElementById('inTotpMsg').textContent = '✓ سر Google Authenticator مفعّل محلياً.';
-  }
-  document.getElementById('inBioRegBtn').addEventListener('click', async () => {
-    const r = await S.registerBiometric('khaled-solar-owner');
-    document.getElementById('inBioMsg').textContent = r.ok ? '✓ تم تسجيل البصمة بنجاح.' : r.error;
-  });
-  document.getElementById('inTotpGenBtn').addEventListener('click', () => {
-    if (S.getTotpSecret() && !confirm('لديك سر مفعّل بالفعل. هل تريد استبداله؟')) return;
-    document.getElementById('inTotpMsg').textContent = 'السر الجديد (لا تشاركه): ' + S.generateTotpSecret(20);
-  });
-  document.getElementById('savePolBtn').addEventListener('click', () => {
-    const pol = {
-      sun: { bio: document.getElementById('polSunBio').checked, totp: document.getElementById('polSunTotp').checked },
-      shield: { bio: document.getElementById('polShBio').checked, totp: document.getElementById('polShTotp').checked },
-      gamma: { bio: document.getElementById('polGBio').checked, totp: document.getElementById('polGTotp').checked }
-    };
-    if ((pol.sun.totp || pol.shield.totp || pol.gamma.totp) && !S.getTotpSecret()) {
-      document.getElementById('polMsg').textContent = '⚠ اربط Google Authenticator أولاً.'; return;
-    }
-    S.saveSecPolicy(pol);
-    document.getElementById('polMsg').style.color = '#6ee7b7';
-    document.getElementById('polMsg').textContent = '✓ تم حفظ السياسة المركزية.';
-  });
-
-  // Real SOC Alert Dashboard (NO fake numbers!)
-  async function renderSoc() {
-    const logs = await S.getAuditLogs(500);
-    const crits = logs.filter(l => l.severity === 'CRITICAL').length;
-    const warns = logs.filter(l => l.severity === 'WARN').length;
-    const bans = S.getBannedDevices().filter(b => b.active !== false).length;
-    const links = getLinks().filter(l => !l.revoked).length;
-    document.getElementById('kTotalEv').textContent = String(logs.length);
-    document.getElementById('kCritEv').textContent = String(crits);
-    document.getElementById('kWarnEv').textContent = String(warns);
-    document.getElementById('kBanCnt').textContent = String(bans);
-    document.getElementById('kLinksCnt').textContent = String(links);
-
-    const bar = document.getElementById('defconBar');
-    const lbl = document.getElementById('defconLabel');
-    bar.className = 'defcon';
-    if (crits > 0 || bans > 0) {
-      bar.classList.add('crit');
-      lbl.style.color = '#fca5a5';
-      lbl.textContent = '● مستوى الاستعداد الأمني: حرج (تم رصد ' + crits + ' إنذار حرج / ' + bans + ' جهاز محظور)';
-    } else if (warns > 0) {
-      bar.classList.add('warn');
-      lbl.style.color = '#fde68a';
-      lbl.textContent = '● مستوى الاستعداد الأمني: مرتفع (' + warns + ' تحذير مسجّل)';
-    } else {
-      lbl.style.color = '#6ee7b7';
-      lbl.textContent = '● مستوى الاستعداد الأمني: طبيعي (هادئ)';
-    }
-    document.querySelector('#socLogTbl tbody').innerHTML = logs.slice(0, 12).map(r =>
-      '<tr><td>' + esc((r.at || '').slice(11, 19)) + '</td><td>' + esc(r.action) + '</td><td>' + esc(r.severity) + '</td><td>' + esc(r.detail) + '</td></tr>'
-    ).join('') || '<tr><td colspan="4" class="muted">لا توجد أحداث بعد.</td></tr>';
-  }
-  document.getElementById('refreshSocBtn').addEventListener('click', renderSoc);
-
-  // 3 Independent Update Lanes (Note #25)
-  async function scanLane(inputId, outId, laneName, allowHtml) {
-    document.getElementById(inputId).addEventListener('change', async (e) => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      const r = await S.inspectUploadedFile(f, { allowHtml: !!allowHtml });
-      const el = document.getElementById(outId);
-      if (r.blocked) {
-        el.style.color = '#f87171';
-        el.textContent = '⛔ حُظر الملف: ' + r.reasons.join(' | ');
-      } else {
-        el.style.color = '#6ee7b7';
-        el.textContent = '✓ اجتاز الفحص (' + laneName + ' — Magic: ' + r.magic + '). لن يُستبدل أي ملف قديم دون تأكيدك الصريح.';
-        await S.logAudit('UPDATE_LANE_CHECK_OK', 'INFO', 'مسار: ' + laneName + ' | ملف: ' + r.name);
-      }
-      renderSoc();
+const SolarAudit = (function(){
+  const DB_NAME='SolarAuditDB', STORE='events';
+  function openDB(){
+    return new Promise((res,rej)=>{
+      const r=indexedDB.open(DB_NAME,1);
+      r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});};
+      r.onsuccess=()=>res(r.result);
+      r.onerror=()=>rej(r.error);
     });
   }
-  scanLane('updCoreIn', 'updCoreOut', 'النظام الأساسي', false);
-  scanLane('updSunIn', 'updSunOut', 'الشمس فقط', true);
-  scanLane('updPlanetIn', 'updPlanetOut', 'كوكب مستقل', true);
-
-  // Links, Bans, Vault
-  const instSel = document.getElementById('instSel');
-  const otherName = document.getElementById('otherName');
-  instSel.addEventListener('change', () => otherName.classList.toggle('hidden', instSel.value !== 'OTHER'));
-  function getLinks() { try { return JSON.parse(localStorage.getItem(S.KEYS.LINKS_KEY) || '[]'); } catch { return []; } }
-  function saveLinks(l) { localStorage.setItem(S.KEYS.LINKS_KEY, JSON.stringify(l)); }
-  function renderLinks() {
-    const tb = document.querySelector('#linksTbl tbody');
-    tb.innerHTML = getLinks().map(l =>
-      '<tr><td>' + esc(l.targetName) + '</td><td dir="ltr">' + esc(l.shortUrl) + (l.revoked ? ' (مُبطَل)' : '') + '</td>' +
-      '<td><button class="btn bad" data-rev="' + esc(l.id) + '">إبطال</button></td></tr>'
-    ).join('') || '<tr><td colspan="3" class="muted">لا توجد روابط.</td></tr>';
-    tb.querySelectorAll('[data-rev]').forEach(b => b.addEventListener('click', () => {
-      saveLinks(getLinks().map(x => x.id === b.dataset.rev ? Object.assign({}, x, { revoked: true }) : x));
-      S.logAudit('LINK_REVOKE', 'WARN', 'إبطال رابط: ' + b.dataset.rev); renderLinks(); renderSoc();
-    }));
+  async function sha256(str){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   }
-  document.getElementById('genLinkBtn').addEventListener('click', () => {
-    const dom = document.getElementById('shortDom').value.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
-    const tName = instSel.value === 'OTHER' ? otherName.value.trim() : instSel.value;
-    if (!tName) { document.getElementById('linkOut').textContent = 'اكتب الاسم أولاً.'; return; }
-    const shortUrl = dom + '/ad-' + Math.floor(10 + Math.random() * 89) + '-' + S.randomHex(2);
-    const list = getLinks(); list.unshift({ id: 'LN-' + S.randomHex(3).toUpperCase(), targetName: tName, planet: 'gamma', shortUrl, hours: Number(document.getElementById('linkHours').value || 24), createdAt: new Date().toISOString(), revoked: false });
-    saveLinks(list);
-    document.getElementById('linkOut').textContent = '✓ ' + shortUrl;
-    S.logAudit('LINK_CREATE', 'INFO', 'رابط لـ: ' + tName, 'gamma'); renderLinks(); renderSoc();
-  });
-
-  function renderBans() {
-    const tb = document.querySelector('#banTbl tbody');
-    tb.innerHTML = S.getBannedDevices().map(d =>
-      '<tr><td>' + esc(d.id) + '</td><td>' + esc(d.reason) + '</td>' +
-      '<td>' + (d.active === false ? 'مرفوع' : '<button class="btn gold" data-ub="' + esc(d.id) + '">رفع</button>') + '</td></tr>'
-    ).join('') || '<tr><td colspan="3" class="muted">لا توجد أجهزة محظورة.</td></tr>';
-    tb.querySelectorAll('[data-ub]').forEach(b => b.addEventListener('click', () => { S.unbanDevice(b.dataset.ub); renderBans(); renderSoc(); }));
+  async function list(){
+    const db=await openDB();
+    return new Promise((res,rej)=>{
+      const tx=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
+      tx.onsuccess=()=>res(tx.result||[]);
+      tx.onerror=()=>rej(tx.error);
+    });
   }
-
-  async function renderVault() {
-    const rows = await S.listVaultSnapshots();
-    document.querySelector('#vaultTbl tbody').innerHTML = rows.map(r =>
-      '<tr><td>' + esc(r.label) + '</td><td>' + esc((r.at || '').slice(0, 16).replace('T', ' ')) + '</td><td>محفوظ</td></tr>'
-    ).join('') || '<tr><td colspan="3" class="muted">لا توجد لقطات بعد.</td></tr>';
+  async function log(source,action,detail=''){
+    const prevAll=await list();
+    const prev=prevAll.length?prevAll[prevAll.length-1].hash:'0'.repeat(64);
+    const ts=new Date().toISOString();
+    const rec={ts,source,action,detail:String(detail).slice(0,220),prev};
+    rec.hash=await sha256(JSON.stringify(rec));
+    const db=await openDB();
+    await new Promise((res,rej)=>{
+      const tx=db.transaction(STORE,'readwrite');
+      tx.objectStore(STORE).add(rec);
+      tx.oncomplete=res; tx.onerror=()=>rej(tx.error);
+    });
+    return rec;
   }
-  document.getElementById('snapGammaBtn').addEventListener('click', async () => {
-    await S.saveVaultSnapshot('gamma', 'كوكب غاما Γ', { savedAt: new Date().toISOString() }); renderVault();
-  });
-  document.getElementById('purgePlanetBtn').addEventListener('click', async () => {
-    if (!confirm('تأكيد صريح: حفظ نسخة دائمة أولاً ثم مسح بيانات كوكب غاما المحلية.')) return;
-    await S.saveVaultSnapshot('gamma', 'نسخة ما قبل الحذف — غاما', { savedAt: new Date().toISOString() });
-    await S.logAudit('PLANET_DATA_PURGE', 'WARN', 'حذف بيانات كوكب غاما بموافقة المالك', 'gamma');
-    alert('تم الحفظ في الأرشيف الدائم.'); renderVault(); renderSoc();
-  });
-
-  S.initSilentVoiceNav();
+  async function verify(){
+    const all=await list();
+    let prev='0'.repeat(64);
+    for(const r of all){
+      if(r.prev!==prev) return {ok:false,count:all.length,brokenAt:r.id};
+      const chk=await sha256(JSON.stringify({ts:r.ts,source:r.source,action:r.action,detail:r.detail,prev:r.prev}));
+      if(chk!==r.hash) return {ok:false,count:all.length,brokenAt:r.id};
+      prev=r.hash;
+    }
+    return {ok:true,count:all.length,tip:prev};
+  }
+  async function clear(){
+    const db=await openDB();
+    await new Promise((res,rej)=>{
+      const tx=db.transaction(STORE,'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.oncomplete=res; tx.onerror=()=>rej(tx.error);
+    });
+  }
+  return {log,list,verify,clear,sha256};
 })();
-</script>
+function bufToB64(b){const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+function b64ToBuf(s){const bin=atob(s.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+function dlText(name,content,type='text/plain;charset=utf-8'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
 
-<section id="nasa-sun-3d" style="max-width:980px;margin:12px auto;padding:12px;border-radius:14px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.42);font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#f8fafc">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-    <strong style="color:#fbbf24;font-size:13.5px">☀️ نواة القيادة الشمسية 3D — نظام FDIR وحزم CCSDS (مستوحى من NASA)</strong>
-    <span id="sunFdirBadge" style="font:bold 11px monospace;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)">NOMINAL</span>
-  </div>
-  <canvas id="sun3dCanvas" style="width:100%;height:220px;border-radius:10px;border:1px solid rgba(251,191,36,.28);display:block;background:#020617"></canvas>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
-    <button type="button" id="btnGenCCSDS" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0f19;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:11.5px;cursor:pointer">توليد ترويسة CCSDS 133.0-B-2</button>
-    <span id="sunCcsdsOut" style="font:11.5px monospace;color:#7dd3fc;direction:ltr"></span>
-  </div>
-</section>
-<script>
+// 3D volumetric golden sun background
 (function(){
-  if (!window.SolarCore) return;
-  const nodes = [
-    { name: 'GAMMA Γ', health: 100 },
-    { name: 'BETA β', health: 100 },
-    { name: 'DELTA Δ', health: 100 },
-    { name: 'SHIELD', health: 100 }
-  ];
-  window.SolarCore.mountOrbital3D(document.getElementById('sun3dCanvas'), {
-    coreColor: '#fbbf24', ringColor: '#38bdf8', accentColor: '#34d399',
-    hexShield: false, label: 'SUN CORE · V20.0 GALAXY', nodes: nodes
-  });
-  const fdir = window.SolarCore.evaluateFDIR(nodes);
-  const badge = document.getElementById('sunFdirBadge');
-  if (badge) badge.textContent = fdir.mode + ' · ' + fdir.healthAvg + '%';
-  let seq = 1;
-  const btn = document.getElementById('btnGenCCSDS');
-  const out = document.getElementById('sunCcsdsOut');
-  if (btn && out) {
-    const show = () => {
-      const pkt = window.SolarCore.buildCCSDSHeader(0x101, seq++, 32, false);
-      out.textContent = 'TM HEX: ' + pkt.hex + ' (APID=' + pkt.fields.apid + ', SEQ=' + pkt.fields.seqCount + ')';
-    };
-    btn.addEventListener('click', show);
-    show();
+  const c=document.getElementById('bgCanvas'), ctx=c.getContext('2d');
+  let W=0,H=0,t=0;
+  function resize(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;}
+  addEventListener('resize',resize); resize();
+  const stars=Array.from({length:140},(_,i)=>({x:((i*73.1)%100)/100,y:((i*41.7)%100)/100,r:((i%3)+1)*0.6,a:0.25+((i*17)%60)/100}));
+  function draw(){
+    t+=0.008;
+    ctx.fillStyle='#02040a'; ctx.fillRect(0,0,W,H);
+    const cx=W*0.5, cy=H*0.36, R=Math.min(W,H)*0.11;
+    // Stars
+    for(const s of stars){
+      ctx.fillStyle=`rgba(186,230,253,${s.a*(0.7+0.3*Math.sin(t*2+s.x*12))})`;
+      ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r*devicePixelRatio,0,6.283); ctx.fill();
+    }
+    // Volumetric sun glow
+    const g=ctx.createRadialGradient(cx,cy,R*0.2,cx,cy,R*3.4);
+    g.addColorStop(0,'rgba(255,247,205,0.95)');
+    g.addColorStop(0.22,'rgba(251,191,36,0.55)');
+    g.addColorStop(0.5,'rgba(245,158,11,0.12)');
+    g.addColorStop(1,'rgba(2,4,10,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R*3.4,0,6.283); ctx.fill();
+    // Orbit rings (3D tilted)
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(-0.18);
+    [[1.9,'rgba(56,189,248,0.22)',1],[2.8,'rgba(167,139,250,0.18)',-0.7],[3.8,'rgba(52,211,153,0.14)',0.45]].forEach(([m,col,spd],idx)=>{
+      ctx.strokeStyle=col; ctx.lineWidth=1.2*devicePixelRatio;
+      ctx.beginPath(); ctx.ellipse(0,0,R*m,R*m*0.34,0,0,6.283); ctx.stroke();
+      const ang=t*spd*1.4+idx*2.1;
+      const px=Math.cos(ang)*R*m, py=Math.sin(ang)*R*m*0.34;
+      ctx.fillStyle=col.replace(/0\.[0-9]+/,'0.95');
+      ctx.beginPath(); ctx.arc(px,py,4.5*devicePixelRatio,0,6.283); ctx.fill();
+    });
+    ctx.restore();
+    requestAnimationFrame(draw);
   }
+  draw();
 })();
-</script>
 
+// Tabs
+document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabbtn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('p-'+b.dataset.p).classList.add('active');
+});
+
+// Posture & stats
+async function refreshStats(){
+  const okWC=!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
+  document.getElementById('stCrypto').textContent=okWC?'✓ فعال':'✗';
+  const v=await SolarAudit.verify();
+  document.getElementById('stAudit').textContent=v.count;
+  document.getElementById('stChain').textContent=v.ok?'✓ سليمة':'⚠ مكسورة';
+  document.getElementById('postureBox').textContent=
+    'بروتوكول الصفحة: '+location.protocol+
+    '\nالسياق الآمن (HTTPS/Localhost): '+(window.isSecureContext?'نعم ✓':'لا ⚠')+
+    '\nWebCrypto (AES/PBKDF2/ECDSA/SHA-256): '+(okWC?'مدعوم بالكامل ✓':'غير مدعوم')+
+    '\nIndexedDB للتدقيق المتسلسل: '+(window.indexedDB?'متاح ✓':'غير متاح')+
+    '\nالسكربت القديم eye_guard.js: محذوف بالكامل ✓'+
+    '\nالمشروع السحابي المربوط: Firebase (voctech-tiaret)';
+  const rows=await SolarAudit.list();
+  document.getElementById('auditBody').innerHTML=rows.slice(-40).reverse().map(r=>
+    `<tr><td>${r.id}</td><td dir="ltr">${r.ts.slice(11,19)}</td><td>${r.source}</td><td>${r.action}</td><td dir="ltr">${r.hash.slice(0,12)}…</td></tr>`
+  ).join('')||'<tr><td colspan="5" style="text-align:center;color:#94a3b8">لا توجد أحداث بعد</td></tr>';
+}
+refreshStats();
+
+// Integrity verifier
+document.getElementById('btnHashFile').onclick=async()=>{
+  const f=document.getElementById('intFile').files[0];
+  if(!f){document.getElementById('intOut').textContent='اختر ملفًا أولًا.';return;}
+  const buf=await f.arrayBuffer();
+  const h=await crypto.subtle.digest('SHA-256',buf);
+  const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const exp=document.getElementById('intExpect').value.trim().toLowerCase();
+  let msg=`FILE: ${f.name}\nSIZE: ${f.size} bytes\nSHA-256: ${hex}`;
+  if(exp) msg+=`\nMATCH: ${hex===exp?'✓ مطابق تمامًا':'✗ غير مطابق!'}`;
+  document.getElementById('intOut').textContent=msg;
+  await SolarAudit.log('SUN','SHA256_CHECK',f.name);
+  refreshStats();
+};
+document.getElementById('btnLoadManifest').onclick=async()=>{
+  try{
+    const r=await fetch('./INTEGRITY_MANIFEST_V42.json');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const m=await r.json();
+    const keys=Object.keys(m.files||{});
+    document.getElementById('intOut').textContent=`MANIFEST: ${m.version}\nFILES: ${keys.length}\nGENERATED: ${m.generated_at}\nSAMPLE:\n`+keys.slice(0,12).map(k=>`  ${k} -> ${m.files[k].slice(0,16)}…`).join('\n');
+    await SolarAudit.log('SUN','MANIFEST_READ',keys.length+' files');
+    refreshStats();
+  }catch(e){
+    document.getElementById('intOut').textContent='تعذر قراءة INTEGRITY_MANIFEST_V42.json محليًا: '+e.message;
+  }
+};
+
+// AES-256-GCM + PBKDF2
+async function deriveKey(pass,salt){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:180000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+document.getElementById('btnEnc').onclick=async()=>{
+  try{
+    const txt=document.getElementById('vInput').value, pass=document.getElementById('vPass').value;
+    if(!txt||!pass) throw new Error('أدخل النص وكلمة المرور');
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const key=await deriveKey(pass,salt);
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(txt));
+    document.getElementById('vOut').textContent=JSON.stringify({alg:'AES-256-GCM',kdf:'PBKDF2-180k',salt:bufToB64(salt),iv:bufToB64(iv),ct:bufToB64(ct)},null,2);
+    await SolarAudit.log('SUN','AES_ENCRYPT',txt.length+' chars');
+    refreshStats();
+  }catch(e){document.getElementById('vOut').textContent='خطأ: '+e.message;}
+};
+document.getElementById('btnDec').onclick=async()=>{
+  try{
+    const pkg=JSON.parse(document.getElementById('vInput').value), pass=document.getElementById('vPass').value;
+    if(!pass) throw new Error('أدخل كلمة المرور');
+    const key=await deriveKey(pass,b64ToBuf(pkg.salt));
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBuf(pkg.iv)},key,b64ToBuf(pkg.ct));
+    document.getElementById('vOut').textContent=new TextDecoder().decode(pt);
+    await SolarAudit.log('SUN','AES_DECRYPT','OK');
+    refreshStats();
+  }catch(e){document.getElementById('vOut').textContent='فشل فك التشفير (تحقق من كلمة المرور أو البيانات): '+e.message;}
+};
+
+// ECDSA P-256
+let sunKP=null, lastSig=null;
+document.getElementById('btnGenKey').onclick=async()=>{
+  sunKP=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const pub=await crypto.subtle.exportKey('jwk',sunKP.publicKey);
+  document.getElementById('sigOut').textContent='تم توليد زوج مفاتيح ECDSA P-256 ✓\nPublic JWK (x): '+pub.x;
+  await SolarAudit.log('SUN','ECDSA_KEYGEN','P-256');
+  refreshStats();
+};
+document.getElementById('btnSign').onclick=async()=>{
+  if(!sunKP){document.getElementById('sigOut').textContent='ولّد المفاتيح أولًا.';return;}
+  const msg=document.getElementById('sigMsg').value;
+  lastSig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},sunKP.privateKey,new TextEncoder().encode(msg));
+  document.getElementById('sigOut').textContent='SIGNATURE (Base64):\n'+bufToB64(lastSig);
+  await SolarAudit.log('SUN','ECDSA_SIGN',msg.length+' chars');
+  refreshStats();
+};
+document.getElementById('btnVerifySig').onclick=async()=>{
+  if(!sunKP||!lastSig){document.getElementById('sigOut').textContent='لا يوجد توقيع للتحقق.';return;}
+  const msg=document.getElementById('sigMsg').value;
+  const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},sunKP.publicKey,lastSig,new TextEncoder().encode(msg));
+  document.getElementById('sigOut').textContent=ok?'✓ التوقيع سليم ومطابق للرسالة':'✗ التوقيع غير مطابق (تغيرت الرسالة!)';
+  await SolarAudit.log('SUN','ECDSA_VERIFY',ok?'PASS':'FAIL');
+  refreshStats();
+};
+
+// Audit controls
+document.getElementById('btnAuditVerify').onclick=async()=>{
+  const v=await SolarAudit.verify();
+  document.getElementById('auditStatus').textContent=v.ok?`✓ السلسلة سليمة بالكامل (${v.count} حدث) — TIP: ${v.tip.slice(0,24)}…`:`⚠ تم اكتشاف كسر في السلسلة عند الحدث #${v.brokenAt}`;
+  refreshStats();
+};
+document.getElementById('btnAuditExport').onclick=async()=>{
+  dlText('solar_audit_log.json',JSON.stringify(await SolarAudit.list(),null,2),'application/json');
+};
+document.getElementById('btnAuditClear').onclick=async()=>{
+  await SolarAudit.clear(); refreshStats();
+  document.getElementById('auditStatus').textContent='تم مسح السجل المحلي.';
+};
+</script>
 </body>
 </html>

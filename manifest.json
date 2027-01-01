@@ -1,58 +1,20 @@
 {
-  "name": "منظومة النجوم 3D V35.0 HYPER CLOUD",
-  "short_name": "HYPER V35",
-  "description": "مقر العمليات السيادية وكوكب غاما الكمي الماسي ودرع الدفاع السيبراني",
-  "id": "./index.html",
+  "name": "منظومة النجوم 3D — V42.0 GLASS_3D",
+  "short_name": "منظومة النجوم",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "lang": "ar",
-  "dir": "rtl",
-  "background_color": "#050914",
-  "theme_color": "#0d9488",
+  "background_color": "#02040a",
+  "theme_color": "#38bdf8",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "HYPER V35 CLOUD",
-      "short_name": "HYPER V35",
-      "description": "واجهة iOS × Android × HarmonyOS مع أوامر صوتية والبطارية وملء الشاشة",
-      "url": "./TRINITY_OS_V35_HYPER_CLOUD.html"
-    },
-    {
-      "name": "TRINITY OS V31 HYPER",
-      "short_name": "TRINITY V31",
-      "description": "الواجهة الموحدة V31 مع مساحات العمل والمتجر والمؤقت والمهام",
-      "url": "./TRINITY_OS_V31.html"
-    },
-    {
-      "name": "TRINITY OS V30",
-      "short_name": "TRINITY",
-      "description": "تشغيل الواجهة الموحدة iOS × Android × HarmonyOS",
-      "url": "./TRINITY_OS_V30.html"
-    },
-    {
-      "name": "NEXUS 5-in-1 + السحابة",
-      "url": "./nexus_core.html"
+      "type": "image/png"
     }
   ]
 }
