@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
 <title>جسر القيادة الكوني 3D — منظومة النجوم V19.0</title>
-<script src="eye_guard.js"></script>
-<script src="solar_3d_core.js"></script>
+
+<script src="solar_3d_core.js?v=44.0"></script>
 <style>
   :root {
     --bg: #020617;
@@ -194,8 +194,8 @@
   }
   .mobile-only { display: none; }
 </style>
-<script src="solar_security_core.js"></script>
-<script src="solar_route_guard.js"></script>
+<script src="solar_security_core.js?v=44.0"></script>
+<script src="solar_route_guard.js?v=44.0"></script>
 </head>
 <body>
 <canvas id="cosmosCanvas"></canvas>
@@ -341,17 +341,17 @@
       station: true, desc: 'محطة مستقلة لتجارب الخوارزميات والمقارنة السريعة بين المعماريات داخل المتصفح.'
     },
     {
-      id: 'aegis', name: 'درع إيجيس SOC', en: 'AEGIS OMEGA SOC', kind: 'محطة أمن سيبراني', href: 'aegis_omega_soc.html',
+      id: 'aegis', name: 'درع إيجيس SOC', en: 'AEGIS OMEGA SOC', kind: 'محطة أمن سيبراني', href: 'sun_core.html',
       color: '#fb7185', glow: '#e11d48', r: 222, size: 7, speed: 0.42, tilt: -0.26, phase: 5.0, health: 95,
       station: true, desc: 'محاكاة دفاعية تعليمية محلية لمركز عمليات الأمن (لا تتصل بشبكة حقيقية ولا تحلّ محل SIEM/EDR إنتاجي).'
     },
     {
-      id: 'binary', name: 'مستكشف الباينري', en: 'BINARY EXPLORER', kind: 'محطة تحليل ملفات', href: 'binary_explorer.html',
+      id: 'binary', name: 'مستكشف الباينري', en: 'BINARY EXPLORER', kind: 'محطة تحليل ملفات', href: 'planet_beta.html',
       color: '#60a5fa', glow: '#3b82f6', r: 274, size: 6.8, speed: 0.31, tilt: 0.24, phase: 1.1, health: 97,
       station: true, desc: 'تحليل محلي آمن للبايتات والترويسات السحرية والإنتروبيا وتصدير تقارير JSON/CSV/YARA.'
     },
     {
-      id: 'playscout', name: 'مستكشف التعلم', en: 'PLAY SCOUT', kind: 'محطة تعلم نظيف', href: 'play_scout.html',
+      id: 'playscout', name: 'مستكشف التعلم', en: 'PLAY SCOUT', kind: 'محطة تعلم نظيف', href: 'planet_delta.html',
       color: '#4ade80', glow: '#22c55e', r: 325, size: 6.6, speed: 0.23, tilt: -0.22, phase: 3.9, health: 98,
       station: true, desc: 'أداة التعلم النظيف: استخراج package name من Google Play، روابط Exodus وGitHub، وورقة learning_note.md.'
     },

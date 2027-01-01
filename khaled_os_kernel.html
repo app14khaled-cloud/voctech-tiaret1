@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; connect-src 'self' https:; img-src 'self' data: https: blob:;">
 <title>KhaledOS Web Kernel — V26.0 AEGIS_HARDENED</title>
-<script src="solar_3d_core.js"></script>
-<script src="solar_registry.js"></script>
-<script src="solar_security_core.js"></script>
-<script src="solar_route_guard.js"></script>
-<script src="solar_sync_bus.js"></script>
+<script src="solar_3d_core.js?v=44.0"></script>
+<script src="solar_registry.js?v=44.0"></script>
+<script src="solar_security_core.js?v=44.0"></script>
+<script src="solar_route_guard.js?v=44.0"></script>
+<script src="solar_sync_bus.js?v=44.0"></script>
 <style>
 :root{
   --bgA:#071226;--bgB:#191544;--bgC:#03060f;
@@ -188,7 +188,7 @@ button.b.am{background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.
 <script>
 const VFS_KEY = 'khaled_os_vfs_v1';
 const THEME_KEY = 'khaled_os_theme_v1';
-const ALL_PAGES = ["aegis_omega_soc.html", "apex_command_3099.html", "beta_3010.html", "binary_explorer.html", "cloud_nexus.html", "cosmos_command.html", "delta_3010.html", "evolution_lab.html", "future_matrix.html", "galaxy_sync_hub.html", "gamma_3010.html", "gamma_moon_ai.html", "gamma_shield.html", "genesis_ai_3099.html", "hyper_engine_3d.html", "index.html", "infinity_deck.html", "infinity_studio.html", "khaled_os_kernel.html", "live_hub_3010.html", "master_portal_3010.html", "mfa_enroll.html", "nasa_mission_lab.html", "neuro_voice_os.html", "nova_os.html", "omega_ai_matrix.html", "physics_sandbox_3099.html", "planet_beta.html", "planet_delta.html", "planet_gamma.html", "planet_shield.html", "play_scout.html", "quantum_designer.html", "quantum_neural_forge.html", "raytracer_studio.html", "singularity_os_3099.html", "sovereign_command.html", "star_ledger.html", "stellar_ios.html", "stellar_lab.html", "sun_core.html", "synth_lab_3010.html", "webgl_singularity.html"];
+const ALL_PAGES = ["sun_core.html", "apex_command_3099.html", "planet_beta.html", "planet_beta.html", "cloud_nexus.html", "cosmos_command.html", "planet_delta.html", "evolution_lab.html", "future_matrix.html", "galaxy_sync_hub.html", "planet_gamma.html", "gamma_moon_ai.html", "sun_core.html", "genesis_ai_3099.html", "hyper_engine_3d.html", "index.html", "infinity_deck.html", "infinity_studio.html", "khaled_os_kernel.html", "live_hub_3010.html", "master_portal_3010.html", "mfa_enroll.html", "nasa_mission_lab.html", "neuro_voice_os.html", "nova_os.html", "omega_ai_matrix.html", "physics_sandbox_3099.html", "planet_beta.html", "planet_delta.html", "planet_gamma.html", "planet_shield.html", "planet_delta.html", "quantum_designer.html", "quantum_neural_forge.html", "raytracer_studio.html", "singularity_os_3099.html", "sovereign_command.html", "star_ledger.html", "stellar_ios.html", "stellar_lab.html", "sun_core.html", "synth_lab_3010.html", "webgl_singularity.html"];
 let zTop = 60, openWins = new Map(), termCwd = '/';
 
 function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}

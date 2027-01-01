@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data: https://www.gstatic.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://api.github.com; img-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.github.com;">
-<title>الشمس — مركز القيادة والحماية الموحّد (V42.0 GLASS_3D)</title>
+<title>الشمس — مركز القيادة والحماية الموحّد (V44.0 GLASS_REALISM)</title>
 <link rel="icon" href="icon-192.png">
 <style>
 
@@ -75,7 +75,7 @@ th{color:var(--cyan);font-weight:700}
   <header class="topbar">
     <div class="brand">
       <span class="dot"></span>
-      <div><b>الشمس — مركز القيادة والحماية</b><small>V42.0 GLASS_3D · نواة التشفير والتدقيق الموحّدة</small></div>
+      <div><b>الشمس — مركز القيادة والحماية</b><small>V44.0 GLASS_REALISM · نواة التشفير والتدقيق الموحّدة</small></div>
     </div>
     <nav class="navpills">
       <a class="pill" href="index.html">🌌 المنظومة 3D</a>
@@ -109,14 +109,14 @@ th{color:var(--cyan);font-weight:700}
     <div class="grid g2">
       <div class="card">
         <h3>فحص سلامة أي ملف محلي <span class="badge ok">SHA-256 REAL</span></h3>
-        <p class="note">اختر أي ملف من جهازك أو من الحزمة لحساب بصمته الرقمية ومقارنتها بالبصمة المتوقعة أو بملف <code>INTEGRITY_MANIFEST_V42.json</code>.</p>
+        <p class="note">اختر أي ملف من جهازك أو من الحزمة لحساب بصمته الرقمية ومقارنتها بالبصمة المتوقعة أو بملف <code>INTEGRITY_MANIFEST_V43.json</code>.</p>
         <label class="fl">اختر ملفًا للفحص</label>
         <input type="file" id="intFile">
         <label class="fl">البصمة المتوقعة (اختياري للمطابقة)</label>
         <input type="text" id="intExpect" placeholder="ضع SHA-256 هنا للمقارنة الدقيقة..." dir="ltr">
         <div class="row">
           <button class="btn ok" id="btnHashFile">حساب والتحقق</button>
-          <button class="btn sec" id="btnLoadManifest">فحص INTEGRITY_MANIFEST_V42.json</button>
+          <button class="btn sec" id="btnLoadManifest">فحص INTEGRITY_MANIFEST_V43.json</button>
         </div>
         <div class="out" id="intOut">جاهز للفحص المحلي دون رفع أي ملف.</div>
       </div>
@@ -144,7 +144,7 @@ th{color:var(--cyan);font-weight:700}
       <div class="card">
         <h3>توقيع رقمي حقيقي ECDSA P-256 <span class="badge">WebCrypto</span></h3>
         <label class="fl">الرسالة أو القرار المراد توقيعه</label>
-        <textarea id="sigMsg" placeholder="مثال: اعتماد نسخة المنظومة V42.0 بتاريخ 2027-01-01"></textarea>
+        <textarea id="sigMsg" placeholder="مثال: اعتماد نسخة المنظومة V43.0 بتاريخ 2027-01-01"></textarea>
         <div class="row">
           <button class="btn" id="btnGenKey">توليد زوج مفاتيح</button>
           <button class="btn ok" id="btnSign">توقيع</button>
@@ -350,7 +350,7 @@ document.getElementById('btnHashFile').onclick=async()=>{
 };
 document.getElementById('btnLoadManifest').onclick=async()=>{
   try{
-    const r=await fetch('./INTEGRITY_MANIFEST_V42.json');
+    const r=await fetch('./INTEGRITY_MANIFEST_V43.json');
     if(!r.ok) throw new Error('HTTP '+r.status);
     const m=await r.json();
     const keys=Object.keys(m.files||{});
@@ -358,7 +358,7 @@ document.getElementById('btnLoadManifest').onclick=async()=>{
     await SolarAudit.log('SUN','MANIFEST_READ',keys.length+' files');
     refreshStats();
   }catch(e){
-    document.getElementById('intOut').textContent='تعذر قراءة INTEGRITY_MANIFEST_V42.json محليًا: '+e.message;
+    document.getElementById('intOut').textContent='تعذر قراءة INTEGRITY_MANIFEST_V43.json محليًا: '+e.message;
   }
 };
 

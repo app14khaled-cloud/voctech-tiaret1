@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: data: blob:; worker-src 'self' blob:; connect-src 'self' https: http://127.0.0.1:8787; img-src 'self' data: https: blob:;">
-<title>NEXUS 5-in-1 — المحرك المجاني الشامل (V29.0 FINAL_MASTER)</title>
-<script src="solar_3d_core.js">
+<title>NEXUS 5-in-1 — المحرك المجاني الشامل (V44.0 GLASS_REALISM)</title>
+<script src="solar_3d_core.js?v=44.0">
 // Tab 6: Real Firestore E2EE Sync for NexusDB
 let __ncSess = { idToken: null, uid: null, mfa: false };
 const __NC_KEY = "AIzaSyAyI5-jhHg5NA9hQ0Egfv0wotdqFj316jQ";
@@ -112,10 +112,10 @@ if (_audBtn) _audBtn.onclick = async () => {
   alert(logs.length ? logs.map(l => `[${l.action}] ${l.detail} (${l.ts.slice(11,19)})`).join('\n') : 'لا توجد أحداث مسجلة بعد.');
 };
 </script>
-<script src="solar_registry.js"></script>
-<script src="solar_security_core.js"></script>
-<script src="solar_route_guard.js"></script>
-<script src="solar_sync_bus.js"></script>
+<script src="solar_registry.js?v=44.0"></script>
+<script src="solar_security_core.js?v=44.0"></script>
+<script src="solar_route_guard.js?v=44.0"></script>
+<script src="solar_sync_bus.js?v=44.0"></script>
 <script src="nexus_db_engine.js"></script>
 <script src="nexus_p2p_sync.js"></script>
 <style>
@@ -144,7 +144,7 @@ button.em{background:linear-gradient(135deg,#059669,#10b981);} button.am{backgro
   <div class="hd">
     <div>
       <h1>⚡ NEXUS 5-in-1 — المحرك البديل المجاني (\$0)</h1>
-      <small>V29.0 FINAL_MASTER · IndexedDB + Web Worker BM25 + WebRTC P2P + Termux SQLite + CF Worker</small>
+      <small>V44.0 GLASS_REALISM · IndexedDB + Web Worker BM25 + WebRTC P2P + Termux SQLite + CF Worker</small>
     </div>
     <div class="row">
       <a class="btn" href="cloud_nexus.html">☁️ السحابة</a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<title>كوكب دالتا Δ — مصنع التطبيقات ومختبر الخوارزميات (V42.0 GLASS_3D)</title>
+<title>كوكب دالتا Δ — مصنع التطبيقات ومختبر الخوارزميات (V44.0 GLASS_REALISM)</title>
 <link rel="icon" href="icon-192.png">
 <style>
 
@@ -78,7 +78,7 @@ th{color:var(--cyan);font-weight:700}
   <header class="topbar">
     <div class="brand">
       <span class="dot"></span>
-      <div><b>كوكب دالتا Δ — جزئين صريحين</b><small>V42.0 GLASS_3D · مصنع التطبيقات + مختبر التحليل والخوارزميات</small></div>
+      <div><b>كوكب دالتا Δ — جزئين صريحين</b><small>V44.0 GLASS_REALISM · مصنع التطبيقات + مختبر التحليل والخوارزميات</small></div>
     </div>
     <nav class="navpills">
       <a class="pill" href="index.html">🌌 المنظومة 3D</a>
@@ -90,7 +90,7 @@ th{color:var(--cyan);font-weight:700}
 
   <div class="tabs">
     <button class="tabbtn active" data-p="part1">📦 الجزء الأول: مصنع التطبيقات وGitHub APK</button>
-    <button class="tabbtn" data-p="part2">🧬 الجزء الثاني: مختبر التحليل والخوارزميات</button>
+    <button class="tabbtn" data-p="part2">💠 الجزء الثاني: نظام TRINITY OS (iOS × Android × HarmonyOS) + المختبر</button>
   </div>
 
   <!-- PART 1 -->
@@ -139,6 +139,25 @@ th{color:var(--cyan);font-weight:700}
 
   <!-- PART 2 -->
   <div id="p-part2" class="pane">
+    <div class="card" style="margin-bottom:14px;padding:12px 14px">
+      <div class="row" style="justify-content:space-between;margin-top:0">
+        <div class="row" style="margin-top:0">
+          <button class="btn ok" id="p2ShowOS">💠 واجهة TRINITY OS (iOS × Android × HarmonyOS)</button>
+          <button class="btn sec" id="p2ShowLab">🧬 مختبر الخوارزميات (AlgoScope · TITAN · BFS)</button>
+        </div>
+        <div class="row" style="margin-top:0">
+          <button class="btn sec" id="p2Fs">⛶ ملء الشاشة</button>
+          <a class="btn sec" href="./TRINITY_OS_V35_HYPER_CLOUD.html" target="_blank" rel="noopener" style="text-decoration:none">↗ فتح مستقل</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:8px">واجهة ويب تفاعلية متكاملة تستلهم تصميم وميزات <strong>iOS Liquid Glass</strong> و<strong>Android Material You</strong> و<strong>HarmonyOS Super Device</strong> (Dynamic Island، مركز التحكم، مساحات عمل 1–3، نوافذ قابلة للسحب والانقسام، VFS، خزنة AES-256-GCM، طرفية، استوديو، مهام، متجر مصغّر) — دون الادعاء بأنها نواة نظام تشغيل مادي أو متجر Apple/Google/Huawei الرسمي.</p>
+    </div>
+
+    <div id="p2OSWrap" style="margin-bottom:14px">
+      <iframe id="trinityOsFrame" src="./TRINITY_OS_V35_HYPER_CLOUD.html" allow="microphone; fullscreen; clipboard-read; clipboard-write" style="width:100%;height:78vh;min-height:580px;border-radius:22px;border:1px solid rgba(56,189,248,0.45);background:#070b14;box-shadow:0 18px 50px rgba(0,0,0,0.65)"></iframe>
+    </div>
+
+    <div id="p2LabWrap" style="display:none">
     <div class="grid g2">
       <div class="card">
         <h3>AlgoScope — محلل الكود الحقيقي (JS / Python) <span class="badge ok">AST + SHA-256</span></h3>
@@ -176,6 +195,7 @@ th{color:var(--cyan);font-weight:700}
           <a class="store-link" target="_blank" rel="noopener" href="https://www.websitetoapk.dev/">🛠 WebsitetoAPK</a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </div>
@@ -426,6 +446,21 @@ bigORun.onclick=()=>{
   const t0=performance.now(); let s=0; for(let i=0;i<sz;i++) s+=a[i]; const oN=(performance.now()-t0).toFixed(3);
   const t1=performance.now(); const m=Math.floor(sz/2); let l=0,r=sz-1; while(l<=r){const mid=(l+r)>>1; if(a[mid]===m) break; if(a[mid]<m) l=mid+1; else r=mid-1;} const oLog=(performance.now()-t1).toFixed(3);
   algoOut.textContent=`Big-O (n=${sz}):\nO(n) Linear Sum: ${oN} ms\nO(log n) Binary Search: ${oLog} ms`;
+};
+
+// Part 2 switcher: Full interactive TRINITY OS vs Algorithm Lab
+p2ShowOS.onclick=()=>{
+  p2OSWrap.style.display='block'; p2LabWrap.style.display='none';
+  p2ShowOS.className='btn ok'; p2ShowLab.className='btn sec';
+};
+p2ShowLab.onclick=()=>{
+  p2OSWrap.style.display='none'; p2LabWrap.style.display='block';
+  p2ShowLab.className='btn ok'; p2ShowOS.className='btn sec';
+};
+p2Fs.onclick=()=>{
+  const el=trinityOsFrame;
+  if(el.requestFullscreen) el.requestFullscreen();
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
 };
 </script>
 </body>

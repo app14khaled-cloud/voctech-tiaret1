@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
 <title>استوديو تتبع الأشعة ومدقق المنظومة — V15.9</title>
-<script src="eye_guard.js"></script>
-<script src="solar_3d_core.js"></script>
+
+<script src="solar_3d_core.js?v=44.0"></script>
 <style>
   :root {
     --bg: #020512;
@@ -82,8 +82,8 @@
   .dir-card .g { font-size: 10px; color: var(--emerald); }
   .ok-list { font-size: 12px; line-height: 1.75; color: #cbd5e1; margin: 10px 0 14px; padding-right: 18px; }
 </style>
-<script src="solar_security_core.js"></script>
-<script src="solar_route_guard.js"></script>
+<script src="solar_security_core.js?v=44.0"></script>
+<script src="solar_route_guard.js?v=44.0"></script>
 </head>
 <body>
 <div class="wrap">
@@ -145,7 +145,7 @@
       <div class="kpi"><div class="v">0</div><div class="k">روابط ملفات معطلة</div></div>
     </div>
     <ul class="ok-list">
-      <li><strong>إصلاح فعلي في V15.9:</strong> أُضيفت ملفات <code>solar_3d_core.js</code> و<code>eye_guard.js</code> (بدون بارامتر نسخة) و<code>cloud-sync-engine.js</code> و<code>raytracer_studio.html</code> إلى ذاكرة <code>sw.js</code> لتحسين العمل دون إنترنت.</li>
+      <li><strong>إصلاح فعلي في V15.9:</strong> أُضيفت ملفات <code>solar_3d_core.js</code> و<code></code> (بدون بارامتر نسخة) و<code>cloud-sync-engine.js</code> و<code>raytracer_studio.html</code> إلى ذاكرة <code>sw.js</code> لتحسين العمل دون إنترنت.</li>
       <li><strong>سلامة الأساس:</strong> بقيت صفحات <code>index.html</code> و<code>planet_delta.html</code> و<code>cosmos_command.html</code> و<code>quantum_neural_forge.html</code> و<code>hyper_engine_3d.html</code> و<code>webgl_singularity.html</code> مطابقة بالـ SHA-256.</li>
       <li><strong>نتيجة الروابط:</strong> لا توجد ملفات محلية مفقودة داخل الحزمة (تطابق 100%).</li>
     </ul>
@@ -157,7 +157,7 @@
 <script>
 (function () {
   'use strict';
-  const CARDS = [{"file": "index.html", "title": "البوابة الرئيسية", "tag": "دخول + Firebase"}, {"file": "sun_core.html", "title": "قلب الشمس", "tag": "نواة التحكم"}, {"file": "cosmos_command.html", "title": "جسر القيادة الكوني 3D", "tag": "أوريوري تفاعلي"}, {"file": "webgl_singularity.html", "title": "المتفردة WebGL GPU", "tag": "4 شيدرات GLSL"}, {"file": "hyper_engine_3d.html", "title": "المحرك الفيزيائي 3D", "tag": "N-Body + PDE"}, {"file": "quantum_neural_forge.html", "title": "المختبر الكمي والعصبي", "tag": "Bloch + MLP + FFT"}, {"file": "raytracer_studio.html", "title": "استوديو تتبع الأشعة", "tag": "Ray-Tracing + تدقيق"}, {"file": "nasa_mission_lab.html", "title": "مختبر ناسا", "tag": "FDIR + CCSDS"}, {"file": "stellar_lab.html", "title": "مختبر ستيلار", "tag": "خوارزميات"}, {"file": "planet_delta.html", "title": "كوكب دالتا", "tag": "12 تبويبًا + STELLAR V2"}, {"file": "planet_gamma.html", "title": "كوكب غاما", "tag": "رئيسي"}, {"file": "gamma_moon_ai.html", "title": "قمر غاما Γ-1", "tag": "مساعد محلي"}, {"file": "gamma_shield.html", "title": "درع غاما", "tag": "حماية"}, {"file": "planet_beta.html", "title": "كوكب بيتا", "tag": "12 مختبرًا دفاعيًا"}, {"file": "planet_shield.html", "title": "درع الكوكب 3D", "tag": "قبة سداسية"}, {"file": "star_ledger.html", "title": "سجل النجوم D-1", "tag": "تجزئة SHA-256"}, {"file": "aegis_omega_soc.html", "title": "درع إيجيس SOC", "tag": "محاكاة دفاعية"}, {"file": "binary_explorer.html", "title": "مستكشف الباينري", "tag": "إنتروبيا + YARA"}, {"file": "play_scout.html", "title": "مستكشف التعلم", "tag": "Google Play النظيف"}, {"file": "quantum_designer.html", "title": "المصمم الكمي", "tag": "أفكار وتصميم"}, {"file": "evolution_lab.html", "title": "محور التطور", "tag": "بوابة STELLAR"}];
+  const CARDS = [{"file": "index.html", "title": "البوابة الرئيسية", "tag": "دخول + Firebase"}, {"file": "sun_core.html", "title": "قلب الشمس", "tag": "نواة التحكم"}, {"file": "cosmos_command.html", "title": "جسر القيادة الكوني 3D", "tag": "أوريوري تفاعلي"}, {"file": "webgl_singularity.html", "title": "المتفردة WebGL GPU", "tag": "4 شيدرات GLSL"}, {"file": "hyper_engine_3d.html", "title": "المحرك الفيزيائي 3D", "tag": "N-Body + PDE"}, {"file": "quantum_neural_forge.html", "title": "المختبر الكمي والعصبي", "tag": "Bloch + MLP + FFT"}, {"file": "raytracer_studio.html", "title": "استوديو تتبع الأشعة", "tag": "Ray-Tracing + تدقيق"}, {"file": "nasa_mission_lab.html", "title": "مختبر ناسا", "tag": "FDIR + CCSDS"}, {"file": "stellar_lab.html", "title": "مختبر ستيلار", "tag": "خوارزميات"}, {"file": "planet_delta.html", "title": "كوكب دالتا", "tag": "12 تبويبًا + STELLAR V2"}, {"file": "planet_gamma.html", "title": "كوكب غاما", "tag": "رئيسي"}, {"file": "gamma_moon_ai.html", "title": "قمر غاما Γ-1", "tag": "مساعد محلي"}, {"file": "sun_core.html", "title": "درع غاما", "tag": "حماية"}, {"file": "planet_beta.html", "title": "كوكب بيتا", "tag": "12 مختبرًا دفاعيًا"}, {"file": "planet_shield.html", "title": "درع الكوكب 3D", "tag": "قبة سداسية"}, {"file": "star_ledger.html", "title": "سجل النجوم D-1", "tag": "تجزئة SHA-256"}, {"file": "sun_core.html", "title": "درع إيجيس SOC", "tag": "محاكاة دفاعية"}, {"file": "planet_beta.html", "title": "مستكشف الباينري", "tag": "إنتروبيا + YARA"}, {"file": "planet_delta.html", "title": "مستكشف التعلم", "tag": "Google Play النظيف"}, {"file": "quantum_designer.html", "title": "المصمم الكمي", "tag": "أفكار وتصميم"}, {"file": "evolution_lab.html", "title": "محور التطور", "tag": "بوابة STELLAR"}];
   const dirGrid = document.getElementById('dirGrid');
   CARDS.forEach((c) => {
     const a = document.createElement('a');

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#090d16">
-<title>TRINITY OS V35 HYPER CLOUD — iOS × Android × HarmonyOS × Stage</title>
+<title>TRINITY OS V35 HYPER CLOUD · V43.1 — iOS × Android × HarmonyOS × Stage</title>
 <style>
 :root{
   --accent:#4f8cff;
@@ -464,7 +464,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
 
 <!-- ===== Lock Screen ===== -->
 <section id="lock-screen" aria-label="شاشة القفل">
-  <div class="lock-badge"><span class="lock-dot"></span>TRINITY OS V35 HYPER CLOUD · مساحات عمل + متجر تطبيقات + إشعارات</div>
+  <div class="lock-badge"><span class="lock-dot"></span>TRINITY OS V35 HYPER CLOUD · V43.1 · مساحات عمل + متجر تطبيقات + إشعارات</div>
   <div class="lock-clock-wrap">
     <div class="lock-date" id="lock-date">الخميس، 31 ديسمبر 2026</div>
     <div class="lock-time" id="lock-time">19:24</div>
@@ -473,7 +473,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
   <div class="lock-panel">
     <div style="font-size:13px;font-weight:700;color:#fff;">دخول سريع إلى النظام</div>
     <div class="pin-dots"><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span><span class="pin-dot filled"></span></div>
-    <button class="unlock-btn" id="unlock-btn">افتح TRINITY OS V35 HYPER CLOUD</button>
+    <button class="unlock-btn" id="unlock-btn">افتح TRINITY OS V35 HYPER CLOUD · V43.1</button>
     <div class="lock-note">ملاحظة أمان صريحة: هذه شاشة واجهة محلية فقط، والحماية الفعلية للبيانات تتم عبر التشفير المحلي Web Crypto AES-256-GCM أو بوابة الخادم/Firestore MFA.</div>
   </div>
 </section>
@@ -638,7 +638,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
     brightness: 100,
     blur: 22,
     linkedNodes: ['phone', 'cloud', 'termux'],
-    clipboard: 'مرحباً من TRINITY OS V35 HYPER CLOUD — الحافظة الموحّدة جاهزة!',
+    clipboard: 'مرحباً من TRINITY OS V35 HYPER CLOUD · V43.1 — الحافظة الموحّدة جاهزة!',
     workspace: 1,
     installedApps: ['store', 'tasks', 'timer', 'converter', 'portal'],
     tasks: [
@@ -1642,7 +1642,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
   function renderPortalApp(body) {
     const links = [
       { title: 'الصفحة الرئيسية للمنظومة', url: './index.html', desc: 'البوابة الكونية ثلاثية الأبعاد' },
-      { title: 'Delta Play Studio V33 MAX', url: './DELTA_PLAY_STUDIO_V33_MAX.html', desc: 'فحص ZIP + أيقونات PNG + حزمة بناء أندرويد الكاملة' },
+      { title: 'Delta Play Studio V33 MAX', url: './planet_delta.html', desc: 'فحص ZIP + أيقونات PNG + حزمة بناء أندرويد الكاملة' },
       { title: 'Nexus Core (المحركات الخمسة)', url: './nexus_core.html', desc: 'IndexedDB + WebWorker + P2P + Termux + Firestore' },
       { title: 'Cloud Nexus (Firebase MFA)', url: './cloud_nexus.html', desc: 'بوابة الدخول والمزامنة السحابية' },
       { title: 'Khaled OS Kernel', url: './khaled_os_kernel.html', desc: 'النواة السابقة مع VFS المشفّر' },
@@ -1714,7 +1714,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
   document.getElementById('unlock-btn').addEventListener('click', () => {
     document.getElementById('lock-screen').classList.add('unlocked');
     playTone(523, 0.08); setTimeout(() => playTone(659, 0.12), 70);
-    setIsland('مرحباً بك يا خالد في TRINITY OS V35 HYPER CLOUD');
+    setIsland('مرحباً بك يا خالد في TRINITY OS V35 HYPER CLOUD · V43.1');
   });
   document.querySelectorAll('[data-os-switch]').forEach(b => b.addEventListener('click', () => {
     state.os = b.dataset.osSwitch; applyLook(); saveState(); playTone(580, 0.06);
@@ -1787,7 +1787,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
   switchWorkspace(state.workspace || 1);
 
   
-  /* ===== V35 HYPER CLOUD — Real Android / iOS / HarmonyOS Browser APIs ===== */
+  /* ===== V35 HYPER CLOUD · V43.1 — Real Android / iOS / HarmonyOS Browser APIs ===== */
   function haptic(ms = 18) {
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
   }
@@ -1848,7 +1848,7 @@ body[data-theme="light"] .input,body[data-theme="light"] .textarea,body[data-the
   // Real Web Share API
   document.getElementById('cc-share')?.addEventListener('click', async () => {
     haptic(18);
-    const payload = { title: 'TRINITY OS V35 HYPER CLOUD', text: state.clipboard || 'بيئة عمل عربية متكاملة دون إنترنت', url: location.href };
+    const payload = { title: 'TRINITY OS V35 HYPER CLOUD · V43.1', text: state.clipboard || 'بيئة عمل عربية متكاملة دون إنترنت', url: location.href };
     if (navigator.share) {
       try { await navigator.share(payload); setIsland('تمت المشاركة بنجاح'); } catch {}
     } else {

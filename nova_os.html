@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; connect-src 'self' https:; frame-ancestors 'none';">
 <title>NOVA OS V22.0 — نواة منظومة النجوم والأمن الموحّد</title>
 <link rel="manifest" href="manifest.json?v=18.0">
-<script src="eye_guard.js?v=18.0"></script>
-<script src="solar_3d_core.js?v=18.0"></script>
-<script src="solar_registry.js?v=18.0"></script>
+
+<script src="solar_3d_core.js?v=44.0"></script>
+<script src="solar_registry.js?v=44.0"></script>
 <style>
   :root{
     --bg:#040712; --bg2:#091024; --glass:rgba(13,22,48,.68); --border:rgba(99,179,237,.24);
@@ -86,8 +86,8 @@
   .score-ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;border:6px solid var(--gold);box-shadow:0 0 24px rgba(251,191,36,.22)}
   .notice{padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde68a;font-size:12px;line-height:1.6}
 </style>
-<script src="solar_security_core.js"></script>
-<script src="solar_route_guard.js"></script>
+<script src="solar_security_core.js?v=44.0"></script>
+<script src="solar_route_guard.js?v=44.0"></script>
 </head>
 <body>
 <header class="topbar">
@@ -316,7 +316,7 @@
       ['واجهة Web Crypto (AES-256 / ECDSA)', !!(window.crypto && crypto.subtle), 15, 'متاح'],
       ['دعم WebAuthn / Passkey في المتصفح', !!window.PublicKeyCredential, 10, window.PublicKeyCredential ? 'مدعوم' : 'غير مدعوم'],
       ['تفعيل سياسة CSP في الصفحة', !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'), 10, 'مفعّل'],
-      ['درع بؤبؤ العين (eye_guard.js)', !!window.StarDefense, 10, window.StarDefense ? 'V' + window.StarDefense.version : 'غائب'],
+      ['درع بؤبؤ العين ()', !!window.StarDefense, 10, window.StarDefense ? 'V' + window.StarDefense.version : 'غائب'],
       ['تسجيل Service Worker للعمل دون إنترنت', 'serviceWorker' in navigator, 10, 'مدعوم'],
       ['التحقق الخلفي الحقيقي (Server-Side Auth)', false, 30, 'غير مربوط بعد (مطلوب Cloudflare Access أو Firebase MFA أو star_auth_server.py)'],
     ];
@@ -416,7 +416,7 @@
     ['sun_core.html','الشمس (SOC)','core','مقر القيادة والمراقبة'],
     ['planet_gamma.html','كوكب غاما Γ','core','المنصة البيداغوجية وتيارت'],
     ['gamma_moon_ai.html','قمر غاما Γ-1','ai','الذكاء التحليلي لقمر غاما'],
-    ['gamma_shield.html','درع غاما','sec','حماية كوكب غاما'],
+    ['sun_core.html','درع غاما','sec','حماية كوكب غاما'],
     ['planet_beta.html','كوكب بيطا β','sec','مختبر التشفير والأمن الدفاعي'],
     ['planet_delta.html','كوكب دالتا Δ','dev','تحليل التطبيقات وSTELLAR V2'],
     ['planet_shield.html','كوكب الدرع','sec','فحص النزاهة والحصن الدفاعي'],
@@ -425,9 +425,9 @@
     ['live_hub_3010.html','البث الحي 3010','core','نبض الكواكب الموحّد'],
     ['cosmos_command.html','القيادة 3D','core','مرصد ثلاثي الأبعاد تفاعلي'],
     ['future_matrix.html','مصفوفة المستقبل','core','لوحة موحّدة لكل الكواكب'],
-    ['gamma_3010.html','غاما 3010','core','لوحة غاما المستقبلية'],
-    ['beta_3010.html','بيطا 3010','sec','رادار بيطا ومختبر SHA-256'],
-    ['delta_3010.html','دالتا 3010','dev','تحسين باريتو وتوليد المخططات'],
+    ['planet_gamma.html','غاما 3010','core','لوحة غاما المستقبلية'],
+    ['planet_beta.html','بيطا 3010','sec','رادار بيطا ومختبر SHA-256'],
+    ['planet_delta.html','دالتا 3010','dev','تحسين باريتو وتوليد المخططات'],
     ['apex_command_3099.html','APEX 3099','sec','PQC · SM-2 · YARA دفاعي'],
     ['genesis_ai_3099.html','GENESIS AI 3099','ai','صواريخ وراثية · Boids · L-System'],
     ['omega_ai_matrix.html','OMEGA AI','ai','Tensor · PageRank · Self-Attention'],
@@ -439,9 +439,9 @@
     ['webgl_singularity.html','WebGL Singularity','ai','ثقب أسود GLSL وRay-Marching'],
     ['raytracer_studio.html','استوديو Ray-Tracer','ai','تتبع أشعة Whitted'],
     ['neuro_voice_os.html','النظام الصوتي','ai','أوامر عربية صوتية'],
-    ['aegis_omega_soc.html','AEGIS-Ω SOC','sec','محاكي SOC ثلاثي الأبعاد'],
-    ['binary_explorer.html','المستكشف الثنائي','sec','Magic Bytes · Entropy · YARA'],
-    ['play_scout.html','Play Scout','dev','تعلّم نظيف من التطبيقات'],
+    ['sun_core.html','AEGIS-Ω SOC','sec','محاكي SOC ثلاثي الأبعاد'],
+    ['planet_beta.html','المستكشف الثنائي','sec','Magic Bytes · Entropy · YARA'],
+    ['planet_delta.html','Play Scout','dev','تعلّم نظيف من التطبيقات'],
     ['stellar_lab.html','STELLAR V2','dev','محرك البحث التطوري'],
     ['nasa_mission_lab.html','مختبر الفضاء','dev','معايير CCSDS وPower of 10'],
     ['quantum_designer.html','المصمم الكمي','dev','تصميم بصري تفاعلي'],
