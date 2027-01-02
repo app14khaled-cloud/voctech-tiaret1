@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-mode="desktop">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Δ AETHER OS · V47 — Spatial Gauss × Super Device</title>
+<style>
+:root{
+  --bg:#03060f;
+  --surface:rgba(12,18,34,.68);
+  --surface-strong:rgba(15,23,42,.88);
+  --surface-hover:rgba(30,41,69,.78);
+  --line:rgba(148,163,184,.18);
+  --line-bright:rgba(56,189,248,.48);
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --cyan:#38bdf8;
+  --gold:#fbbf24;
+  --emerald:#34d399;
+  --violet:#a78bfa;
+  --rose:#fb7185;
+  --shadow:0 24px 64px rgba(0,0,0,.55);
+  --radius:6px;
+  --blur:18px;
+}
+[data-theme="light"]{
+  --bg:#edf2f7;
+  --surface:rgba(255,255,255,.78);
+  --surface-strong:rgba(255,255,255,.94);
+  --surface-hover:rgba(241,245,249,.95);
+  --line:rgba(15,23,42,.12);
+  --line-bright:rgba(2,132,199,.45);
+  --ink:#0f172a;
+  --muted:#475569;
+  --cyan:#0284c7;
+  --gold:#b45309;
+  --emerald:#059669;
+  --violet:#6d28d9;
+  --rose:#e11d48;
+  --shadow:0 20px 50px rgba(15,23,42,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+
+/* Living procedural canvas wallpaper */
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 20% 0%,rgba(56,189,248,.09),transparent 52%),radial-gradient(ellipse at 85% 95%,rgba(167,139,250,.09),transparent 48%)}
+[data-theme="light"] .vignette{background:radial-gradient(ellipse at 20% 0%,rgba(2,132,199,.08),transparent 50%),radial-gradient(ellipse at 85% 95%,rgba(109,40,217,.06),transparent 48%)}
+
+/* Shell container with Continuum form-factor morphing */
+.shell-stage{position:relative;z-index:2;height:100%;width:100%;display:flex;align-items:center;justify-content:center;padding:0;transition:padding .25s ease}
+[data-mode="phone"] .shell-stage,[data-mode="tablet"] .shell-stage{padding:12px}
+.os-frame{
+  width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;
+  background:transparent;position:relative;
+  transition:width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1),border-radius .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+[data-mode="phone"] .os-frame{width:min(410px,100%);height:min(860px,100%);border:1px solid var(--line-bright);border-radius:18px;box-shadow:var(--shadow);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px)}
+[data-mode="tablet"] .os-frame{width:min(860px,100%);height:min(760px,100%);border:1px solid var(--line-bright);border-radius:14px;box-shadow:var(--shadow);background:color-mix(in srgb,var(--bg) 68%,transparent);backdrop-filter:blur(10px)}
+
+/* Top Status / Continuum Bar */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 14px;border-bottom:1px solid var(--line);
+  background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  min-height:46px;white-space:nowrap;overflow-x:auto;scrollbar-width:none
+}
+.topbar::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.4px;font-size:13px}
+.brand .delta-mark{
+  width:24px;height:24px;display:grid;place-items:center;border-radius:5px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));color:#03060f;font-weight:900;font-size:14px
+}
+.ver-pill{font-size:10px;font-weight:700;padding:2px 6px;border:1px solid var(--line-bright);color:var(--cyan);border-radius:4px;letter-spacing:.6px}
+.top-center{display:flex;align-items:center;gap:4px}
+.seg-btn{padding:4px 9px;font-size:11px;border-radius:4px;border:1px solid transparent;color:var(--muted);transition:.15s}
+.seg-btn:hover{color:var(--ink);background:var(--surface-hover)}
+.seg-btn.active{color:var(--ink);border-color:var(--line-bright);background:rgba(56,189,248,.14)}
+.top-right{display:flex;align-items:center;gap:5px}
+.icon-btn{
+  height:30px;padding:0 9px;border-radius:4px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);font-size:12px;display:inline-flex;align-items:center;gap:5px;transition:.15s
+}
+.icon-btn:hover{border-color:var(--line-bright);background:var(--surface-hover)}
+.clock-chip{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;padding:0 6px;color:var(--ink)}
+
+/* Panorama Pivot Header */
+.pivot-nav{
+  flex:0 0 auto;display:flex;align-items:flex-end;gap:14px;
+  padding:8px 16px 0;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 75%,transparent);backdrop-filter:blur(12px);
+  overflow-x:auto;scrollbar-width:none
+}
+.pivot-nav::-webkit-scrollbar{display:none}
+.ptab{
+  font-size:15px;font-weight:600;color:var(--muted);padding:4px 2px 9px;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:.18s
+}
+.ptab:hover{color:var(--ink)}
+.ptab.active{color:var(--ink);border-bottom-color:var(--cyan)}
+
+/* Workspace Body (supports Split View) */
+.workspace{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr;gap:12px;padding:12px 14px;overflow-y:auto}
+.workspace.split{grid-template-columns:1fr 1fr}
+[data-mode="phone"] .workspace.split{grid-template-columns:1fr}
+.pane{display:none;flex-direction:column;gap:10px;min-width:0;animation:fadeSlide .22s ease}
+.pane.active{display:flex}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Metro Live Tiles Grid */
+.tile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+[data-mode="phone"] .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-mode="tablet"] .tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{
+  text-align:start;padding:13px;border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:112px;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;position:relative;overflow:hidden
+}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 42%)}
+.tile:hover{transform:translateY(-2px);border-color:var(--line-bright);background:var(--surface-hover)}
+.tile.wide{grid-column:span 2}
+.tile.accent-cyan{border-top:2px solid var(--cyan)}
+.tile.accent-gold{border-top:2px solid var(--gold)}
+.tile.accent-emerald{border-top:2px solid var(--emerald)}
+.tile.accent-violet{border-top:2px solid var(--violet)}
+.tile.accent-rose{border-top:2px solid var(--rose)}
+.t-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}
+.t-val{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+.t-sub{font-size:12px;color:var(--muted);line-height:1.35}
+
+/* Glass Cards */
+.card{
+  background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-title{font-size:14px;font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;border:1px solid var(--line-bright);color:var(--cyan);font-variant-numeric:tabular-nums}
+.badge.ok{border-color:rgba(52,211,153,.55);color:var(--emerald)}
+.badge.warn{border-color:rgba(251,191,36,.55);color:var(--gold)}
+.badge.bad{border-color:rgba(251,113,133,.55);color:var(--rose)}
+
+/* Inputs & Buttons */
+.btn{
+  padding:7px 12px;border-radius:4px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-size:12px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:6px
+}
+.btn:hover{border-color:var(--line-bright);background:var(--surface-hover)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),#0ea5e9);color:#03060f;border-color:transparent;font-weight:800}
+.btn.danger{border-color:rgba(251,113,133,.5);color:var(--rose)}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+.field{
+  width:100%;padding:8px 10px;border-radius:4px;border:1px solid var(--line);
+  background:rgba(2,6,23,.48);color:var(--ink);font-size:12px;outline:none
+}
+[data-theme="light"] .field{background:rgba(255,255,255,.88)}
+.field:focus{border-color:var(--cyan)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left}
+.out-box{
+  padding:10px;border-radius:4px;border:1px solid var(--line);background:rgba(2,6,23,.42);
+  font-size:12px;line-height:1.65;word-break:break-word
+}
+[data-theme="light"] .out-box{background:rgba(241,245,249,.8)}
+.muted{color:var(--muted)}
+
+/* Super Device SVG Soft-Bus Graph */
+.softbus-wrap{position:relative;width:100%;height:260px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(2,6,23,.38);overflow:hidden}
+[data-theme="light"] .softbus-wrap{background:rgba(226,232,240,.45)}
+.softbus-wrap svg{width:100%;height:100%;display:block}
+.node-btn{cursor:pointer;transition:transform .2s ease}
+.bus-line{stroke-dasharray:6 6;animation:dashFlow 1.4s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-24}}
+
+/* Bottom Continuum Command Dock */
+.dock{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 14px;border-top:1px solid var(--line);
+  background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+  font-size:11px;color:var(--muted)
+}
+.dock-actions{display:flex;align-items:center;gap:6px;overflow-x:auto}
+.dock-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Command Palette Overlay (Ctrl+K) */
+.overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.68);backdrop-filter:blur(10px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:min(14vh,100px);padding-inline:14px
+}
+.overlay.open{display:flex}
+.palette{
+  width:min(540px,100%);border:1px solid var(--line-bright);border-radius:10px;
+  background:var(--surface-strong);box-shadow:var(--shadow);overflow:hidden
+}
+.palette input{width:100%;padding:14px 16px;font-size:14px;background:transparent;border:0;border-bottom:1px solid var(--line);outline:none}
+.pal-list{max-height:300px;overflow-y:auto;padding:6px}
+.pal-item{
+  width:100%;text-align:start;padding:10px 12px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px
+}
+.pal-item:hover,.pal-item.sel{background:rgba(56,189,248,.16)}
+.pal-key{font-size:10px;color:var(--muted);font-family:monospace;padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+
+/* Lock Screen */
+.lock-screen{
+  position:absolute;inset:0;z-index:40;background:rgba(3,6,15,.82);backdrop-filter:blur(26px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center
+}
+.lock-screen.open{display:flex}
+.lock-clock{font-size:56px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.lock-sub{font-size:12px;color:var(--muted);max-width:340px;line-height:1.6}
+.vault-item{padding:9px;border:1px solid var(--line);border-radius:4px;background:rgba(2,6,23,.3);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[data-theme="light"] .vault-item{background:rgba(255,255,255,.72)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="vignette"></div>
+
+<div class="shell-stage">
+  <div class="os-frame" id="osFrame">
+
+    <!-- Lock Screen (honestly labeled as UI lock) -->
+    <div class="lock-screen" id="lockScreen">
+      <div class="lock-clock" id="lockClock">00:00</div>
+      <div id="lockDate" class="muted" style="font-size:13px">Δ AETHER OS · V47</div>
+      <input id="lockPinInput" class="field mono" type="password" placeholder="أدخل رمز PIN (الافتراضي: بلا رمز)" style="max-width:260px;text-align:center">
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary" id="unlockBtn">فتح الواجهة</button>
+      </div>
+      <div id="lockMsg" class="muted" style="font-size:11px"></div>
+      <div class="lock-sub">قفل واجهة محلي ببصمة SHA-256 — ليس حماية لملفات المصدر الساكنة.</div>
+    </div>
+
+    <!-- Top Continuum Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="delta-mark">Δ</span>
+        <span id="brandName">AETHER OS</span>
+        <span class="ver-pill">V47</span>
+      </div>
+      <div class="top-center" aria-label="Form Factor">
+        <button class="seg-btn" data-mode="phone" data-i18n="phone">هاتف</button>
+        <button class="seg-btn" data-mode="tablet" data-i18n="tablet">لوحي</button>
+        <button class="seg-btn active" data-mode="desktop" data-i18n="desktop">سطح مكتب</button>
+      </div>
+      <div class="top-right">
+        <button class="icon-btn" id="cmdBtn" title="Ctrl+K">⌘K</button>
+        <button class="icon-btn" id="splitBtn" title="Split View">⊞</button>
+        <button class="icon-btn" id="langBtn">EN</button>
+        <button class="icon-btn" id="themeBtn">◐</button>
+        <button class="icon-btn" id="lockBtn">🔒</button>
+        <span class="clock-chip" id="topClock">00:00</span>
+      </div>
+    </header>
+
+    <!-- Panorama / Pivot Nav -->
+    <nav class="pivot-nav" id="pivotNav">
+      <button class="ptab active" data-tab="start" data-i18n="tabStart">الفضاء</button>
+      <button class="ptab" data-tab="bus" data-i18n="tabBus">الناقل الفائق</button>
+      <button class="ptab" data-tab="gauss" data-i18n="tabGauss">محرك غاوس</button>
+      <button class="ptab" data-tab="crypto" data-i18n="tabCrypto">التحقق والخزنة</button>
+      <button class="ptab" data-tab="gate" data-i18n="tabGate">بوابة الإصدار</button>
+      <button class="ptab" data-tab="sync" data-i18n="tabSync">الضغط والسحابة</button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+
+      <!-- 1. START: Spatial Live Tiles -->
+      <section class="pane active" id="pane-start">
+        <div class="tile-grid">
+          <button class="tile wide accent-cyan" data-go="bus">
+            <div class="t-kicker" data-i18n="kBus">الناقل الموزّع · Super Device</div>
+            <div class="t-val" id="tileBusCount">2 / 4</div>
+            <div class="t-sub" id="tileBusSub">عقد متصلة حالياً بنواة Δ — انقر لإعادة التوصيل الحي</div>
+          </button>
+          <button class="tile accent-gold" data-go="gauss">
+            <div class="t-kicker">GAUSS O(1)</div>
+            <div class="t-val" id="tileGaussRatio">333K×</div>
+            <div class="t-sub" data-i18n="sGauss">اختزال عمليات الجمع عند n = 1,000,000</div>
+          </button>
+          <button class="tile accent-emerald" data-go="gate">
+            <div class="t-kicker">HYPERION V29</div>
+            <div class="t-val" id="tileGateScore">75/100</div>
+            <div class="t-sub" id="tileGateSub">محجوب: معرف iOS التجريبي</div>
+          </button>
+          <button class="tile accent-violet" data-go="crypto">
+            <div class="t-kicker">AES-256-GCM</div>
+            <div class="t-val" id="tileVaultCount">0</div>
+            <div class="t-sub" data-i18n="sVault">سجل مشفّر محلياً بـ PBKDF2</div>
+          </button>
+          <button class="tile wide accent-rose" data-go="sync">
+            <div class="t-kicker">SHA-256 · LOSSLESS · O(Δ)</div>
+            <div class="t-val" id="tileStateRoot" style="font-size:18px;font-family:monospace;direction:ltr">—</div>
+            <div class="t-sub" data-i18n="sSync">جذر الحالة القانوني + ضغط هيكلي + عميل HTTP / Worker</div>
+          </button>
+          <button class="tile accent-cyan" id="tileCmdOpen">
+            <div class="t-kicker">COMMAND PALETTE</div>
+            <div class="t-val" style="font-size:20px">Ctrl + K</div>
+            <div class="t-sub" data-i18n="sCmd">بحث فوري أو اكتب =1..100 للجمع بغاوس</div>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="archTitle">فلسفة AETHER OS V47 — لماذا لا يقلّد Android أو iOS؟</span>
+            <span class="badge">Web / PWA · Honest Scope</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.75;color:var(--muted)">
+            <span data-i18n="archBody">صُمِّم كأداة نظام هندسية مستقلة: وضوح البلاطات الحية والانتقال المكاني (Continuum) بين الهاتف واللوحي وسطح المكتب، مع شبكة الناقل الموزّع المستلهمة من HarmonyOS، فوق محركات حقيقية تعمل فعلياً في المتصفح (WebCrypto AES-256-GCM وSHA-256 ومحلل رياضي آمن وضغط هيكلي وبوابة تدقيق إصدارات) — مع الإقرار الصريح بأنها بيئة ويب/PWA وليست نواة عتادية.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SUPER DEVICE SOFT-BUS -->
+      <section class="pane" id="pane-bus">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="busTitle">خريطة الناقل الموزّع التفاعلية (Super Device Soft-Bus)</span>
+            <span class="badge ok" id="busStatusBadge">2 أجهزة مرتبطة</span>
+          </div>
+          <div class="muted" style="font-size:12px" data-i18n="busHint">انقر على أي عقدة جهاز لربطها أو فصلها عن نواة Δ المركزية وشاهد مسار تبادل المهام والقدرات.</div>
+          <div class="softbus-wrap">
+            <svg viewBox="0 0 640 260" id="busSvg" aria-label="Super Device Graph">
+              <defs>
+                <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g id="busLines"></g>
+              <g transform="translate(320,130)">
+                <circle r="44" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow)"/>
+                <circle r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800">Δ</text>
+                <text y="59" text-anchor="middle" fill="#94a3b8" font-size="11">AETHER CORE</text>
+              </g>
+              <g id="busNodes"></g>
+            </svg>
+          </div>
+          <div id="busDetails" class="out-box"></div>
+        </div>
+      </section>
+
+      <!-- 3. GAUSS MATH ENGINE & SAFE CALCULATOR -->
+      <section class="pane" id="pane-gauss">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">محرك غاوس O(1) مقابل التكرار O(n)</span>
+            <span class="badge" id="gBadge">جاهز</span>
+          </div>
+          <div class="row2">
+            <div>
+              <label class="muted" style="font-size:11px">القيمة n (من 1 إلى 10,000,000)</label>
+              <input id="gN" class="field mono" type="number" min="1" max="10000000" value="1000000">
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:6px">
+              <button class="btn primary" id="gRun">تشغيل السباق الفعلي</button>
+              <button class="btn" id="gPreset100">n = 100</button>
+            </div>
+          </div>
+          <canvas id="gaussChart" width="600" height="150" style="width:100%;height:150px;border:1px solid var(--line);border-radius:4px;background:rgba(2,6,23,.35)"></canvas>
+          <div id="gOut" class="out-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">آلة حاسبة رياضية آمنة (Recursive-Descent)</span>
+            <span class="badge ok">Zero eval / Function</span>
+          </div>
+          <div class="btn-row" style="flex-wrap:nowrap">
+            <input id="calcExpr" class="field mono" type="text" placeholder="مثال: (1+100)*50 أو (250/5)^1" value="(1+100)*50">
+            <button class="btn primary" id="calcBtn" style="white-space:nowrap">احسب</button>
+          </div>
+          <div id="calcOut" class="out-box mono">—</div>
+        </div>
+      </section>
+
+      <!-- 4. CRYPTO: DELTA TAMPER LAB + AES-256-GCM VAULT -->
+      <section class="pane" id="pane-crypto">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">مختبر مزامنة دالتا المُوقّعة (Delta Sync v20 · SHA-256)</span>
+            <span class="badge" id="hypSyncStatus">جاهز</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="hypBuild">توليد حزمة Δ</button>
+            <button class="btn" id="hypValid">تطبيق سليم ✓</button>
+            <button class="btn danger" id="hypTamper">حقن عبث ✗</button>
+          </div>
+          <div id="hypSyncOut" class="out-box mono" style="font-size:11px">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">الخزنة المشفّرة (PBKDF2 150k + AES-256-GCM)</span>
+            <span class="badge" id="vaultBadge">0 عنصر</span>
+          </div>
+          <div class="row2">
+            <input id="vTitle" class="field" type="text" placeholder="عنوان السجل">
+            <input id="vPass" class="field" type="password" placeholder="كلمة مرور (8 أحرف فأكثر)">
+          </div>
+          <textarea id="vPlain" class="field" rows="2" placeholder="النص السري…"></textarea>
+          <div class="btn-row">
+            <button class="btn primary" id="vEncBtn">تشفير وحفظ محلياً</button>
+            <button class="btn" id="vExpBtn">تصدير JSON</button>
+            <button class="btn" id="vSetPinBtn">تعيين رمز قفل الواجهة (PIN)</button>
+          </div>
+          <div id="vMsg" style="font-size:12px"></div>
+          <div id="vList" style="display:grid;gap:6px"></div>
+        </div>
+      </section>
+
+      <!-- 5. INTEGRITY GUARDIAN V29 RELEASE GATE -->
+      <section class="pane" id="pane-gate">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">حارس السلامة وبوابة الإصدار (Integrity Guardian V29)</span>
+            <span class="badge warn" id="gateBadge">75/100</span>
+          </div>
+          <div class="muted" style="font-size:12px">يفحص جاهزية Google Play وHuawei AppGallery وApple TestFlight مع وراثة <code>versionName/versionCode</code> وكشف المعرفات التجريبية (<code>REPLACE_WITH_APPLE_TEAM_ID</code>).</div>
+          <textarea id="gateCfg" class="field mono" rows="11" style="font-size:11px"></textarea>
+          <div class="btn-row">
+            <button class="btn primary" id="gateRunBtn">فحص البوابة</button>
+            <button class="btn" id="gateValidBtn">تجربة Team ID صالح</button>
+            <button class="btn" id="gateResetBtn">استعادة الإعداد الأصلي</button>
+          </div>
+          <div id="gateOut" class="out-box">—</div>
+        </div>
+      </section>
+
+      <!-- 6. LOSSLESS COMPRESSION + CLOUD O(Δ) CLIENT -->
+      <section class="pane" id="pane-sync">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">ضغط هيكلي بدون فقد + مطابقة SHA-256</span>
+            <span class="badge" id="cmpRatio">—</span>
+          </div>
+          <textarea id="cmpIn" class="field mono" rows="5" style="font-size:11px"></textarea>
+          <div class="btn-row">
+            <button class="btn primary" id="cmpRun">ضغط وتحقق</button>
+            <button class="btn" id="cmpSample">عينة تيارت الإدارية</button>
+          </div>
+          <div id="cmpOut" class="out-box">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">عميل المزامنة السحابية O(Δ) (HTTP / Cloudflare Worker)</span>
+            <span class="badge" id="netChip">غير متصل</span>
+          </div>
+          <div class="row2">
+            <input id="netUrl" class="field mono" type="url" placeholder="https://your-worker.workers.dev">
+            <input id="netTok" class="field mono" type="password" placeholder="Bearer Token">
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="netPush">دفع Δ (Push)</button>
+            <button class="btn" id="netPull">سحب Δ (Pull)</button>
+            <button class="btn" id="netSave">حفظ الإعداد</button>
+          </div>
+          <div id="netOut" class="out-box">—</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Continuum Dock -->
+    <footer class="dock">
+      <div class="dock-hint" id="dockHint">Δ AETHER OS V47 · اضغط Ctrl+K للأوامر أو جرّب =1..100</div>
+      <div class="dock-actions">
+        <button class="icon-btn" id="wallModeBtn" style="height:24px;font-size:11px">خلفية: نجوم</button>
+        <span style="font-family:monospace;font-size:10px" id="busMini">2/4 BUS</span>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- Command Palette (Ctrl+K) -->
+<div class="overlay" id="cmdOverlay">
+  <div class="palette">
+    <input id="cmdInput" type="text" placeholder="ابحث عن أداة أو اكتب =1..100 للجمع بغاوس O(1)…">
+    <div class="pal-list" id="cmdList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===== Utilities ===== */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sha256 = async s => {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  /* ===== I18N (AR / EN) ===== */
+  const I18N = {
+    ar: {
+      phone:'هاتف', tablet:'لوحي', desktop:'سطح مكتب',
+      tabStart:'الفضاء', tabBus:'الناقل الفائق', tabGauss:'محرك غاوس', tabCrypto:'التحقق والخزنة', tabGate:'بوابة الإصدار', tabSync:'الضغط والسحابة',
+      kBus:'الناقل الموزّع · Super Device', sGauss:'اختزال عمليات الجمع عند n = 1,000,000',
+      sVault:'سجل مشفّر محلياً بـ PBKDF2', sSync:'جذر الحالة القانوني + ضغط هيكلي + عميل HTTP / Worker',
+      sCmd:'بحث فوري أو اكتب =1..100 للجمع بغاوس',
+      archTitle:'فلسفة AETHER OS V47 — لماذا لا يقلّد Android أو iOS؟',
+      archBody:'صُمِّم كأداة نظام هندسية مستقلة: وضوح البلاطات الحية والانتقال المكاني (Continuum) بين الهاتف واللوحي وسطح المكتب، مع شبكة الناقل الموزّع المستلهمة من HarmonyOS، فوق محركات حقيقية تعمل فعلياً في المتصفح (WebCrypto AES-256-GCM وSHA-256 ومحلل رياضي آمن وضغط هيكلي وبوابة تدقيق إصدارات) — مع الإقرار الصريح بأنها بيئة ويب/PWA وليست نواة عتادية.',
+      busTitle:'خريطة الناقل الموزّع التفاعلية (Super Device Soft-Bus)',
+      busHint:'انقر على أي عقدة جهاز لربطها أو فصلها عن نواة Δ المركزية وشاهد مسار تبادل المهام والقدرات.'
+    },
+    en: {
+      phone:'Phone', tablet:'Tablet', desktop:'Desktop',
+      tabStart:'Space', tabBus:'Soft-Bus', tabGauss:'Gauss Engine', tabCrypto:'Verify & Vault', tabGate:'Release Gate', tabSync:'Pack & Cloud',
+      kBus:'Distributed Soft-Bus · Super Device', sGauss:'Operation reduction at n = 1,000,000',
+      sVault:'Locally encrypted PBKDF2 records', sSync:'Canonical state root + lossless pack + HTTP / Worker',
+      sCmd:'Instant jump or type =1..100 for Gauss O(1)',
+      archTitle:'AETHER OS V47 — Why it does not clone Android or iOS',
+      archBody:'Designed as an independent engineering instrument: Live Tile clarity and Continuum morphing across Phone, Tablet, and Desktop, paired with a HarmonyOS-inspired Soft-Bus topology over real browser engines (WebCrypto AES-256-GCM, SHA-256, safe parser, lossless compression, and release gate verification) — honestly scoped as a web/PWA environment, not a hardware kernel.',
+      busTitle:'Interactive Distributed Soft-Bus (Super Device)',
+      busHint:'Click any satellite node to link or unlink it from the Δ core and inspect shared capabilities.'
+    }
+  };
+  let lang = 'ar';
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+    const d = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (d[k]) el.textContent = d[k];
+    });
+  }
+  document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); renderBus(); };
+
+  /* ===== Theme & Wallpaper Canvas ===== */
+  let wallMode = 'stars';
+  const bg = document.getElementById('bgCanvas');
+  const bctx = bg.getContext('2d');
+  let W = 0, H = 0, ptr = { x: 0.5, y: 0.5 }, phase = 0;
+  const stars = Array.from({ length: 78 }, () => ({
+    x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, v: 0.00018 + Math.random() * 0.00045
+  }));
+  function resizeBg() { W = bg.width = innerWidth; H = bg.height = innerHeight; }
+  addEventListener('resize', resizeBg); resizeBg();
+  addEventListener('pointermove', e => { ptr.x = e.clientX / Math.max(1, W); ptr.y = e.clientY / Math.max(1, H); });
+  function drawBg() {
+    bctx.clearRect(0, 0, W, H);
+    const light = document.documentElement.dataset.theme === 'light';
+    phase += 0.008;
+    if (wallMode === 'stars') {
+      const col = light ? 'rgba(2,132,199,' : 'rgba(148,210,255,';
+      for (const s of stars) {
+        s.y -= s.v; if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+        const px = (s.x + (ptr.x - 0.5) * 0.03) * W;
+        const py = (s.y + (ptr.y - 0.5) * 0.03) * H;
+        bctx.fillStyle = col + (0.28 + s.r * 0.22).toFixed(2) + ')';
+        bctx.beginPath(); bctx.arc(px, py, s.r, 0, Math.PI * 2); bctx.fill();
+      }
+      // Subtle orbital ring
+      bctx.strokeStyle = light ? 'rgba(2,132,199,.10)' : 'rgba(56,189,248,.08)';
+      bctx.lineWidth = 1;
+      bctx.beginPath();
+      bctx.ellipse(W * 0.5, H * 0.52, Math.min(W, H) * 0.36, Math.min(W, H) * 0.14, -0.18, 0, Math.PI * 2);
+      bctx.stroke();
+    } else {
+      // Harmonic Gauss waves
+      for (let k = 0; k < 3; k++) {
+        bctx.beginPath();
+        bctx.strokeStyle = k === 0 ? (light ? 'rgba(2,132,199,.22)' : 'rgba(56,189,248,.22)')
+          : k === 1 ? (light ? 'rgba(109,40,217,.16)' : 'rgba(167,139,250,.18)')
+          : (light ? 'rgba(5,150,105,.14)' : 'rgba(52,211,153,.14)');
+        bctx.lineWidth = 1.4;
+        for (let x = 0; x <= W; x += 12) {
+          const nx = (x / W - 0.5) * 4;
+          const gauss = Math.exp(-nx * nx * 0.65);
+          const y = H * 0.55 + Math.sin(nx * 2.2 + phase * (1.2 + k * 0.35)) * 75 * gauss * (0.65 + ptr.y * 0.4) + (k - 1) * 26;
+          if (x === 0) bctx.moveTo(x, y); else bctx.lineTo(x, y);
+        }
+        bctx.stroke();
+      }
+    }
+    requestAnimationFrame(drawBg);
+  }
+  drawBg();
+  document.getElementById('wallModeBtn').onclick = () => {
+    wallMode = wallMode === 'stars' ? 'wave' : 'stars';
+    document.getElementById('wallModeBtn').textContent = wallMode === 'stars' ? 'خلفية: نجوم' : 'خلفية: موجات غاوس';
+  };
+  document.getElementById('themeBtn').onclick = () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  };
+
+  /* ===== Form Factor (Continuum) & Split View ===== */
+  let splitOn = false;
+  let activeTab = 'start';
+  let secondaryTab = 'gauss';
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.onclick = () => {
+      document.documentElement.dataset.mode = btn.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+    };
+  });
+  function showTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.pane').forEach(p => {
+      const id = p.id.replace('pane-', '');
+      p.classList.toggle('active', id === tab || (splitOn && id === secondaryTab && id !== tab));
+    });
+    if (tab === 'gauss' || (splitOn && secondaryTab === 'gauss')) runGauss();
+  }
+  document.querySelectorAll('.ptab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => showTab(b.dataset.go));
+  document.getElementById('splitBtn').onclick = () => {
+    splitOn = !splitOn;
+    document.getElementById('workspace').classList.toggle('split', splitOn);
+    document.getElementById('splitBtn').style.borderColor = splitOn ? 'var(--cyan)' : '';
+    if (splitOn && activeTab === secondaryTab) secondaryTab = 'crypto';
+    showTab(activeTab);
+  };
+
+  /* ===== Clocks & Lock Screen ===== */
+  const PIN_KEY = 'delta_aether_pin_hash_v1';
+  const tickClock = () => {
+    const t = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    document.getElementById('topClock').textContent = t;
+    document.getElementById('lockClock').textContent = t;
+  };
+  tickClock(); setInterval(tickClock, 10000);
+  document.getElementById('lockBtn').onclick = () => {
+    document.getElementById('lockMsg').textContent = '';
+    document.getElementById('lockPinInput').value = '';
+    document.getElementById('lockScreen').classList.add('open');
+  };
+  document.getElementById('unlockBtn').onclick = async () => {
+    const saved = localStorage.getItem(PIN_KEY);
+    if (!saved) { document.getElementById('lockScreen').classList.remove('open'); return; }
+    const h = await sha256(document.getElementById('lockPinInput').value || '');
+    if (h === saved) document.getElementById('lockScreen').classList.remove('open');
+    else document.getElementById('lockMsg').textContent = 'رمز PIN غير مطابق.';
+  };
+
+  /* ===== Super Device Soft-Bus Interactive Graph ===== */
+  const busDevices = [
+    { id:'phone', x:120, y:75, ar:'هاتف خالد', en:'Phone', cap:'إشعارات · حافظة · NFC', col:'#38bdf8', on:true },
+    { id:'pc', x:520, y:75, ar:'حاسوب تيارت', en:'Tiaret PC', cap:'تجميع · شاشة Continuum · ملفات', col:'#a78bfa', on:true },
+    { id:'cloud', x:120, y:190, ar:'سحابة O(Δ)', en:'O(Δ) Cloud', cap:'Worker / SQLite · مزامنة فروقات', col:'#34d399', on:false },
+    { id:'hyp', x:520, y:190, ar:'عقدة Hyperion', en:'Hyperion Gate', cap:'SHA-256 · بوابة الإصدارات', col:'#fbbf24', on:false }
+  ];
+  function renderBus() {
+    const gL = document.getElementById('busLines');
+    const gN = document.getElementById('busNodes');
+    gL.innerHTML = ''; gN.innerHTML = '';
+    const linked = busDevices.filter(d => d.on);
+    document.getElementById('busStatusBadge').textContent = lang === 'ar' ? `${linked.length} / 4 أجهزة مرتبطة` : `${linked.length} / 4 linked`;
+    document.getElementById('tileBusCount').textContent = `${linked.length} / 4`;
+    document.getElementById('busMini').textContent = `${linked.length}/4 BUS`;
+    document.getElementById('busDetails').innerHTML = linked.length
+      ? linked.map(d => `<div><b style="color:${d.col}">● ${esc(lang === 'ar' ? d.ar : d.en)}</b> — ${esc(d.cap)}</div>`).join('')
+      : '<span class="muted">لا توجد أجهزة مرتبطة بالناقل الموزّع حالياً.</span>';
+    const ns = 'http://www.w3.org/2000/svg';
+    for (const d of busDevices) {
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', d.x); line.setAttribute('y1', d.y);
+      line.setAttribute('x2', 320); line.setAttribute('y2', 130);
+      line.setAttribute('stroke', d.on ? d.col : 'rgba(148,163,184,.22)');
+      line.setAttribute('stroke-width', d.on ? '2.4' : '1.2');
+      if (d.on) line.setAttribute('class', 'bus-line');
+      gL.appendChild(line);
+
+      const grp = document.createElementNS(ns, 'g');
+      grp.setAttribute('transform', `translate(${d.x},${d.y})`);
+      grp.setAttribute('class', 'node-btn');
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('r', d.on ? '24' : '20');
+      c.setAttribute('fill', d.on ? d.col : 'rgba(15,23,42,.82)');
+      c.setAttribute('fill-opacity', d.on ? '0.22' : '0.85');
+      c.setAttribute('stroke', d.on ? d.col : 'rgba(148,163,184,.45)');
+      c.setAttribute('stroke-width', d.on ? '2' : '1.2');
+      grp.appendChild(c);
+
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('r', '5');
+      dot.setAttribute('fill', d.on ? d.col : '#64748b');
+      grp.appendChild(dot);
+
+      const lbl = document.createElementNS(ns, 'text');
+      lbl.setAttribute('y', '39'); lbl.setAttribute('text-anchor', 'middle');
+      lbl.setAttribute('fill', d.on ? '#e2e8f0' : '#94a3b8');
+      lbl.setAttribute('font-size', '12'); lbl.setAttribute('font-weight', '700');
+      lbl.textContent = lang === 'ar' ? d.ar : d.en;
+      grp.appendChild(lbl);
+
+      grp.onclick = () => { d.on = !d.on; renderBus(); };
+      gN.appendChild(grp);
+    }
+  }
+  renderBus();
+
+  /* ===== Gauss O(1) vs O(n) Engine + Chart ===== */
+  function runGauss() {
+    const nRaw = parseInt(document.getElementById('gN').value, 10);
+    const n = Math.max(1, Math.min(10000000, isNaN(nRaw) ? 1000000 : nRaw));
+    document.getElementById('gN').value = n;
+    const t0 = performance.now();
+    let s = 0; for (let i = 1; i <= n; i++) s += i;
+    const t1 = performance.now();
+    const g = (n * (n + 1)) / 2;
+    const t2 = performance.now();
+    const opsLin = Math.max(1, n - 1);
+    const opsGauss = 3;
+    const ratio = Math.floor(opsLin / opsGauss);
+    document.getElementById('gBadge').textContent = `${ratio.toLocaleString('en-US')}× أقل عمليات`;
+    document.getElementById('tileGaussRatio').textContent = ratio >= 1000 ? `${Math.round(ratio/1000)}K×` : `${ratio}×`;
+    document.getElementById('gOut').innerHTML =
+      `<div><b>المجموع (متطابق ${s === g ? '✓' : '✗'}):</b> ${g.toLocaleString('en-US')}</div>` +
+      `<div>التكرار الخطي <code>O(n)</code>: <b>${opsLin.toLocaleString('en-US')}</b> عملية · ${(t1 - t0).toFixed(4)} ms</div>` +
+      `<div>قانون غاوس <code>O(1)</code>: <b>${opsGauss}</b> عمليات · ${(t2 - t1).toFixed(4)} ms</div>`;
+    // Log-scale visual bar comparison
+    const cv = document.getElementById('gaussChart');
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, cv.width, cv.height);
+    const maxLog = Math.log10(Math.max(10, opsLin));
+    const wLin = Math.max(18, (Math.log10(opsLin) / maxLog) * 440);
+    const wG = Math.max(10, (Math.log10(opsGauss) / maxLog) * 440);
+    c.font = 'bold 13px system-ui, sans-serif';
+    c.fillStyle = '#fb7185'; c.fillRect(130, 32, wLin, 30);
+    c.fillStyle = '#e2e8f0'; c.fillText('O(n) خطي', 18, 52);
+    c.fillText(`${opsLin.toLocaleString('en-US')} op`, 136 + Math.min(wLin, 330), 52);
+    c.fillStyle = '#34d399'; c.fillRect(130, 88, wG, 30);
+    c.fillStyle = '#e2e8f0'; c.fillText('O(1) غاوس', 18, 108);
+    c.fillText('3 ops', 138 + wG, 108);
+    c.fillStyle = '#94a3b8'; c.font = '11px monospace';
+    c.fillText('log10 scale comparison', 130, 138);
+  }
+  document.getElementById('gRun').onclick = runGauss;
+  document.getElementById('gPreset100').onclick = () => { document.getElementById('gN').value = 100; runGauss(); };
+
+  /* ===== Safe Recursive-Descent Calculator (NO eval / NO Function) ===== */
+  function safeCalc(expr) {
+    const s = String(expr || '').replace(/\s+/g, '');
+    if (!s || !/^[0-9+\-*/%.()]+$/.test(s)) throw new Error('أحرف غير مسموحة');
+    let i = 0;
+    const peek = () => s[i];
+    const eat = ch => { if (s[i] !== ch) throw new Error('تعبير غير مكتمل'); i++; };
+    function parseExpr() {
+      let v = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = s[i++]; const r = parseTerm();
+        v = op === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+    function parseTerm() {
+      let v = parseFactor();
+      while (peek() === '*' || peek() === '/' || peek() === '%') {
+        const op = s[i++]; const r = parseFactor();
+        if (op === '/') { if (r === 0) throw new Error('قسمة على صفر'); v /= r; }
+        else if (op === '%') v %= r;
+        else v *= r;
+      }
+      return v;
+    }
+    function parseFactor() {
+      if (peek() === '+') { i++; return parseFactor(); }
+      if (peek() === '-') { i++; return -parseFactor(); }
+      if (peek() === '(') { eat('('); const v = parseExpr(); eat(')'); return v; }
+      const start = i;
+      while (/[0-9.]/.test(peek() || '')) i++;
+      if (start === i) throw new Error('رقم متوقع');
+      const num = Number(s.slice(start, i));
+      if (!Number.isFinite(num)) throw new Error('رقم غير صالح');
+      return num;
+    }
+    const val = parseExpr();
+    if (i !== s.length) throw new Error('زيادة في التعبير');
+    return val;
+  }
+  const runCalc = () => {
+    const out = document.getElementById('calcOut');
+    try { out.textContent = '= ' + safeCalc(document.getElementById('calcExpr').value).toLocaleString('en-US'); }
+    catch (e) { out.textContent = '✗ ' + e.message; }
+  };
+  document.getElementById('calcBtn').onclick = runCalc;
+  runCalc();
+
+  /* ===== Delta Sync v20 (SHA-256) ===== */
+  let lastBundle = null;
+  const localSnap = () => {
+    let ev = [];
+    try { ev = JSON.parse(localStorage.getItem('delta_gauss_events_v1') || '[]'); } catch (_) {}
+    return { events: Array.isArray(ev) ? ev.length : 0, vault: loadVault().length, os: 'AETHER_V47' };
+  };
+  const stateRoot = async obj => sha256(JSON.stringify(Object.keys(obj).sort().map(k => [k, obj[k]])));
+  async function buildDelta() {
+    const base = localSnap();
+    const next = { ...base, tick: Date.now() % 100000 };
+    const ops = [];
+    for (const k of [...new Set([...Object.keys(base), ...Object.keys(next)])].sort()) {
+      if (JSON.stringify(base[k]) !== JSON.stringify(next[k])) ops.push({ key: k, prev: base[k] ?? null, next: next[k] ?? null });
+    }
+    const baseRoot = await stateRoot(base);
+    const nextRoot = await stateRoot(next);
+    const digest = await sha256(JSON.stringify({ actor: 'aether-v47', baseRoot, nextRoot, ops }));
+    lastBundle = { v: 20, actor: 'aether-v47', baseRoot, nextRoot, ops, digest };
+    document.getElementById('tileStateRoot').textContent = baseRoot.slice(0, 12) + '…';
+    document.getElementById('hypSyncStatus').textContent = 'تم التوليد';
+    document.getElementById('hypSyncStatus').className = 'badge';
+    document.getElementById('hypSyncOut').innerHTML =
+      `baseRoot: ${baseRoot.slice(0, 26)}…<br>nextRoot: ${nextRoot.slice(0, 26)}…<br>digest: ${digest.slice(0, 26)}…`;
+  }
+  async function verifyDelta(tamper) {
+    if (!lastBundle) await buildDelta();
+    const b = JSON.parse(JSON.stringify(lastBundle));
+    if (tamper && b.ops.length) b.ops[0].next = 'INJECTED_PAYLOAD';
+    const curRoot = await stateRoot(localSnap());
+    const st = document.getElementById('hypSyncStatus');
+    const out = document.getElementById('hypSyncOut');
+    if (curRoot !== b.baseRoot) { st.textContent = 'BASE_ROOT_MISMATCH'; st.className = 'badge bad'; out.innerHTML += '<br><span style="color:var(--rose)">✗ تغيرت الحالة المحلية منذ التوليد</span>'; return; }
+    const exp = await sha256(JSON.stringify({ actor: b.actor, baseRoot: b.baseRoot, nextRoot: b.nextRoot, ops: b.ops }));
+    if (exp !== b.digest) { st.textContent = 'TAMPERED'; st.className = 'badge bad'; out.innerHTML += '<br><span style="color:var(--rose)">✗ كُشف العبث: BUNDLE_DIGEST_TAMPERED</span>'; return; }
+    st.textContent = 'سليمة ✓'; st.className = 'badge ok'; out.innerHTML += '<br><span style="color:var(--emerald)">✓ تطابقت البصمة والجذور</span>';
+  }
+  document.getElementById('hypBuild').onclick = buildDelta;
+  document.getElementById('hypValid').onclick = () => verifyDelta(false);
+  document.getElementById('hypTamper').onclick = () => verifyDelta(true);
+
+  /* ===== AES-256-GCM Sovereign Vault ===== */
+  const VAULT_KEY = 'delta_v46_vault_v1';
+  const loadVault = () => { try { return JSON.parse(localStorage.getItem(VAULT_KEY) || '[]'); } catch (_) { return []; } };
+  const saveVault = a => { localStorage.setItem(VAULT_KEY, JSON.stringify(a)); renderVault(); };
+  async function deriveKey(pass, salt) {
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  function renderVault() {
+    const arr = loadVault();
+    document.getElementById('vaultBadge').textContent = `${arr.length} عنصر`;
+    document.getElementById('tileVaultCount').textContent = String(arr.length);
+    const list = document.getElementById('vList');
+    if (!arr.length) { list.innerHTML = '<div class="muted" style="font-size:12px">الخزنة فارغة حالياً.</div>'; return; }
+    list.innerHTML = arr.map((it, i) =>
+      `<div class="vault-item"><div><b>${esc(it.title)}</b><div class="muted mono" style="font-size:10px">${esc(it.at)}</div></div>` +
+      `<div class="btn-row"><button class="btn" data-dec="${i}">فك التشفير</button><button class="btn danger" data-del="${i}">حذف</button></div></div>`
+    ).join('');
+    list.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const a = loadVault(); a.splice(Number(b.dataset.del), 1); saveVault(a); });
+    list.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
+      const it = loadVault()[Number(b.dataset.dec)];
+      const pass = document.getElementById('vPass').value || '';
+      const msg = document.getElementById('vMsg');
+      if (!pass) { msg.innerHTML = '<span style="color:var(--gold)">أدخل كلمة المرور لفك التشفير.</span>'; return; }
+      try {
+        const key = await deriveKey(pass, unb64(it.salt));
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(it.iv) }, key, unb64(it.ct));
+        msg.innerHTML = `<div class="out-box" style="border-color:var(--emerald)"><b>${esc(it.title)}:</b><div style="white-space:pre-wrap;margin-top:4px">${esc(new TextDecoder().decode(pt))}</div></div>`;
+      } catch (_) { msg.innerHTML = '<span style="color:var(--rose)">فشل فك التشفير: كلمة المرور غير صحيحة.</span>'; }
+    });
+  }
+  document.getElementById('vEncBtn').onclick = async () => {
+    const title = (document.getElementById('vTitle').value || '').trim() || 'سجل مشفّر';
+    const plain = document.getElementById('vPlain').value || '';
+    const pass = document.getElementById('vPass').value || '';
+    const msg = document.getElementById('vMsg');
+    if (!plain || pass.length < 8) { msg.innerHTML = '<span style="color:var(--gold)">أدخل نصاً وكلمة مرور (8 أحرف فأكثر).</span>'; return; }
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pass, salt), new TextEncoder().encode(plain));
+    const a = loadVault();
+    a.unshift({ title, salt: b64(salt), iv: b64(iv), ct: b64(ct), at: new Date().toISOString().slice(0, 16).replace('T', ' ') });
+    saveVault(a);
+    document.getElementById('vPlain').value = '';
+    msg.innerHTML = '<span style="color:var(--emerald)">✓ تم التشفير وحُفظ محلياً.</span>';
+  };
+  document.getElementById('vExpBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify({ app: 'AETHER_V47_VAULT', items: loadVault() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aether_v47_vault.json'; a.click();
+  };
+  document.getElementById('vSetPinBtn').onclick = async () => {
+    const p = (document.getElementById('vPass').value || '').trim();
+    const msg = document.getElementById('vMsg');
+    if (!p) { localStorage.removeItem(PIN_KEY); msg.innerHTML = '<span class="muted">تم مسح رمز قفل الواجهة.</span>'; return; }
+    localStorage.setItem(PIN_KEY, await sha256(p));
+    msg.innerHTML = '<span style="color:var(--emerald)">✓ تم تعيين بصمة SHA-256 لقفل الواجهة المحلي.</span>';
+  };
+
+  /* ===== Integrity Guardian V29 Gate ===== */
+  const DEFAULT_GATE_CFG = {
+    appName: 'VoTech Tiaret Hyperion',
+    versionName: '29.0.0',
+    versionCode: 2900,
+    googlePlay: { applicationId: 'dz.dfep.tiaret.voctech', minSdk: 24, targetSdk: 35, track: 'internal' },
+    huawei: { packageName: 'dz.dfep.tiaret.voctech', appId: 'C10998877', hmsCoreSupport: 'optional-fallback', track: 'open-testing' },
+    ios: { bundleId: 'dz.dfep.tiaret.voctech', teamId: 'REPLACE_WITH_APPLE_TEAM_ID', buildNumber: '2900', minIosVersion: '16.0', track: 'testflight' },
+    releaseGate: { minAuditScore: 100 }
+  };
+  const gateCfgEl = document.getElementById('gateCfg');
+  gateCfgEl.value = JSON.stringify(DEFAULT_GATE_CFG, null, 2);
+  async function runGate() {
+    const out = document.getElementById('gateOut');
+    let cfg;
+    try { cfg = JSON.parse(gateCfgEl.value); }
+    catch (e) { out.innerHTML = `<span style="color:var(--rose)">JSON خطأ: ${esc(e.message)}</span>`; return; }
+    const findings = [];
+    const chk = (lbl, ch, req) => {
+      const m = { versionName: cfg.versionName, versionCode: cfg.versionCode, ...(ch || {}) };
+      const miss = req.filter(k => !m[k]);
+      if (miss.length) findings.push(`STORE_INCOMPLETE:${lbl}:${miss.join(',')}`);
+      return miss.length === 0;
+    };
+    const gp = chk('Google Play', cfg.googlePlay, ['applicationId','versionName','versionCode','targetSdk']);
+    const hw = chk('Huawei AppGallery', cfg.huawei, ['packageName','appId','versionName','versionCode']);
+    const ioBase = chk('Apple App Store', cfg.ios, ['bundleId','teamId','versionName','buildNumber']);
+    const placeholders = new Set(['','TIARET2027','TEAM000000','REPLACE_WITH_APPLE_TEAM_ID']);
+    const ioBad = (cfg.ios?.track === 'testflight' || cfg.ios?.track === 'app-store') && placeholders.has(String(cfg.ios?.teamId || '').trim());
+    if (ioBad) findings.push('IOS_PLACEHOLDER_TEAM_ID');
+    const score = Math.max(0, 100 - findings.length * 25);
+    const promoted = findings.length === 0 && score >= (cfg.releaseGate?.minAuditScore ?? 100);
+    const digest = await sha256(JSON.stringify({ v: cfg.versionName, gp, hw, io: ioBase && !ioBad }));
+    const badge = document.getElementById('gateBadge');
+    badge.textContent = `${score}/100`;
+    badge.className = 'badge ' + (promoted ? 'ok' : 'warn');
+    document.getElementById('tileGateScore').textContent = `${score}/100`;
+    document.getElementById('tileGateSub').textContent = promoted ? 'جاهز للترقية الكاملة ✓' : (findings[0] || 'محجوب');
+    out.innerHTML =
+      `<div><b>القرار:</b> ${promoted ? '<span style="color:var(--emerald)">مسموح بالترقية ✓</span>' : '<span style="color:var(--gold)">محجوب</span>'} · <b>الدرجة:</b> ${score}/100</div>` +
+      `<div>Google Play: ${gp ? '✓' : '✗'} · Huawei AppGallery: ${hw ? '✓' : '✗'} · Apple TestFlight: ${(ioBase && !ioBad) ? '✓' : '✗'}</div>` +
+      `<div class="mono" style="font-size:10px">reportDigest: ${digest.slice(0, 32)}…</div>` +
+      (findings.length ? `<div style="color:var(--rose)">العوائق: ${findings.map(esc).join(' ، ')}</div>` : '');
+  }
+  document.getElementById('gateRunBtn').onclick = runGate;
+  document.getElementById('gateValidBtn').onclick = () => {
+    try { const c = JSON.parse(gateCfgEl.value); c.ios.teamId = '9X8Y7Z6W5V'; gateCfgEl.value = JSON.stringify(c, null, 2); runGate(); } catch (_) {}
+  };
+  document.getElementById('gateResetBtn').onclick = () => { gateCfgEl.value = JSON.stringify(DEFAULT_GATE_CFG, null, 2); runGate(); };
+
+  /* ===== Lossless Structural Compression ===== */
+  const SAMPLE_ROWS = Array.from({ length: 12 }, (_, i) => ({
+    wilaya:'تيارت', institute:'المعهد الوطني المتخصص في التكوين المهني', specialty: i % 2 ? 'INF' : 'AGR', code: 100 + i, active: true
+  }));
+  const cmpIn = document.getElementById('cmpIn');
+  cmpIn.value = JSON.stringify(SAMPLE_ROWS, null, 2);
+  document.getElementById('cmpSample').onclick = () => { cmpIn.value = JSON.stringify(SAMPLE_ROWS, null, 2); };
+  document.getElementById('cmpRun').onclick = async () => {
+    const out = document.getElementById('cmpOut');
+    let rows;
+    try { rows = JSON.parse(cmpIn.value); if (!Array.isArray(rows)) throw new Error('المطلوب مصفوفة JSON'); }
+    catch (e) { out.innerHTML = `<span style="color:var(--rose)">${esc(e.message)}</span>`; return; }
+    const keys = [...new Set(rows.flatMap(r => Object.keys(r)))];
+    const dict = [], idx = new Map();
+    const intern = v => { if (typeof v !== 'string') return v; if (!idx.has(v)) { idx.set(v, dict.length); dict.push(v); } return { $: idx.get(v) }; };
+    const packed = { v: 1, k: keys, d: dict, r: rows.map(r => keys.map(k => intern(r[k]))) };
+    const restored = packed.r.map(a => { const o = {}; packed.k.forEach((k, i) => { const v = a[i]; o[k] = (v && typeof v === 'object' && '$' in v) ? packed.d[v.$] : v; }); return o; });
+    const rawS = JSON.stringify(rows), pkS = JSON.stringify(packed), reS = JSON.stringify(restored);
+    const ok = (await sha256(rawS)) === (await sha256(reS));
+    const b1 = new TextEncoder().encode(rawS).length, b2 = new TextEncoder().encode(pkS).length;
+    const pct = b1 ? (((b1 - b2) / b1) * 100).toFixed(1) : '0.0';
+    document.getElementById('cmpRatio').textContent = `-${pct}%`;
+    out.innerHTML = `قبل: <b>${b1} B</b> · بعد: <b>${b2} B</b> · توفير: <b>${pct}%</b> · مطابقة SHA-256: ${ok ? '<span style="color:var(--emerald)">✓ 100%</span>' : '✗'}`;
+  };
+
+  /* ===== Cloud O(Δ) HTTP / Worker Client ===== */
+  const NET_KEY = 'delta_v46_netcfg_v1';
+  try {
+    const nc = JSON.parse(localStorage.getItem(NET_KEY) || '{}');
+    if (nc.url) document.getElementById('netUrl').value = nc.url;
+    if (nc.token) document.getElementById('netTok').value = nc.token;
+  } catch (_) {}
+  document.getElementById('netSave').onclick = () => {
+    localStorage.setItem(NET_KEY, JSON.stringify({ url: document.getElementById('netUrl').value.trim(), token: document.getElementById('netTok').value.trim() }));
+    document.getElementById('netOut').innerHTML = '<span style="color:var(--emerald)">✓ حُفظ الإعداد محلياً.</span>';
+  };
+  const netCall = async mode => {
+    const base = document.getElementById('netUrl').value.trim().replace(/\/+$/, '');
+    const tok = document.getElementById('netTok').value.trim();
+    const out = document.getElementById('netOut'), chip = document.getElementById('netChip');
+    if (!base) { out.innerHTML = '<span style="color:var(--gold)">أدخل رابط الخادم أو Worker أولاً.</span>'; return; }
+    try {
+      let evs = []; try { evs = JSON.parse(localStorage.getItem('delta_gauss_events_v1') || '[]'); } catch (_) {}
+      const r = await fetch(mode === 'push' ? `${base}/events/push` : `${base}/events/pull?since_clock=0`,
+        mode === 'push'
+          ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify({ events: evs }) }
+          : { method: 'GET', headers: { ...(tok ? { Authorization: 'Bearer ' + tok } : {}) } });
+      const txt = await r.text();
+      chip.textContent = `HTTP ${r.status}`;
+      out.innerHTML = `<b>${mode.toUpperCase()} ${r.status}</b><div class="mono" style="font-size:11px">${esc(txt.slice(0, 220))}</div>`;
+    } catch (e) {
+      chip.textContent = 'غير متصل';
+      out.innerHTML = `<span style="color:var(--rose)">تعذّر الاتصال (${esc(e.message)}).</span>`;
+    }
+  };
+  document.getElementById('netPush').onclick = () => netCall('push');
+  document.getElementById('netPull').onclick = () => netCall('pull');
+
+  /* ===== Command Palette (Ctrl+K) with Live Gauss Formula ===== */
+  const CMDS = [
+    { label:'الفضاء الرئيسي (Live Tiles)', key:'1', fn:() => showTab('start') },
+    { label:'الناقل الموزّع (Super Device)', key:'2', fn:() => showTab('bus') },
+    { label:'محرك غاوس O(1) والحاسبة الآمنة', key:'3', fn:() => showTab('gauss') },
+    { label:'التحقق SHA-256 وخزنة AES-256-GCM', key:'4', fn:() => showTab('crypto') },
+    { label:'حارس السلامة وبوابة الإصدار V29', key:'5', fn:() => showTab('gate') },
+    { label:'الضغط الهيكلي وعميل السحابة O(Δ)', key:'6', fn:() => showTab('sync') },
+    { label:'تبديل الوضع الداكن / الفاتح', key:'T', fn:() => document.getElementById('themeBtn').click() },
+    { label:'تبديل العرض المقسوم (Split View)', key:'S', fn:() => document.getElementById('splitBtn').click() },
+    { label:'تبديل اللغة AR / EN', key:'L', fn:() => document.getElementById('langBtn').click() },
+    { label:'تبديل الخلفية (نجوم / موجات غاوس)', key:'W', fn:() => document.getElementById('wallModeBtn').click() }
+  ];
+  const overlay = document.getElementById('cmdOverlay');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdList = document.getElementById('cmdList');
+  function renderCmds() {
+    const q = (cmdInput.value || '').trim();
+    cmdList.innerHTML = '';
+    const gMatch = q.match(/^=\s*1\s*\.\.\s*(\d+)$/);
+    if (gMatch) {
+      const n = Number(gMatch[1]);
+      const sum = (n * (n + 1)) / 2;
+      const b = document.createElement('button');
+      b.className = 'pal-item sel';
+      b.innerHTML = `<span>غاوس O(1): Σ(1..${n}) = <b>${sum.toLocaleString('en-US')}</b> (3 عمليات)</span><span class="pal-key">Enter</span>`;
+      b.onclick = () => { document.getElementById('gN').value = n; showTab('gauss'); closeCmd(); };
+      cmdList.appendChild(b);
+      return;
+    }
+    const items = CMDS.filter(c => !q || c.label.toLowerCase().includes(q.toLowerCase()));
+    for (const c of items) {
+      const b = document.createElement('button');
+      b.className = 'pal-item';
+      b.innerHTML = `<span>${esc(c.label)}</span><span class="pal-key">${c.key}</span>`;
+      b.onclick = () => { c.fn(); closeCmd(); };
+      cmdList.appendChild(b);
+    }
+  }
+  const openCmd = () => { overlay.classList.add('open'); cmdInput.value = ''; renderCmds(); setTimeout(() => cmdInput.focus(), 20); };
+  const closeCmd = () => overlay.classList.remove('open');
+  document.getElementById('cmdBtn').onclick = openCmd;
+  document.getElementById('tileCmdOpen').onclick = openCmd;
+  overlay.onclick = e => { if (e.target === overlay) closeCmd(); };
+  cmdInput.oninput = renderCmds;
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+    if (e.key === 'Escape') closeCmd();
+  });
+
+  /* ===== Boot ===== */
+  applyLang();
+  renderVault();
+  runGauss();
+  buildDelta().catch(() => {});
+  runGate().catch(() => {});
+})();
+</script>
+</body>
+</html>
